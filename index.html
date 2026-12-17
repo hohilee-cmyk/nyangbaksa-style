@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="온핏 ONFIT">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261218j">
+<link rel="stylesheet" href="assets/style.css?v=20261218k">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <!-- ADSENSE -->
@@ -27,6 +27,16 @@
     <p class="brand-date" id="today">2026년 12월 18일</p>
   </div>
 </header>
+
+<!-- 코디 / 뷰티 탭: 헤더 바로 아래, 상황·감정 인덱스 검색 위에 둔다. 스크롤 중에는 위에 고정된다 -->
+<nav class="tabbar" aria-label="코디와 뷰티">
+  <div class="wrap tabbar-in">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-style" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
+      <button class="tab" role="tab" id="tab-beauty" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
+    </div>
+  </div>
+</nav>
 
 <!-- 상황·감정 인덱스: data/index.json 의 단어로 칩과 검색이 자동으로 만들진다(단어가 없으면 영역 숨김) -->
 <section class="index-bar" id="index-bar" aria-label="상황·감정 인덱스" hidden>
@@ -56,16 +66,6 @@
   </section>
 
   <p class="ai-note">AI 생성 이미지 · 실제 인물 아님 — 세트 콘셉트를 이미지로 재현한 참고 컷이며, 판매 상품과 색·핏이 다를 수 있습니다.</p>
-
-  <!-- 코디 / 뷰티 탭: 해당 카테고리(세트 목록) 영역의 맨 위에 둔다. 스크롤 중에는 위에 고정된다 -->
-  <nav class="tabbar" aria-label="코디와 뷰티">
-    <div class="wrap tabbar-in">
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="tab-style" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
-        <button class="tab" role="tab" id="tab-beauty" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
-      </div>
-    </div>
-  </nav>
 
   <noscript><p class="empty-note" style="margin:14px 16px 0">세트 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
   <p id="load-error" class="load-error" hidden></p>
@@ -145,6 +145,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261218j"></script>
+<script src="assets/app.js?v=20261218k"></script>
 </body>
 </html>
