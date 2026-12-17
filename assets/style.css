@@ -148,6 +148,9 @@ a{color:var(--accent-ink)}
 }
 .pick img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#f4f0eb}
 .pick-thumb{width:52px;height:52px;border-radius:8px;flex:0 0 auto;background:#e7ded1;border:1px solid rgba(0,0,0,.06)}
+/* 사진이 없거나 깨졌을 때: 상품 색 사각형 대신 중립 톤 + 옷걸이 아이콘 안내형 */
+.pick-thumb-empty{display:flex;align-items:center;justify-content:center;color:#b3a89a;background:linear-gradient(180deg,#f3eee7,#e9e3da);border:1px solid #e2d9cc}
+.pick-thumb-empty svg{display:block}
 .pick-no{flex:0 0 16px;font-size:11px;font-weight:800;color:var(--muted)}
 .pick-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pick-name{
@@ -232,7 +235,6 @@ a{color:var(--accent-ink)}
 .shop-list{display:grid;gap:10px;margin:12px 0 0}
 .shop-item{display:flex;gap:12px;align-items:center;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px}
 .shop-item img{width:78px;height:78px;object-fit:cover;border-radius:9px;flex:0 0 auto;background:#f4f0eb}
-.shop-item .s-thumb{width:78px;height:78px;border-radius:9px;flex:0 0 auto;background:#e7ded1;border:1px solid rgba(0,0,0,.06)}
 .shop-item .s-seller{font-size:11px;color:var(--muted);margin:3px 0 0}
 .aff-note{font-size:11.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:22px 0 0}
 .shop-item .s-body{min-width:0;flex:1 1 auto}

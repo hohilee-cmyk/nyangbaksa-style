@@ -102,11 +102,20 @@
     });
   }
 
-  /* ── 상품 썸네일: 사진이 없거나 깨지면 색 칩으로 대체(깨진 이미지 금지) ── */
+  /* ── 상품 썸네일: 사진이 없거나 깨지면 안내형 플레이스홀더(옷걸이 아이콘)로 대체
+        — 상품 색 사각형은 깨진 이미지처럼 보여서 쓰지 않는다. 중립 톤 배경 + 옷걸이 아이콘, 글자 없음. ── */
+  var PLACEHOLDER_SVG =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">' +
+    '<path d="M12 6.7c0-1.2 1-2.2 2.2-2.2s2.2 1 2.2 2.2c0 1.2-.9 1.8-1.6 2.2-.4.2-.8.6-.8 1.1v.8" ' +
+    'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M13.9 11.1 4.9 15.4c-.9.4-.6 1.8.4 1.8h13.4c1 0 1.3-1.4.4-1.8l-4.4-2.1" ' +
+    'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+
   function swatchChip(item, cls) {
-    var s = el('span', cls);
+    var s = el('span', (cls || 'pick-thumb') + ' pick-thumb-empty');
     s.setAttribute('aria-hidden', 'true');
-    if (item.swatch) s.style.background = item.swatch;
+    s.innerHTML = PLACEHOLDER_SVG;
     return s;
   }
 
