@@ -48,8 +48,54 @@
 
 > 뷰티 필터의 `립`·`스킨케어·클렌징` 은 지금 세트가 없어 "아직 없습니다" 안내가 나옵니다. 위 상품이 확보되면 세트를 추가하는 것만으로 채워집니다.
 
+## 2026-12-18 추가 — 네이버 브랜드커넥트 뷰티 2종
+
+| # | 상품 | 가격(확인값) | 어필리에잇 | 세트 | 이미지 |
+|---|---|---|---|---|---|
+| 4 | 이니스프리 화산송이 바하 모공 블랙헤드 폼클렌징 150g, 2개 | 13,000원 (정가 26,000원) | `1028994012912032` | `beauty-cleansing` 1단계 | `assets/img/cleansing-foam.jpg`, `beauty-cleansing.jpg` |
+| 5 | 동국제약 센텔리안24 마데카크림 타임리버스 시즌7 50ml, 1개 | 21,400원 (무료배송, 링크 기본값은 2개 39,800원) | `1028994063923040` | `beauty-daily-moisture` 2단계 | `assets/img/madeca-cream.jpg` (640×640, 판매처 갤러리 튜브 1개 컷) |
+
+- 두 상품 모두 판매 페이지 **상품정보에서 기능성화장품 표시를 확인하지 못해** `functionality` 에 그대로 적고 효능 문구는 쓰지 않았다.
+- 세트 `beauty-daily-moisture`("세안 후 1분 — 보습 마무리", `daily` · `calm`)는 1단계 이니스프리 클렌징폼 + 2단계 마데카크림, 합계 34,400원. 390px 검증 캡처는 `shots/20261218-390-beauty-madeca*.png`.
+
+## 2026-12-18 추가 — 빈 상황 5개 코디 세트 (기존 상품만 재사용)
+
+| 상황(인덱스 key) | 감정 | 세트 id | 구성(기존 상품 id) | 합계 |
+|---|---|---|---|---|
+| 경조사 `ceremony` | 차분함 | `style-ceremony-guest` | coat-charcoal-w 55,920 + knit 19,800 + slacks-wide 24,300 | 100,020원 |
+| 면접 `interview` | 자신감 | `style-interview-turtleneck` | turtleneck-men 25,030 + slacks-men 19,900 + derby-men 49,380 | 94,310원 |
+| 여행 `travel` | 편안함 | `style-travel-longflight` | puffer-long 34,020 + sweatshirt 22,800 + backpack 29,800 | 86,620원 |
+| 소개팅 `blinddate` | 설렘 | `style-blinddate-cardigan` | cardigan-knit 19,000 + slacks-wide 24,300 + boots-ankle 22,000 | 65,300원 |
+| 데이트 `date` | 여유 | `style-date-camel-sage` | coat-camel 54,000 + sweatshirt-boa 20,160 + scarf-knit 8,900 | 83,060원 |
+
+- 새 상품 링크·가격 확인은 하지 않았습니다. 위 금액은 `data/looks.json` 의 `items[].price` 를 그대로 더한 값입니다.
+- 이 5세트는 **모델 착장 컷이 없습니다**. 가짜 착장 사진을 만들지 않고, 상품 사진 3장을 01·02·03 으로 놓은 구성 패널로 그립니다(`assets/app.js` `buildLook` / `assets/style.css` `.shot--set`).
+- 상황어 `주말` → **`나들이`**(key `outing`)로 바꿨습니다. `주말·주말룩·주말코디`는 `aliases` 로 남겨 검색은 그대로 걸립니다.
+- 남은 0세트 상황: **상견례(`inlaws`) · 나들이(`outing`)** — 감정은 8개 모두 세트가 있습니다.
+
 ## 이미지
 
 - 상품 사진 13장: 쿠팡 CDN(파트너스 응답 `product[image]`)의 `212x212ex` → `492x492ex` 로 받아 492×492 JPEG(품질 85)로 저장. 외부 핫링크 없음.
 - 냥박사 4인 캐릭터: `youtube/characters/*.png` 를 이어 붙인 `assets/img/brand-cast.png`(275×110)와 개별 `char-*.png`. 새로 생성한 AI 이미지는 없습니다.
 - 표·색 팔레트·단계 목록은 모두 HTML/CSS 로 만든 도식입니다.
+
+## 2026-12-18 추가 — 온남이·온순이 모델 컷 7장 (출근·파티·나들이)
+
+두환님이 이름 붙인 고정 모델(남성 **온남이**, 여성 **온순이**)의 밝은 회색 스튜디오 컷을 사이트 자산으로 옮겨 세트 7개를 얹었습니다. 컷에 글자·로고·워터마크는 넣지 않았습니다.
+
+| 세트 id | 상황(1) | 감정(1) | 대표 컷 | 원본 |
+|---|---|---|---|---|
+| `style-onsun-commute` | 출근 `work` | 차분함 `calm` | `assets/img/models/onsun-commute-look.jpg` (1200×800) | 0-onfit-coordi-cut.jpg |
+| `style-onsun-party` | 파티 `gather` | 자신감 `confidence` | `onsun-party-look.webp` (900×1200) | 2-onfit-women-party.webp |
+| `style-onsun-outing` | 나들이 `outing` | 여유 `ease` | `onsun-outing-look.jpg` (1200×800) | 0-winter-outing-coordi.jpg |
+| `style-onal-outing` | 나들이 `outing` | 편안함 `comfort` | `onal-outing-look.webp` (900×1200) | 0-onfit-men-outing.webp |
+| `beauty-onsun-commute` | 출근 `work` | 차분함 `calm` | `onsun-commute-beauty.jpg` (864×1152) | 0-onfit-beauty-cut.jpg |
+| `beauty-onsun-party` | 파티 `gather` | 자신감 `confidence` | `onsun-party-beauty.webp` (900×1200) | 1-onfit-party-beauty.webp |
+| `beauty-onsun-outing` | 나들이 `outing` | 산뜻함 `fresh` | `onsun-outing-beauty.jpg` (864×1152) | 0-winter-outing-beauty.jpg |
+
+- **상품 링크·가격은 붙이지 않았습니다**(두환님 지시). `items: []` 인 스타일링 세트이고, 카드에 "스타일링만 담은 세트입니다" 안내만 둡니다. 그래서 `buildLook` 에 상품이 없을 때 구성 목록·세트 합계·"이 세트 상품 보기" 버튼을 그리지 않는 가드를 넣었습니다(합계 0원/빈 `#` 링크 방지).
+- 가로형 컷(1200×800)은 4:5 칸에서 위아래가 다 보이는 대신 안내 캡션이 발끝을 덮어서, `.shot--wide`(이미지가 가로일 때 JS가 자동으로 붙임)에서 캡션을 사진 밑으로 내렸습니다.
+- 상황 키는 기존 인덱스 키를 그대로 씁니다: 출근 `work`, 파티 `gather`. 이번에 나들이 `outing` 이 0세트에서 벗어났습니다(코디 2 + 뷰티 1). 남은 0세트는 상견례 `inlaws` 하나입니다.
+- 필터 칩 이름 `회사` → **`데일리`** 로 바꿨습니다(두환님 지시, key `work` 유지). `SITUATION_LABEL.work`, `index.html` 칩, hero 기본 문구, README 표기를 함께 고쳤고 `index.json` `work` 의 검색어 `회사`·`오피스` 는 aliases 로 남겼습니다.
+- 나들이에 세트가 생겨 `index.json` `outing` 의 `emptyHint`("지금은 「집」·「파티」 칩에서…")는 지웠습니다.
+- 390px 검증: `shots/20261218-390-onfit-*.png`, 980px: `shots/20261218-980-onfit.png` (스크립트 `shots/run_verify_onfit*.py`). 콘솔 오류 0, 가로 넘침 없음.

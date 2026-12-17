@@ -1,0 +1,121 @@
+{
+  "updated": "2026-12-18",
+  "note": "상황·감정 인덱스 단어 목록입니다. 2026-12-18 두환님 확정: ① 장례식은 하객·결혼식·돌잔치와 묶어 '경조사' 하나로. ② 데이트 포함. ③ 감정 축은 패션 형용사가 아니라 실제 기분 단어(자신감·설렘·차분함·기분전환·여유·편안함·산뜻함·든든함)로 두고, 단정한·깔끔한·꾸안꾸 같은 느낌 단어는 aliases 로 붙여 검색에 걸리게 함. ④ 한 세트는 상황 1개 + 감정 1개만 갖습니다(1:1). terms[].key 를 looks[].situation / looks[].mood 에 적으면 칩·검색·필터가 자동으로 붙습니다. ⑤ 2026-12-18 두환님: 상황어 '주말'을 '나들이'로 바꿈 — 대표 단어는 나들이, '주말·주말룩·주말코디'는 aliases 로 남겨 기존 검색이 끊기지 않게 함.",
+  "searchPlaceholder": "상황·감정으로 찾기 (예: 출근 단정)",
+  "terms": [
+    {
+      "key": "daily",
+      "label": "데일리",
+      "field": "situation",
+      "aliases": ["데일리룩", "데일리코디", "매일입는"]
+    },
+    {
+      "key": "ceremony",
+      "label": "경조사",
+      "field": "situation",
+      "aliases": ["하객", "하객룩", "결혼식", "결혼식하객룩", "돌잔치", "장례식", "장례식복장", "경조사룩"]
+    },
+    {
+      "key": "interview",
+      "label": "면접",
+      "field": "situation",
+      "aliases": ["면접복장", "면접룩"]
+    },
+    {
+      "key": "work",
+      "label": "출근",
+      "field": "situation",
+      "aliases": ["오피스", "회사", "출근룩", "오피스룩", "출근복장"]
+    },
+    {
+      "key": "workout",
+      "label": "운동",
+      "field": "situation",
+      "aliases": ["헬스", "헬스복", "운동복", "운동룩"]
+    },
+    {
+      "key": "travel",
+      "label": "여행",
+      "field": "situation",
+      "aliases": ["휴양지", "공항", "휴가", "여행룩", "휴양지룩", "공항룩", "휴가룩"]
+    },
+    {
+      "key": "blinddate",
+      "label": "소개팅",
+      "field": "situation",
+      "aliases": ["소개팅룩"]
+    },
+    {
+      "key": "date",
+      "label": "데이트",
+      "field": "situation",
+      "aliases": ["데이트룩"]
+    },
+    {
+      "key": "inlaws",
+      "label": "상견례",
+      "field": "situation",
+      "aliases": ["상견례룩", "상견례복장"]
+    },
+    {
+      "key": "outing",
+      "label": "나들이",
+      "field": "situation",
+      "aliases": ["나들이룩", "나들이코디", "주말", "주말룩", "주말코디"]
+    },
+    {
+      "key": "gather",
+      "label": "파티",
+      "field": "situation",
+      "aliases": ["파티룩", "연말파티", "연말모임", "모임", "모임룩"]
+    },
+    {
+      "key": "confidence",
+      "label": "자신감",
+      "field": "mood",
+      "aliases": ["시크한", "시크", "고급스러운", "고급", "도회적인"]
+    },
+    {
+      "key": "flutter",
+      "label": "설렘",
+      "field": "mood",
+      "aliases": ["설레는", "러블리", "러블리한", "사랑스러운"]
+    },
+    {
+      "key": "calm",
+      "label": "차분함",
+      "field": "mood",
+      "aliases": ["차분한", "단정한", "단정", "깔끔한", "깔끔", "클래식"]
+    },
+    {
+      "key": "refresh",
+      "label": "기분전환",
+      "field": "mood",
+      "aliases": ["힙한", "힙", "트렌디", "개성있는"]
+    },
+    {
+      "key": "ease",
+      "label": "여유",
+      "field": "mood",
+      "aliases": ["꾸안꾸", "꾸안꾸룩", "꾸안꾸코디", "미니멀", "미니멀룩", "내추럴"]
+    },
+    {
+      "key": "comfort",
+      "label": "편안함",
+      "field": "mood",
+      "aliases": ["편한", "편안한", "포근한"]
+    },
+    {
+      "key": "fresh",
+      "label": "산뜻함",
+      "field": "mood",
+      "aliases": ["화사한", "화사", "청순", "청순한", "밝은"]
+    },
+    {
+      "key": "reassure",
+      "label": "든든함",
+      "field": "mood",
+      "aliases": ["무난한", "무난", "실용적인", "따뜻한"]
+    }
+  ]
+}

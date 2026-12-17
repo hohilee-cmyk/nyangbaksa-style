@@ -109,10 +109,19 @@ a{color:var(--accent-ink)}
 /* ── 필터 ── */
 .filters{display:flex;gap:7px;overflow-x:auto;padding:0 0 14px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
+/* 1단계 상황 큰 줄 + 2단계 성별·카테고리 작은 줄 */
+.filters--rows{display:block;padding:0 0 6px}
+.chip-row{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 6px}
+.chip-row::-webkit-scrollbar{display:none}
+.chip-row--sub{padding:0 0 12px}
 .chip{
   flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
   border-radius:999px;padding:0 15px;min-height:44px;line-height:42px;
   font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;
+}
+.chip--sub{
+  min-height:38px;line-height:36px;padding:0 12px;font-size:12px;letter-spacing:-.01em;
+  background:transparent;
 }
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .empty-note{
@@ -133,11 +142,68 @@ a{color:var(--accent-ink)}
   background:rgba(24,18,15,.58);color:#fff;font-size:10px;line-height:1.5;
   border-radius:0 8px 0 0;letter-spacing:.01em;
 }
+/* 모델 착장 컷이 없는 세트 — 상품 사진 01·02·03 구성 패널(가짜 착장 사진 대신) */
+.shot--set{background:var(--paper);padding:12px 12px 0}
+.shot-set{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.shot-set-item{
+  position:relative;display:block;aspect-ratio:1/1;overflow:hidden;
+  border:1px solid var(--line);border-radius:12px;background:#f1eae1;
+}
+.shot--set .shot-set-item img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%}
+.shot-set-item .pick-thumb-empty{width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(180deg,#f3eee7,#e9e3da)}
+.shot-set-no{
+  position:absolute;left:8px;top:8px;background:rgba(24,18,15,.62);color:#fff;
+  font-size:10px;font-weight:800;line-height:1;letter-spacing:.04em;padding:4px 5px;border-radius:6px;
+}
+.shot--set .shot-cap{position:static;margin:10px 0 12px;padding:0;background:none;color:var(--muted);font-size:10.5px;border-radius:0}
+/* 가로형 모델 컷(1200×800)은 4:5 칸에 맞춰지며 발끝이 안내 캐곱에 가리므로 캐곱을 사진 밀으로 내린다 */
+.shot--wide .shot-cap{position:static;margin:0;padding:8px 12px;background:none;color:var(--muted);font-size:10.5px;border-radius:0}
 .look-body{padding:15px 16px 18px}
 .look-kicker{margin:0;font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--accent-ink)}
 .look-title{margin:6px 0 0;font-size:24px;line-height:1.26;letter-spacing:-.035em;font-weight:800}
 .look-hook{margin:7px 0 0;font-size:15px;line-height:1.45;font-weight:800;color:var(--sage)}
-.look-why{margin:9px 0 0;font-size:14px;line-height:1.65;color:#4a413b}
+.look-name{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:.01em}
+
+/* ── 세트 아래 짧은 이야기 3칸(스토리 탭) ── */
+.story{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.story-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.story-tabs::-webkit-scrollbar{display:none}
+.story-tab{
+  flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  border-radius:999px;padding:0 14px;min-height:34px;line-height:32px;
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.story-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.story-body{margin:10px 0 0;font-size:13.5px;line-height:1.7;color:#4a413b}
+.story-body.is-empty{display:none}
+
+/* ── 상황·감성 인덱스(단어가 data/index.json 에 들어오면 나타난다) ── */
+.index-bar{border-bottom:1px solid var(--line);background:var(--paper);padding:10px 0 0}
+.index-label{display:block;font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--muted)}
+.index-search{
+  width:100%;margin:6px 0 0;padding:0 13px;min-height:40px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper-2);font-family:inherit;font-size:14px;color:var(--ink);
+}
+.index-search::placeholder{color:#a89c91}
+.index-terms{display:block;padding:8px 0 0}
+.index-group{display:flex;align-items:center;gap:8px}
+.index-group+.index-group{margin-top:6px}
+.index-group-label{flex:0 0 auto;width:24px;font-size:10.5px;letter-spacing:.06em;font-weight:800;color:var(--muted)}
+.index-chiprow{display:flex;gap:6px;overflow-x:auto;padding:0 2px 3px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.index-chiprow::-webkit-scrollbar{display:none}
+.index-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:6px 0 10px;font-size:12px;color:var(--muted)}
+.index-status[hidden]{display:none}
+.index-status-text{font-weight:700;color:#4a413b}
+.index-clear{border:1px solid var(--line);background:var(--paper-2);color:var(--muted);border-radius:999px;min-height:26px;padding:0 10px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.index-hint{flex:1 1 100%;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.index-chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  border-radius:999px;padding:0 12px;min-height:32px;line-height:30px;
+  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.index-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 세트 구성 본문의 원리 설명(why) — 상품 목록 바로 위 */
+.look-why{margin:12px 0 0;font-size:14px;line-height:1.68;color:#4a413b}
 
 /* 상품 줄 */
 .picks{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}

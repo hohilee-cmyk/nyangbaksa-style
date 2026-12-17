@@ -9,7 +9,7 @@
 <meta property="og:title" content="냥박사의 스타일 노트">
 <meta property="og:description" content="스타일 고민 하나에 세트 하나. 사진으로 먼저 보고, 그대로 고르는 코디·뷰티 노트.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/style.css?v=20261217g">
+<link rel="stylesheet" href="assets/style.css?v=20261218h">
 <link rel="icon" href="assets/img/char-nyangbaksa.png">
 <!-- ADSENSE -->
 </head>
@@ -24,6 +24,16 @@
     <p class="brand-date" id="today">2026년 12월 17일</p>
   </div>
 </header>
+
+<!-- 상황·감정 인덱스: data/index.json 의 단어로 칩과 검색이 자동으로 만들진다(단어가 없으면 영역 숨김) -->
+<section class="index-bar" id="index-bar" aria-label="상황·감정 인덱스" hidden>
+  <div class="wrap index-bar-in">
+    <label class="index-label" for="index-q">상황·감정 인덱스</label>
+    <input class="index-search" id="index-q" type="search" autocomplete="off" placeholder="상황·감정으로 찾기 (예: 출근 단정)">
+    <div class="index-terms" id="index-terms" role="group" aria-label="상황과 감정 단어"></div>
+    <p class="index-status" id="index-status" hidden></p>
+  </div>
+</section>
 
 <nav class="tabbar" aria-label="코디와 뷰티">
   <div class="wrap tabbar-in">
@@ -42,9 +52,9 @@
          width="800" height="1067" fetchpriority="high" decoding="async">
     <div class="hero-scrim"></div>
     <div class="hero-copy">
-      <p class="hero-kicker" id="hero-kicker">코디 · 여성 · 겨울</p>
-      <h2 class="hero-line" id="hero-line">크림과 카멜로 끝내는 출근</h2>
-      <p class="hero-hook" id="hero-hook">위는 크림, 겉은 카멜, 아래는 검정 — 색은 셋뿐이다</p>
+      <p class="hero-kicker" id="hero-kicker">코디 · 데일리 · 여성 · 겨울</p>
+      <h2 class="hero-line" id="hero-line">색은 세 개면 충분합니다</h2>
+      <p class="hero-hook" id="hero-hook">이 색대로 출근이 끝납니다</p>
       <p class="hero-items" id="hero-items">구성 · 골지 목폴라, 카멜 코트, 크림 목도리, 검정 와이드 슬랙스, 앵클부츠, 백팩</p>
       <p class="hero-sum" id="hero-sum">세트 합계 158,800원</p>
       <a class="hero-btn" id="hero-btn" href="#look-style-turtleneck">이 세트 보기</a>
@@ -63,11 +73,20 @@
         <h2>코디 세트</h2>
         <span class="count" id="style-count">불러오는 중</span>
       </div>
-      <div class="filters" data-axis="style" role="group" aria-label="성별 필터">
-        <button class="chip" data-filter="all" aria-pressed="true">전체</button>
-        <button class="chip" data-filter="women" aria-pressed="false">여성</button>
-        <button class="chip" data-filter="men" aria-pressed="false">남성</button>
-        <button class="chip" data-filter="unisex" aria-pressed="false">공용</button>
+      <div class="filters filters--rows" data-axis="style" role="group" aria-label="상황과 성별 필터">
+        <div class="chip-row chip-row--main" role="group" aria-label="상황">
+          <button class="chip" data-situation="all" aria-pressed="true">전체</button>
+          <button class="chip" data-situation="work" aria-pressed="false">데일리</button>
+          <button class="chip" data-situation="date" aria-pressed="false">데이트</button>
+          <button class="chip" data-situation="gather" aria-pressed="false">모임</button>
+          <button class="chip" data-situation="home" aria-pressed="false">집</button>
+        </div>
+        <div class="chip-row chip-row--sub" role="group" aria-label="성별">
+          <button class="chip chip--sub" data-gender="all" aria-pressed="true">전체</button>
+          <button class="chip chip--sub" data-gender="women" aria-pressed="false">여성</button>
+          <button class="chip chip--sub" data-gender="men" aria-pressed="false">남성</button>
+          <button class="chip chip--sub" data-gender="unisex" aria-pressed="false" hidden>공용</button>
+        </div>
       </div>
       <div class="look-grid" id="style-looks"></div>
     </div>
@@ -128,6 +147,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261218a"></script>
+<script src="assets/app.js?v=20261218h"></script>
 </body>
 </html>

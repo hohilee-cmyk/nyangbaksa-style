@@ -8,8 +8,14 @@
   var GENDER_LABEL = { all: '전체', women: '여성', men: '남성', unisex: '공용' };
   var SEASON_LABEL = { winter: '겨울', spring: '봄', summer: '여름', autumn: '가을' };
   var BEAUTY_LABEL = { all: '전체', lip: '립', base: '베이스', skin: '스킨케어·클렌징', 'hair-body': '헤어·바디' };
+  var SITUATION_LABEL = { all: '전체', work: '데일리', date: '데이트', gather: '모임', home: '집' };
 
-  var state = { styleGender: 'all', beautyCat: 'all', axis: 'style', data: null, failed: false };
+  var state = {
+    styleSituation: 'all', styleGender: 'all',
+    beautyCat: 'all',
+    indexTerm: null, indexQuery: '', index: null,
+    axis: 'style', data: null, failed: false
+  };
 
   function today() {
     var d = new Date();
@@ -31,12 +37,236 @@
 
   function lookItemId(entry) { return typeof entry === 'string' ? entry : entry.id; }
 
+  /* 상황 이름: 1단계 칩이 쓰는 네 단어는 고정표, 나머지는 data/index.json 의 label 을 따른다
+     (경조사·면접·여행·소개팅·나들이처럼 인덱스에서만 쓰는 상황도 카드 윗줄에 그대로 나오게) */
+  function situationLabel(key) {
+    if (SITUATION_LABEL[key]) return SITUATION_LABEL[key];
+    var t = termByKey(key);
+    return t ? (t.label || t.key) : key;
+  }
+
   function shortMeta(look) {
-    if (look.type === 'beauty') return BEAUTY_LABEL[look.beautyCategory] || '뷰티';
-    var parts = [GENDER_LABEL[look.gender] || ''];
+    var parts = [];
+    if (look.type === 'beauty') {
+      parts.push(BEAUTY_LABEL[look.beautyCategory] || '뷰티');
+      return parts.filter(Boolean).join(' · ');
+    }
+    (look.situation || []).forEach(function (s) { parts.push(situationLabel(s)); });
+    parts.push(GENDER_LABEL[look.gender] || '');
     (look.seasons || []).forEach(function (s) { parts.push(SEASON_LABEL[s] || s); });
     return parts.filter(Boolean).join(' · ');
   }
+
+  /* ── 상황·감정 인덱스: data/index.json 의 단어만으로 칩·검색·필터가 만들어진다.
+        한 세트는 상황 1개 + 감정 1개(1:1)를 갖는다.
+        검색은 띄어쓰기를 지운 부분일치 + 별칭(aliases) 매칭 — '출근단정' = '출근'+'단정', '오피스'·'하객룩'·'꾸안꾸'도 걸린다. ── */
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s\u00a0]+/g, ''); }
+
+  function indexTerms() { return (state.index && state.index.terms) ? state.index.terms : []; }
+
+  function termByKey(key) {
+    var list = indexTerms();
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
+
+  function tagMatch(look, key) {
+    return (look.situation || []).indexOf(key) !== -1 || (look.mood || []).indexOf(key) !== -1;
+  }
+
+  /* 단어 라벨·key·별칭을 모두 '검색 문자열'로 펌침(긴 것부터 매칭하려고 길이순 정렬) */
+  var termPairsCache = null;
+  function termPairs() {
+    if (termPairsCache) return termPairsCache;
+    var pairs = [];
+    indexTerms().forEach(function (t) {
+      [t.label, t.key].concat(t.aliases || []).forEach(function (s) {
+        s = norm(s);
+        if (s) pairs.push({ s: s, key: t.key });
+      });
+    });
+    pairs.sort(function (a, b) { return b.s.length - a.s.length; });
+    termPairsCache = pairs;
+    return pairs;
+  }
+
+  /* 검색 토큰을 단어 문자열로 끝까지 쪼갠다 — '출근단정' = '출근'+'단정'. 다 쪼개지면 그 단어들(AND) */
+  function segmentToken(tok) {
+    var pairs = termPairs();
+    var keys = [], pos = 0, guard = 0;
+    while (pos < tok.length && guard++ < 24) {
+      var hit = null;
+      for (var i = 0; i < pairs.length; i++) {
+        var s = pairs[i].s;
+        if (tok.substr(pos, s.length) === s) { hit = pairs[i]; break; }
+      }
+      if (!hit) return null;
+      keys.push(hit.key);
+      pos += hit.s.length;
+    }
+    return keys.length ? keys : null;
+  }
+
+  /* 쪼개지지 않은 토큰의 부분일치 후보(별칭이 토큰으로 시작하거나 토큰 안에 들어감).
+     한 토큰에 후보가 여럿이면 그중 하나만 맞으면 된다(데이 → 데일리·데이트). */
+  function looseKeys(tok) {
+    var keys = [];
+    indexTerms().forEach(function (t) {
+      var strs = [t.label, t.key].concat(t.aliases || []);
+      for (var i = 0; i < strs.length; i++) {
+        var s = norm(strs[i]);
+        if (!s) continue;
+        if (s.indexOf(tok) === 0 || (tok.length >= 2 && tok.indexOf(s) !== -1)) { keys.push(t.key); return; }
+      }
+    });
+    return keys;
+  }
+
+  /* 토큰 하나가 세트를 통과시키는지: true/false, 단어로 몰라보면 null(글 검색으로 넘김).
+     쪼갠 토큰('출근단정'=[출근, 단정])은 그 단어를 모두 가진 세트만, 부분일치 후보는 하나만 맞으면 된다. */
+  function tokenMatch(tok, tags) {
+    var seg = segmentToken(tok);
+    if (seg) {
+      for (var i = 0; i < seg.length; i++) if (tags.indexOf(seg[i]) === -1) return false;
+      return true;
+    }
+    var keys = looseKeys(tok);
+    if (!keys.length) return null;
+    for (var j = 0; j < keys.length; j++) if (tags.indexOf(keys[j]) !== -1) return true;
+    return false;
+  }
+
+  /* 단어를 알아보지 못한 검색어는 글 본문에서 찾는다(코트·쿠션처럼 상품·소재 이름으로 찾을 때) */
+  function textMatch(look, tok) {
+    var parts = [look.name, look.keyMain, look.keySub, look.hook, look.why, look.modelMatch];
+    (look.story || []).forEach(function (s) { parts.push(s.body); });
+    return norm(parts.filter(Boolean).join(' ')).indexOf(tok) !== -1;
+  }
+
+  function matchesIndex(look) {
+    if (state.indexQuery) {
+      var toks = String(state.indexQuery).split(/\s+/).map(norm).filter(Boolean);
+      if (!toks.length) return true;
+      var tags = (look.situation || []).concat(look.mood || []);
+      for (var i = 0; i < toks.length; i++) {
+        var ok = tokenMatch(toks[i], tags);
+        if (ok === null) { if (!textMatch(look, toks[i])) return false; }
+        else if (!ok) return false;
+      }
+      return true;
+    }
+    return state.indexTerm ? tagMatch(look, state.indexTerm) : true;
+  }
+
+  function clearIndexFilter() {
+    state.indexQuery = '';
+    state.indexTerm = null;
+    var q = document.getElementById('index-q');
+    if (q) q.value = '';
+    renderIndexTerms();
+    renderLooks('style');
+    renderLooks('beauty');
+  }
+
+  function indexChip(t) {
+    var chip = el('button', 'index-chip', t.label || t.key);
+    chip.type = 'button';
+    chip.setAttribute('data-term', t.key);
+    chip.setAttribute('aria-pressed', (!state.indexQuery && state.indexTerm === t.key) ? 'true' : 'false');
+    chip.addEventListener('click', function () {
+      if (!state.indexQuery && state.indexTerm === t.key) {
+        state.indexTerm = null;
+      } else {
+        state.indexTerm = t.key;
+        state.indexQuery = '';
+        var q = document.getElementById('index-q');
+        if (q) q.value = '';
+      }
+      renderIndexTerms();
+      renderLooks('style');
+      renderLooks('beauty');
+    });
+    return chip;
+  }
+
+  /* 칩은 상황 / 감정 두 줄로 나누고 줄마다 가로 스크롤 — 390px에서도 두 줄을 넘지 않는다 */
+  function renderIndexTerms() {
+    var host = document.getElementById('index-terms');
+    if (!host) return;
+    var terms = indexTerms();
+    host.innerHTML = '';
+    [{ field: 'situation', label: '상황' }, { field: 'mood', label: '감정' }].forEach(function (g) {
+      var items = terms.filter(function (t) { return t.field === g.field; });
+      if (!items.length) return;
+      var row = el('div', 'index-group');
+      row.appendChild(el('span', 'index-group-label', g.label));
+      var chips = el('div', 'index-chiprow');
+      items.forEach(function (t) { chips.appendChild(indexChip(t)); });
+      row.appendChild(chips);
+      host.appendChild(row);
+    });
+    var bar = document.getElementById('index-bar');
+    if (bar) bar.hidden = terms.length === 0;
+  }
+
+  /* 검색·칩이 걸려 있을 때만: ‘출근 단정’ — 코디 2세트 · 뷰티 1세트 + 지우기 */
+  function updateIndexStatus() {
+    var host = document.getElementById('index-status');
+    if (!host) return;
+    var term = state.indexTerm ? termByKey(state.indexTerm) : null;
+    if (!state.indexQuery && !term) {
+      host.hidden = true;
+      host.innerHTML = '';
+      return;
+    }
+    var s = state.data ? countLooks('style') : 0;
+    var b = state.data ? countLooks('beauty') : 0;
+    var label = state.indexQuery || (term ? (term.label || term.key) : '');
+    host.innerHTML = '';
+    host.hidden = false;
+    host.appendChild(el('span', 'index-status-text', '‘' + label + '’ — 코디 ' + s + '세트 · 뷰티 ' + b + '세트'));
+    var clear = el('button', 'index-clear', '지우기');
+    clear.type = 'button';
+    clear.addEventListener('click', clearIndexFilter);
+    host.appendChild(clear);
+    if (!s && !b && term && term.emptyHint) host.appendChild(el('span', 'index-hint', term.emptyHint));
+  }
+
+  function applyQuery(value) {
+    state.indexQuery = String(value || '').trim();
+    if (state.indexQuery) state.indexTerm = null;
+    renderIndexTerms();
+    renderLooks('style');
+    renderLooks('beauty');
+  }
+
+  function loadIndex() {
+    var bar = document.getElementById('index-bar');
+    if (!bar) return;
+    fetch('data/index.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (index) {
+        state.index = index;
+        termPairsCache = null;
+        var q = document.getElementById('index-q');
+        if (q && index.searchPlaceholder) q.placeholder = index.searchPlaceholder;
+        if (q) {
+          var timer = null;
+          q.addEventListener('input', function () {
+            var v = q.value;
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () { applyQuery(v); }, 120);
+          });
+        }
+        renderIndexTerms();
+        updateIndexStatus();
+        /* 카드 윗줄의 상황 이름이 인덱스 label 을 따르므로, 인덱스가 늦게 와도 카드를 다시 그린다 */
+        renderLooks('style');
+        renderLooks('beauty');
+      })
+      .catch(function () { if (bar) bar.hidden = true; });
+  }
+
 
   /* ── 히어로: 탭마다 대표 세트를 크게 ── */
   function heroLook(axis) {
@@ -61,22 +291,22 @@
       img.src = look.modelImage;
       img.alt = look.modelAlt || '';
     }
-    if (line) line.textContent = look.name;
-    if (hook) hook.textContent = look.hook || '';
+    if (line) line.textContent = look.keyMain || look.hook || look.name;
+    if (hook) hook.textContent = look.keySub || look.hook || '';
     if (kicker) kicker.textContent = (axis === 'style' ? '코디' : '뷰티') + ' · ' + shortMeta(look);
     if (btn) { btn.href = '#look-' + look.id; btn.textContent = '이 세트 보기'; }
 
     if (state.data && (itemsEl || sumEl)) {
       var names = [];
       var total = 0;
-      look.items.forEach(function (entry) {
+      (look.items || []).forEach(function (entry) {
         var it = itemById(state.data, lookItemId(entry));
         if (!it) return;
         total += it.price;
       });
       if (itemsEl) {
         var labels = [];
-        look.items.forEach(function (entry) {
+        (look.items || []).forEach(function (entry) {
           var it = itemById(state.data, lookItemId(entry));
           if (it) labels.push(it.short || it.name);
         });
@@ -158,31 +388,111 @@
     return li;
   }
 
+  /* ── 세트 아래 짧은 이야기 3칸 ──
+        탭 이름은 두환님이 정한 `감성 / 상황 / 이야기`. 본문이 빈 칸은 패널을 숨긴다. ── */
+  function buildStory(look) {
+    if (!look.story || !look.story.length) return null;
+    var wrap = el('div', 'story');
+    var tabs = el('div', 'story-tabs');
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', '이 세트 이야기');
+    var panel = el('div', 'story-body');
+    panel.id = 'story-' + look.id;
+    panel.setAttribute('role', 'tabpanel');
+    var btns = [];
+
+    function select(i) {
+      btns.forEach(function (b, k) {
+        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        b.tabIndex = k === i ? 0 : -1;
+      });
+      var body = look.story[i].body || '';
+      panel.textContent = body;
+      panel.classList.toggle('is-empty', !body);
+      panel.setAttribute('aria-labelledby', btns[i] ? btns[i].id : '');
+    }
+
+    look.story.forEach(function (s, i) {
+      var b = el('button', 'story-tab', s.tab || ('이야기 ' + (i + 1)));
+      b.type = 'button';
+      b.id = panel.id + '-tab-' + i;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', panel.id);
+      b.addEventListener('click', function () { select(i); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = (i + (e.key === 'ArrowRight' ? 1 : look.story.length - 1)) % look.story.length;
+        select(next);
+        btns[next].focus();
+      });
+      btns.push(b);
+      tabs.appendChild(b);
+    });
+    wrap.appendChild(tabs);
+    wrap.appendChild(panel);
+    select(0);
+    return wrap;
+  }
+
   function buildLook(look, data) {
     var card = el('article', 'look');
     card.id = 'look-' + look.id;
 
     var fig = el('figure', 'shot');
-    var img = el('img');
-    img.src = look.modelImage;
-    img.alt = look.modelAlt || (look.name + ' 착용 이미지');
-    img.loading = 'lazy';
-    img.width = 800; img.height = 1067;
-    fig.appendChild(img);
-    fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || 'AI 생성 이미지 · 실제 인물 아님'));
+    if (look.modelImage) {
+      var img = el('img');
+      img.src = look.modelImage;
+      img.alt = look.modelAlt || (look.name + ' 착용 이미지');
+      img.loading = 'lazy';
+      img.width = 800; img.height = 1067;
+      /* 가로형 모델 컷은 안내 캐곱이 발끝을 가리지 않도록 캐곱을 사진 밀으로 내린다 */
+      var markWide = function () { if (img.naturalWidth > img.naturalHeight) fig.classList.add('shot--wide'); };
+      img.addEventListener('load', markWide);
+      if (img.complete) markWide();
+      fig.appendChild(img);
+      fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || 'AI 생성 이미지 · 실제 인물 아님'));
+    } else {
+      /* 모델 컷이 없는 세트: 상품 사진을 01·02·03 순서로 나란히 놓은 구성 패널.
+         착장 사진이 아닌 것을 캡션에 밝히고, 사진이 없는 상품은 옷걸이 안내로 대체한다. */
+      fig.className = 'shot shot--set';
+      var strip = el('div', 'shot-set');
+      (look.items || []).forEach(function (entry, i) {
+        var it = itemById(data, lookItemId(entry));
+        if (!it) return;
+        var cell = el('span', 'shot-set-item');
+        if (it.image) {
+          var pim = el('img');
+          pim.src = it.image;
+          pim.alt = it.name + ' 상품 사진';
+          pim.loading = 'lazy';
+          pim.width = 240; pim.height = 240;
+          cell.appendChild(pim);
+        } else {
+          cell.appendChild(swatchChip(it, 'shot-set-ph'));
+        }
+        cell.appendChild(el('b', 'shot-set-no', ('0' + (i + 1)).slice(-2)));
+        strip.appendChild(cell);
+      });
+      fig.appendChild(strip);
+      fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || '세트 구성 상품 사진 · 모델 착장 컷 아님'));
+    }
     card.appendChild(fig);
 
     var body = el('div', 'look-body');
     body.appendChild(el('p', 'look-kicker', shortMeta(look)));
-    body.appendChild(el('h3', 'look-title', look.name));
-    if (look.hook) body.appendChild(el('p', 'look-hook', look.hook));
-    if (look.why) body.appendChild(el('p', 'look-why', look.why));
-
+    /* 카드 맨 윗줄 = 관찰·테크닉 한 문장, 그 아래 작은 줄 = 그게 통하는 상황·기분 */
+    body.appendChild(el('h3', 'look-title', look.keyMain || look.hook || look.name));
+    if (look.keySub) body.appendChild(el('p', 'look-hook', look.keySub));
+    else if (look.hook) body.appendChild(el('p', 'look-hook', look.hook));
+    /* 룩 이름은 스타일 카드에서만 작게 남긴다 — 뷰티 룩 이름은 서브 상황 문장과 같은 말이 된다 */
+    if (look.type !== 'beauty' && look.keyMain && look.name) body.appendChild(el('p', 'look-name', look.name));
     var picks = el('ul', 'picks');
     var total = 0;
     var keyItem = null;
     var rows = [];
-    look.items.forEach(function (entry, i) {
+    /* 상품 없이 착장만 보여 주는 스타일링 세트도 있다 — 그때는 구성 목록·합계·구매 버튼을 그리지 않는다 */
+    (look.items || []).forEach(function (entry, i) {
       var id = lookItemId(entry);
       var it = itemById(data, id);
       if (!it) return;
@@ -193,22 +503,31 @@
     });
     rows.forEach(function (row) { picks.appendChild(row); });
 
-    var foot = el('div', 'look-foot');
-    var sum = el('p', 'sum');
-    sum.appendChild(el('small', null, '세트 합계'));
-    sum.appendChild(el('b', null, won(total)));
-    foot.appendChild(sum);
+    if (keyItem) {
+      var foot = el('div', 'look-foot');
+      var sum = el('p', 'sum');
+      sum.appendChild(el('small', null, '세트 합계'));
+      sum.appendChild(el('b', null, won(total)));
+      foot.appendChild(sum);
 
-    var buy = el('a', 'buy', '이 세트 상품 보기 →');
-    buy.href = keyItem ? keyItem.url : '#';
-    buy.target = '_blank';
-    buy.rel = keyItem && keyItem.affiliate === false ? 'noopener' : 'sponsored noopener';
-    buy.setAttribute('aria-label', look.name + ' 세트의 핵심 상품 페이지로 이동');
-    foot.appendChild(buy);
-    body.appendChild(foot);
-    body.appendChild(picks);
+      var buy = el('a', 'buy', '이 세트 상품 보기 →');
+      buy.href = keyItem.url;
+      buy.target = '_blank';
+      buy.rel = keyItem.affiliate === false ? 'noopener' : 'sponsored noopener';
+      buy.setAttribute('aria-label', look.name + ' 세트의 핵심 상품 페이지로 이동');
+      foot.appendChild(buy);
+      body.appendChild(foot);
+    }
+    /* ── 세트 구성 본문: 구성 원리 설명(why)은 상품 목록 바로 위에 그대로 둔다.
+          스토리 탭(감성/상황/이야기)은 별개의 짧은 읽을거리이고 why를 옮겨 담지 않는다. ── */
+    if (look.why) body.appendChild(el('p', 'look-why', look.why));
+    if (rows.length) body.appendChild(picks);
 
-    var hasPlain = look.items.some(function (entry) {
+    /* ── 세트 구성 아래 짧은 이야기 3칸(감성 / 상황 / 이야기) ── */
+    var story = buildStory(look);
+    if (story) body.appendChild(story);
+
+    var hasPlain = (look.items || []).some(function (entry) {
       var it = itemById(data, lookItemId(entry));
       return it && it.affiliate === false;
     });
@@ -228,11 +547,49 @@
   }
 
   function emptyMessage(axis) {
+    var kind = axis === 'style' ? '코디' : '뷰티';
     if (state.failed) return '세트 목록을 불러오지 못했습니다. 위의 “다시 시도”를 눌러 주세요.';
-    return axis === 'style'
-      ? '이 조건의 코디 세트는 아직 없습니다. 다른 필터를 눌러 보세요.'
-      : '이 카테고리 세트는 아직 없습니다. 다른 필터를 눌러 보세요.';
+    var term = state.indexTerm ? termByKey(state.indexTerm) : null;
+    var indexLabel = state.indexQuery || (term ? (term.label || term.key) : '');
+    if (indexLabel) {
+      var extra = '';
+      if (axis === 'style') {
+        var sit = state.styleSituation !== 'all' ? situationLabel(state.styleSituation) : '';
+        var gen = state.styleGender !== 'all' ? GENDER_LABEL[state.styleGender] : '';
+        extra = [sit, gen].filter(Boolean).join(' · ');
+      } else if (state.beautyCat !== 'all') {
+        extra = BEAUTY_LABEL[state.beautyCat] || '';
+      }
+      return '“' + indexLabel + (extra ? ' + ' + extra : '') + '” ' + kind + ' 세트는 아직 없습니다. 다른 단어로 찾아보세요.';
+    }
+    if (axis === 'style') {
+      var sit2 = state.styleSituation !== 'all' ? situationLabel(state.styleSituation) : '';
+      var gen2 = state.styleGender !== 'all' ? GENDER_LABEL[state.styleGender] : '';
+      if (sit2 && gen2) return '“' + sit2 + ' · ' + gen2 + '” 코디 세트는 아직 없습니다. 다른 상황이나 성별을 눌러 보세요.';
+      if (sit2) return '“' + sit2 + '” 코디 세트는 아직 없습니다. 다른 상황을 눌러 보세요.';
+      if (gen2) return '“' + gen2 + '” 코디 세트는 아직 없습니다. 다른 성별을 눌러 보세요.';
+      return '코디 세트는 아직 없습니다.';
+    }
+    var cat = state.beautyCat !== 'all' ? (BEAUTY_LABEL[state.beautyCat] || '') : '';
+    if (cat) return '“' + cat + '” 뷰티 세트는 아직 없습니다. 다른 카테고리를 눌러 보세요.';
+    return '뷰티 세트는 아직 없습니다.';
   }
+
+  function looksFor(axis) {
+    var data = state.data;
+    if (!data || !data.looks) return [];
+    return data.looks.filter(function (l) {
+      if (l.type !== axis) return false;
+      if (!matchesIndex(l)) return false;
+      if (axis === 'style') {
+        return (state.styleSituation === 'all' || (l.situation || []).indexOf(state.styleSituation) !== -1) &&
+          (state.styleGender === 'all' || l.gender === state.styleGender);
+      }
+      return state.beautyCat === 'all' || l.beautyCategory === state.beautyCat;
+    });
+  }
+
+  function countLooks(axis) { return looksFor(axis).length; }
 
   function renderLooks(axis) {
     var host = document.getElementById(axis + '-looks');
@@ -244,14 +601,11 @@
       host.innerHTML = '';
       host.appendChild(el('p', 'empty-note', emptyMessage(axis)));
       if (countEl) countEl.textContent = '0세트';
+      updateIndexStatus();
       return;
     }
 
-    var list = data.looks.filter(function (l) {
-      if (l.type !== axis) return false;
-      if (axis === 'style') return state.styleGender === 'all' || l.gender === state.styleGender;
-      return state.beautyCat === 'all' || l.beautyCategory === state.beautyCat;
-    });
+    var list = looksFor(axis);
 
     host.innerHTML = '';
     if (!list.length) {
@@ -260,6 +614,7 @@
       list.forEach(function (l) { host.appendChild(buildLook(l, data)); });
     }
     if (countEl) countEl.textContent = list.length + '세트';
+    updateIndexStatus();
   }
 
   /* ── 탭: 데이터와 무관하게 항상 동작 ── */
@@ -306,13 +661,18 @@
     var chips = document.querySelectorAll('[data-axis] .chip');
     Array.prototype.forEach.call(chips, function (chip) {
       chip.addEventListener('click', function () {
-        var group = chip.parentNode;
-        var axis = group.getAttribute('data-axis');
-        Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (c) {
+        var row = chip.parentNode;
+        /* 한 줄 안에서만 단일 선택 — 다른 줄(상황/성별)은 따로 남는다 */
+        Array.prototype.forEach.call(row.querySelectorAll('.chip'), function (c) {
           c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
         });
-        if (axis === 'style') { state.styleGender = chip.getAttribute('data-filter'); renderLooks('style'); }
-        else { state.beautyCat = chip.getAttribute('data-filter'); renderLooks('beauty'); }
+        if (chip.hasAttribute('data-situation')) {
+          state.styleSituation = chip.getAttribute('data-situation'); renderLooks('style');
+        } else if (chip.hasAttribute('data-gender')) {
+          state.styleGender = chip.getAttribute('data-gender'); renderLooks('style');
+        } else if (chip.hasAttribute('data-filter')) {
+          state.beautyCat = chip.getAttribute('data-filter'); renderLooks('beauty');
+        }
       });
     });
   }
@@ -350,7 +710,7 @@
         var host = document.getElementById('load-error');
         if (host) host.hidden = true;
         /* 공용 세트가 없으면 공용 필터는 숨긴다 */
-        var unisexChip = document.querySelector('.filters[data-axis="style"] .chip[data-filter="unisex"]');
+        var unisexChip = document.querySelector('.filters[data-axis="style"] .chip[data-gender="unisex"]');
         if (unisexChip) {
           var hasUnisex = data.looks.some(function (l) { return l.type === 'style' && l.gender === 'unisex'; });
           unisexChip.hidden = !hasUnisex;
@@ -377,6 +737,7 @@
     if (params === '#beauty') showTab('beauty');
 
     loadData();
+    loadIndex();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
