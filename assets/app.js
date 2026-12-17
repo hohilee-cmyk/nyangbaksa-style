@@ -158,6 +158,51 @@
     return state.indexTerm ? tagMatch(look, state.indexTerm) : true;
   }
 
+  /* 인덱스 필터(단어·검색)나 성별·카테고리 필터를 모두 풀었는지 — 맨 앞 `전체` 칩의 켜짐 상태 */
+  function allFiltersClear() {
+    return !state.indexQuery && !state.indexTerm && state.styleGender === 'all' && state.beautyCat === 'all';
+  }
+
+  /* 아래 섹션의 칩(성별·뷰티 카테고리)을 상태에 맞춰 다시 켠다 */
+  function syncFilterChips() {
+    var chips = document.querySelectorAll('[data-axis] .chip');
+    Array.prototype.forEach.call(chips, function (c) {
+      var on = false;
+      if (c.hasAttribute('data-gender')) on = state.styleGender === c.getAttribute('data-gender');
+      else if (c.hasAttribute('data-filter')) on = state.beautyCat === c.getAttribute('data-filter');
+      else if (c.hasAttribute('data-situation')) on = state.styleSituation === c.getAttribute('data-situation');
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* 인덱스 맨 앞 `전체` — 인덱스 선택·검색·성별·카테고리 필터를 모두 풀어 모든 세트를 보여 준다 */
+  function resetAllFilters() {
+    state.indexQuery = '';
+    state.indexTerm = null;
+    state.styleGender = 'all';
+    state.beautyCat = 'all';
+    state.styleSituation = 'all';
+    var q = document.getElementById('index-q');
+    if (q) q.value = '';
+    syncFilterChips();
+    renderIndexTerms();
+    renderLooks('style');
+    renderLooks('beauty');
+    setHero(state.axis);
+  }
+
+  function indexAllChip() {
+    var chip = el('button', 'index-chip index-chip--all', '전체');
+    chip.type = 'button';
+    chip.setAttribute('data-term', 'all');
+    chip.setAttribute('aria-pressed', allFiltersClear() ? 'true' : 'false');
+    chip.addEventListener('click', function () {
+      if (allFiltersClear()) return;
+      resetAllFilters();
+    });
+    return chip;
+  }
+
   function clearIndexFilter() {
     state.indexQuery = '';
     state.indexTerm = null;
@@ -166,6 +211,7 @@
     renderIndexTerms();
     renderLooks('style');
     renderLooks('beauty');
+    setHero(state.axis);
   }
 
   function indexChip(t) {
@@ -185,11 +231,13 @@
       renderIndexTerms();
       renderLooks('style');
       renderLooks('beauty');
+      setHero(state.axis);
     });
     return chip;
   }
 
-  /* 칩은 상황 / 감정 두 줄로 나누고 줄마다 가로 스크롤 — 390px에서도 두 줄을 넘지 않는다 */
+  /* 칩은 상황 / 감정 두 줄로 나누고 줄마다 가로 스크롤 — 390px에서도 두 줄을 넘지 않는다.
+     상황 줄 맨 앞에는 필터를 모두 푸는 `전체` 칩을 둔다 */
   function renderIndexTerms() {
     var host = document.getElementById('index-terms');
     if (!host) return;
@@ -201,6 +249,7 @@
       var row = el('div', 'index-group');
       row.appendChild(el('span', 'index-group-label', g.label));
       var chips = el('div', 'index-chiprow');
+      if (g.field === 'situation') chips.appendChild(indexAllChip());
       items.forEach(function (t) { chips.appendChild(indexChip(t)); });
       row.appendChild(chips);
       host.appendChild(row);
@@ -238,6 +287,7 @@
     renderIndexTerms();
     renderLooks('style');
     renderLooks('beauty');
+    setHero(state.axis);
   }
 
   function loadIndex() {
@@ -268,12 +318,22 @@
   }
 
 
-  /* ── 히어로: 탭마다 대표 세트를 크게 ── */
+  /* ── 히어로: 탭마다 대표 세트를 크게 ──
+        인덱스·성별·카테고리 필터가 걸려 있으면 그 결과 중 사진이 있는 첫 세트를 보여 주고,
+        고를 세트가 없으면 기본 대표 세트로 돌아간다. ── */
   function heroLook(axis) {
     var data = state.data;
     if (!data || !data.looks) return null;
+    var filtering = state.indexQuery || state.indexTerm ||
+      (axis === 'style' ? state.styleGender !== 'all' : state.beautyCat !== 'all');
+    if (filtering) {
+      var hit = looksFor(axis);
+      for (var i = 0; i < hit.length; i++) {
+        if (hit[i].modelImage && (hit[i].items || []).length) return hit[i];
+      }
+    }
     var list = data.looks.filter(function (l) { return l.type === axis; });
-    for (var i = 0; i < list.length; i++) if (list[i].hero) return list[i];
+    for (var j = 0; j < list.length; j++) if (list[j].hero) return list[j];
     return list[0] || null;
   }
 
@@ -633,9 +693,12 @@
     if (beautySec) beautySec.hidden = axis !== 'beauty';
     setHero(axis);
     renderLooks(axis);
-    var hero = document.getElementById('hero');
-    if (hero && window.scrollY > hero.offsetHeight) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    /* 탭은 카테고리 영역 맨 위(히어로 아래)에 있다 — 스크롤이 새 카테고리 시작점보다 아래면 그 위로 올려 준다 */
+    var bar = document.querySelector('.tabbar');
+    var sec = document.getElementById('sec-' + axis);
+    if (bar && sec) {
+      var top = sec.getBoundingClientRect().top + window.scrollY - bar.offsetHeight;
+      if (window.scrollY > top + 1) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   }
 
@@ -667,11 +730,11 @@
           c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
         });
         if (chip.hasAttribute('data-situation')) {
-          state.styleSituation = chip.getAttribute('data-situation'); renderLooks('style');
+          state.styleSituation = chip.getAttribute('data-situation'); renderIndexTerms(); renderLooks('style');
         } else if (chip.hasAttribute('data-gender')) {
-          state.styleGender = chip.getAttribute('data-gender'); renderLooks('style');
+          state.styleGender = chip.getAttribute('data-gender'); renderIndexTerms(); setHero(state.axis); renderLooks('style');
         } else if (chip.hasAttribute('data-filter')) {
-          state.beautyCat = chip.getAttribute('data-filter'); renderLooks('beauty');
+          state.beautyCat = chip.getAttribute('data-filter'); renderIndexTerms(); setHero(state.axis); renderLooks('beauty');
         }
       });
     });
