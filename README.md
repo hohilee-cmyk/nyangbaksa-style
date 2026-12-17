@@ -9,10 +9,10 @@ GitHub Pages(`main` 브랜치 `/ (root)`)에 올려 `https://hohilee-cmyk.github
 ## 폴더
 
 ```
-index.html                 홈(소개 → 최근 글 5편 → 코디 세트 → 뷰티 세트 → 고지)
+index.html                 홈(히어로 → 코디 세트 → 뷰티 세트 → 최근 글 → 고지)
 about.html                 사이트 소개
 privacy.html               개인정보처리방침
-posts/                     글 5편 (코디 3 + 뷰티 2)
+posts/                     글 8편 (코디 6 + 뷰티 2)
 assets/style.css           스타일 (모바일 우선)
 assets/app.js              data/looks.json 을 읽어 세트·글 목록 렌더
 assets/img/                상품 사진(판매처 제공 실제 이미지) + 냥박사 캐릭터
@@ -42,7 +42,24 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
       "axis": "style",
       "volume": "(화장품만) 145ml",
       "functionality": "(화장품만) 기능성 표시 확인 결과",
-      "checkedAt": "YYYY-MM-DD"
+      "checkedAt": "YYYY-MM-DD",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "short": "짧은 이름(히어로 구성 표시용)"
+    },
+    {
+      "id": "coat-camel",
+      "name": "일반 판매처 상품명",
+      "price": 54000,
+      "url": "https://판매처/상품",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-17",
+      "seller": "로미스토리",
+      "affiliate": false,
+      "colorName": "카멜(촬영 확인)",
+      "swatch": "#b98f61",
+      "note": "색상 옵션·소재 상세 미확인"
     }
   ],
   "looks": [
@@ -82,8 +99,11 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 | `beautyCategory` | `beauty` 세트만: `"lip"` \| `"base"` \| `"skin"` \| `"hair-body"` (필터: 전체/립/베이스/스킨케어·클렌징/헤어·바디) |
 | `items` | `items[].id` 배열. 카드에 상품 사진·상품명·가격·`보러 가기`(새 창)가 나오고 합계가 자동 계산됩니다. |
 | `post` | 그 세트와 이어지는 글 경로. 글 → 세트(`next-set` 버튼), 세트 → 글(`관련 글 읽기`) 양방향 링크입니다. |
-| `url` | 쿠팡 파트너스 단축 링크(`https://link.coupang.com/a/...`). 모두 `lptag=AF9747118` 302 확인 완료. |
-| `image` | 저장소 안의 파일만 사용(외부 핫링크 금지). 판매처 제공 실제 상품 이미지, 492×492 JPEG. |
+| `url` | 쿠팡 상품은 쿠팡 파트너스 단축 링크(`https://link.coupang.com/a/...`, `lptag=AF9747118` 302 확인 완료). 그 밖의 판매처는 확인한 상품 상세 페이지의 일반 링크. |
+| `seller` / `affiliate` | 판매처 이름과 제휴 여부. `false` 면 카드에 `일반 판매처`로 표시하고 `rel="noopener"`(제휴 아님)로 엽니다. |
+| `swatch` / `colorName` | 상품 사진을 저장소에 두지 못한 경우 색 견본(HEX)과 확인한 색 이름. `image` 가 없으면 견본으로 표시하며 깨진 `<img>` 는 나오지 않습니다. |
+| `note` | 미확인 항목·배송비 등 확인 범위 메모. 카드 하단 또는 글 상품 줄에 표시합니다. |
+| `image` | 저장소 안의 파일만 사용(외부 핫링크 금지). 판매처 제공 실제 상품 이미지, 492×492 JPEG. 없으면 `swatch` 색 견본으로 대체. |
 | `functionality` | 화장품의 기능성화장품 표시 확인 결과. 확인되지 않았으면 효능 문구를 쓰지 않습니다. |
 
 ## 세트·상품 추가 절차
@@ -92,7 +112,9 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 2. `curl -s -o /dev/null -D - "https://link.coupang.com/a/XXXX" -A 'Mozilla/5.0' | grep -i location` 로 **302 + `lptag=AF9747118`** 을 확인한다.
 3. 상품 사진은 파트너스 응답의 `product[image]`(쿠팡 CDN)에서 받아 600px 이하 JPEG로 `assets/img/` 에 저장한다.
 4. `data/looks.json` 의 `items` 에 한 줄, `looks` 에 세트 하나를 추가한다. 화면은 자동 반영된다.
-5. 새 글을 쓰면 `posts/` 에 파일을 만들고 `posts` 배열에 제목·요약을 추가한다(홈 최근 글에 자동 노출).
+5. 새 글을 쓰면 `posts/` 에 파일을 만들고 `posts` 배열에 제목·요약을 추가한다(홈 최근 글 5편에 자동 노출). `sitemap.xml` 에도 URL을 넣는다.
+6. 일반 판매처 상품은 사진을 저장소에 복사하지 않고 `swatch` 색 견본으로 표시한다(외부 핫링크 금지).
+7. CSS·JS를 고치면 `?v=20261217d` 같은 버전 쿼리를 올린다.
 
 ## 지키는 규칙
 

@@ -102,25 +102,42 @@
     });
   }
 
+  /* ── 상품 썸네일: 사진이 없거나 깨지면 색 칩으로 대체(깨진 이미지 금지) ── */
+  function swatchChip(item, cls) {
+    var s = el('span', cls);
+    s.setAttribute('aria-hidden', 'true');
+    if (item.swatch) s.style.background = item.swatch;
+    return s;
+  }
+
   /* ── 세트 카드 ── */
   function buildPick(item, idx, entry) {
     var li = el('li');
     var a = el('a', 'pick');
     a.href = item.url;
     a.target = '_blank';
-    a.rel = 'sponsored noopener';
+    a.rel = item.affiliate === false ? 'noopener' : 'sponsored noopener';
 
-    var img = el('img');
-    img.src = item.image;
-    img.alt = item.name + ' 상품 사진';
-    img.loading = 'lazy';
-    img.width = 52; img.height = 52;
-    a.appendChild(img);
+    if (item.image) {
+      var img = el('img');
+      img.src = item.image;
+      img.alt = item.name + ' 상품 사진';
+      img.loading = 'lazy';
+      img.width = 52; img.height = 52;
+      img.addEventListener('error', function () {
+        if (img.parentNode === a) a.replaceChild(swatchChip(item, 'pick-thumb'), img);
+      });
+      a.appendChild(img);
+    } else {
+      a.appendChild(swatchChip(item, 'pick-thumb'));
+    }
 
     a.appendChild(el('span', 'pick-no', ('0' + (idx + 1)).slice(-2)));
 
     var body = el('span', 'pick-body');
     body.appendChild(el('span', 'pick-name', item.name));
+    var seller = item.seller || '쿠팡';
+    body.appendChild(el('span', 'pick-seller', item.affiliate === false ? seller + ' · 일반 판매처' : seller + ' · 제휴'));
     if (entry && entry.match) body.appendChild(el('span', 'pick-note', entry.match));
     a.appendChild(body);
 
@@ -154,15 +171,15 @@
 
     var picks = el('ul', 'picks');
     var total = 0;
-    var keyUrl = null;
+    var keyItem = null;
     var rows = [];
     look.items.forEach(function (entry, i) {
       var id = lookItemId(entry);
       var it = itemById(data, id);
       if (!it) return;
       total += it.price;
-      if (!keyUrl) keyUrl = it.url;
-      if (typeof entry !== 'string' && entry.key) keyUrl = it.url;
+      if (!keyItem) keyItem = it;
+      if (typeof entry !== 'string' && entry.key) keyItem = it;
       rows.push(buildPick(it, i, typeof entry === 'string' ? null : entry));
     });
     rows.forEach(function (row) { picks.appendChild(row); });
@@ -174,13 +191,22 @@
     foot.appendChild(sum);
 
     var buy = el('a', 'buy', '이 세트 상품 보기 →');
-    buy.href = keyUrl || '#';
+    buy.href = keyItem ? keyItem.url : '#';
     buy.target = '_blank';
-    buy.rel = 'sponsored noopener';
+    buy.rel = keyItem && keyItem.affiliate === false ? 'noopener' : 'sponsored noopener';
     buy.setAttribute('aria-label', look.name + ' 세트의 핵심 상품 페이지로 이동');
     foot.appendChild(buy);
     body.appendChild(foot);
     body.appendChild(picks);
+
+    var hasPlain = look.items.some(function (entry) {
+      var it = itemById(data, lookItemId(entry));
+      return it && it.affiliate === false;
+    });
+    if (hasPlain) {
+      body.appendChild(el('p', 'aff-line', '쿠팡 상품은 쿠팡 파트너스 제휴 링크이고, 그 밖의 판매처 링크는 제휴가 아닌 일반 링크입니다.'));
+    }
+    if (look.note) body.appendChild(el('p', 'look-note', look.note));
 
     if (look.post) {
       var pl = el('a', 'look-post', '이 세트 설명 더 읽기 →');
