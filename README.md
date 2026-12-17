@@ -100,7 +100,7 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 | `items` | `items[].id` 배열. 카드에 상품 사진·상품명·가격·`보러 가기`(새 창)가 나오고 합계가 자동 계산됩니다. |
 | `post` | 그 세트와 이어지는 글 경로. 글 → 세트(`next-set` 버튼), 세트 → 글(`관련 글 읽기`) 양방향 링크입니다. |
 | `url` | 쿠팡 상품은 쿠팡 파트너스 단축 링크(`https://link.coupang.com/a/...`, `lptag=AF9747118` 302 확인 완료). 그 밖의 판매처는 확인한 상품 상세 페이지의 일반 링크. |
-| `seller` / `affiliate` | 판매처 이름과 제휴 여부. `false` 면 카드에 `일반 판매처`로 표시하고 `rel="noopener"`(제휴 아님)로 엽니다. |
+| `seller` / `affiliate` / `network` | 판매처 이름과 제휴 여부. `affiliate: true` 면 카드에 판매처 옆 `제휴 링크`를 표시하고 `rel="sponsored noopener"`로 엽니다. `network`는 `coupang`(쿠팡 파트너스) 또는 `adpick`(애드픽). `false` 면 판매처 이름만 표시하고 `rel="noopener"`로 엽니다. 발급한 애드픽 링크는 `data/affiliate-links.json`에 기록합니다. |
 | `swatch` / `colorName` | 상품 사진을 저장소에 두지 못한 경우 색 견본(HEX)과 확인한 색 이름. `image` 가 없으면 견본으로 표시하며 깨진 `<img>` 는 나오지 않습니다. |
 | `note` | 미확인 항목·배송비 등 확인 범위 메모. 카드 하단 또는 글 상품 줄에 표시합니다. |
 | `image` | 저장소 안의 파일만 사용(외부 핫링크 금지). 판매처 제공 실제 상품 이미지, 492×492 JPEG. 없으면 `swatch` 색 견본으로 대체. |
