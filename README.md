@@ -1,6 +1,6 @@
-# 냥박사의 스타일 노트 (nyangbaksa-style)
+# 온핏 ONFIT — 냥박사의 스타일 노트 (nyangbaksa-style)
 
-패션 코디 · 뷰티(화장품·미용) 두 축으로 운영하는 정적 사이트입니다.
+패션 코디 · 뷰티(화장품·미용) 두 축으로 운영하는 정적 사이트입니다. 사이트 이름은 「온핏 ONFIT」이며, 로고·파비콘은 CI(`assets/img/onfit-logo.svg`, 아치 테두리 + 단풍잎 심볼)를 씁니다. 색은 CI의 살구·로즈·라벤더에서 가져와 아이보리 바탕(`#fdf8f5`)에 연한 포인트로만 씁니다.
 GitHub Pages(`main` 브랜치 `/ (root)`)에 올려 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 로 서비스하는 것을 전제로 만들었습니다.
 
 - 특가 사이트(`nyangbaksa-deals`)와는 별개의 저장소이며, 그 저장소의 파일과 `data/items.json` 은 이 사이트와 무관합니다.
@@ -15,7 +15,7 @@ privacy.html               개인정보처리방침
 posts/                     글 8편 (코디 6 + 뷰티 2)
 assets/style.css           스타일 (모바일 우선)
 assets/app.js              data/looks.json 을 읽어 세트·글 목록 렌더
-assets/img/                상품 사진(판매처 제공 실제 이미지) + 냥박사 캐릭터
+assets/img/                상품 사진(판매처 제공 실제 이미지) + 온핏 로고·심볼·앱 아이콘
 data/looks.json            세트·상품·글 데이터 (아래 스키마)
 robots.txt / sitemap.xml
 .nojekyll                  GitHub Pages 에서 Jekyll 처리 생략

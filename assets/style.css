@@ -1,15 +1,26 @@
-/* 냥박사의 스타일 노트 — mobile first · 사진 중심 룩북 */
+/* 온핏 ONFIT 스타일 노트 — mobile first · 사진 중심 룩북
+   색은 CI(onfit-logo.svg)의 살구·로즈·라벤더 아치에서 가져온다: 아이보리 바탕 + 연한 로즈·라벤더 포인트 */
 :root{
-  --paper:#fbf8f4;
+  --paper:#fdf8f5;        /* 따뜻한 아이보리 바탕 */
   --paper-2:#ffffff;
-  --ink:#201b18;
-  --muted:#6f655d;
-  --line:#e6ddd2;
-  --accent:#b4543a;
-  --accent-ink:#8f3f2a;
-  --accent-soft:#f6e8e1;
-  --sage:#5f7360;
-  --sage-soft:#eaf0e8;
+  --ink:#3a2e2c;          /* 웜 브라운 글자 */
+  --muted:#857069;
+  --line:#f0e1da;         /* 카드·칩의 연한 베이지·로즈 테두리 */
+  --line-strong:#e8d2ca;
+  --rose:#a85c74;         /* 채움 버튼 */
+  --rose-ink:#9a5069;     /* 포인트 글자 */
+  --rose-soft:#fae6df;    /* 활성 칩 채움 */
+  --apricot:#f4a896;
+  --lavender:#b8a4c9;
+  --lavender-ink:#6f5a7d;
+  --lavender-soft:#f2ecf7;
+  --plum:#8b6478;         /* 두 번째 목소리(훅 문장) */
+  /* 기존 변수 이름 호환 */
+  --accent:var(--rose);
+  --accent-ink:var(--rose-ink);
+  --accent-soft:var(--rose-soft);
+  --sage:var(--plum);
+  --sage-soft:var(--lavender-soft);
   --radius:18px;
   --maxw:980px;
 }
@@ -29,28 +40,29 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--accent-ink)}
 .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 16px}
 
-/* ── 글·소개·방침 페이지용 기존 헤더(호환 유지) ── */
-.site-head{background:linear-gradient(180deg,#fff8f2 0%,#fbf8f4 100%);border-bottom:1px solid var(--line);padding:16px 0 14px}
-.head-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand-cast{height:58px;width:auto;flex:0 0 auto}
-.site-head .brand-name{margin:0;font-size:19px;line-height:1.25}
-.site-head .brand-name span{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-top:2px}
+/* ── 글·소개·방침 페이지 헤더 ── */
+.site-head{background:linear-gradient(180deg,#fffdfb 0%,var(--paper) 100%);border-bottom:1px solid var(--line);padding:14px 0 13px}
+.head-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:inherit}
+.head-top .brand-logo{height:32px;width:auto}
+.head-sub{font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:700}
 .head-meta{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .head-meta strong{color:var(--ink)}
 
-/* ── 브랜드 바 ── */
-.brandbar{background:var(--paper);padding:14px 0 12px}
-.brandbar-in{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.brand-name{
-  margin:0;font-size:19px;line-height:1.2;letter-spacing:-.03em;font-weight:800;
-}
-.brand-sub{margin:4px 0 0;font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+/* ── 브랜드 바: 온핏 로고 + 오늘 날짜 ── */
+.brandbar{position:relative;background:var(--paper);padding:14px 0 11px;border-bottom:1px solid var(--line)}
+.brandbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--apricot),var(--rose) 52%,var(--lavender))}
+.brandbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-block{min-width:0}
+.brand-name{margin:0;line-height:0;font-weight:800}
+.brand-home{display:inline-block;line-height:0;border-radius:8px}
+.brand-logo{height:34px;width:auto}
+.brand-sub{margin:5px 0 0;font-size:10px;line-height:1.4;letter-spacing:.1em;color:var(--muted);font-weight:700}
 .brand-date{margin:0;font-size:11px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
 
 /* ── 고정 탭 ── */
 .tabbar{
   position:sticky;top:0;z-index:40;
-  background:rgba(251,248,244,.96);
+  background:rgba(253,248,245,.96);
   -webkit-backdrop-filter:saturate(140%) blur(8px);
   backdrop-filter:saturate(140%) blur(8px);
   border-bottom:1px solid var(--line);
@@ -58,19 +70,23 @@ a{color:var(--accent-ink)}
 .tabbar-in{padding:0 16px}
 .tabs{display:flex;gap:26px}
 .tab{
-  flex:0 0 auto;appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+  position:relative;flex:0 0 auto;appearance:none;background:none;border:0;border-bottom:2px solid transparent;
   padding:13px 6px 11px;min-height:44px;min-width:44px;
   font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;
   color:var(--muted);cursor:pointer;
 }
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"]{color:var(--rose-ink)}
+.tab[aria-selected="true"]::after{
+  content:"";position:absolute;left:6px;right:6px;bottom:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--apricot),var(--rose) 55%,var(--lavender));
+}
 
 /* ── 히어로 ── */
-.hero{position:relative;height:64vh;min-height:430px;max-height:600px;overflow:hidden;background:#e9e2d9}
+.hero{position:relative;height:64vh;min-height:430px;max-height:600px;overflow:hidden;background:#f2e6de}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .hero-scrim{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(24,18,15,0) 34%,rgba(24,18,15,.30) 62%,rgba(24,18,15,.74) 100%);
+  background:linear-gradient(180deg,rgba(48,36,33,0) 34%,rgba(48,36,33,.30) 62%,rgba(48,36,33,.74) 100%);
 }
 .hero-copy{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 20px;color:#fff}
 .hero-kicker{margin:0 0 7px;font-size:11px;letter-spacing:.18em;font-weight:800;opacity:.92}
@@ -78,7 +94,7 @@ a{color:var(--accent-ink)}
 .hero-hook{margin:8px 0 0;font-size:14.5px;line-height:1.5;opacity:.96;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .hero-btn{
   display:inline-block;margin:15px 0 0;padding:0 20px;min-height:46px;line-height:46px;
-  background:var(--accent);color:#fff;text-decoration:none;
+  background:var(--rose);color:#fff;text-decoration:none;
   font-size:14.5px;font-weight:800;border-radius:12px;
 }
 .hero-items,.hero-sum{display:none}
@@ -115,15 +131,16 @@ a{color:var(--accent-ink)}
 .chip-row::-webkit-scrollbar{display:none}
 .chip-row--sub{padding:0 0 12px}
 .chip{
-  flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  flex:0 0 auto;border:1px solid var(--line-strong);background:var(--paper-2);color:var(--muted);
   border-radius:999px;padding:0 15px;min-height:44px;line-height:42px;
   font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;
 }
 .chip--sub{
   min-height:38px;line-height:36px;padding:0 12px;font-size:12px;letter-spacing:-.01em;
-  background:transparent;
+  background:transparent;border-color:var(--line);
 }
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 활성 칩: 연한 로즈 채움 + 로즈 글자 (CI 아치의 로즈 톤) */
+.chip[aria-pressed="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink);font-weight:800}
 .empty-note{
   border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);
   font-size:13.5px;background:var(--paper-2);margin:0 0 18px;
@@ -135,7 +152,7 @@ a{color:var(--accent-ink)}
   background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;box-shadow:none;
 }
-.shot{position:relative;margin:0;background:#efe9e1}
+.shot{position:relative;margin:0;background:#f7ede7}
 .shot img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 18%}
 .shot-cap{
   position:absolute;left:0;bottom:0;margin:0;padding:4px 9px;
@@ -147,7 +164,7 @@ a{color:var(--accent-ink)}
 .shot-set{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .shot-set-item{
   position:relative;display:block;aspect-ratio:1/1;overflow:hidden;
-  border:1px solid var(--line);border-radius:12px;background:#f1eae1;
+  border:1px solid var(--line);border-radius:12px;background:#faf3ee;
 }
 .shot--set .shot-set-item img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%}
 .shot-set-item .pick-thumb-empty{width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(180deg,#f3eee7,#e9e3da)}
@@ -169,11 +186,11 @@ a{color:var(--accent-ink)}
 .story-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .story-tabs::-webkit-scrollbar{display:none}
 .story-tab{
-  flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  flex:0 0 auto;appearance:none;border:1px solid var(--line-strong);background:var(--paper-2);color:var(--muted);
   border-radius:999px;padding:0 14px;min-height:34px;line-height:32px;
   font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
-.story-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.story-tab[aria-selected="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink);font-weight:800}
 .story-body{margin:10px 0 0;font-size:13.5px;line-height:1.7;color:#4a413b}
 .story-body.is-empty{display:none}
 
@@ -181,9 +198,10 @@ a{color:var(--accent-ink)}
 .index-bar{border-bottom:1px solid var(--line);background:var(--paper);padding:10px 0 0}
 .index-label{display:block;font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--muted)}
 .index-search{
-  width:100%;margin:6px 0 0;padding:0 13px;min-height:40px;border:1px solid var(--line);border-radius:10px;
+  width:100%;margin:6px 0 0;padding:0 13px;min-height:40px;border:1px solid var(--line-strong);border-radius:10px;
   background:var(--paper-2);font-family:inherit;font-size:14px;color:var(--ink);
 }
+.index-search:focus{border-color:var(--rose);outline:2px solid rgba(168,92,116,.16)}
 .index-search::placeholder{color:#a89c91}
 .index-terms{display:block;padding:8px 0 0}
 .index-group{display:flex;align-items:center;gap:8px}
@@ -197,11 +215,11 @@ a{color:var(--accent-ink)}
 .index-clear{border:1px solid var(--line);background:var(--paper-2);color:var(--muted);border-radius:999px;min-height:26px;padding:0 10px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
 .index-hint{flex:1 1 100%;font-size:11.5px;line-height:1.5;color:var(--muted)}
 .index-chip{
-  flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  flex:0 0 auto;border:1px solid var(--line-strong);background:var(--paper-2);color:var(--muted);
   border-radius:999px;padding:0 12px;min-height:32px;line-height:30px;
   font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
-.index-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.index-chip[aria-pressed="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink);font-weight:800}
 /* 세트 구성 본문의 원리 설명(why) — 상품 목록 바로 위 */
 .look-why{margin:12px 0 0;font-size:14px;line-height:1.68;color:#4a413b}
 
@@ -212,10 +230,10 @@ a{color:var(--accent-ink)}
   padding:10px 0;border-bottom:1px solid var(--line);
   text-decoration:none;color:var(--ink);min-height:56px;
 }
-.pick img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#f4f0eb}
+.pick img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#faf3ee}
 .pick-thumb{width:52px;height:52px;border-radius:8px;flex:0 0 auto;background:#e7ded1;border:1px solid rgba(0,0,0,.06)}
 /* 사진이 없거나 깨졌을 때: 상품 색 사각형 대신 중립 톤 + 옷걸이 아이콘 안내형 */
-.pick-thumb-empty{display:flex;align-items:center;justify-content:center;color:#b3a89a;background:linear-gradient(180deg,#f3eee7,#e9e3da);border:1px solid #e2d9cc}
+.pick-thumb-empty{display:flex;align-items:center;justify-content:center;color:#b6a396;background:linear-gradient(180deg,#f8f1ea,#efe4da);border:1px solid #e8d9cd}
 .pick-thumb-empty svg{display:block}
 .pick-no{flex:0 0 16px;font-size:11px;font-weight:800;color:var(--muted)}
 .pick-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -253,7 +271,7 @@ a{color:var(--accent-ink)}
 .post-list .p-title{font-size:14px;line-height:1.45;font-weight:600}
 .p-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px}
 .p-tag.style{background:var(--accent-soft);color:var(--accent-ink)}
-.p-tag.beauty{background:var(--sage-soft);color:var(--sage)}
+.p-tag.beauty{background:var(--lavender-soft);color:var(--lavender-ink)}
 
 /* ── 고지 ── */
 .disclosure{margin:28px 0 0;border-top:1px solid var(--line);padding:16px 0 0}
@@ -300,7 +318,7 @@ a{color:var(--accent-ink)}
 .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .shop-list{display:grid;gap:10px;margin:12px 0 0}
 .shop-item{display:flex;gap:12px;align-items:center;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px}
-.shop-item img{width:78px;height:78px;object-fit:cover;border-radius:9px;flex:0 0 auto;background:#f4f0eb}
+.shop-item img{width:78px;height:78px;object-fit:cover;border-radius:9px;flex:0 0 auto;background:#faf3ee}
 /* 사진을 불러오지 못한 상품: js가 이 span으로 바꿔치기한다(중립 톤 + 옷걸이 아이콘) */
 .shop-item .s-thumb-empty{
   display:block;width:78px;height:78px;border-radius:9px;flex:0 0 auto;border:1px solid #e2d9cc;
@@ -320,7 +338,9 @@ a{color:var(--accent-ink)}
 /* ── 데스크톱 ── */
 @media (min-width:760px){
   body{font-size:16.5px}
-  .brand-name{font-size:22px}
+  .brand-logo{height:40px}
+  .brand-sub{font-size:10.5px}
+  .head-top .brand-logo{height:36px}
   .wrap{padding:0 24px}
   .tabbar-in{padding:0 24px}
   /* 히어로: 데스크톱은 좌 텍스트 · 우 세로 사진 (얼굴 잘리지 않게) */
