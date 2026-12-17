@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="온핏 ONFIT">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261218k">
+<link rel="stylesheet" href="assets/style.css?v=20261218dl2">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <!-- ADSENSE -->
@@ -34,6 +34,13 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-style" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
       <button class="tab" role="tab" id="tab-beauty" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
+    </div>
+    <!-- 성별 칩: 탭 바로 옆에 둔다(코디 탭에서만 보인다 — 뷰티 세트에는 성별 구분이 없다) -->
+    <div class="tabbar-gender" id="gender-chips" data-axis="style" role="group" aria-label="성별">
+      <button class="chip chip--sub" data-gender="all" aria-pressed="true">전체</button>
+      <button class="chip chip--sub" data-gender="women" aria-pressed="false">여성</button>
+      <button class="chip chip--sub" data-gender="men" aria-pressed="false">남성</button>
+      <button class="chip chip--sub" data-gender="unisex" aria-pressed="false" hidden>공용</button>
     </div>
   </div>
 </nav>
@@ -77,15 +84,9 @@
         <h2>코디 세트</h2>
         <span class="count" id="style-count">불러오는 중</span>
       </div>
-      <!-- 상황 필터는 위의 상황·감정 인덱스 하나로 통일 — 여기에는 성별 필터만 둔다 -->
-      <div class="filters filters--rows" data-axis="style" role="group" aria-label="성별 필터">
-        <div class="chip-row chip-row--sub" role="group" aria-label="성별">
-          <button class="chip chip--sub" data-gender="all" aria-pressed="true">전체</button>
-          <button class="chip chip--sub" data-gender="women" aria-pressed="false">여성</button>
-          <button class="chip chip--sub" data-gender="men" aria-pressed="false">남성</button>
-          <button class="chip chip--sub" data-gender="unisex" aria-pressed="false" hidden>공용</button>
-        </div>
-      </div>
+      <!-- 세트 코드(?set=<세트ID>)로 한 세트만 볼 때의 안내 줄: js가 채운다 -->
+      <div class="focus-bar" id="focus-style" hidden></div>
+      <!-- 상황 필터는 위의 상황·감정 인덱스 하나로 통일 — 성별 칩은 위 탭바 옆으로 옮겼다 -->
       <div class="look-grid" id="style-looks"></div>
     </div>
   </section>
@@ -97,6 +98,7 @@
         <h2>뷰티 세트</h2>
         <span class="count" id="beauty-count">불러오는 중</span>
       </div>
+      <div class="focus-bar" id="focus-beauty" hidden></div>
       <div class="filters" data-axis="beauty" role="group" aria-label="카테고리 필터">
         <button class="chip" data-filter="all" aria-pressed="true">전체</button>
         <button class="chip" data-filter="base" aria-pressed="false">베이스·눈매</button>
@@ -145,6 +147,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261218k"></script>
+<script src="assets/app.js?v=20261218dl2"></script>
 </body>
 </html>

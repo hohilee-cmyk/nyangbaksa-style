@@ -67,7 +67,7 @@ a{color:var(--accent-ink)}
   backdrop-filter:saturate(140%) blur(8px);
   border-bottom:1px solid var(--line);
 }
-.tabbar-in{padding:0 16px}
+.tabbar-in{padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tabs{display:flex;gap:26px}
 .tab{
   position:relative;flex:0 0 auto;appearance:none;background:none;border:0;border-bottom:2px solid transparent;
@@ -145,6 +145,43 @@ a{color:var(--accent-ink)}
   border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);
   font-size:13.5px;background:var(--paper-2);margin:0 0 18px;
 }
+
+/* ── 세트 코드(딩링크) 안내 줄 ──
+   블로그·SNS 링크 ?set=<세트ID> 로 들어오면 그 한 세트만 보여 주고,
+   `전체 세트 보기` 버튼으로 포커스를 풀 수 있게 한다. */
+.focus-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:0 0 14px;padding:10px 12px;border:1px solid var(--line-strong);
+  border-radius:12px;background:var(--rose-soft);
+}
+.focus-bar[hidden]{display:none}
+.focus-bar-label{
+  font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--rose-ink);
+  padding:2px 7px;border-radius:999px;background:var(--paper-2);border:1px solid #f2cdc0;
+}
+.focus-bar-name{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;flex:1 1 auto;min-width:0}
+.focus-bar-note{font-size:11.5px;color:var(--muted);flex:1 1 100%;order:3}
+.focus-bar-btn{
+  min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rose);
+  background:var(--paper-2);color:var(--rose-ink);font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.focus-bar--none{background:var(--paper-2);border-style:dashed;color:var(--muted);font-size:12.5px}
+
+/* ── 탭바 옆 성별 칩 (전체 · 여성 · 남성) ── */
+.tabbar-gender{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.tabbar-gender[hidden]{display:none}
+.tabbar-gender .chip--sub{
+  min-height:34px;line-height:32px;padding:0 10px;font-size:12px;letter-spacing:-.01em;
+  background:var(--paper-2);border-color:var(--line);
+}
+.tabbar-gender .chip--sub[aria-pressed="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink)}
+@media (max-width:359px){
+  .tabbar-gender{gap:3px}
+  .tabbar-gender .chip--sub{padding:0 7px;font-size:11.5px}
+}
+/* 링크으로 연 세트 카드: 테두리만 한 번 갈조한다 */
+.look--focus{border-color:var(--line-strong);box-shadow:0 0 0 2px var(--rose-soft)}
 
 /* ── 세트 카드 ── */
 .look-grid{display:grid;gap:22px}
