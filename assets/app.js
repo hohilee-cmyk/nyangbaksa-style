@@ -1,4 +1,5 @@
-/* 냥박사의 스타일 노트 — 화면 그리기 */
+/* 냥박사의 스타일 노트 — 화면 그리기
+   탭·필터는 데이터 로드와 무관하게 항상 먼저 붙인다(로드 실패해도 화면은 전환된다). */
 (function () {
   'use strict';
 
@@ -6,11 +7,9 @@
 
   var GENDER_LABEL = { all: '전체', women: '여성', men: '남성', unisex: '공용' };
   var SEASON_LABEL = { winter: '겨울', spring: '봄', summer: '여름', autumn: '가을' };
-  var BEAUTY_LABEL = {
-    all: '전체', lip: '립', base: '베이스', skin: '스킨케어·클렌징', 'hair-body': '헤어·바디'
-  };
+  var BEAUTY_LABEL = { all: '전체', lip: '립', base: '베이스', skin: '스킨케어·클렌징', 'hair-body': '헤어·바디' };
 
-  var state = { styleGender: 'all', beautyCat: 'all', data: null };
+  var state = { styleGender: 'all', beautyCat: 'all', axis: 'style', data: null, failed: false };
 
   function today() {
     var d = new Date();
@@ -30,6 +29,64 @@
     return null;
   }
 
+  function lookItemId(entry) { return typeof entry === 'string' ? entry : entry.id; }
+
+  function shortMeta(look) {
+    if (look.type === 'beauty') return BEAUTY_LABEL[look.beautyCategory] || '뷰티';
+    var parts = [GENDER_LABEL[look.gender] || ''];
+    (look.seasons || []).forEach(function (s) { parts.push(SEASON_LABEL[s] || s); });
+    return parts.filter(Boolean).join(' · ');
+  }
+
+  /* ── 히어로: 탭마다 대표 세트를 크게 ── */
+  function heroLook(axis) {
+    var data = state.data;
+    if (!data || !data.looks) return null;
+    var list = data.looks.filter(function (l) { return l.type === axis; });
+    for (var i = 0; i < list.length; i++) if (list[i].hero) return list[i];
+    return list[0] || null;
+  }
+
+  function setHero(axis) {
+    var img = document.getElementById('hero-img');
+    var line = document.getElementById('hero-line');
+    var hook = document.getElementById('hero-hook');
+    var kicker = document.getElementById('hero-kicker');
+    var btn = document.getElementById('hero-btn');
+    var itemsEl = document.getElementById('hero-items');
+    var sumEl = document.getElementById('hero-sum');
+    var look = heroLook(axis);
+    if (!look) return;
+    if (img && look.modelImage && img.getAttribute('src') !== look.modelImage) {
+      img.src = look.modelImage;
+      img.alt = look.modelAlt || '';
+    }
+    if (line) line.textContent = look.name;
+    if (hook) hook.textContent = look.hook || '';
+    if (kicker) kicker.textContent = (axis === 'style' ? '코디' : '뷰티') + ' · ' + shortMeta(look);
+    if (btn) { btn.href = '#look-' + look.id; btn.textContent = '이 세트 보기'; }
+
+    if (state.data && (itemsEl || sumEl)) {
+      var names = [];
+      var total = 0;
+      look.items.forEach(function (entry) {
+        var it = itemById(state.data, lookItemId(entry));
+        if (!it) return;
+        total += it.price;
+      });
+      if (itemsEl) {
+        var labels = [];
+        look.items.forEach(function (entry) {
+          var it = itemById(state.data, lookItemId(entry));
+          if (it) labels.push(it.short || it.name);
+        });
+        itemsEl.textContent = '구성 ' + labels.length + '종 · ' + labels.join(' · ');
+      }
+      if (sumEl) sumEl.textContent = '세트 합계 ' + won(total);
+    }
+  }
+
+  /* ── 최근 글(맨 아래 작은 목록) ── */
   function renderPosts(data) {
     var host = document.getElementById('post-list');
     if (!host) return;
@@ -38,116 +95,184 @@
       var li = el('li');
       var a = el('a');
       a.href = p.path;
-      var tag = el('span', 'p-tag ' + p.axis, p.axis === 'beauty' ? '뷰티' : '코디');
-      var t = el('span', 'p-title', p.title);
-      var s = el('p', 'p-sum', p.summary);
-      a.appendChild(tag); a.appendChild(t); a.appendChild(s);
+      a.appendChild(el('span', 'p-tag ' + p.axis, p.axis === 'beauty' ? '뷰티' : '코디'));
+      a.appendChild(el('span', 'p-title', p.title));
       li.appendChild(a);
       host.appendChild(li);
     });
-    var c = document.getElementById('post-count');
-    if (c) c.textContent = data.posts.length + '편';
   }
 
-  function buildItem(item) {
-    var box = el('div', 'item');
+  /* ── 세트 카드 ── */
+  function buildPick(item, idx, entry) {
+    var li = el('li');
+    var a = el('a', 'pick');
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'sponsored noopener';
+
     var img = el('img');
     img.src = item.image;
     img.alt = item.name + ' 상품 사진';
     img.loading = 'lazy';
-    img.width = 492; img.height = 492;
-    box.appendChild(img);
-    box.appendChild(el('p', 'i-cat', item.category));
-    box.appendChild(el('p', 'i-name', item.name));
-    var price = el('p', 'i-price', won(item.price));
-    if (item.discount) price.appendChild(el('small', null, item.discount + '%'));
-    box.appendChild(price);
-    var go = el('a', 'i-go', '보러 가기');
-    go.href = item.url;
-    go.target = '_blank';
-    go.rel = 'sponsored noopener';
-    box.appendChild(go);
-    return box;
+    img.width = 52; img.height = 52;
+    a.appendChild(img);
+
+    a.appendChild(el('span', 'pick-no', ('0' + (idx + 1)).slice(-2)));
+
+    var body = el('span', 'pick-body');
+    body.appendChild(el('span', 'pick-name', item.name));
+    if (entry && entry.match) body.appendChild(el('span', 'pick-note', entry.match));
+    a.appendChild(body);
+
+    var right = el('span', 'pick-right');
+    right.appendChild(el('span', 'pick-price', won(item.price)));
+    right.appendChild(el('span', 'pick-go', '상품 보러 가기 →'));
+    a.appendChild(right);
+    li.appendChild(a);
+    return li;
   }
 
   function buildLook(look, data) {
     var card = el('article', 'look');
-    card.id = look.id;
+    card.id = 'look-' + look.id;
 
-    var top = el('div', 'look-top');
-    top.appendChild(el('h3', null, look.name));
-    card.appendChild(top);
+    var fig = el('figure', 'shot');
+    var img = el('img');
+    img.src = look.modelImage;
+    img.alt = look.modelAlt || (look.name + ' 착용 이미지');
+    img.loading = 'lazy';
+    img.width = 800; img.height = 1067;
+    fig.appendChild(img);
+    fig.appendChild(el('figcaption', 'shot-cap', 'AI 생성 이미지 · 실제 인물 아님'));
+    card.appendChild(fig);
 
-    var badges = el('div', 'badges');
-    if (look.type === 'style') {
-      badges.appendChild(el('span', 'badge', GENDER_LABEL[look.gender]));
-      (look.seasons || []).forEach(function (s) {
-        badges.appendChild(el('span', 'badge ' + s, SEASON_LABEL[s]));
-      });
-    } else {
-      badges.appendChild(el('span', 'badge', '뷰티'));
-      if (look.beautyCategory) badges.appendChild(el('span', 'badge', BEAUTY_LABEL[look.beautyCategory] || look.beautyCategory));
-    }
-    card.appendChild(badges);
-    card.appendChild(el('p', 'concept', look.concept));
+    var body = el('div', 'look-body');
+    body.appendChild(el('p', 'look-kicker', shortMeta(look)));
+    body.appendChild(el('h3', 'look-title', look.name));
+    if (look.hook) body.appendChild(el('p', 'look-hook', look.hook));
+    if (look.why) body.appendChild(el('p', 'look-why', look.why));
 
-    var items = el('div', 'items');
+    var picks = el('ul', 'picks');
     var total = 0;
-    look.items.forEach(function (id) {
+    var keyUrl = null;
+    var rows = [];
+    look.items.forEach(function (entry, i) {
+      var id = lookItemId(entry);
       var it = itemById(data, id);
       if (!it) return;
       total += it.price;
-      items.appendChild(buildItem(it));
+      if (!keyUrl) keyUrl = it.url;
+      if (typeof entry !== 'string' && entry.key) keyUrl = it.url;
+      rows.push(buildPick(it, i, typeof entry === 'string' ? null : entry));
     });
-    card.appendChild(items);
+    rows.forEach(function (row) { picks.appendChild(row); });
 
     var foot = el('div', 'look-foot');
-    var t = el('p', 'total');
-    t.appendChild(el('small', null, '세트 합계'));
-    t.appendChild(document.createTextNode(won(total)));
-    foot.appendChild(t);
+    var sum = el('p', 'sum');
+    sum.appendChild(el('small', null, '세트 합계'));
+    sum.appendChild(el('b', null, won(total)));
+    foot.appendChild(sum);
+
+    var buy = el('a', 'buy', '이 세트 상품 보기 →');
+    buy.href = keyUrl || '#';
+    buy.target = '_blank';
+    buy.rel = 'sponsored noopener';
+    buy.setAttribute('aria-label', look.name + ' 세트의 핵심 상품 페이지로 이동');
+    foot.appendChild(buy);
+    body.appendChild(foot);
+    body.appendChild(picks);
 
     if (look.post) {
-      var link = el('a', 'look-link', '관련 글 읽기 →');
-      link.href = look.post;
-      foot.appendChild(link);
+      var pl = el('a', 'look-post', '이 세트 설명 더 읽기 →');
+      pl.href = look.post;
+      body.appendChild(pl);
     }
-    card.appendChild(foot);
+
+    card.appendChild(body);
     return card;
   }
 
+  function emptyMessage(axis) {
+    if (state.failed) return '세트 목록을 불러오지 못했습니다. 위의 “다시 시도”를 눌러 주세요.';
+    return axis === 'style'
+      ? '이 조건의 코디 세트는 아직 없습니다. 다른 필터를 눌러 보세요.'
+      : '이 카테고리 세트는 아직 없습니다. 다른 필터를 눌러 보세요.';
+  }
+
   function renderLooks(axis) {
-    var data = state.data;
     var host = document.getElementById(axis + '-looks');
     var countEl = document.getElementById(axis + '-count');
     if (!host) return;
+    var data = state.data;
+
+    if (!data) {
+      host.innerHTML = '';
+      host.appendChild(el('p', 'empty-note', emptyMessage(axis)));
+      if (countEl) countEl.textContent = '0세트';
+      return;
+    }
+
     var list = data.looks.filter(function (l) {
       if (l.type !== axis) return false;
       if (axis === 'style') return state.styleGender === 'all' || l.gender === state.styleGender;
       return state.beautyCat === 'all' || l.beautyCategory === state.beautyCat;
     });
+
     host.innerHTML = '';
     if (!list.length) {
-      var msg = document.createElement('p');
-      msg.className = 'empty-note';
-      msg.textContent = axis === 'style'
-        ? '이 조건의 코디 세트는 아직 없습니다. 상품이 더 확보되면 이 자리에 올라옵니다.'
-        : '이 카테고리 세트는 아직 없습니다. 상품이 더 확보되면 이 자리에 올라옵니다.';
-      host.appendChild(msg);
+      host.appendChild(el('p', 'empty-note', emptyMessage(axis)));
     } else {
       list.forEach(function (l) { host.appendChild(buildLook(l, data)); });
     }
-    if (countEl) {
-      countEl.textContent = list.length + '세트 · 가격 확인 ' + data.priceCheckedAt;
+    if (countEl) countEl.textContent = list.length + '세트';
+  }
+
+  /* ── 탭: 데이터와 무관하게 항상 동작 ── */
+  function showTab(axis) {
+    if (axis !== 'style' && axis !== 'beauty') axis = 'style';
+    state.axis = axis;
+    var tabs = document.querySelectorAll('.tab');
+    Array.prototype.forEach.call(tabs, function (t) {
+      var on = t.getAttribute('data-tab') === axis;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    var styleSec = document.getElementById('sec-style');
+    var beautySec = document.getElementById('sec-beauty');
+    if (styleSec) styleSec.hidden = axis !== 'style';
+    if (beautySec) beautySec.hidden = axis !== 'beauty';
+    setHero(axis);
+    renderLooks(axis);
+    var hero = document.getElementById('hero');
+    if (hero && window.scrollY > hero.offsetHeight) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
+  function bindTabs() {
+    var tabs = document.querySelectorAll('.tab');
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener('click', function (e) {
+        e.preventDefault();
+        showTab(tab.getAttribute('data-tab'));
+      });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var next = tab.getAttribute('data-tab') === 'style' ? 'beauty' : 'style';
+        showTab(next);
+        var target = document.querySelector('.tab[data-tab="' + next + '"]');
+        if (target) target.focus();
+      });
+    });
+  }
+
+  /* ── 필터: 데이터와 무관하게 항상 붙는다 ── */
   function bindFilters() {
     var chips = document.querySelectorAll('[data-axis] .chip');
     Array.prototype.forEach.call(chips, function (chip) {
       chip.addEventListener('click', function () {
-        var axis = chip.parentNode.getAttribute('data-axis');
         var group = chip.parentNode;
+        var axis = group.getAttribute('data-axis');
         Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (c) {
           c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
         });
@@ -157,44 +282,60 @@
     });
   }
 
-  function bindTabs() {
-    var tabs = document.querySelectorAll('.tab');
-    Array.prototype.forEach.call(tabs, function (tab) {
-      tab.addEventListener('click', function () {
-        var target = tab.getAttribute('data-tab');
-        Array.prototype.forEach.call(tabs, function (t) {
-          var on = t === tab;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        var styleSec = document.getElementById('sec-style');
-        var beautySec = document.getElementById('sec-beauty');
-        if (!styleSec || !beautySec) return;
-        styleSec.hidden = target !== 'style';
-        beautySec.hidden = target !== 'beauty';
+  /* ── 데이터 로드 ── */
+  function showLoadError(err) {
+    state.failed = true;
+    var host = document.getElementById('load-error');
+    if (host) {
+      host.hidden = false;
+      host.innerHTML = '';
+      host.appendChild(el('strong', null, '세트 목록을 불러오지 못했습니다.'));
+      host.appendChild(el('span', null, ' (' + (err && err.message ? err.message : '네트워크 오류') + ')'));
+      var btn = el('button', 'retry', '다시 시도');
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        host.hidden = true;
+        state.failed = false;
+        renderLooks('style');
+        renderLooks('beauty');
+        loadData();
       });
-    });
+      host.appendChild(btn);
+    }
+    renderLooks('style');
+    renderLooks('beauty');
+  }
+
+  function loadData() {
+    fetch('data/looks.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        state.data = data;
+        state.failed = false;
+        var host = document.getElementById('load-error');
+        if (host) host.hidden = true;
+        renderPosts(data);
+        renderLooks('style');
+        renderLooks('beauty');
+        setHero(state.axis);
+        var upd = document.getElementById('updated');
+        if (upd) upd.textContent = data.priceCheckedAt;
+      })
+      .catch(function (err) { showLoadError(err); });
   }
 
   function init() {
     var dateEl = document.getElementById('today');
     if (dateEl) dateEl.textContent = today();
 
-    fetch('data/looks.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (data) {
-        state.data = data;
-        renderPosts(data);
-        renderLooks('style');
-        renderLooks('beauty');
-        bindFilters();
-        bindTabs();
-        var upd = document.getElementById('updated');
-        if (upd) upd.textContent = data.priceCheckedAt;
-      })
-      .catch(function (err) {
-        var host = document.getElementById('load-error');
-        if (host) { host.hidden = false; host.textContent = '세트 목록을 불러오지 못했습니다. (' + err.message + ')'; }
-      });
+    /* ★ 먼저 바인딩: fetch가 실패하거나 느려도 탭·필터는 즉시 반응한다 */
+    bindTabs();
+    bindFilters();
+
+    var params = window.location.hash;
+    if (params === '#beauty') showTab('beauty');
+
+    loadData();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

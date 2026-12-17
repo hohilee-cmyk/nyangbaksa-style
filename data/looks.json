@@ -2,7 +2,7 @@
   "site": "냥박사의 스타일 노트",
   "updated": "2026-12-17",
   "priceCheckedAt": "2026-12-17",
-  "note": "가격은 2026-12-17 쿠팡 파트너스 베스트 상품 화면에서 확인한 판매가입니다. 실제 결제 가격은 쿠팡 상품 페이지에서 확인하세요.",
+  "note": "가격은 2026-12-17 쿠팡 파트너스 화면에서 확인한 판매가입니다. 실제 결제 가격은 쿠팡 상품 페이지에서 확인하세요.",
   "items": [
     {
       "id": "knit",
@@ -14,7 +14,8 @@
       "image": "assets/img/knit.jpg",
       "category": "상의",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "골지 목폴라"
     },
     {
       "id": "sweatshirt",
@@ -26,7 +27,8 @@
       "image": "assets/img/sweatshirt.jpg",
       "category": "상의",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "기모 맨투맨"
     },
     {
       "id": "earrings",
@@ -38,7 +40,8 @@
       "image": "assets/img/earrings.jpg",
       "category": "소품",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "진주 귀걸이"
     },
     {
       "id": "backpack",
@@ -50,7 +53,8 @@
       "image": "assets/img/backpack.jpg",
       "category": "가방",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "노트북 백팩"
     },
     {
       "id": "socks",
@@ -62,7 +66,8 @@
       "image": "assets/img/socks.jpg",
       "category": "양말",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "수면양말"
     },
     {
       "id": "vest",
@@ -74,7 +79,8 @@
       "image": "assets/img/vest.jpg",
       "category": "아우터",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "발열조끼"
     },
     {
       "id": "balaclava",
@@ -86,7 +92,8 @@
       "image": "assets/img/balaclava.jpg",
       "category": "소품",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "바라클라바"
     },
     {
       "id": "belt",
@@ -98,7 +105,8 @@
       "image": "assets/img/belt.jpg",
       "category": "소품",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "가죽벨트"
     },
     {
       "id": "tshirt",
@@ -110,7 +118,8 @@
       "image": "assets/img/tshirt.jpg",
       "category": "상의",
       "axis": "style",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "20수 반팔티"
     },
     {
       "id": "cushion",
@@ -124,7 +133,8 @@
       "axis": "beauty",
       "volume": "12.5g 리필 3개 + 케이스",
       "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "쿠션 팩트"
     },
     {
       "id": "hair_essence",
@@ -138,7 +148,8 @@
       "axis": "beauty",
       "volume": "145ml",
       "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "헤어에센스"
     },
     {
       "id": "conditioner",
@@ -152,7 +163,8 @@
       "axis": "beauty",
       "volume": "1.8L",
       "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "컨디셔너"
     },
     {
       "id": "liner",
@@ -166,66 +178,252 @@
       "axis": "beauty",
       "volume": "0.14g",
       "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17"
+      "checkedAt": "2026-12-17",
+      "short": "젤 라이너"
     }
   ],
   "looks": [
     {
-      "id": "style-work-knit",
+      "id": "style-turtleneck",
       "type": "style",
-      "name": "겨울 출근 니트",
-      "concept": "도톰한 목폴라 하나에 작은 귀걸이, 노트북이 들어가는 백팩으로 마무리하는 출근 조합",
+      "hero": true,
+      "name": "목폴라가 답답할 때",
+      "hook": "얇은 골지 하나로 목은 따뜻하게, 얼굴은 화사하게",
+      "why": "목이 답답한 건 두께 때문입니다. 골지 슬림핏은 목을 감싸도 부피가 적고, 작은 진주 귀걸이 하나면 얼굴 쪽에 시선이 먼저 갑니다. 도톰한 목티를 포기하지 않고도 아침에 고민할 것이 줄어듭니다.",
       "gender": "women",
-      "seasons": ["winter"],
-      "items": ["knit", "earrings", "backpack"],
+      "seasons": [
+        "winter"
+      ],
+      "modelImage": "assets/img/models/style-turtleneck.webp",
+      "modelAlt": "크림색 골지 목폴라에 진주 귀걸이를 하고 검정 와이드 팬츠와 검정 백팩을 든 여성 모델 전신 컷 (AI 생성 이미지)",
+      "modelMatch": "크림 골지 목폴라 · 검정 와이드 팬츠 · 검정 백팩 · 작은 진주 귀걸이",
+      "items": [
+        {
+          "id": "knit",
+          "key": true,
+          "match": "모델 컷과 같은 크림색 골지 목폴라"
+        },
+        {
+          "id": "earrings",
+          "match": "모델 컷의 작은 진주 귀걸이와 같은 계열"
+        },
+        {
+          "id": "backpack",
+          "match": "모델 컷의 검정 백팩과 같은 계열"
+        }
+      ],
       "post": "posts/knit-layering.html"
     },
     {
-      "id": "style-weekend",
+      "id": "style-weekend-home",
       "type": "style",
-      "name": "주말 집콕 맨투맨",
-      "concept": "기모 맨투맨에 수면양말. 나가기 싫은 주말에 가장 손이 가는 두 가지",
+      "name": "주말엔 한 벌로 끝내고 싶을 때",
+      "hook": "이 맨투맨 한 장이면 밖에 안 나가도 되는 날",
+      "why": "기모 안감이라 두꺼운 겉옷 없이도 실내에서 충분합니다. 무압박 수면양말은 발목에 자국이 남지 않아 하루 종일 신고 있어도 편합니다. 세이지그린 한 색으로 맞춰 두면 세탁 후에 아무거나 집어 입어도 어색하지 않습니다.",
       "gender": "women",
-      "seasons": ["winter"],
-      "items": ["sweatshirt", "socks"],
+      "seasons": [
+        "winter"
+      ],
+      "modelImage": "assets/img/models/style-weekend-home.webp",
+      "modelAlt": "세이지그린 기모 맨투맨에 크림 스웨트팬츠와 크림 수면양말을 신은 여성 모델 전신 컷 (AI 생성 이미지)",
+      "modelMatch": "세이지그린 기모 맨투맨 · 크림 스웨트팬츠 · 크림 수면양말",
+      "items": [
+        {
+          "id": "sweatshirt",
+          "key": true,
+          "match": "모델 컷과 같은 세이지그린 기모 맨투맨"
+        },
+        {
+          "id": "socks",
+          "match": "모델 컷의 크림 양말과 같은 계열"
+        }
+      ],
       "post": "posts/three-colors.html"
     },
     {
-      "id": "style-commute-cold",
+      "id": "style-cold-commute",
       "type": "style",
-      "name": "방한 출퇴근",
-      "concept": "발열조끼 위에 바라클라바. 아침 영하권에서 목과 귀를 먼저 막는 순서",
+      "name": "영하 출퇴근, 목부터 얼 때",
+      "hook": "두꺼운 코트 대신 조끼 하나로 버티는 아침",
+      "why": "발열조끼는 3단계 온도조절이라 실내에 들어가면 끄면 됩니다. 바라클라바는 목·귀·머리를 한 번에 막아 목도리와 모자를 따로 챙길 필요가 없습니다. 둘 다 남녀공용으로 나옵니다.",
       "gender": "unisex",
-      "seasons": ["winter"],
-      "items": ["vest", "balaclava"],
+      "seasons": [
+        "winter"
+      ],
+      "modelImage": "assets/img/models/style-cold-commute.webp",
+      "modelAlt": "검정 발열조끼 위에 검정 터틀넥을 입고 검정 기모 바라클라바를 목에 내린 남성 모델 전신 컷 (AI 생성 이미지)",
+      "modelMatch": "검정 발열조끼 · 검정 기모 바라클라바(목에 내린 착용) · 검정 터틀넥 · 검정 팬츠",
+      "items": [
+        {
+          "id": "balaclava",
+          "key": true,
+          "match": "모델 컷과 같은 검정 기모 바라클라바"
+        },
+        {
+          "id": "vest",
+          "match": "모델 컷과 같은 검정 발열조끼"
+        }
+      ],
       "post": "posts/knit-layering.html"
     },
     {
-      "id": "style-men-basic",
+      "id": "style-men-tee",
       "type": "style",
-      "name": "남성 미니멀 기본",
-      "concept": "무지 티셔츠 3팩과 가죽 벨트. 색을 늘리지 않고 다시 사는 것을 줄이는 조합",
+      "name": "옷장이 무지티뿐일 때",
+      "hook": "같은 티셔츠가 달라 보이는 벨트 한 줄",
+      "why": "티셔츠는 20수 원단의 두께와 목이 늘어나는 속도가 전부입니다. 티를 바지 안에 넣고 벨트로 허리선을 잡으면 같은 무지티도 정돈되어 보입니다. 3팩이라 돌려 입어도 한 장씩 금방 낡지 않습니다.",
       "gender": "men",
-      "seasons": ["winter"],
-      "items": ["tshirt", "belt"],
+      "seasons": [
+        "winter"
+      ],
+      "modelImage": "assets/img/models/style-men-tee.webp",
+      "modelAlt": "화이트 20수 반팔티를 차콜 슬랙스에 넣고 검정 가죽벨트를 찬 남성 모델 전신 컷 (AI 생성 이미지)",
+      "modelMatch": "화이트 20수 반팔티 · 차콜 슬랙스 · 검정 가죽벨트",
+      "items": [
+        {
+          "id": "tshirt",
+          "key": true,
+          "match": "모델 컷과 같은 화이트 20수 반팔티"
+        },
+        {
+          "id": "belt",
+          "match": "모델 컷과 같은 검정 가죽벨트"
+        }
+      ],
       "post": "posts/fit-and-fabric.html"
     },
     {
-      "id": "beauty-hair",
-      "type": "beauty",
-      "name": "겨울 모발 마무리 2단계",
-      "concept": "컨디셔너로 헹군 뒤 물기를 빼고 에센스를 바르는 순서. 대용량과 휴대용 크기를 나눠 쓰는 조합",
-      "beautyCategory": "hair-body",
-      "items": ["conditioner", "hair_essence"],
-      "post": "posts/winter-hair.html"
+      "id": "style-weekend-out",
+      "type": "style",
+      "name": "꾸민 듯 안 꾸민 듯 나가고 싶을 때",
+      "hook": "맨투맨은 그대로, 귀걸이 하나만 얹으면 됨",
+      "why": "맨투맨만 입으면 편하지만 놀이터 같고, 큰 귀걸이까지 하면 과합니다. 5종 세트에서 가장 작은 진주 하나만 고르면 그 사이가 됩니다. 검정 팬츠에 흰 스니커즈면 어디에 가도 어색하지 않습니다.",
+      "gender": "women",
+      "seasons": [
+        "winter"
+      ],
+      "modelImage": "assets/img/models/style-weekend-out.webp",
+      "modelAlt": "세이지그린 맨투맨에 검정 팬츠, 흰 스니커즈, 크로스백을 든 여성 모델 전신 컷 (AI 생성 이미지)",
+      "modelMatch": "세이지그린 맨투맨 · 검정 스트레이트 팬츠 · 흰 스니커즈 · 검정 크로스백 · 작은 진주 귀걸이",
+      "items": [
+        {
+          "id": "sweatshirt",
+          "key": true,
+          "match": "모델 컷과 같은 세이지그린 맨투맨"
+        },
+        {
+          "id": "earrings",
+          "match": "모델 컷의 작은 진주 귀걸이와 같은 계열"
+        }
+      ],
+      "post": "posts/three-colors.html"
+    },
+    {
+      "id": "style-men-vest",
+      "type": "style",
+      "name": "남자 겨울, 코트는 부담일 때",
+      "hook": "반팔티 위에 조끼 하나면 출근 준비 끝",
+      "why": "코트는 실내에서 들고 다녀야 하고, 두꺼운 니트는 사무실에서 덥습니다. 발열조끼는 티셔츠 위에 바로 입고 온도만 낮추면 됩니다. 벨트로 허리를 잡으면 조끼 핏이 훨씬 단정해 보입니다.",
+      "gender": "men",
+      "seasons": [
+        "winter"
+      ],
+      "modelImage": "assets/img/models/style-men-vest.webp",
+      "modelAlt": "화이트 반팔티 위에 검정 발열조끼를 입고 검정 가죽벨트를 찬 남성 모델 전신 컷 (AI 생성 이미지)",
+      "modelMatch": "검정 발열조끼 · 화이트 반팔티 · 차콜 슬랙스 · 검정 가죽벨트",
+      "items": [
+        {
+          "id": "vest",
+          "key": true,
+          "match": "모델 컷과 같은 검정 발열조끼"
+        },
+        {
+          "id": "tshirt",
+          "match": "모델 컷 속 화이트 반팔티"
+        },
+        {
+          "id": "belt",
+          "match": "모델 컷과 같은 검정 가죽벨트"
+        }
+      ],
+      "post": "posts/fit-and-fabric.html"
     },
     {
       "id": "beauty-base",
       "type": "beauty",
-      "name": "5분 베이스와 눈매",
-      "concept": "쿠션으로 톤을 정리하고 펜슬로 눈매 한 줄. 도구를 두 개로 줄인 아침 루틴",
+      "hero": true,
+      "name": "아침 화장대 앞에서 막힐 때",
+      "hook": "두 개로 5분, 톤과 눈매는 정리됨",
+      "why": "쿠션은 손을 대지 않고 두드리기만 해도 톤이 한 번에 정리됩니다. 그 위에 펜슬로 눈꼬리 한 줄만 그으면 도구를 여러 개 꺼낼 필요가 없습니다. 피칸브라운은 눈이 부은 날에도 자연스럽게 얹힙니다.",
       "beautyCategory": "base",
-      "items": ["cushion", "liner"],
+      "modelImage": "assets/img/models/beauty-base.webp",
+      "modelAlt": "물광 베이스에 브라운 눈매 라인, 누드 립을 한 여성 모델 클로즈업 (AI 생성 이미지)",
+      "modelMatch": "물광 베이스 · 브라운 눈매 라인 · 누드 립 · 정돈된 눈썹",
+      "items": [
+        {
+          "id": "cushion",
+          "key": true,
+          "match": "모델 컷과 같은 물광 톤을 만드는 1단계"
+        },
+        {
+          "id": "liner",
+          "match": "모델 컷의 브라운 라인과 같은 계열"
+        }
+      ],
+      "post": "posts/quick-base.html"
+    },
+    {
+      "id": "beauty-hair",
+      "type": "beauty",
+      "name": "겨울 머리카락이 뻣뻣할 때",
+      "hook": "헹굼 다음 순서 하나만 바꿔도 결이 달라짐",
+      "why": "겨울엔 실내 건조로 모발이 뜨고 뻣뻣해집니다. 컨디셔너로 헹군 뒤 물기를 타월로 빼고, 젖은 상태에서 에센스를 모발 끝에 바르는 순서가 핵심입니다. 마른 뒤에 바르면 겉만 코팅됩니다.",
+      "beautyCategory": "hair-body",
+      "modelImage": "assets/img/models/beauty-hair.webp",
+      "modelAlt": "윤기 있는 긴 생머리를 손으로 정리한 여성 모델 클로즈업 (AI 생성 이미지)",
+      "modelMatch": "윤기 있는 긴 생머리 · 결이 정돈된 모발 끝",
+      "items": [
+        {
+          "id": "conditioner",
+          "key": true,
+          "match": "모델 컷의 정돈된 결을 만드는 헹굼 단계"
+        },
+        {
+          "id": "hair_essence",
+          "match": "같은 결을 마무리하는 젖은 모발 단계"
+        }
+      ],
+      "post": "posts/winter-hair.html"
+    },
+    {
+      "id": "beauty-start",
+      "type": "beauty",
+      "name": "화장품, 뭘 사야 할지 모를 때",
+      "hook": "이 4종이면 시작은 끝, 더 늘리지 않아도 됨",
+      "why": "처음엔 도구를 늘리는 것보다 순서가 중요합니다. 쿠션으로 톤, 펜슬로 눈매, 컨디셔너로 헹구고 에센스로 마무리 — 이 네 개면 얼굴과 머리 준비가 다 됩니다. 5만원대로 첫 세팅이 끝납니다.",
+      "beautyCategory": "base",
+      "modelImage": "assets/img/models/beauty-start.webp",
+      "modelAlt": "데일리 메이크업에 긴 머리를 내린 여성 모델 클로즈업 (AI 생성 이미지)",
+      "modelMatch": "자연스러운 데일리 메이크업 · 결 정돈된 긴 머리",
+      "items": [
+        {
+          "id": "cushion",
+          "key": true,
+          "match": "베이스 1단계"
+        },
+        {
+          "id": "liner",
+          "match": "눈매 2단계"
+        },
+        {
+          "id": "conditioner",
+          "match": "헹굼 1단계"
+        },
+        {
+          "id": "hair_essence",
+          "match": "마무리 2단계"
+        }
+      ],
       "post": "posts/quick-base.html"
     }
   ],

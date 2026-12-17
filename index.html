@@ -3,104 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>냥박사의 스타일 노트 — 겨울 코디 세트와 화장품 루틴</title>
-<meta name="description" content="옷장 앞에서 고민하는 시간을 줄이는 코디 세트와 화장품 사용 순서를 정리했습니다. 상품 사진과 가격은 확인한 날짜를 함께 적었습니다.">
+<title>냥박사의 스타일 노트 — 고민 하나에 세트 하나</title>
+<meta name="description" content="목폴라가 답답할 때, 영하 출퇴근이 추울 때, 아침에 뭘 입을지 모를 때. 스타일 고민 하나에 세트 하나로 답하는 코디·뷰티 노트입니다.">
 <meta name="author" content="냥박사의 스타일 노트">
 <meta property="og:title" content="냥박사의 스타일 노트">
-<meta property="og:description" content="겨울 코디 세트와 화장품 루틴을 순서와 색으로 정리한 노트.">
+<meta property="og:description" content="스타일 고민 하나에 세트 하나. 사진으로 먼저 보고, 그대로 고르는 코디·뷰티 노트.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261217b">
 <link rel="icon" href="assets/img/char-nyangbaksa.png">
 <!-- ADSENSE -->
 </head>
 <body>
 
-<header class="site-head">
-  <div class="wrap">
-    <div class="head-top">
-      <img class="brand-cast" src="assets/img/brand-cast.png" alt="냥박사, 심토리, 마루, 보리 캐릭터" width="275" height="110">
-      <div>
-        <p class="brand-name">냥박사의 스타일 노트<span>NYANGBAKSA STYLE NOTE</span></p>
-      </div>
+<header class="brandbar">
+  <div class="wrap brandbar-in">
+    <div>
+      <h1 class="brand-name">냥박사의 스타일 노트</h1>
+      <p class="brand-sub">STYLE NOTE — 고민 하나에 세트 하나</p>
     </div>
-    <p class="head-meta">오늘 <strong id="today">2026년 12월 17일</strong> · 코디·뷰티 상품 가격 확인 <strong id="updated">2026-12-17</strong></p>
-    <div class="tabs" role="tablist" aria-label="코디와 뷰티">
-      <button class="tab" role="tab" data-tab="style" aria-selected="true">코디</button>
-      <button class="tab" role="tab" data-tab="beauty" aria-selected="false">뷰티</button>
-    </div>
+    <p class="brand-date" id="today">2026년 12월 17일</p>
   </div>
 </header>
 
-<main class="wrap">
-
-  <p class="lede">
-    옷장 앞에서 10분을 고민하는 대신 — <strong>무엇을 어떤 순서로 겹칠지</strong>와 <strong>화장품을 어떤 순서로 쓸지</strong>만 정리했습니다.
-    세트는 실제 판매 중인 상품 사진으로만 묶었고, 없는 상품은 억지로 넣지 않았습니다.
-  </p>
-
-  <p id="load-error" class="empty-note" hidden></p>
-
-  <!-- ① 글: 검색으로 들어온 사람이 먼저 읽는 자리 -->
-  <section aria-labelledby="h-posts">
-    <div class="sec-head">
-      <h2 id="h-posts">최근 글</h2>
-      <span class="count" id="post-count">5편</span>
+<nav class="tabbar" aria-label="코디와 뷰티">
+  <div class="wrap tabbar-in">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
+      <button class="tab" role="tab" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
     </div>
-    <ul class="post-list" id="post-list">
-      <li><a href="posts/knit-layering.html"><span class="p-tag style">코디</span><span class="p-title">겨울 니트 목폴라｜목이 답답할 때 두께와 색으로 푸는 법</span><p class="p-sum">목폴라가 부담스러운 이유는 대개 두께와 색입니다. 안에 입는 순서와 겹치는 폭을 정리했습니다.</p></a></li>
-      <li><a href="posts/three-colors.html"><span class="p-tag style">코디</span><span class="p-title">겨울 코디 색 3개｜옷장이 비어 보일 때 색을 줄이는 법</span><p class="p-sum">색을 세 개로 정해 두면 아침에 고를 것이 줄어듭니다.</p></a></li>
-      <li><a href="posts/fit-and-fabric.html"><span class="p-tag style">코디</span><span class="p-title">옷 살 때 실패 줄이기｜사이즈·소재 확인 순서</span><p class="p-sum">상세페이지에서 먼저 볼 숫자와 소재 표기.</p></a></li>
-      <li><a href="posts/winter-hair.html"><span class="p-tag beauty">뷰티</span><span class="p-title">겨울 손상 모발 2단계｜컨디셔너 다음에 에센스를 쓰는 순서</span><p class="p-sum">헹굼과 타월드라이 사이에 무엇을 바르는지가 순서의 핵심입니다.</p></a></li>
-      <li><a href="posts/quick-base.html"><span class="p-tag beauty">뷰티</span><span class="p-title">출근 5분 베이스｜쿠션 다음 눈매 라인 한 줄</span><p class="p-sum">도구를 두 개로 줄이는 순서와 색 고르는 기준.</p></a></li>
-    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero" id="hero" aria-labelledby="hero-line">
+    <img id="hero-img" src="assets/img/models/style-turtleneck.webp"
+         alt="크림색 골지 목폴라에 진주 귀걸이를 하고 검정 와이드 팬츠와 검정 백팩을 든 여성 모델 전신 컷 (AI 생성 이미지)"
+         width="800" height="1067" fetchpriority="high" decoding="async">
+    <div class="hero-scrim"></div>
+    <div class="hero-copy">
+      <p class="hero-kicker" id="hero-kicker">코디 · 여성 · 겨울</p>
+      <h2 class="hero-line" id="hero-line">목폴라가 답답할 때</h2>
+      <p class="hero-hook" id="hero-hook">얇은 골지 하나로 목은 따뜻하게, 얼굴은 화사하게</p>
+      <p class="hero-items" id="hero-items">구성 · 골지 목폴라, 진주 귀걸이, 노트북 백팩</p>
+      <p class="hero-sum" id="hero-sum">세트 합계 59,500원</p>
+      <a class="hero-btn" id="hero-btn" href="#look-style-turtleneck">이 세트 보기</a>
+    </div>
   </section>
 
-  <!-- ② 코디 세트 -->
-  <section id="sec-style" aria-labelledby="h-style">
-    <div class="sec-head">
-      <h2 id="h-style">코디 세트</h2>
-      <span class="count" id="style-count">불러오는 중</span>
+  <p class="ai-note">AI 생성 이미지 · 실제 인물 아님 — 세트 콘셉트를 이미지로 재현한 참고 컷이며, 판매 상품과 색·핏이 다를 수 있습니다.</p>
+
+  <p id="load-error" class="load-error" hidden></p>
+
+  <!-- ① 코디 -->
+  <section id="sec-style" class="sec" role="tabpanel" aria-labelledby="tab-style">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>코디 세트</h2>
+        <span class="count" id="style-count">불러오는 중</span>
+      </div>
+      <div class="filters" data-axis="style" role="group" aria-label="성별 필터">
+        <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="women" aria-pressed="false">여성</button>
+        <button class="chip" data-filter="men" aria-pressed="false">남성</button>
+        <button class="chip" data-filter="unisex" aria-pressed="false">공용</button>
+      </div>
+      <div class="look-grid" id="style-looks"></div>
     </div>
-    <div class="filters" data-axis="style" role="group" aria-label="성별 필터">
-      <button class="chip" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" data-filter="women" aria-pressed="false">여성</button>
-      <button class="chip" data-filter="men" aria-pressed="false">남성</button>
-      <button class="chip" data-filter="unisex" aria-pressed="false">공용</button>
-    </div>
-    <div class="look-grid" id="style-looks"></div>
   </section>
 
-  <!-- ③ 뷰티 세트 -->
-  <section id="sec-beauty" aria-labelledby="h-beauty" hidden>
-    <div class="sec-head">
-      <h2 id="h-beauty">뷰티 세트</h2>
-      <span class="count" id="beauty-count">불러오는 중</span>
+  <!-- ② 뷰티 -->
+  <section id="sec-beauty" class="sec" role="tabpanel" aria-labelledby="tab-beauty" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>뷰티 세트</h2>
+        <span class="count" id="beauty-count">불러오는 중</span>
+      </div>
+      <div class="filters" data-axis="beauty" role="group" aria-label="카테고리 필터">
+        <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="base" aria-pressed="false">베이스·눈매</button>
+        <button class="chip" data-filter="hair-body" aria-pressed="false">헤어·바디</button>
+      </div>
+      <div class="look-grid" id="beauty-looks"></div>
     </div>
-    <div class="filters" data-axis="beauty" role="group" aria-label="카테고리 필터">
-      <button class="chip" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" data-filter="lip" aria-pressed="false">립</button>
-      <button class="chip" data-filter="base" aria-pressed="false">베이스</button>
-      <button class="chip" data-filter="skin" aria-pressed="false">스킨케어·클렌징</button>
-      <button class="chip" data-filter="hair-body" aria-pressed="false">헤어·바디</button>
+  </section>
+
+  <!-- ③ 최근 글: 맨 아래 작은 목록 -->
+  <section class="posts-sec" aria-labelledby="h-posts">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-posts">읽어 두면 좋은 글</h2>
+      </div>
+      <ul class="post-list" id="post-list">
+        <li><a href="posts/knit-layering.html"><span class="p-tag style">코디</span><span class="p-title">겨울 니트 목폴라｜목이 답답할 때 두께와 색으로 푸는 법</span></a></li>
+        <li><a href="posts/three-colors.html"><span class="p-tag style">코디</span><span class="p-title">겨울 코디 색 3개｜옷장이 비어 보일 때 색을 줄이는 법</span></a></li>
+        <li><a href="posts/fit-and-fabric.html"><span class="p-tag style">코디</span><span class="p-title">옷 살 때 실패 줄이기｜사이즈·소재 확인 순서</span></a></li>
+        <li><a href="posts/winter-hair.html"><span class="p-tag beauty">뷰티</span><span class="p-title">겨울 손상 모발 2단계｜컨디셔너 다음에 에센스를 쓰는 순서</span></a></li>
+        <li><a href="posts/quick-base.html"><span class="p-tag beauty">뷰티</span><span class="p-title">출근 5분 베이스｜쿠션 다음 눈매 라인 한 줄</span></a></li>
+      </ul>
     </div>
-    <div class="look-grid" id="beauty-looks"></div>
   </section>
 
   <div class="disclosure">
-    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p>가격은 2026-12-17 쿠팡 파트너스 화면에서 확인한 값이며 실제 판매가와 다를 수 있습니다. 구매 전 쿠팡 상품 페이지에서 최종 가격을 확인하세요.</p>
-    <p><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · 문의 hohilee@naver.com</p>
+    <div class="wrap">
+      <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p>모델 컷은 AI로 생성한 이미지이며 실제 인물이 아닙니다. 판매 상품과 색·핏이 다를 수 있으니, 상품 사진과 상세 페이지를 함께 확인하세요. 상품 사진은 판매처가 제공한 실제 상품 이미지입니다.</p>
+      <p>가격은 2026-12-17 쿠팡 파트너스 화면에서 확인한 값이며 실제 판매가와 다를 수 있습니다. 구매 전 쿠팡 상품 페이지에서 최종 가격을 확인하세요.</p>
+      <p><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · 문의 hohilee@naver.com</p>
+    </div>
   </div>
 
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>냥박사의 스타일 노트 — 코디·뷰티 정보 노트. 상품 사진은 판매처가 제공한 실제 상품 이미지입니다.</p>
+    <img class="foot-cast" src="assets/img/brand-cast.png" alt="냥박사, 심토리, 마루, 보리 캐릭터" width="275" height="110" loading="lazy">
+    <p>냥박사의 스타일 노트 — 스타일 고민 하나에 세트 하나.</p>
     <p>© 2026 냥박사의 스타일 노트</p>
   </div>
 </footer>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261217b"></script>
 </body>
 </html>
