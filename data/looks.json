@@ -1,0 +1,269 @@
+{
+  "site": "냥박사의 스타일 노트",
+  "updated": "2026-12-17",
+  "priceCheckedAt": "2026-12-17",
+  "note": "가격은 2026-12-17 쿠팡 파트너스 베스트 상품 화면에서 확인한 판매가입니다. 실제 결제 가격은 쿠팡 상품 페이지에서 확인하세요.",
+  "items": [
+    {
+      "id": "knit",
+      "name": "라뷰드 2개 세트 슬림핏 프릴 골지 니트 목폴라 데일리 목티",
+      "price": 19800,
+      "origPrice": 95240,
+      "discount": 79,
+      "url": "https://link.coupang.com/a/jysOa36D5E",
+      "image": "assets/img/knit.jpg",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "sweatshirt",
+      "name": "럭키제이 여성 겨울 기모 패치 맨투맨 레터링 루즈핏 캐주얼 티셔츠",
+      "price": 22800,
+      "origPrice": 98000,
+      "discount": 77,
+      "url": "https://link.coupang.com/a/jysQT45b7A",
+      "image": "assets/img/sweatshirt.jpg",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "earrings",
+      "name": "FISIVER 진주 귀걸이 5종세트",
+      "price": 9900,
+      "origPrice": 29800,
+      "discount": 0,
+      "url": "https://link.coupang.com/a/jysSkX5iua",
+      "image": "assets/img/earrings.jpg",
+      "category": "소품",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "backpack",
+      "name": "스위스톤 대용량 노트북 백팩 확장형 ST4D18",
+      "price": 29800,
+      "origPrice": 98000,
+      "discount": 70,
+      "url": "https://link.coupang.com/a/jysTDY9W7E",
+      "image": "assets/img/backpack.jpg",
+      "category": "가방",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "socks",
+      "name": "양과말 털빠짐없는 무압박 수면양말 4P",
+      "price": 7900,
+      "origPrice": 31900,
+      "discount": 75,
+      "url": "https://link.coupang.com/a/jysUGyBqNM",
+      "image": "assets/img/socks.jpg",
+      "category": "양말",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "vest",
+      "name": "LANGDOO 26구역 발열조끼 남녀공용 4구역 독립제어 3단계 온도조절 USB/DC 겸용",
+      "price": 29800,
+      "origPrice": 173900,
+      "discount": 83,
+      "url": "https://link.coupang.com/a/jysVFDcnYq",
+      "image": "assets/img/vest.jpg",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "balaclava",
+      "name": "라세르 겨울 방한 기모 바라클라바",
+      "price": 9800,
+      "origPrice": 65000,
+      "discount": 85,
+      "url": "https://link.coupang.com/a/jysWHH6qcK",
+      "image": "assets/img/balaclava.jpg",
+      "category": "소품",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "belt",
+      "name": "라이프컴바인 1+1 남성벨트 남자 허리띠 정장 가죽",
+      "price": 9800,
+      "origPrice": 65000,
+      "discount": 85,
+      "url": "https://link.coupang.com/a/jysXUxP8Zo",
+      "image": "assets/img/belt.jpg",
+      "category": "소품",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "tshirt",
+      "name": "마인드브릿지 남녀공용 통기성 고밀도 20수 순면 기본 반팔티 티셔츠 3팩 MATS0101",
+      "price": 13300,
+      "origPrice": 19900,
+      "discount": 33,
+      "url": "https://link.coupang.com/a/jys2YtlcXd",
+      "image": "assets/img/tshirt.jpg",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "cushion",
+      "name": "에이지투웨니스 샤이닝 드롭 에디션 뉴오리지널 에센스 커버 팩트 케이스 + 리필 12.5g x 3p, 23호 핑크라떼, 1개",
+      "price": 22900,
+      "origPrice": 45000,
+      "discount": 49,
+      "url": "https://link.coupang.com/a/jysYUTKCPY",
+      "image": "assets/img/cushion.jpg",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "12.5g 리필 3개 + 케이스",
+      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "hair_essence",
+      "name": "헤어플러스 단백질 본드 앰플 헤어에센스, 145ml, 1개",
+      "price": 9900,
+      "origPrice": 12400,
+      "discount": 20,
+      "url": "https://link.coupang.com/a/jysZ02w1YG",
+      "image": "assets/img/hair_essence.jpg",
+      "category": "헤어·바디",
+      "axis": "beauty",
+      "volume": "145ml",
+      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "conditioner",
+      "name": "팬틴 극손상케어 컨디셔너, 1.8L, 1개",
+      "price": 13900,
+      "origPrice": 18900,
+      "discount": 26,
+      "url": "https://link.coupang.com/a/jys1aVFJfg",
+      "image": "assets/img/conditioner.jpg",
+      "category": "헤어·바디",
+      "axis": "beauty",
+      "volume": "1.8L",
+      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "liner",
+      "name": "미샤 롱웨어 젤 펜슬 라이너 0.14g, 피칸브라운, 1개",
+      "price": 3910,
+      "origPrice": 8000,
+      "discount": 51,
+      "url": "https://link.coupang.com/a/jys15xIaRw",
+      "image": "assets/img/liner.jpg",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "0.14g",
+      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "looks": [
+    {
+      "id": "style-work-knit",
+      "type": "style",
+      "name": "겨울 출근 니트",
+      "concept": "도톰한 목폴라 하나에 작은 귀걸이, 노트북이 들어가는 백팩으로 마무리하는 출근 조합",
+      "gender": "women",
+      "seasons": ["winter"],
+      "items": ["knit", "earrings", "backpack"],
+      "post": "posts/knit-layering.html"
+    },
+    {
+      "id": "style-weekend",
+      "type": "style",
+      "name": "주말 집콕 맨투맨",
+      "concept": "기모 맨투맨에 수면양말. 나가기 싫은 주말에 가장 손이 가는 두 가지",
+      "gender": "women",
+      "seasons": ["winter"],
+      "items": ["sweatshirt", "socks"],
+      "post": "posts/three-colors.html"
+    },
+    {
+      "id": "style-commute-cold",
+      "type": "style",
+      "name": "방한 출퇴근",
+      "concept": "발열조끼 위에 바라클라바. 아침 영하권에서 목과 귀를 먼저 막는 순서",
+      "gender": "unisex",
+      "seasons": ["winter"],
+      "items": ["vest", "balaclava"],
+      "post": "posts/knit-layering.html"
+    },
+    {
+      "id": "style-men-basic",
+      "type": "style",
+      "name": "남성 미니멀 기본",
+      "concept": "무지 티셔츠 3팩과 가죽 벨트. 색을 늘리지 않고 다시 사는 것을 줄이는 조합",
+      "gender": "men",
+      "seasons": ["winter"],
+      "items": ["tshirt", "belt"],
+      "post": "posts/fit-and-fabric.html"
+    },
+    {
+      "id": "beauty-hair",
+      "type": "beauty",
+      "name": "겨울 모발 마무리 2단계",
+      "concept": "컨디셔너로 헹군 뒤 물기를 빼고 에센스를 바르는 순서. 대용량과 휴대용 크기를 나눠 쓰는 조합",
+      "beautyCategory": "hair-body",
+      "items": ["conditioner", "hair_essence"],
+      "post": "posts/winter-hair.html"
+    },
+    {
+      "id": "beauty-base",
+      "type": "beauty",
+      "name": "5분 베이스와 눈매",
+      "concept": "쿠션으로 톤을 정리하고 펜슬로 눈매 한 줄. 도구를 두 개로 줄인 아침 루틴",
+      "beautyCategory": "base",
+      "items": ["cushion", "liner"],
+      "post": "posts/quick-base.html"
+    }
+  ],
+  "posts": [
+    {
+      "title": "겨울 니트 목폴라｜목이 답답할 때 두께와 색으로 푸는 법",
+      "path": "posts/knit-layering.html",
+      "summary": "목폴라가 부담스러운 이유는 대개 두께와 색입니다. 안에 입는 순서와 겹치는 폭을 정리했습니다.",
+      "axis": "style",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "겨울 코디 색 3개｜옷장이 비어 보일 때 색을 줄이는 법",
+      "path": "posts/three-colors.html",
+      "summary": "색을 세 개로 정해 두면 아침에 고를 것이 줄어듭니다. 기준색·중간색·포인트색으로 나누는 방법.",
+      "axis": "style",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "옷 살 때 실패 줄이기｜사이즈·소재 확인 순서",
+      "path": "posts/fit-and-fabric.html",
+      "summary": "상세페이지에서 먼저 볼 숫자와 소재 표기. 반품을 줄이는 확인 순서를 정리했습니다.",
+      "axis": "style",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "겨울 손상 모발 2단계｜컨디셔너 다음에 에센스를 쓰는 순서",
+      "path": "posts/winter-hair.html",
+      "summary": "헹굼과 타월드라이 사이에 무엇을 바르는지가 순서의 핵심입니다. 제품 표기와 사용 순서만 정리했습니다.",
+      "axis": "beauty",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "출근 5분 베이스｜쿠션 다음 눈매 라인 한 줄",
+      "path": "posts/quick-base.html",
+      "summary": "도구를 두 개로 줄이는 순서. 쿠션 뒤에 펜슬을 쓰는 이유와 색 고르는 기준입니다.",
+      "axis": "beauty",
+      "date": "2026-12-17"
+    }
+  ]
+}
