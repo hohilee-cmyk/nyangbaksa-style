@@ -169,7 +169,7 @@
     img.loading = 'lazy';
     img.width = 800; img.height = 1067;
     fig.appendChild(img);
-    fig.appendChild(el('figcaption', 'shot-cap', 'AI 생성 이미지 · 실제 인물 아님'));
+    fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || 'AI 생성 이미지 · 실제 인물 아님'));
     card.appendChild(fig);
 
     var body = el('div', 'look-body');
@@ -213,7 +213,7 @@
       return it && it.affiliate === false;
     });
     if (hasPlain) {
-      body.appendChild(el('p', 'aff-line', '쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽 제휴 링크입니다. 제휴 링크로 구매하면 이 사이트가 일정액의 수수료를 받을 수 있고, 구매 가격은 달라지지 않습니다.'));
+      body.appendChild(el('p', 'aff-line', '쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽, 네이버 스마트스토어 상품은 네이버 쇼핑 커넥트(브랜드커넥트) 제휴 링크입니다. 제휴 링크로 구매하면 이 사이트가 일정액의 수수료를 받을 수 있고, 구매 가격은 달라지지 않습니다.'));
     }
     if (look.note) body.appendChild(el('p', 'look-note', look.note));
 
