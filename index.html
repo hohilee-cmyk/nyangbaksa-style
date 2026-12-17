@@ -28,8 +28,8 @@
 <nav class="tabbar" aria-label="코디와 뷰티">
   <div class="wrap tabbar-in">
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
-      <button class="tab" role="tab" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
+      <button class="tab" role="tab" id="tab-style" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
+      <button class="tab" role="tab" id="tab-beauty" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
     </div>
   </div>
 </nav>
@@ -53,6 +53,7 @@
 
   <p class="ai-note">AI 생성 이미지 · 실제 인물 아님 — 세트 콘셉트를 이미지로 재현한 참고 컷이며, 판매 상품과 색·핏이 다를 수 있습니다.</p>
 
+  <noscript><p class="empty-note" style="margin:14px 16px 0">세트 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
   <p id="load-error" class="load-error" hidden></p>
 
   <!-- ① 코디 -->
