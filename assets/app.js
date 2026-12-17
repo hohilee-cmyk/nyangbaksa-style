@@ -905,6 +905,24 @@
     });
   }
 
+  /* 히어로의 `이 세트 보기`는 그 카드로 스크롤만 한다 — 주소 해시를 바꾸지 않아
+     세트 코드 포커스(한 세트만 보기)로 빠지지 않는다. */
+  function bindHeroButton() {
+    var btn = document.getElementById('hero-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      var href = btn.getAttribute('href') || '';
+      if (href.indexOf('#look-') !== 0) return;
+      var card = document.getElementById(href.slice(1));
+      if (!card) return;
+      e.preventDefault();
+      var tb = document.querySelector('.tabbar');
+      var top = card.getBoundingClientRect().top + window.scrollY - ((tb ? tb.offsetHeight : 0) + 8);
+      try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+      catch (err) { window.scrollTo(0, Math.max(0, top)); }
+    });
+  }
+
   /* ── 필터: 데이터와 무관하게 항상 붙는다 ── */
   function bindFilters() {
     var chips = document.querySelectorAll('[data-axis] .chip');
@@ -985,6 +1003,7 @@
     /* ★ 먼저 바인딩: fetch가 실패하거나 느려도 탭·필터는 즉시 반응한다 */
     bindTabs();
     bindFilters();
+    bindHeroButton();
 
     var hash = String(window.location.hash || '');
     if (hash === '#beauty') showTab('beauty');
