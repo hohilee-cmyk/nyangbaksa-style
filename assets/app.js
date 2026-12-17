@@ -146,7 +146,7 @@
     var body = el('span', 'pick-body');
     body.appendChild(el('span', 'pick-name', item.name));
     var seller = item.seller || '쿠팡';
-    body.appendChild(el('span', 'pick-seller', item.affiliate === false ? seller + ' · 일반 판매처' : seller + ' · 제휴'));
+    body.appendChild(el('span', 'pick-seller', item.affiliate === false ? seller : seller + ' · 제휴 링크'));
     if (entry && entry.match) body.appendChild(el('span', 'pick-note', entry.match));
     a.appendChild(body);
 
@@ -213,7 +213,7 @@
       return it && it.affiliate === false;
     });
     if (hasPlain) {
-      body.appendChild(el('p', 'aff-line', '쿠팡 상품은 쿠팡 파트너스 제휴 링크이고, 그 밖의 판매처 링크는 제휴가 아닌 일반 링크입니다.'));
+      body.appendChild(el('p', 'aff-line', '쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽 제휴 링크입니다. 제휴 링크로 구매하면 이 사이트가 일정액의 수수료를 받을 수 있고, 구매 가격은 달라지지 않습니다.'));
     }
     if (look.note) body.appendChild(el('p', 'look-note', look.note));
 

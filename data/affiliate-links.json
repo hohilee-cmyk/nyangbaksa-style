@@ -1,0 +1,143 @@
+{
+  "updated": "2026-12-17",
+  "note": "애드픽(adpick.co.kr, hohilee@naver.com)에서 실제 발급하고 목적지를 확인한 제휴 링크만 담았습니다. 각 링크는 bitl.bz → 302 → 제휴몰 트래커 → 해당 상품 페이지까지 확인했습니다. 쿠팡 파트너스 링크는 data/looks.json의 items[].url에 있습니다.",
+  "mediaRegistered": {
+    "site": "https://hohilee-cmyk.github.io/nyangbaksa-style/",
+    "title": "냥박사의 스타일 노트",
+    "type": "기타",
+    "code": "827931",
+    "registeredAt": "2026-12-17"
+  },
+  "links": [
+    {
+      "key": "puffer-long",
+      "label": "v2 남성 한파 출근 — 롱패딩",
+      "seller": "G마켓",
+      "rate": "2.6%",
+      "product": "퓨어홈 남여공용 덕다운 롱패딩 점퍼",
+      "price": 34020,
+      "productUrl": "https://item.gmarket.co.kr/Item?goodsCode=4890374801",
+      "affiliateUrl": "https://bitl.bz/o2Ox8Z",
+      "status": "verified",
+      "destination": "link.gmarket.co.kr target-url goodsCode=4890374801",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "gloves-men",
+      "label": "v2 남성 방한 — 기모 터치장갑 / v3 F-3",
+      "seller": "G마켓",
+      "rate": "2.6%",
+      "product": "스파이더 방한 방수 기모소재 터치장갑 블랙",
+      "price": 6680,
+      "productUrl": "https://item.gmarket.co.kr/Item?goodscode=2267399671",
+      "affiliateUrl": "https://bitl.bz/1pdq3q",
+      "status": "verified",
+      "destination": "link.gmarket.co.kr target-url goodscode=2267399671",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "slacks-men",
+      "label": "v2 남성 출근 — 기모바지 / v3 M-1·M-2",
+      "seller": "SSG.COM",
+      "rate": "1.6%",
+      "product": "겨울 직장인 남성 슬림핏 기모바지 P377202670",
+      "price": 19900,
+      "productUrl": "https://www.ssg.com/item/itemView.ssg?itemId=1000879251642",
+      "affiliateUrl": "https://bitl.bz/eOKOH2",
+      "status": "verified",
+      "destination": "api.linkmine.io deep_link itemId=1000879251642",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "turtleneck-men",
+      "label": "v2 남성 발열조끼 세트 — 골지 목티",
+      "seller": "현대Hmall",
+      "rate": "1.15%",
+      "product": "[하프클럽/맨즈북] 겨울 미니멀 남자 골지 목티 긴폴라 터틀넥",
+      "price": 25030,
+      "productUrl": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2254807071",
+      "affiliateUrl": "https://bitl.bz/7JGOkW",
+      "status": "verified",
+      "destination": "lpweb.kr m=hmall tu=itemPtc slitmCd=2254807071",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "derby-men",
+      "label": "v2 남성 출근 — 더비구두",
+      "seller": "현대Hmall",
+      "rate": "1.15%",
+      "product": "[잇백잇슈] 남성 정장구두 더비 통굽 국내제작 캐주얼 블랙",
+      "price": 49380,
+      "productUrl": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2255849402",
+      "affiliateUrl": "https://bitl.bz/jqRuQg",
+      "status": "invalid",
+      "destination": "deg.kr/shopbox (몰 홈) — 상품으로 연결되지 않아 사용하지 않음",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "v3-tights",
+      "label": "v3 F-1·F-2·F-4 — 기모 타이즈",
+      "seller": "현대Hmall",
+      "rate": "1.15%",
+      "product": "[케이에스몰] 기모레깅스/기모스타킹/타이즈",
+      "price": 2380,
+      "productUrl": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2058366214",
+      "affiliateUrl": "https://bitl.bz/EuWAhI",
+      "status": "verified",
+      "destination": "lpweb.kr m=hmall tu=itemPtc slitmCd=2058366214",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "v3-beanie",
+      "label": "v3 F-3 한파 출근 — 니트 비니",
+      "seller": "현대Hmall",
+      "rate": "1.15%",
+      "product": "[햇츠온] H5EL448AN 여성 겨울 니트 무지 골지 기본 비니",
+      "price": 8500,
+      "productUrl": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2244350982",
+      "affiliateUrl": "https://bitl.bz/ac5zUa",
+      "status": "verified",
+      "destination": "lpweb.kr m=hmall tu=itemPtc slitmCd=2244350982",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "v3-cardigan-men",
+      "label": "v3 M-2 주말·출근 겸용 — 브이넥 가디건",
+      "seller": "SSG.COM",
+      "rate": "1.6%",
+      "product": "남자 브이넥 가디건 니트 스판 간절기 아우터 BCM011_P370794601",
+      "price": 19800,
+      "productUrl": "https://www.ssg.com/item/itemView.ssg?itemId=1000818711668",
+      "affiliateUrl": "https://bitl.bz/Docq3t",
+      "status": "verified",
+      "destination": "api.linkmine.io deep_link itemId=1000818711668",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "v3-padding-light",
+      "label": "v3 M-2 — 웰론 경량패딩자켓",
+      "seller": "G마켓",
+      "rate": "2.6%",
+      "product": "(롯데백화점)LD18 남자 겨울 후드일체형 웰론 경량패딩자켓 KSJ6773M",
+      "price": 26980,
+      "productUrl": "https://item.gmarket.co.kr/Item?goodsCode=2906153926",
+      "affiliateUrl": "https://bitl.bz/uddk6g",
+      "status": "verified",
+      "destination": "link.gmarket.co.kr target-url goodsCode=2906153926",
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "key": "v3-sneakers",
+      "label": "v3 M-1·M-2 — 화이트 스니커즈",
+      "seller": "G마켓",
+      "rate": "2.6%",
+      "product": "남자 스니커즈 캐주얼화 신발 운동화 런닝화 심플 화이트 250~270",
+      "price": 17820,
+      "productUrl": "https://item.gmarket.co.kr/Item?goodsCode=3166520733",
+      "affiliateUrl": "https://bitl.bz/9myKjw",
+      "status": "verified",
+      "destination": "link.gmarket.co.kr target-url goodsCode=3166520733",
+      "verifiedAt": "2026-12-17"
+    }
+  ]
+}

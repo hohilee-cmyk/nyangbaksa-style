@@ -2,7 +2,7 @@
   "site": "냥박사의 스타일 노트",
   "updated": "2026-12-17",
   "priceCheckedAt": "2026-12-17",
-  "note": "가격은 2026-12-17에 각 판매처 페이지에서 확인한 판매가입니다. 쿠팡 상품은 쿠팡 파트너스 제휴 링크이고, 그 밖의 판매처(로미스토리·패션플러스·무신사·나는마리·키메라제이·조아맘·혜언니네·29CM·현대Hmall·G마켓·SSG.COM) 링크는 제휴가 아닌 일반 링크입니다. 쿠폰·기간 할인·재고에 따라 가격이 달라질 수 있으니 결제 전 판매처 페이지에서 확인하세요.",
+  "note": "가격은 2026-12-17에 각 판매처 페이지에서 확인한 판매가입니다. 쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽 제휴 링크입니다. 그 밖의 판매처(로미스토리·패션플러스·무신사·나는마리·키메라제이·조아맘·혜언니네·29CM) 링크는 제휴가 아닌 일반 링크입니다. 쿠폰·기간 할인·재고에 따라 가격이 달라질 수 있으니 결제 전 판매처 페이지에서 확인하세요.",
   "items": [
     {
       "id": "knit",
@@ -17,7 +17,8 @@
       "checkedAt": "2026-12-17",
       "short": "골지 목폴라",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "sweatshirt",
@@ -32,7 +33,8 @@
       "checkedAt": "2026-12-17",
       "short": "기모 맨투맨",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "earrings",
@@ -47,7 +49,8 @@
       "checkedAt": "2026-12-17",
       "short": "진주 귀걸이",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "backpack",
@@ -62,7 +65,8 @@
       "checkedAt": "2026-12-17",
       "short": "노트북 백팩",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "socks",
@@ -77,7 +81,8 @@
       "checkedAt": "2026-12-17",
       "short": "수면양말",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "vest",
@@ -92,7 +97,8 @@
       "checkedAt": "2026-12-17",
       "short": "발열조끼",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "balaclava",
@@ -107,7 +113,8 @@
       "checkedAt": "2026-12-17",
       "short": "바라클라바",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "belt",
@@ -122,7 +129,8 @@
       "checkedAt": "2026-12-17",
       "short": "가죽벨트",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "tshirt",
@@ -137,7 +145,8 @@
       "checkedAt": "2026-12-17",
       "short": "20수 반팔티",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "cushion",
@@ -154,7 +163,8 @@
       "checkedAt": "2026-12-17",
       "short": "쿠션 팩트",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "hair_essence",
@@ -171,7 +181,8 @@
       "checkedAt": "2026-12-17",
       "short": "헤어에센스",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "conditioner",
@@ -188,7 +199,8 @@
       "checkedAt": "2026-12-17",
       "short": "컨디셔너",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "liner",
@@ -205,7 +217,8 @@
       "checkedAt": "2026-12-17",
       "short": "젤 라이너",
       "seller": "쿠팡",
-      "affiliate": true
+      "affiliate": true,
+      "network": "coupang"
     },
     {
       "id": "coat-camel",
@@ -379,18 +392,21 @@
       "id": "turtleneck-men",
       "name": "[하프클럽/맨즈북] 겨울 미니멀 남자 골지 목티 긴폴라 터틀넥",
       "price": 25030,
-      "url": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2254807071",
+      "url": "https://bitl.bz/7JGOkW",
       "image": "assets/img/products/turtleneck-men.webp",
       "category": "상의",
       "axis": "style",
       "checkedAt": "2026-12-17",
       "short": "골지 터틀넥",
       "seller": "현대Hmall",
-      "affiliate": false,
+      "affiliate": true,
       "colorName": "검정(사진)",
       "swatch": "#171717",
       "note": "3개 옵션 · 색상·소재 미확인",
-      "origPrice": 25800
+      "origPrice": 25800,
+      "network": "adpick",
+      "commission": "1.15%",
+      "linkCheckedAt": "2026-12-17"
     },
     {
       "id": "coat-men-navy",
@@ -430,51 +446,60 @@
       "id": "puffer-long",
       "name": "퓨어홈 남여공용 덕다운 롱패딩 점퍼",
       "price": 34020,
-      "url": "https://item.gmarket.co.kr/Item?goodsCode=4890374801",
+      "url": "https://bitl.bz/o2Ox8Z",
       "image": "assets/img/products/puffer-long.webp",
       "category": "아우터",
       "axis": "style",
       "checkedAt": "2026-12-17",
       "short": "롱패딩",
       "seller": "G마켓",
-      "affiliate": false,
+      "affiliate": true,
       "colorName": "검정(사진)",
       "swatch": "#141414",
       "note": "롱·후드 · 무료배송 · 색상·소재 상세 미확인",
-      "origPrice": 37900
+      "origPrice": 37900,
+      "network": "adpick",
+      "commission": "2.6%",
+      "linkCheckedAt": "2026-12-17"
     },
     {
       "id": "gloves-men",
       "name": "스파이더 방한 방수 기모소재 터치장갑 블랙",
       "price": 6680,
-      "url": "https://item.gmarket.co.kr/Item?goodscode=2267399671",
+      "url": "https://bitl.bz/1pdq3q",
       "image": "assets/img/products/gloves-men.webp",
       "category": "소품",
       "axis": "style",
       "checkedAt": "2026-12-17",
       "short": "기모 장갑",
       "seller": "G마켓",
-      "affiliate": false,
+      "affiliate": true,
       "colorName": "블랙",
       "swatch": "#131313",
       "note": "FREE · 기모 안감(상품명 기준)",
-      "origPrice": 8900
+      "origPrice": 8900,
+      "network": "adpick",
+      "commission": "2.6%",
+      "linkCheckedAt": "2026-12-17"
     },
     {
       "id": "slacks-men",
       "name": "겨울 직장인 남성 슬림핏 기모바지 P377202670",
       "price": 19900,
-      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000879251642",
+      "url": "https://bitl.bz/eOKOH2",
       "image": "assets/img/products/slacks-men.webp",
       "category": "팬츠",
       "axis": "style",
       "checkedAt": "2026-12-17",
       "short": "기모 슬랙스",
       "seller": "SSG.COM",
-      "affiliate": false,
+      "affiliate": true,
       "colorName": "차콜보카시",
       "swatch": "#4c4c4c",
-      "note": "슬림핏 · S(28)~XL(34) · 겉감 폴리 65%·레이온 32%·스판 3%, 안감 에머리기모 100% · 배송비 3,000원"
+      "note": "슬림핏 · S(28)~XL(34) · 겉감 폴리 65%·레이온 32%·스판 3%, 안감 에머리기모 100% · 배송비 3,000원",
+      "network": "adpick",
+      "commission": "1.6%",
+      "linkCheckedAt": "2026-12-17"
     }
   ],
   "looks": [
