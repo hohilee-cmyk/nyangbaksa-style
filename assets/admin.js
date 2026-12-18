@@ -427,6 +427,7 @@
     $('ed-img-hint').textContent = e.modelImage ? '관리자 페이지에서 바꾼 이미지가 지금 적용 중이에요.' : '지금은 원래 모델 컷(data/looks.json)을 쓰고 있어요.';
 
     var st = $('ed-status'); st.hidden = true; st.textContent = ''; st.className = 'ed-status';
+    var lay = document.querySelector('.ed-layout'); if (lay) lay.classList.add('editing');
 
     Array.prototype.forEach.call(document.querySelectorAll('.set-item'), function (b) {
       if (b.getAttribute('data-id') === id) b.setAttribute('aria-current', 'true');
@@ -441,6 +442,7 @@
   function closeEditor() {
     state.selectedId = null;
     $('editor').hidden = true;
+    var lay = document.querySelector('.ed-layout'); if (lay) lay.classList.remove('editing');
     Array.prototype.forEach.call(document.querySelectorAll('.set-item'), function (b) { b.removeAttribute('aria-current'); });
   }
   function setStatus(kind, msg) {
