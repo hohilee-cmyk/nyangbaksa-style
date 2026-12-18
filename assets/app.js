@@ -527,6 +527,32 @@
     return wrap;
   }
 
+  /* ── 공유하기: 공유 주소는 언제나 라이브 딥링크 ?set=<세트ID> ── */
+  var SHARE_BASE = 'https://hohilee-cmyk.github.io/nyangbaksa-style/';
+  var SHARE_ICON =
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M12 3v11"/><path d="M8.2 6.8 12 3l3.8 3.8"/>' +
+    '<path d="M7 10H5.5A1.5 1.5 0 0 0 4 11.5v7A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 18.5 10H17"/></svg>';
+
+  function buildShareBtn(look) {
+    var name = look.name || look.keyMain || '온핏 세트';
+    var main = look.keyMain || look.hook || look.name || '';
+    var sub = look.keySub || look.hook || '';
+    var text = name;
+    if (sub && sub !== name) text = text ? text + ' — ' + sub : sub;
+    var btn = el('button', 'share-btn');
+    btn.type = 'button';
+    btn.setAttribute('data-share', '');
+    btn.setAttribute('data-share-url', SHARE_BASE + '?set=' + encodeURIComponent(look.id));
+    btn.setAttribute('data-share-title', main + ' · 온핏 ONFIT');
+    btn.setAttribute('data-share-text', text);
+    btn.setAttribute('data-share-heading', name);
+    btn.setAttribute('aria-label', name + ' 공유하기');
+    btn.innerHTML = SHARE_ICON + '<span>공유하기</span>';
+    return btn;
+  }
+
   function buildLook(look, data) {
     var card = el('article', 'look');
     card.id = 'look-' + look.id;
@@ -591,7 +617,10 @@
     card.appendChild(fig);
 
     var body = el('div', 'look-body');
-    body.appendChild(el('p', 'look-kicker', shortMeta(look)));
+    var head = el('div', 'look-head');
+    head.appendChild(el('p', 'look-kicker', shortMeta(look)));
+    head.appendChild(buildShareBtn(look));
+    body.appendChild(head);
     /* 카드 맨 윗줄 = 관찰·테크닉 한 문장, 그 아래 작은 줄 = 그게 통하는 상황·기분 */
     body.appendChild(el('h3', 'look-title', look.keyMain || look.hook || look.name));
     if (look.keySub) body.appendChild(el('p', 'look-hook', look.keySub));

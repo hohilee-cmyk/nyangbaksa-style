@@ -231,3 +231,13 @@
 - 커밋 `00465f0 feat: 경조사(ceremony) 겨울 하객 뷰티 세트 추가 …` → `origin/main` 푸시 후 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 200 · `data/looks.json` 200(28세트, `beauty-ceremony-rose` 포함) 확인.
 - 라이브 390·980에서 초기 코디 18 · 뷰티 10, 칩 `경조사` 코디 2 · 뷰티 1, 딥링크 `?set=beauty-ceremony-rose`(뷰티 탭 · 히어로 `onsun-commute-beauty.jpg` 864×1152), 검색 `경조사`·`하객`·`하객메이크업` 코디 2 · 뷰티 1. 깨진 이미지 0·가로 넘침 0·콘솔/JS 오류 0.
 - 결과 `shots/20261218-ceremony-beauty-live-report.json`, 스크린샷 `shots/20261218-live-390-cbeauty-*.png`·`shots/20261218-live-980-cbeauty-*.png`, 스크립트 `shots/run_verify_ceremony_beauty_live.py`.
+
+## 2026-12-18 추가 — 모든 세트 카드에 공유하기 버튼 (`assets/share.js`)
+
+- **버튼**: 세트 카드 머리 줄(`.look-head`) 왼쪽에 상황 키커, 오른쪽에 공유 아이콘 + `공유하기` pill 버튼. 코디(`style-*`)·뷰티(`beauty-*`) 모든 카드와 딥링크(`?set=...`) 단일 카드에도 함께 그려집니다(`buildShareBtn` in `assets/app.js`).
+- **동작 (`assets/share.js`, 이벤트 위임)**:
+  - `navigator.share` 지원(안드로이드 크롬·iOS 사파리 등) → `navigator.share({ title, text, url })` 로 폰 공유 시트(카카오톡·문자·메일·메모)를 엽니다. 취소·실패(AbortError 포함) 시에는 아래 대안 모달을 보여 줍니다.
+  - 미지원(PC 등) → 작은 공유 모달: 공유 주소 표시 + **① 링크 복사**(클립보드 + `복사됨` 토스트) + **② 이메일로 보내기**(`mailto:?subject=...&body=...`). Esc·배경 클릭·`닫기`로 닫힙니다.
+- **공유 URL**: 언제나 라이브 딥링크 `https://hohilee-cmyk.github.io/nyangbaksa-style/?set={세트ID}`. 제목 `{keyMain} · 온핏 ONFIT`, 본문 `{name} — {keySub}`.
+- 캐시 버전: `assets/style.css?v=20261218sh1`, `assets/app.js?v=20261218sh1`, `assets/share.js?v=20261218sh1`.
+- **검증 (로컬 390·1440)**: 코디 18·뷰티 10 모든 카드에 버튼/URL 일치, 가로 넘침 0, 콘솔/JS 오류 0. 공유 버튼 클릭 → 모달(주소 일치) → 링크 복사 클립보드 일치 + `복사됨` 토스트, `mailto:` 주소에 공유 URL 포함, `navigator.share` 스텁에 `{title,text,url}` 전달 확인, AbortError 시 모달 표시. 딥링크 `?set=style-cold-commute` 단일 카드에도 버튼 1개. 스크린샷 `shots/20261218-share-*.png`, 결과 `work/share-btn-qa/report.json`.
