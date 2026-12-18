@@ -1,0 +1,931 @@
+{
+  "updated": "2026-12-19",
+  "note": "쿠팡 파트너스 간편 링크 만들기(link-to-any-page)로 2026-12-19 생성한 검색 결과 단축 링크 115개. 각 링크는 link.coupang.com 302(HTML 리다이렉트)에서 trac_lptag=AF9747118·trac_ctag=검색어를 확인했습니다. 온핏 184세트 중 상품 매칭이 없거나 액세서리만 매칭된 119세트의 핵심 품목에 연결되어 있습니다(items[]의 search-### 상품).",
+  "count": 115,
+  "links": [
+    {
+      "no": "001",
+      "query": "각질 정돈 토너 패드",
+      "url": "https://link.coupang.com/a/jAHDXFH8kC",
+      "sets": [
+        "beauty-exfoliating-toner-pad"
+      ]
+    },
+    {
+      "no": "002",
+      "query": "고보습 세라마이드 바디크림",
+      "url": "https://link.coupang.com/a/jAHEmaVlhA",
+      "sets": [
+        "beauty-body-cream-oil"
+      ]
+    },
+    {
+      "no": "003",
+      "query": "고보습 틴티드 립밤",
+      "url": "https://link.coupang.com/a/jAHEL5OyCO",
+      "sets": [
+        "beauty-lip-sleeping-mask"
+      ]
+    },
+    {
+      "no": "004",
+      "query": "그레이 헤링본 울 자켓",
+      "url": "https://link.coupang.com/a/jAHFauIu60",
+      "sets": [
+        "style-grey-herringbone-office"
+      ]
+    },
+    {
+      "no": "005",
+      "query": "그린 컬러 코렉터",
+      "url": "https://link.coupang.com/a/jAHFCm517Q",
+      "sets": [
+        "beauty-green-corrector"
+      ]
+    },
+    {
+      "no": "046",
+      "query": "블랙 크롭 울 자켓",
+      "url": "https://link.coupang.com/a/jAHrVozzWe",
+      "sets": [
+        "style-burgundy-evening"
+      ]
+    },
+    {
+      "no": "006",
+      "query": "글리터 섀도우",
+      "url": "https://link.coupang.com/a/jAHHQg3HQO",
+      "sets": [
+        "beauty-teardrop-glitter"
+      ]
+    },
+    {
+      "no": "007",
+      "query": "네이비 기모 스웻셔츠",
+      "url": "https://link.coupang.com/a/jAHIgnEg0W",
+      "sets": [
+        "style-navy-sweat-home"
+      ]
+    },
+    {
+      "no": "008",
+      "query": "네이비 울 바시티 자켓",
+      "url": "https://link.coupang.com/a/jAHIDPPins",
+      "sets": [
+        "style-navy-varsity-jacket"
+      ]
+    },
+    {
+      "no": "009",
+      "query": "네이비 울 셔켓",
+      "url": "https://link.coupang.com/a/jAHKMdmSWG",
+      "sets": [
+        "style-navy-wool-shacket"
+      ]
+    },
+    {
+      "no": "010",
+      "query": "네일 컬러",
+      "url": "https://link.coupang.com/a/jAHMhVYKGW",
+      "sets": [
+        "beauty-winter-color-nail"
+      ]
+    },
+    {
+      "no": "011",
+      "query": "넥 크림",
+      "url": "https://link.coupang.com/a/jAHNXcW6U0",
+      "sets": [
+        "beauty-neck-decollete"
+      ]
+    },
+    {
+      "no": "012",
+      "query": "다크 네이비 수트",
+      "url": "https://link.coupang.com/a/jAHOlcCNC8",
+      "sets": [
+        "style-inlaws-navy-suit"
+      ]
+    },
+    {
+      "no": "013",
+      "query": "다크 차콜 그레이 울 싱글 숏 자켓",
+      "url": "https://link.coupang.com/a/jAHOKBxby0",
+      "sets": [
+        "style-dusty-pink-turtleneck"
+      ]
+    },
+    {
+      "no": "014",
+      "query": "데님 셔츠",
+      "url": "https://link.coupang.com/a/jAHQlOCKe4",
+      "sets": [
+        "style-denim-shirt-long-vest"
+      ]
+    },
+    {
+      "no": "015",
+      "query": "데오드란트 스틱",
+      "url": "https://link.coupang.com/a/jAHQK21hJY",
+      "sets": [
+        "beauty-deo-care"
+      ]
+    },
+    {
+      "no": "016",
+      "query": "딥 네이비 벨벳 미디 원피스",
+      "url": "https://link.coupang.com/a/jAHRnDOCAu",
+      "sets": [
+        "style-navy-velvet-party"
+      ]
+    },
+    {
+      "no": "017",
+      "query": "딥 브라운 숏 푸퍼 패딩",
+      "url": "https://link.coupang.com/a/jAHRR1Gxoq",
+      "sets": [
+        "style-brown-short-puffer"
+      ]
+    },
+    {
+      "no": "018",
+      "query": "라벤더 아로마 버블 입욕제",
+      "url": "https://link.coupang.com/a/jAHSieS2do",
+      "sets": [
+        "beauty-aroma-bath-relax"
+      ]
+    },
+    {
+      "no": "019",
+      "query": "라벤더 앙고라 라운드 니트",
+      "url": "https://link.coupang.com/a/jAHSIxCyt2",
+      "sets": [
+        "style-lavender-angora-home"
+      ]
+    },
+    {
+      "no": "020",
+      "query": "레더 자켓",
+      "url": "https://link.coupang.com/a/jAHUy2HbWe",
+      "sets": [
+        "style-cocktail-allblack-leather"
+      ]
+    },
+    {
+      "no": "021",
+      "query": "롱래스팅 밀착 프라이머",
+      "url": "https://link.coupang.com/a/jAHU6eOLN6",
+      "sets": [
+        "beauty-long-lasting-fixer"
+      ]
+    },
+    {
+      "no": "022",
+      "query": "리치 탄력 아이크림",
+      "url": "https://link.coupang.com/a/jAHVyhvHNc",
+      "sets": [
+        "beauty-eye-wrinkle-care"
+      ]
+    },
+    {
+      "no": "023",
+      "query": "마사지 볼",
+      "url": "https://link.coupang.com/a/jAHXI3bRsq",
+      "sets": [
+        "beauty-neck-shoulder-relax"
+      ]
+    },
+    {
+      "no": "024",
+      "query": "매킨토시 하프 코트",
+      "url": "https://link.coupang.com/a/jAHX5vizCK",
+      "sets": [
+        "style-mackintosh-half-coat"
+      ]
+    },
+    {
+      "no": "025",
+      "query": "매트 밀착 프라이머",
+      "url": "https://link.coupang.com/a/jAHYuN5J24",
+      "sets": [
+        "beauty-semi-matte-base"
+      ]
+    },
+    {
+      "no": "026",
+      "query": "멀티 컨실러 팔레트",
+      "url": "https://link.coupang.com/a/jAHY37YZK8",
+      "sets": [
+        "beauty-concealer-base"
+      ]
+    },
+    {
+      "no": "027",
+      "query": "메이크업 픽서",
+      "url": "https://link.coupang.com/a/jAH1kyuBjg",
+      "sets": [
+        "beauty-makeup-fixer"
+      ]
+    },
+    {
+      "no": "028",
+      "query": "모델링 팩 파우더",
+      "url": "https://link.coupang.com/a/jAH1JSX0kS",
+      "sets": [
+        "beauty-modeling-pack-spa"
+      ]
+    },
+    {
+      "no": "029",
+      "query": "모카 브라운 경량 숏패딩",
+      "url": "https://link.coupang.com/a/jAH2dvoRCm",
+      "sets": [
+        "style-mocha-short-puffer"
+      ]
+    },
+    {
+      "no": "030",
+      "query": "미니 토너",
+      "url": "https://link.coupang.com/a/jAH3NSrejQ",
+      "sets": [
+        "beauty-carryon-pouch-3"
+      ]
+    },
+    {
+      "no": "031",
+      "query": "미디 원피스",
+      "url": "https://link.coupang.com/a/jAH50YTuWy",
+      "sets": [
+        "style-inlaws-midi-dress"
+      ]
+    },
+    {
+      "no": "032",
+      "query": "미셀라 워터",
+      "url": "https://link.coupang.com/a/jAH7MiwVmm",
+      "sets": [
+        "beauty-micellar-water"
+      ]
+    },
+    {
+      "no": "033",
+      "query": "바디 미스트",
+      "url": "https://link.coupang.com/a/jAH91c6Kmy",
+      "sets": [
+        "beauty-body-mist-scent"
+      ]
+    },
+    {
+      "no": "034",
+      "query": "바디 스크럽",
+      "url": "https://link.coupang.com/a/jAIbOuUhSS",
+      "sets": [
+        "beauty-shower-scrub"
+      ]
+    },
+    {
+      "no": "035",
+      "query": "바디 워시",
+      "url": "https://link.coupang.com/a/jAIdsINWW4",
+      "sets": [
+        "beauty-winter-body-wash"
+      ]
+    },
+    {
+      "no": "036",
+      "query": "발뒤꿈치 크림",
+      "url": "https://link.coupang.com/a/jAIfmTFPSC",
+      "sets": [
+        "beauty-heel-cream"
+      ]
+    },
+    {
+      "no": "037",
+      "query": "방수 파카",
+      "url": "https://link.coupang.com/a/jAIg2r2SHY",
+      "sets": [
+        "style-waterproof-parka",
+        "style-waterproof-parka-men"
+      ]
+    },
+    {
+      "no": "038",
+      "query": "방풍 구스 다운 파카",
+      "url": "https://link.coupang.com/a/jAIhy2S5Zc",
+      "sets": [
+        "style-newyear-down-parka-couple"
+      ]
+    },
+    {
+      "no": "039",
+      "query": "방풍 아우터",
+      "url": "https://link.coupang.com/a/jAIjIXugkm",
+      "sets": [
+        "style-windbreaker-trekking-men"
+      ]
+    },
+    {
+      "no": "040",
+      "query": "베이지 떡볶이 숏 코트",
+      "url": "https://link.coupang.com/a/jAIkcTMhPw",
+      "sets": [
+        "style-beige-puffer-coat-outing"
+      ]
+    },
+    {
+      "no": "041",
+      "query": "베이지 플리스 집업 자켓",
+      "url": "https://link.coupang.com/a/jAIkNInsIK",
+      "sets": [
+        "style-beige-fleece-setup"
+      ]
+    },
+    {
+      "no": "042",
+      "query": "부클레 니트 가디건",
+      "url": "https://link.coupang.com/a/jAIlgZtByS",
+      "sets": [
+        "style-boucle-knit-setup"
+      ]
+    },
+    {
+      "no": "043",
+      "query": "브로우 카라",
+      "url": "https://link.coupang.com/a/jAInw7yJae",
+      "sets": [
+        "beauty-brow-cara"
+      ]
+    },
+    {
+      "no": "044",
+      "query": "브로우 펜슬",
+      "url": "https://link.coupang.com/a/jAIpCoqtTU",
+      "sets": [
+        "beauty-brow-pencil"
+      ]
+    },
+    {
+      "no": "045",
+      "query": "블랙 오프숄더 니트",
+      "url": "https://link.coupang.com/a/jAIqgkK2EK",
+      "sets": [
+        "style-black-offshoulder-party"
+      ]
+    },
+    {
+      "no": "047",
+      "query": "블랙 크롭 트위드 자켓",
+      "url": "https://link.coupang.com/a/jAIqUtNKMe",
+      "sets": [
+        "style-black-tweed-ribbon"
+      ]
+    },
+    {
+      "no": "048",
+      "query": "블러 프라이머",
+      "url": "https://link.coupang.com/a/jAItc7RBWC",
+      "sets": [
+        "beauty-blur-primer"
+      ]
+    },
+    {
+      "no": "049",
+      "query": "블레이저",
+      "url": "https://link.coupang.com/a/jAIva6U7gW",
+      "sets": [
+        "style-blazer-light-padding",
+        "style-blazer-oxford-chino"
+      ]
+    },
+    {
+      "no": "050",
+      "query": "비타민C 세럼",
+      "url": "https://link.coupang.com/a/jAIwLjtLFs",
+      "sets": [
+        "beauty-vitamin-c-glow"
+      ]
+    },
+    {
+      "no": "051",
+      "query": "뿌리 볼륨 스프레이",
+      "url": "https://link.coupang.com/a/jAIxueVu4y",
+      "sets": [
+        "beauty-root-volume-dry"
+      ]
+    },
+    {
+      "no": "052",
+      "query": "뿌리펌 세팅액",
+      "url": "https://link.coupang.com/a/jAIzpvtSjk",
+      "sets": [
+        "beauty-home-root-perm"
+      ]
+    },
+    {
+      "no": "053",
+      "query": "셔츠 원피스",
+      "url": "https://link.coupang.com/a/jAIA8ZnZRc",
+      "sets": [
+        "style-shirt-dress-knit-vest"
+      ]
+    },
+    {
+      "no": "054",
+      "query": "숏 다운 패딩",
+      "url": "https://link.coupang.com/a/jAIDnbAyho",
+      "sets": [
+        "style-short-down-beanie"
+      ]
+    },
+    {
+      "no": "055",
+      "query": "수면 파자마 셋업",
+      "url": "https://link.coupang.com/a/jAIDOBF2zI",
+      "sets": [
+        "style-pajama-gown-home",
+        "style-pajama-tartan-gown-men"
+      ]
+    },
+    {
+      "no": "056",
+      "query": "수분 진정 두피 앰플",
+      "url": "https://link.coupang.com/a/jAIEwKcVjM",
+      "sets": [
+        "beauty-scalp-flake-ampoule"
+      ]
+    },
+    {
+      "no": "057",
+      "query": "쉐딩 스틱",
+      "url": "https://link.coupang.com/a/jAIGfvm1ue",
+      "sets": [
+        "beauty-shading-stick"
+      ]
+    },
+    {
+      "no": "058",
+      "query": "쉐이빙 폼",
+      "url": "https://link.coupang.com/a/jAIHUo3waa",
+      "sets": [
+        "beauty-after-shave-soothing"
+      ]
+    },
+    {
+      "no": "059",
+      "query": "쉬머 섀도우",
+      "url": "https://link.coupang.com/a/jAIJvFgFgW",
+      "sets": [
+        "beauty-lid-center-shimmer"
+      ]
+    },
+    {
+      "no": "060",
+      "query": "쉬폰 블라우스",
+      "url": "https://link.coupang.com/a/jAILXBGbQa",
+      "sets": [
+        "style-chiffon-silk-skirt"
+      ]
+    },
+    {
+      "no": "061",
+      "query": "스팟 세럼",
+      "url": "https://link.coupang.com/a/jAIOdhuCT6",
+      "sets": [
+        "beauty-spot-care"
+      ]
+    },
+    {
+      "no": "062",
+      "query": "시트 마스크",
+      "url": "https://link.coupang.com/a/jAIQgiQGNE",
+      "sets": [
+        "beauty-15min-sheet-mask"
+      ]
+    },
+    {
+      "no": "063",
+      "query": "실크 셔링 원피스",
+      "url": "https://link.coupang.com/a/jAIQKk1TfE",
+      "sets": [
+        "style-silk-shirring-dress"
+      ]
+    },
+    {
+      "no": "064",
+      "query": "아이 세럼",
+      "url": "https://link.coupang.com/a/jAISwEVjrw",
+      "sets": [
+        "beauty-eye-fatigue-care"
+      ]
+    },
+    {
+      "no": "065",
+      "query": "아이보리 더블브레스트 울 롱코트",
+      "url": "https://link.coupang.com/a/jAISW7ANgq",
+      "sets": [
+        "style-ivory-double-coat"
+      ]
+    },
+    {
+      "no": "066",
+      "query": "애교살 펜슬",
+      "url": "https://link.coupang.com/a/jAIURdoHxk",
+      "sets": [
+        "beauty-aegyo-sal"
+      ]
+    },
+    {
+      "no": "067",
+      "query": "약산성 아미노산 겔 클렌저",
+      "url": "https://link.coupang.com/a/jAIVpGg3wG",
+      "sets": [
+        "beauty-lowph-gel-cleansing"
+      ]
+    },
+    {
+      "no": "068",
+      "query": "약산성 저자극 바디워시",
+      "url": "https://link.coupang.com/a/jAIVQhS3xc",
+      "sets": [
+        "beauty-body-trouble-wash"
+      ]
+    },
+    {
+      "no": "069",
+      "query": "언더 펜슬",
+      "url": "https://link.coupang.com/a/jAIXHnilDE",
+      "sets": [
+        "beauty-under-eye-line"
+      ]
+    },
+    {
+      "no": "070",
+      "query": "에코레더 숏 패딩",
+      "url": "https://link.coupang.com/a/jAIYeDFUsu",
+      "sets": [
+        "style-ecoleather-short-padding"
+      ]
+    },
+    {
+      "no": "071",
+      "query": "열보호 스프레이",
+      "url": "https://link.coupang.com/a/jAIYQA8cG4",
+      "sets": [
+        "beauty-heat-protect"
+      ]
+    },
+    {
+      "no": "072",
+      "query": "오 드 퍼퓸",
+      "url": "https://link.coupang.com/a/jAI0O4rAtg",
+      "sets": [
+        "beauty-perfume-layering"
+      ]
+    },
+    {
+      "no": "073",
+      "query": "오트밀 케이블 크루넥 니트",
+      "url": "https://link.coupang.com/a/jAI1u3KGES",
+      "sets": [
+        "style-oatmeal-cable-knit"
+      ]
+    },
+    {
+      "no": "074",
+      "query": "옥스포드 셔츠",
+      "url": "https://link.coupang.com/a/jAI3VR88n6",
+      "sets": [
+        "style-shirt-knit-vest-chino"
+      ]
+    },
+    {
+      "no": "075",
+      "query": "워시오프 팩",
+      "url": "https://link.coupang.com/a/jAI50CSpWe",
+      "sets": [
+        "beauty-weekend-washoff"
+      ]
+    },
+    {
+      "no": "076",
+      "query": "웜 베이지 케이프 코트",
+      "url": "https://link.coupang.com/a/jAI6wIxRL2",
+      "sets": [
+        "style-beige-cape-coat"
+      ]
+    },
+    {
+      "no": "077",
+      "query": "웜 브라운 스웨이드 자켓",
+      "url": "https://link.coupang.com/a/jAI6YXsjeK",
+      "sets": [
+        "style-brown-suede-gallery"
+      ]
+    },
+    {
+      "no": "078",
+      "query": "웜톤 파운데이션",
+      "url": "https://link.coupang.com/a/jAI7CMu8TQ",
+      "sets": [
+        "beauty-warm-ivory-foundation"
+      ]
+    },
+    {
+      "no": "079",
+      "query": "음영 스틱",
+      "url": "https://link.coupang.com/a/jAI9NmzM16",
+      "sets": [
+        "beauty-eye-tail-shadow-stick"
+      ]
+    },
+    {
+      "no": "080",
+      "query": "인샤워 모이스처라이징 바디 오일",
+      "url": "https://link.coupang.com/a/jAJalMRH3c",
+      "sets": [
+        "beauty-inshower-body-oil"
+      ]
+    },
+    {
+      "no": "081",
+      "query": "잔머리 정리 헤어 스틱",
+      "url": "https://link.coupang.com/a/jAJaKR9JcW",
+      "sets": [
+        "beauty-flyaway-hair-stick"
+      ]
+    },
+    {
+      "no": "082",
+      "query": "진정 토너 패드",
+      "url": "https://link.coupang.com/a/jAJdibkYvI",
+      "sets": [
+        "beauty-soothing-pad"
+      ]
+    },
+    {
+      "no": "083",
+      "query": "차콜 그레이 무스탕 숏 자켓",
+      "url": "https://link.coupang.com/a/jAJdXf33wy",
+      "sets": [
+        "style-charcoal-shearling-outing"
+      ]
+    },
+    {
+      "no": "084",
+      "query": "차콜 집업 니트 자켓",
+      "url": "https://link.coupang.com/a/jAJeBQdB9M",
+      "sets": [
+        "style-charcoal-zip-knit"
+      ]
+    },
+    {
+      "no": "085",
+      "query": "차콜 테일러드 울 자켓",
+      "url": "https://link.coupang.com/a/jAJe9ufI3U",
+      "sets": [
+        "style-tailored-wool-jacket"
+      ]
+    },
+    {
+      "no": "086",
+      "query": "카라 니트",
+      "url": "https://link.coupang.com/a/jAJg3eWIxg",
+      "sets": [
+        "style-holiday-collar-knit-men",
+        "style-holiday-collar-knit-skirt"
+      ]
+    },
+    {
+      "no": "087",
+      "query": "카멜 코듀로이 셔츠 자켓",
+      "url": "https://link.coupang.com/a/jAJhFWsAdo",
+      "sets": [
+        "style-camel-corduroy-setup"
+      ]
+    },
+    {
+      "no": "088",
+      "query": "카키 필드 파카 자켓",
+      "url": "https://link.coupang.com/a/jAJicb0SJM",
+      "sets": [
+        "style-khaki-field-parka"
+      ]
+    },
+    {
+      "no": "089",
+      "query": "컬링 크림",
+      "url": "https://link.coupang.com/a/jAJj3bcl9U",
+      "sets": [
+        "beauty-bob-curl"
+      ]
+    },
+    {
+      "no": "090",
+      "query": "케이블 니트 가디건",
+      "url": "https://link.coupang.com/a/jAJkCgVIaq",
+      "sets": [
+        "style-christmas-check-scarf"
+      ]
+    },
+    {
+      "no": "091",
+      "query": "코듀로이 자켓",
+      "url": "https://link.coupang.com/a/jAJm2t6E3w",
+      "sets": [
+        "style-corduroy-jacket-midi-skirt"
+      ]
+    },
+    {
+      "no": "092",
+      "query": "코듀로이 조거 팬츠",
+      "url": "https://link.coupang.com/a/jAJnIHPvoa",
+      "sets": [
+        "style-corduroy-jogger-uggs-men"
+      ]
+    },
+    {
+      "no": "093",
+      "query": "코랄 피치 아이섀도 팔레트",
+      "url": "https://link.coupang.com/a/jAJofpxcEC",
+      "sets": [
+        "beauty-coral-peach-brightening"
+      ]
+    },
+    {
+      "no": "094",
+      "query": "쿨링 아이스 세럼",
+      "url": "https://link.coupang.com/a/jAJoJLLkaq",
+      "sets": [
+        "beauty-morning-cooling"
+      ]
+    },
+    {
+      "no": "095",
+      "query": "큐티클 오일",
+      "url": "https://link.coupang.com/a/jAJq7baEAm",
+      "sets": [
+        "beauty-cuticle-home-nail"
+      ]
+    },
+    {
+      "no": "096",
+      "query": "크림 블러셔",
+      "url": "https://link.coupang.com/a/jAJthojAFE",
+      "sets": [
+        "beauty-cream-blusher"
+      ]
+    },
+    {
+      "no": "097",
+      "query": "크림 시어링 무스탕 자켓",
+      "url": "https://link.coupang.com/a/jAJtWmHEw8",
+      "sets": [
+        "style-cream-shearling-mustang"
+      ]
+    },
+    {
+      "no": "098",
+      "query": "크림 아이보리 케이블 오버핏 니트 가디건",
+      "url": "https://link.coupang.com/a/jAJutbsdbw",
+      "sets": [
+        "style-beige-fleece-home"
+      ]
+    },
+    {
+      "no": "099",
+      "query": "크림 아이보리 하프집업 니트",
+      "url": "https://link.coupang.com/a/jAJu2jF9Sm",
+      "sets": [
+        "style-cream-halfzip-healing"
+      ]
+    },
+    {
+      "no": "100",
+      "query": "클렌징 밀크",
+      "url": "https://link.coupang.com/a/jAJxehxsMm",
+      "sets": [
+        "beauty-milk-cleansing"
+      ]
+    },
+    {
+      "no": "101",
+      "query": "클렌징 밤",
+      "url": "https://link.coupang.com/a/jAJy3Z1cGq",
+      "sets": [
+        "beauty-oil-balm-cleansing"
+      ]
+    },
+    {
+      "no": "102",
+      "query": "탄력 리프팅 바디 세럼",
+      "url": "https://link.coupang.com/a/jAJzDlVG6C",
+      "sets": [
+        "beauty-body-firming-massage"
+      ]
+    },
+    {
+      "no": "103",
+      "query": "토너 패드",
+      "url": "https://link.coupang.com/a/jAJBsgJj4e",
+      "sets": [
+        "beauty-3min-toner-pad"
+      ]
+    },
+    {
+      "no": "104",
+      "query": "톤업 선크림",
+      "url": "https://link.coupang.com/a/jAJC8EfXNs",
+      "sets": [
+        "beauty-toneup-sunbase"
+      ]
+    },
+    {
+      "no": "105",
+      "query": "트러커 자켓",
+      "url": "https://link.coupang.com/a/jAJFoICRcy",
+      "sets": [
+        "style-trucker-jacket-cargo"
+      ]
+    },
+    {
+      "no": "106",
+      "query": "민트 울 크루넥 니트",
+      "url": "https://link.coupang.com/a/jAJF1XrDoa",
+      "sets": [
+        "style-mint-knit-white-pants"
+      ]
+    },
+    {
+      "no": "107",
+      "query": "파우더 팩트",
+      "url": "https://link.coupang.com/a/jAJHPdIz5o",
+      "sets": [
+        "beauty-powder-fact"
+      ]
+    },
+    {
+      "no": "108",
+      "query": "퍼 자켓",
+      "url": "https://link.coupang.com/a/jAJJmAQ752",
+      "sets": [
+        "style-dogwalk-fur-jacket"
+      ]
+    },
+    {
+      "no": "109",
+      "query": "피지 브레이킹 클렌징 오일",
+      "url": "https://link.coupang.com/a/jAJJVeXycm",
+      "sets": [
+        "beauty-blackhead-deep-cleansing"
+      ]
+    },
+    {
+      "no": "110",
+      "query": "피코트",
+      "url": "https://link.coupang.com/a/jAJLfHkeLA",
+      "sets": [
+        "style-peacoat-commute"
+      ]
+    },
+    {
+      "no": "111",
+      "query": "하이라이터 스틱",
+      "url": "https://link.coupang.com/a/jAJLOHcCdw",
+      "sets": [
+        "beauty-highlighter-point"
+      ]
+    },
+    {
+      "no": "112",
+      "query": "헤링턴 자켓",
+      "url": "https://link.coupang.com/a/jAJNMTx9Nc",
+      "sets": [
+        "style-harrington-jacket"
+      ]
+    },
+    {
+      "no": "113",
+      "query": "헤비 니트 자켓",
+      "url": "https://link.coupang.com/a/jAJP1t3Cea",
+      "sets": [
+        "style-heavy-knit-jacket"
+      ]
+    },
+    {
+      "no": "114",
+      "query": "헤어 스프레이",
+      "url": "https://link.coupang.com/a/jAJSbAfxds",
+      "sets": [
+        "beauty-hair-hold"
+      ]
+    },
+    {
+      "no": "115",
+      "query": "헤어 퍼퓸 미스트",
+      "url": "https://link.coupang.com/a/jAJSHohu0q",
+      "sets": [
+        "beauty-hair-perfume"
+      ]
+    }
+  ]
+}

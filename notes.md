@@ -273,3 +273,16 @@
   - `python3 scripts/build-share-pages.py`로 `s/*.html` 212개·`assets/img/og/*.jpg` 216개(홈·글 포함) 재생성.
 - **로고**: `assets/img/onfit-logo.svg`(단풍잎 아치 CI, 커밋 549ee40) 그대로 유지. 뽀송의 `0-onfit-logo-fixed.svg`는 `assets/img/onfit-logo-pposong-fixed.svg`로 별도 보관만 하고 사이트에는 연결하지 않음(두환님 #17322). 
 - **검증**: 로컬 390px — 카드 212(코디 116·뷰티 96), 스토리 탭 636, 깨진 이미지 0, 가로 넘침 0, 콘솔/JS 오류 0, `출근` 칩 → 코디 33·뷰티 9, 딥링크 `?set=style-navy-mac-coat`·`?set=beauty-winter-barrier-care` 정상, `s/style-navy-mac-coat.html` → `?set=style-navy-mac-coat` 리다이렉트 확인.
+
+## 2026-12-19 추가 — 새 184세트에 제휴 상품·쿠팡 검색 링크 채우기 (커밋 a0615ba)
+
+두환님이 "위에는 상품 링크가 있는데 밑에 상품은 상품이 없다"고 짚은 새 184세트의 빈 `items: []`를 채웠습니다. 기존 28세트의 `items`·링크·문구는 건드리지 않았습니다.
+
+- **자격 확인**: vault에 쿠팡 파트너스 API 키는 없고(로그인만 있고 휴대폰 인증 필요) `coupang.com` 계정만 있음 → API 딥링크 생성 대신 **검증된 제휴 링크 풀 + 쿠팡 파트너스 간편 링크 만들기(검색 링크)** 두 경로로 진행.
+- **확인된 제휴 상품 매칭 (71세트 · 상품 79건)**: `data/looks.json` `items[]`의 기존 제휴 상품(쿠팡 30 · 애드픽 33 · 올리브영 16) 중 세트 `pieces[]` 품목명·성별에 맞는 같은 계열 상품을 골라 넣음. 새 풀 상품 6종 추가 — `v3-tights`(기모 타이즈) · `v3-beanie`(니트 비니) · `v3-cardigan-men`(브이넥 가디건) · `v3-padding-light`(경량 패딩자켓) · `v3-sneakers`(화이트 스니커즈) = `data/affiliate-links.json` 검증 링크(2026-12-17), `shampoo`(헤드앤숄더 샴푸 1.2L, 쿠팡 2026-12-16) = `scheduled-actions/📝-세-블로그-매일-자동-발행/products.md` 검증 링크, 사진은 `coupang-img/shampoo.jpg` → `assets/img/shampoo.jpg`. 모든 링크 curl 200/302 확인.
+  - 매칭은 같은 계열 대체 매칭이므로 카드에는 `match`에 "세트 구성 'X'에 맞춘 Y — 색·옵션은 상품 페이지에서 확인"을 적고, `note`에도 "확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준)"를 표시. 색이 크게 다른 품목(블랙 터틀넥·버건디/크림 남성 터틀넥 등)은 억지 매칭하지 않고 검색 링크로 보냄.
+  - 세트 구성(pieces 3~4개)보다 확인된 상품이 적으면 합계 라벨은 `세트 합계` 대신 **`연결 상품 합계`** 로 표시.
+- **쿠팡 검색 링크 (119세트 · 검색어 115개)**: 매칭 상품이 없는 113세트 + 액세서리(귀걸이·양말·비니·바라클라바)만 매칭된 6세트는 핵심 품목명(`pieces[]` 첫 아우터·원피스·상의, 뷰티는 첫 단계)으로 쿠팡 파트너스 **간편 링크 만들기**에서 단축 링크를 발급(115개 모두 `link.coupang.com` 응답에서 `trac_lptag=AF9747118`·`trac_ctag=검색어` 확인). `data/search-links.json`에 원장 보관. `data/items`에는 `search-###` 상품(이름 "쿠팡 검색 — {검색어}", `search:true`, 가격 없음)으로 넣고 `note`에 "상품 확정 전 검색 링크"를 표시. 가격은 지어내지 않고 `가격 미확인`으로 표시하며 합계에서 제외.
+- **UI (`assets/app.js`)**: ① `search` 상품은 `pick-price` "가격 미확인"·`pick-go` "검색 결과 보기 →", `sum`은 "가격 미확인 · 검색 결과에서 확인", 구매 버튼 "쿠팡 검색 결과 보기 →". ② `price` 없는 상품을 합계에 더하지 않고, `pieces`보다 적게 덮으면 `연결 상품 합계` 라벨. ③ `?set=` 히어로 합계·구성 줄도 같은 규칙. ④ `index.html`·`about.html`·`privacy.html` 하단 공정위 고지에 "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." 문장 추가. `app.js?v=20261219itm1`.
+- **결과**: 새 184세트 전부 `items` ≥ 1 (184/184) → 카드에 상품이 있는 세트 200/212. 빈 12세트는 기존 28세트 중 스타일링만 담은 7세트(온순이·온남이 컷, 두환님 지시로 상품 미연결)와 상품 확인 대기 중인 구성 항목 5세트(상견례·데일리·경조사 남성 등)로 그대로 둠.
+- **검증 (로컬 390·980, 라이브 390·980)**: 카드 212 · picks 있는 카드 200 · buy 200 · 깨진 이미지 0 · 가로 넘침 0 · 콘솔/JS 오류 0 · 고지 문구 노출 확인. 딥링크 4종(`style-boucle-fleece-cafe` 매칭, `style-burgundy-evening` 검색, `beauty-winter-barrier-care` 매칭, `beauty-3min-toner-pad` 검색) 확인. 스크린샷 `shots/20261219-items-*.png`, 결과 `shots/20261219-items-report.json`·`shots/20261219-items-live-report.json`, 스크립트 `shots/run_verify_items184.py`·`shots/run_verify_items184_live.py`.
