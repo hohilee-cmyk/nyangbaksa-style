@@ -183,7 +183,8 @@
   function refreshIndexViews() {
     /* 인덱스·검색을 건드리면 세트 코드 포커스는 빠진다(직접 골라 보는 중) */
     clearFocus();
-    renderIndexTerms();
+    /* 칩 버튼은 다시 만들지 않고 눌림 상태만 갱신한다 — 가로 스크롤·포커스 유지 */
+    updateIndexPressed();
     renderLooks('style');
     renderLooks('beauty');
     setHero(state.axis);
@@ -246,12 +247,34 @@
     return chip;
   }
 
+  /* 칩을 누를 때마다 DOM을 다시 만들면 .index-chiprow 가로 스크롤(scrollLeft)이 0으로 튕기고
+     눌렀던 버튼의 포커스가 날아간다. 버튼은 최초 한 번만 만들고 aria-pressed 속성만 갱신한다. */
+  var indexTermsBuilt = false;
+
+  function updateIndexPressed() {
+    var host = document.getElementById('index-terms');
+    if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll('.index-chip'), function (btn) {
+      var field = btn.getAttribute('data-field') || 'situation';
+      var term = btn.getAttribute('data-term');
+      var on = term === 'all'
+        ? rowAllOn(field)
+        : (!state.indexQuery && indexSelKey(field) === term);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   /* 칩은 상황 / 감정 두 줄로 나누고 줄마다 가로 스크롤 — 390px에서도 두 줄을 넘지 않는다.
-     두 줄 맨 앞에 각각 그 줄을 푸는 `전체` 칩을 둔다 */
+     두 줄 맨 앞에 각각 그 줄을 푸는 `전체` 칩을 둔다.
+     DOM은 최초 1회만 생성하고, 이후에는 updateIndexPressed() 로 상태만 갱신한다. */
   function renderIndexTerms() {
     var host = document.getElementById('index-terms');
     if (!host) return;
     var terms = indexTerms();
+    var bar = document.getElementById('index-bar');
+    if (bar) bar.hidden = terms.length === 0;
+    if (indexTermsBuilt) { updateIndexPressed(); return; }
+    if (!terms.length) return;
     host.innerHTML = '';
     [{ field: 'situation', label: '상황' }, { field: 'mood', label: '감정' }].forEach(function (g) {
       var items = terms.filter(function (t) { return t.field === g.field; });
@@ -264,8 +287,8 @@
       row.appendChild(chips);
       host.appendChild(row);
     });
-    var bar = document.getElementById('index-bar');
-    if (bar) bar.hidden = terms.length === 0;
+    indexTermsBuilt = true;
+    updateIndexPressed();
   }
 
   /* 검색·칩이 걸려 있을 때만: ‘출근 단정’ — 코디 2세트 · 뷰티 1세트 + 지우기 */
@@ -908,12 +931,20 @@
     var focused = (wanted && wanted.type === axis) ? wanted : null;
     if (focused) list = [focused];
 
+    /* 다시 그리는 동안 목록 높이가 무너져 문서가 줄고 스크롤이 위로 튕기지 않게, 지금 높이를 잠시 잡아 둔다 */
+    var prevMinH = host.style.minHeight;
+    var holdH = host.offsetHeight;
+    if (holdH > 0) host.style.minHeight = holdH + 'px';
+
     host.innerHTML = '';
     if (!list.length) {
       host.appendChild(el('p', 'empty-note', emptyMessage(axis)));
     } else {
       list.forEach(function (l) { host.appendChild(buildLook(l, data)); });
     }
+
+    /* 렌더링이 끝나면 잡아 둔 높이를 원복한다 */
+    if (holdH > 0) host.style.minHeight = prevMinH;
     if (countEl) countEl.textContent = focused ? (total + '세트 중 1') : (list.length + '세트');
     updateIndexStatus();
     updateFocusBars();
@@ -941,12 +972,18 @@
     if (genderChips) genderChips.hidden = axis !== 'style';
     setHero(axis);
     renderLooks(axis);
-    /* 탭은 카테고리 영역 맨 위(히어로 아래)에 있다 — 스크롤이 새 카테고리 시작점보다 아래면 그 위로 올려 준다 */
+    /* 탭은 카테고리 영역 맨 위(히어로 아래)에 있다 — 스크롤 중 탭이 바뀌어도 화면을 위로 튕겨 올리지 않고,
+       섹션이 화면 위로 다 지나가 글·푸터 쪽을 보고 있을 때만 새 탭 섹션 맨 위로 안내한다 */
     var bar = document.querySelector('.tabbar');
     var sec = document.getElementById('sec-' + axis);
     if (bar && sec && !opts.noScroll) {
-      var top = sec.getBoundingClientRect().top + window.scrollY - bar.offsetHeight;
-      if (window.scrollY > top + 1) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      var barH = bar.offsetHeight;
+      var rect = sec.getBoundingClientRect();
+      if (rect.bottom <= barH + 1) {
+        var top = rect.top + window.scrollY - barH;
+        try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, Math.max(0, top)); }
+      }
     }
   }
 
@@ -997,11 +1034,11 @@
         });
         clearFocus();
         if (chip.hasAttribute('data-situation')) {
-          state.styleSituation = chip.getAttribute('data-situation'); renderIndexTerms(); renderLooks('style');
+          state.styleSituation = chip.getAttribute('data-situation'); updateIndexPressed(); renderLooks('style');
         } else if (chip.hasAttribute('data-gender')) {
-          state.styleGender = chip.getAttribute('data-gender'); renderIndexTerms(); setHero(state.axis); renderLooks('style');
+          state.styleGender = chip.getAttribute('data-gender'); updateIndexPressed(); setHero(state.axis); renderLooks('style');
         } else if (chip.hasAttribute('data-filter')) {
-          state.beautyCat = chip.getAttribute('data-filter'); renderIndexTerms(); setHero(state.axis); renderLooks('beauty');
+          state.beautyCat = chip.getAttribute('data-filter'); updateIndexPressed(); setHero(state.axis); renderLooks('beauty');
         }
       });
     });

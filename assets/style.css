@@ -191,7 +191,7 @@ a{color:var(--accent-ink)}
 .look--focus{border-color:var(--line-strong);box-shadow:0 0 0 2px var(--rose-soft)}
 
 /* ── 세트 카드 ── */
-.look-grid{display:grid;gap:22px}
+.look-grid{display:grid;gap:22px;overflow-anchor:none}
 .look{
   background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;box-shadow:none;
@@ -389,25 +389,38 @@ a{color:var(--accent-ink)}
 
 /* ── 데스크톱 ── */
 @media (min-width:760px){
+  :root{--maxw:1240px}
   body{font-size:16.5px}
   .brand-logo{height:40px}
   .brand-sub{font-size:10.5px}
   .head-top .brand-logo{height:36px}
   .wrap{padding:0 24px}
   .tabbar-in{padding:0 24px}
-  /* 히어로: 데스크톱은 좌 텍스트 · 우 세로 사진 (얼굴 잘리지 않게) */
+  /* 히어로: 데스크톱은 좌 텍스트 · 우 세로 사진 (얼굴 잘리지 않게)
+     본문(.wrap)과 같은 1240px 폭 안에서 좌우 균형을 맞춘다 */
   .hero{
-    display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:stretch;
-    height:auto;min-height:0;max-height:none;overflow:visible;background:var(--paper);
-    border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,420px);
+    gap:32px;align-items:center;
+    max-width:var(--maxw);margin:20px auto 0;padding:0 24px;
+    height:auto;min-height:460px;max-height:none;overflow:visible;
+    background:transparent;border-bottom:0;
   }
-  .hero img{grid-column:2;grid-row:1;width:100%;height:100%;min-height:520px;max-height:620px;object-position:50% 12%}
-  .hero--text{grid-template-columns:minmax(0,1fr)}
+  .hero img{
+    grid-column:2;grid-row:1;width:100%;height:auto;
+    aspect-ratio:3 / 4;min-height:0;max-height:540px;
+    border-radius:var(--radius);object-fit:cover;object-position:50% 15%;
+  }
+  .hero--text{
+    grid-template-columns:minmax(0,1fr);
+    max-width:var(--maxw);margin:20px auto 0;
+    background:linear-gradient(155deg,#f9ece3 0%,#f3e6ef 100%);
+    border-radius:var(--radius);border:1px solid var(--line);
+  }
   .hero--text .hero-copy{padding:48px 24px}
   .hero-scrim{display:none}
   .hero-copy{
     grid-column:1;grid-row:1;position:static;align-self:center;
-    padding:44px 40px 44px 24px;color:var(--ink);max-width:none;
+    padding:24px 12px 24px 0;color:var(--ink);max-width:none;
   }
   .hero-kicker{color:var(--accent-ink);opacity:1}
   .hero-line{font-size:38px;line-height:1.18;color:var(--ink);text-shadow:none}
@@ -417,11 +430,24 @@ a{color:var(--accent-ink)}
     font-size:13px;line-height:1.7;color:var(--muted);max-width:440px;
   }
   .hero-sum{display:block;margin:10px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink)}
-  .ai-note{padding:10px 24px;text-align:left}
-  .look-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+  .ai-note{max-width:var(--maxw);margin:0 auto;padding:10px 24px;text-align:left}
+  .index-chiprow{flex-wrap:wrap;overflow-x:visible}
+  .look-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+  .look{display:flex;flex-direction:column;height:100%}
+  .look-body{flex:1 1 auto;display:flex;flex-direction:column}
+  .look-foot{margin-top:auto;padding-top:16px}
   .look-title{font-size:26px}
-  .shot img{aspect-ratio:5/6}
+  .shot img{aspect-ratio:3 / 4;object-position:50% 15%}
+  .shot--wide img{aspect-ratio:4 / 3;object-position:50% 25%}
   .post-list li:first-child{border-top:1px solid var(--line)}
+}
+
+/* ── 일반 PC (1100px 이상): 3열 그리드 · 최근 글 2열 ── */
+@media (min-width:1100px){
+  .look-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .look-title{font-size:21px}
+  .post-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .post-list li:nth-child(-n+2){border-top:1px solid var(--line)}
 }
 
 /* ── 공유하기 버튼·공유 모달 (assets/share.js) ── */
