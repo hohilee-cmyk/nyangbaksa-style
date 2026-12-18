@@ -197,3 +197,11 @@
 - `https://hohilee-cmyk.github.io/nyangbaksa-style/` 200 · `data/looks.json` 200(27세트) · 새 컷 3장(`onnam-ceremony.webp` 23,278B · `style-inlaws-warm.webp` 35,258B · `style-turtleneck.webp` 31,472B) 모두 `200 image/webp`.
 - 라이브 390·980에서 초기 코디 18·뷰티 9, 칩 `데일리` 1/3, 칩 `경조사` 2/0, 딥링크 3개(`style-daily-camel-cream`·`style-ceremony-men-navy`·`style-inlaws-warm`)에서 히어로가 해당 세트 사진으로 바뀌고 카드 캡션이 `AI 생성 이미지 · 실제 인물 아님`. 깨진 이미지 0·가로 넘침 0·콘솔 오류 0.
 - 결과 `shots/20261218-live-final-report.json`, 스크린샷 `shots/20261218-live-390-*.png`·`shots/20261218-live-980-*.png`, 스크립트 `shots/run_verify_live_final.py`.
+
+## 2026-12-18 추가 — 온남이 하객룩 v2 컷 교체 (`style-ceremony-men-navy`)
+
+- 뽀송(`@leechaewon145`)이 온남이 기준(반삭·링 귀걸이·회색 스튜디오 배경)으로 재제작한 컷 `0-onfit-onnam-cut-v2.jpg`(864×1152 JPG 458KB)가 도착해 `assets/img/models/onnam-ceremony.webp`를 덮어썼습니다.
+- 변환: 864×1152 · 21,092B (WebP 품질 82, method 6). 이전 컷은 23,278B. `looks.json`·HTML 수정 없음(파일명 그대로).
+- 커밋 `1a525c6 feat: 온남이 하객룩 v2 컷으로 교체 …` → `origin/main` 푸시.
+- 라이브 확인: `https://hohilee-cmyk.github.io/nyangbaksa-style/?set=style-ceremony-men-navy` 390 뷰포트에서 히어로가 새 컷으로 뜸(864×1152, `imgOk`), 서빙 파일 200 `image/webp` · 21,092B · sha256 `99d176c4…6143` 로 새 파일과 일치, 깨진 이미지 0·가로 넘침 0·콘솔 오류 0.
+- 스크린샷 `shots/20261218-onnam-v2-390.png`, 결과 `shots/20261218-onnam-v2-report.json`, 스크립트 `shots/run_verify_onnam_v2.py`(shots는 gitignore 대상).
