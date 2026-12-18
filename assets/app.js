@@ -326,6 +326,7 @@
         /* 카드 윗줄의 상황 이름이 인덱스 label 을 따르므로, 인덱스가 늦게 와도 카드를 다시 그린다 */
         renderLooks('style');
         renderLooks('beauty');
+        setHero(state.axis);
       })
       .catch(function () { if (bar) bar.hidden = true; });
   }
@@ -368,9 +369,19 @@
     var sumEl = document.getElementById('hero-sum');
     var look = heroLook(axis);
     if (!look) return;
-    if (img && look.modelImage && img.getAttribute('src') !== look.modelImage) {
-      img.src = look.modelImage;
-      img.alt = look.modelAlt || '';
+    /* 모델 컷이 없는 세트가 히어로가 되면 사진을 숨기고 문장 패널로 그린다(다른 세트 사진이 남지 않게) */
+    var heroEl = document.getElementById('hero');
+    var hasShot = !!look.modelImage;
+    if (heroEl) heroEl.classList.toggle('hero--text', !hasShot);
+    if (img) {
+      if (hasShot) {
+        if (img.getAttribute('src') !== look.modelImage) img.src = look.modelImage;
+        img.alt = look.modelAlt || '';
+        img.hidden = false;
+      } else {
+        img.hidden = true;
+        img.alt = '';
+      }
     }
     if (line) line.textContent = look.keyMain || look.hook || look.name;
     if (hook) hook.textContent = look.keySub || look.hook || '';
@@ -390,8 +401,9 @@
         var it = itemById(state.data, lookItemId(entry));
         if (it) labels.push(it.short || it.name);
       });
-      /* 착장만 보여 주는 세트(상품 0개)는 구성·합계 줄을 비운다 */
-      if (itemsEl) itemsEl.textContent = labels.length ? ('구성 ' + labels.length + '종 · ' + labels.join(' · ')) : '';
+      /* 상품이 없는 세트는 구성 항목(pieces) 이름으로 구성 줄만 채우고, 합계는 비운다 */
+      var shown = labels.length ? labels : (look.pieces || []).map(function (p) { return p.name || ''; }).filter(Boolean);
+      if (itemsEl) itemsEl.textContent = shown.length ? ('구성 ' + shown.length + '종 · ' + shown.join(' · ')) : '';
       if (sumEl) sumEl.textContent = labels.length ? ('세트 합계 ' + won(total)) : '';
     }
   }
@@ -536,25 +548,44 @@
       /* 모델 컷이 없는 세트: 상품 사진을 01·02·03 순서로 나란히 놓은 구성 패널.
          착장 사진이 아닌 것을 캡션에 밝히고, 사진이 없는 상품은 옷걸이 안내로 대체한다. */
       fig.className = 'shot shot--set';
-      var strip = el('div', 'shot-set');
-      (look.items || []).forEach(function (entry, i) {
+      var setItems = [];
+      (look.items || []).forEach(function (entry) {
         var it = itemById(data, lookItemId(entry));
-        if (!it) return;
-        var cell = el('span', 'shot-set-item');
-        if (it.image) {
-          var pim = el('img');
-          pim.src = it.image;
-          pim.alt = it.name + ' 상품 사진';
-          pim.loading = 'lazy';
-          pim.width = 240; pim.height = 240;
-          cell.appendChild(pim);
-        } else {
-          cell.appendChild(swatchChip(it, 'shot-set-ph'));
-        }
-        cell.appendChild(el('b', 'shot-set-no', ('0' + (i + 1)).slice(-2)));
-        strip.appendChild(cell);
+        if (it) setItems.push(it);
       });
-      fig.appendChild(strip);
+      if (!setItems.length && (look.pieces || []).length) {
+        /* 모델 컷도 상품 사진도 없는 세트: 구성 항목 이름·소재·예상 가격대를 01·02… 목록 패널로 */
+        var plist = el('ol', 'shot-pieces');
+        look.pieces.forEach(function (p, i) {
+          var li = el('li', 'shot-piece');
+          li.appendChild(el('span', 'shot-piece-no', ('0' + (i + 1)).slice(-2)));
+          var pb = el('span', 'shot-piece-body');
+          if (p.label) pb.appendChild(el('span', 'shot-piece-label', p.label));
+          pb.appendChild(el('strong', 'shot-piece-name', p.name || ''));
+          if (p.meta) pb.appendChild(el('span', 'shot-piece-meta', p.meta));
+          li.appendChild(pb);
+          plist.appendChild(li);
+        });
+        fig.appendChild(plist);
+      } else {
+        var strip = el('div', 'shot-set');
+        setItems.forEach(function (it, i) {
+          var cell = el('span', 'shot-set-item');
+          if (it.image) {
+            var pim = el('img');
+            pim.src = it.image;
+            pim.alt = it.name + ' 상품 사진';
+            pim.loading = 'lazy';
+            pim.width = 240; pim.height = 240;
+            cell.appendChild(pim);
+          } else {
+            cell.appendChild(swatchChip(it, 'shot-set-ph'));
+          }
+          cell.appendChild(el('b', 'shot-set-no', ('0' + (i + 1)).slice(-2)));
+          strip.appendChild(cell);
+        });
+        fig.appendChild(strip);
+      }
       fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || '세트 구성 상품 사진 · 모델 착장 컷 아님'));
     }
     card.appendChild(fig);

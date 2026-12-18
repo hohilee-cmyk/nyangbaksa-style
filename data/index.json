@@ -55,7 +55,7 @@
       "key": "inlaws",
       "label": "상견례",
       "field": "situation",
-      "aliases": ["상견례룩", "상견례복장"]
+      "aliases": ["상견례룩", "상견례복장", "상견례코디", "상견례메이크업"]
     },
     {
       "key": "outing",

@@ -124,6 +124,7 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 | `note` | 미확인 항목·배송비 등 확인 범위 메모. 카드 하단 또는 글 상품 줄에 표시합니다. |
 | `image` | 저장소 안의 파일만 사용(외부 핫링크 금지). 판매처 제공 실제 상품 이미지, 492×492 JPEG. 없으면 `swatch` 색 견본으로 대체. |
 | `modelImage` / `imageNote` | 카드 맨 위 착장 컷. `modelImage` 가 없는 세트는 가짜 착장 사진 대신 **구성 패널**(상품 사진을 01·02·03 으로 나란히 놓은 줄)로 그리고, 캡션에 `imageNote`(기본 `세트 구성 상품 사진 · 모델 착장 컷 아님`)를 답니다. |
+| `pieces` | 모델 컷도 상품 사진도 없는 세트의 구성 항목 메모 배열 `[{ "label": "아우터", "name": "...", "meta": "소재 · 예상 가격대" }]`. `modelImage` 와 연결된 상품이 모두 비면 01·02… 목록 패널로 그려지고, 그 세트가 히어로에 걸리면 사진 대신 문장 패널(`.hero--text`)로 보여 줍니다. 상품 링크·확정가가 없을 때만 쓰고, 상품이 확인되면 `items` 로 옮깁니다. |
 | `functionality` | 화장품의 기능성화장품 표시 확인 결과. 확인되지 않았으면 효능 문구를 쓰지 않습니다. |
 
 ### data/index.json — 상황·감정 인덱스
@@ -156,8 +157,8 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 
 | 축 | 세트 있음 | 아직 없음(칩을 누르면 빈 결과 안내) |
 |---|---|---|
-| 상황 | `work` 출근 5 · `daily` 데일리 3 · `home` 집 1 · `gather` 파티·모임 1 · `workout` 운동 1 · `ceremony` 경조사 1 · `interview` 면접 1 · `travel` 여행 1 · `blinddate` 소개팅 1 · `date` 데이트 1 | `inlaws` 상견례 · `outing` 나들이 |
-| 감정 | `calm` 차분함 4 · `ease` 여유 3 · `comfort` 편안함 2 · `confidence` 자신감 2 · `reassure` 든든함 2 · `fresh` 산뜻함 1 · `refresh` 기분전환 1 · `flutter` 설렘 1 | (없음) |
+| 상황 | `work` 출근 7 · `daily` 데일리 3 · `gather` 파티 3 · `outing` 나들이 3 · `inlaws` 상견례 2 · `ceremony` 경조사 1 · `interview` 면접 1 · `workout` 운동 1 · `travel` 여행 1 · `blinddate` 소개팅 1 · `date` 데이트 1 | (없음) |
+| 감정 | `calm` 차분함 7 · `ease` 여유 5 · `confidence` 자신감 4 · `comfort` 편안함 3 · `fresh` 산뜻함 2 · `reassure` 든든함 2 · `flutter` 설렘 1 · `refresh` 기분전환 1 | (없음) |
 
 > `home`(집)·`gather`(모임)는 예전 1단계 칩이 쓰던 key라서 `gather` 를 `파티` 인덱스 단어와 같이 씁니다(`home` 은 인덱스 단어 없이 `집` 세트로만 남아 있다). `outing` **나들이**는 2026-12-18 두환님이 정한 상황어로, 예전 `주말`을 대표 단어에서 내리고 `주말·주말룩·주말코디`를 `aliases` 로만 남긴 것입니다(그래서 `주말` 검색도 나들이로 걸린다). 두 주말 세트는 1:1 규칙 때문에 각각 `home`·`gather` 로 두었고 `emptyHint` 로 안내합니다. 빈 단어는 세트를 새로 만들 때 채웁니다.
 

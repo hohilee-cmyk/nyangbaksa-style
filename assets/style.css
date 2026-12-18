@@ -99,6 +99,13 @@ a{color:var(--accent-ink)}
 }
 .hero-items,.hero-sum{display:none}
 .hero-btn:active{background:var(--accent-ink)}
+/* 모델 컷이 없는 세트가 히어로일 때: 다른 세트 사진 대신 아이보리 그라데이션 위에 문장만 */
+.hero--text{height:auto;min-height:0;max-height:none;background:linear-gradient(155deg,#f9ece3 0%,#f3e6ef 100%)}
+.hero--text img,.hero--text .hero-scrim{display:none}
+.hero--text .hero-copy{position:static;padding:28px 18px 24px;color:var(--ink)}
+.hero--text .hero-kicker{color:var(--accent-ink);opacity:1}
+.hero--text .hero-line{color:var(--ink);text-shadow:none}
+.hero--text .hero-hook{color:#4a413b;opacity:1;text-shadow:none}
 
 .ai-note{
   margin:0;padding:9px 16px 10px;font-size:10.5px;line-height:1.5;color:var(--muted);
@@ -210,6 +217,14 @@ a{color:var(--accent-ink)}
   font-size:10px;font-weight:800;line-height:1;letter-spacing:.04em;padding:4px 5px;border-radius:6px;
 }
 .shot--set .shot-cap{position:static;margin:10px 0 12px;padding:0;background:none;color:var(--muted);font-size:10.5px;border-radius:0}
+/* 모델 컷도 상품 사진도 없는 세트 — 구성 항목 이름·소재·예상 가격대를 01·02… 목록으로 */
+.shot-pieces{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.shot-piece{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#faf3ee}
+.shot-piece-no{flex:0 0 auto;background:rgba(24,18,15,.62);color:#fff;font-size:10px;font-weight:800;line-height:1;letter-spacing:.04em;padding:4px 5px;border-radius:6px}
+.shot-piece-body{display:block;min-width:0}
+.shot-piece-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink)}
+.shot-piece-name{display:block;font-size:13px;line-height:1.45;letter-spacing:-.01em;font-weight:700;color:var(--ink);word-break:keep-all}
+.shot-piece-meta{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
 /* 가로형 모델 컷(1200×800)은 4:5 칸에 맞춰지며 발끝이 안내 캐곱에 가리므로 캐곱을 사진 밀으로 내린다 */
 .shot--wide .shot-cap{position:static;margin:0;padding:8px 12px;background:none;color:var(--muted);font-size:10.5px;border-radius:0}
 .look-body{padding:15px 16px 18px}
@@ -387,6 +402,8 @@ a{color:var(--accent-ink)}
     border-bottom:1px solid var(--line);
   }
   .hero img{grid-column:2;grid-row:1;width:100%;height:100%;min-height:520px;max-height:620px;object-position:50% 12%}
+  .hero--text{grid-template-columns:minmax(0,1fr)}
+  .hero--text .hero-copy{padding:48px 24px}
   .hero-scrim{display:none}
   .hero-copy{
     grid-column:1;grid-row:1;position:static;align-self:center;
