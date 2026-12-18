@@ -427,7 +427,9 @@
       /* 상품이 없는 세트는 구성 항목(pieces) 이름으로 구성 줄만 채우고, 합계는 비운다 */
       var shown = labels.length ? labels : (look.pieces || []).map(function (p) { return p.name || ''; }).filter(Boolean);
       if (itemsEl) itemsEl.textContent = shown.length ? ('구성 ' + shown.length + '종 · ' + shown.join(' · ')) : '';
-      if (sumEl) sumEl.textContent = labels.length ? ('세트 합계 ' + won(total)) : '';
+      /* 관리자 편집에서 세트 합계를 지정했으면 그 금액을 보여 준다(look.priceOverride) */
+      var shownTotal = (typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : total;
+      if (sumEl) sumEl.textContent = labels.length ? ('세트 합계 ' + won(shownTotal)) : '';
     }
   }
 
@@ -672,7 +674,7 @@
       var foot = el('div', 'look-foot');
       var sum = el('p', 'sum');
       sum.appendChild(el('small', null, '세트 합계'));
-      sum.appendChild(el('b', null, won(total)));
+      sum.appendChild(el('b', null, won((typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : total)));
       foot.appendChild(sum);
 
       var buy = el('a', 'buy', '이 세트 상품 보기 →');
@@ -1071,6 +1073,19 @@
   function loadData() {
     fetch('data/looks.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        /* 관리자 편집 반영(assets/edits.js): Supabase 또는 이 브라우저의 수정값을 데이터 위에 덮어쓴다.
+           편집을 불러오지 못하거나 늦어도 1.5초 뒤에는 원본 그대로 그린다. */
+        var editsP = (window.ONFIT_EDITS && window.ONFIT_EDITS.ready)
+          ? Promise.race([window.ONFIT_EDITS.ready, new Promise(function (res) { setTimeout(function () { res(null); }, 1500); })])
+          : Promise.resolve(null);
+        return editsP.then(function (edits) {
+          if (edits && window.ONFIT_EDITS && window.ONFIT_EDITS.apply) {
+            try { window.ONFIT_EDITS.apply(data, edits); } catch (e) {}
+          }
+          return data;
+        });
+      })
       .then(function (data) {
         state.data = data;
         state.failed = false;

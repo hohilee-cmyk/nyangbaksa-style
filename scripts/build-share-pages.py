@@ -92,6 +92,7 @@ def share_page(look_id: str, key_main: str, name: str, desc: str,
 <title>{esc(key_main)} · {esc(SITE_NAME)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="noindex,follow">
+<script src="../assets/analytics.js?v=20261219a1" data-page="share" data-set="{look_id}"></script>
 <link rel="canonical" href="{esc(page_url)}">
 <meta http-equiv="refresh" content="0;url={esc(target)}">
 <meta property="og:type" content="website">

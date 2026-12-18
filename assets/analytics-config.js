@@ -1,0 +1,14 @@
+/* 온핏 ONFIT 공용 설정 — 통계 집계(analytics.js) · 관리자 편집 반영(edits.js) · 관리자 페이지(admin.html)
+   ─────────────────────────────────────────────────────────────────────────────
+   Supabase 프로젝트를 만든 뒤 아래 두 값을 채워 넣으면 자동으로 켜집니다.
+     1) supabaseUrl    : 예) 'https://abcdefghijkl.supabase.co'
+     2) supabaseAnonKey: Supabase → Settings → API 의 anon public key (공개돼도 되는 키)
+   비어 있으면(지금 상태) 모든 기능은 이 브라우저(localStorage)에서만 동작합니다.
+   ※ service_role 키(비밀 키)는 절대 여기에 넣지 마세요.
+   ─────────────────────────────────────────────────────────────────────────────
+   Supabase 에 만들어야 하는 표·정책은 work/supabase/002_init_analytics_admin.sql 참고
+   (analytics_events · set_edits) */
+window.ONFIT_CONFIG = {
+  supabaseUrl: '',
+  supabaseAnonKey: ''
+};
