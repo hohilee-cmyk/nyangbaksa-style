@@ -2,7 +2,6 @@
 
 패션 코디 · 뷰티(화장품·미용) 두 축으로 운영하는 정적 사이트입니다. 사이트 이름은 「온핏 ONFIT」이며, 로고·파비콘은 CI(`assets/img/onfit-logo.svg`, 아치 테두리 + 단풍잎 심볼)를 씁니다. 색은 CI의 살구·로즈·라벤더에서 가져와 아이보리 바탕(`#fdf8f5`)에 연한 포인트로만 씁니다.
 GitHub Pages(`main` 브랜치 `/ (root)`)에 올려 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 로 서비스하는 것을 전제로 만들었습니다.
-
 - 특가 사이트(`nyangbaksa-deals`)와는 별개의 저장소이며, 그 저장소의 파일과 `data/items.json` 은 이 사이트와 무관합니다.
 - 프레임워크·빌드 없음. HTML + CSS + 바닐라 JS + JSON 하나(`data/looks.json`).
 
@@ -16,6 +15,9 @@ posts/                     글 8편 (코디 6 + 뷰티 2)
 assets/style.css           스타일 (모바일 우선)
 assets/app.js              data/looks.json 을 읽어 세트·글 목록 렌더
 assets/img/                상품 사진(판매처 제공 실제 이미지) + 온핏 로고·심볼·앱 아이콘
+assets/img/og/             og:image 용 800px 폭 JPG(세트별·홈·글) — 자동 생성
+s/{세트ID}.html            세트별 정적 공유 페이지(카톡 미리보기용 og:* + ?set= 리다이렉트) — 자동 생성
+scripts/build-share-pages.py  looks.json 과 posts/*.html 로 s/*.html·og 이미지·글 og 메타를 다시 만드는 스크립트
 data/looks.json            세트·상품·글 데이터 (아래 스키마)
 robots.txt / sitemap.xml
 .nojekyll                  GitHub Pages 에서 Jekyll 처리 생략
@@ -194,3 +196,18 @@ python3 -m http.server 8099
 # http://127.0.0.1:8099/
 ```
 `fetch('data/looks.json')` 를 쓰므로 `file://` 로 직접 열면 목록이 비어 보입니다. 서버로 열어 확인하세요.
+
+## 세트별 공유 페이지 (`s/*.html`, `scripts/build-share-pages.py`) — 2026-12-18 추가
+
+- 카카오톡·메신저 스크래퍼는 JavaScript를 실행하지 않고 HTML의 `og:*` 메타만 읽는다. 그래서 세트마다
+  그 세트의 모델/상품 사진을 `og:image`로 담은 정적 페이지 `s/{세트ID}.html`을 만들어 두고, 카드의
+  `공유하기` 버튼은 `https://hohilee-cmyk.github.io/nyangbaksa-style/s/{세트ID}.html`을 공유한다.
+  이 주소를 사람이 열면 바로 `../?set={세트ID}`로 이동한다(meta refresh + `location.replace` + 폴백 링크).
+- `og:title` = `{keyMain} · 온핏 ONFIT`, `og:description` = `{name} — {keySub}`,
+  `og:image` = `assets/img/og/{세트ID}.jpg`(800px 폭 JPG, 모델 컷 `.webp`·`.jpg` 또는 모델 컷이 없는
+  세트는 key 상품 사진에서 변환), `og:url` = `.../s/{세트ID}.html`.
+- `posts/*.html` 머리에도 글별 `og:*` 블록(`<!-- OG:START -->…<!-- OG:END -->`)을 넣는다 — 연결된 세트의
+  모델 컷, 없으면 본문 첫 상품 사진(`assets/img/og/post-{글}.jpg`)을 쓴다.
+- 홈 `index.html`의 기본 `og:image`는 `assets/img/og/home.jpg`(히어로 세트의 모델 컷).
+- 세트·글을 추가하거나 고친 뒤에는 저장소 루트에서 `python3 scripts/build-share-pages.py`를 실행해
+  `s/*.html`·`assets/img/og/*.jpg`·글 og 메타를 다시 만든다(세트 목록에서 빠진 이전 산출물은 지운다).
