@@ -258,3 +258,18 @@
 - 세트 합계: `beauty-base` 34,310원(쿠션 30,400 + 라이너 3,910) · `beauty-hair` 19,350원(컨디셔너 9,450 + 에센스 9,900) · `beauty-start` 53,660원 · `beauty-cleansing` 9,100원 · `beauty-daily-moisture` 30,000원(9,100 + 20,900).
 - 고지 문구: 사이트 하단·소개·개인정보처리방침·뷰티 글에 올리브영 쇼핑 큐레이터 제휴 사실과 필수 문구("이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.")를 넣었다. 수수료율은 직접 기여 7%·간접 기여 3% 기본.
 - 링크·가격 원장은 `data/affiliate-links.json`의 `oliveyoungCurator` 섹션에 남겼다.
+
+## 2026-12-19 추가 — 온핏 200세트(뽀송 100·양이 100) 중복 정리 후 반영 (총 212세트)
+
+- **소스**: 뽀송(`@leechaewon145`) 2026-12-18-1906 수령분(뷰티 50·코디 50, 864×1152 JPG, 마크다운 9개) / 양이(`@kimeunjeong727`) 2026-12-18-1915 수령분(뷰티 B-01~50·코디 C-01~50, 900×1200 WebP, `0-onfit-100-catalog.json`).
+- **중복 제거 16건** (기존 28세트·배분표 `1-onfit-100-allocation.md` 기준):
+  - 뽀송 뷰티 13건 — B-16(애교살, 양이 B-25) · B-18(글리터·쉬머 포인트, 양이 B-23·24) · B-20(파우더 팩트 수정, 양이 B-33) · B-26(비타민C, 양이 B-10) · B-27(시트·모델링, 양이 B-03·06) · B-28(쿨톤 베이스, 양이 B-17) · B-32(브로우, 양이 B-27·28) · B-35(겨울 정전기 헤어 에센스, 기존 beauty-hair) · B-41(발뒤꿈치, 양이 B-42) · B-42(큐티클·네일, 양이 B-43) · B-44(바디 미스트 향, 양이 B-40) · B-49(여행 미니 키트, 양이 B-49) · B-50(바디 스크럽, 양이 B-45).
+  - 양이 뷰티 1건 — B-05(클레이 스파, 뽀송 B-23 딥 클렌징과 겹침).
+  - 뽀송 코디 2건 — C-01(카멜 롱코트+터틀넥+머플러, 기존 style-turtleneck·style-daily-camel-cream과 겹침) · C-38(웜 그레이 알파카 위로 룩, 뽀송 C-04와 같은 구성·다른 색).
+- **반영**: 184세트(코디 98 = 뽀송 48 + 양이 50, 뷰티 86 = 뽀송 37 + 양이 49)를 `data/looks.json`의 `looks` 끝에 추가 → **총 212세트(코디 116 · 뷰티 96)**. 기존 28세트(5장 실사 컷 포함)는 그대로.
+  - 모델 컷: 원본을 900×1200 WebP(q82)로 `assets/img/models/{세트ID}.webp` (184장, 약 10MB). ID 예: `style-navy-mac-coat`, `style-half-coat-corduroy`, `beauty-winter-barrier-care`, `beauty-3min-toner-pad`.
+  - 새 세트는 상품 링크·확정가가 없어 `items: []` + `pieces`(구성 항목/예상 가격대 또는 가격 미확인)로 표현, `note`에 안내. 뽀송 코디는 색·소재·예상 가격대(`예상 N만~N만 원대`)를 그대로 옮겼고, 양이는 카탈로그의 `미확인` 표기를 따랐다.
+  - 상황·감정은 `data/index.json`의 1:1 규칙(상황 1 + 감정 1)에 맞춰 배정(집콕 계열은 기존 style-weekend-home처럼 `home`).
+  - `python3 scripts/build-share-pages.py`로 `s/*.html` 212개·`assets/img/og/*.jpg` 216개(홈·글 포함) 재생성.
+- **로고**: `assets/img/onfit-logo.svg`(단풍잎 아치 CI, 커밋 549ee40) 그대로 유지. 뽀송의 `0-onfit-logo-fixed.svg`는 `assets/img/onfit-logo-pposong-fixed.svg`로 별도 보관만 하고 사이트에는 연결하지 않음(두환님 #17322). 
+- **검증**: 로컬 390px — 카드 212(코디 116·뷰티 96), 스토리 탭 636, 깨진 이미지 0, 가로 넘침 0, 콘솔/JS 오류 0, `출근` 칩 → 코디 33·뷰티 9, 딥링크 `?set=style-navy-mac-coat`·`?set=beauty-winter-barrier-care` 정상, `s/style-navy-mac-coat.html` → `?set=style-navy-mac-coat` 리다이렉트 확인.
