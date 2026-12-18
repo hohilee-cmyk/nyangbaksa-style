@@ -157,8 +157,8 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 
 | 축 | 세트 있음 | 아직 없음(칩을 누르면 빈 결과 안내) |
 |---|---|---|
-| 상황 | `work` 출근 7 · `daily` 데일리 4 · `gather` 파티 3 · `outing` 나들이 3 · `inlaws` 상견례 2 · `ceremony` 경조사 2 · `interview` 면접 1 · `workout` 운동 1 · `travel` 여행 1 · `blinddate` 소개팅 1 · `date` 데이트 1 | (없음) |
-| 감정 | `calm` 차분함 7 · `ease` 여유 5 · `confidence` 자신감 4 · `comfort` 편안함 3 · `fresh` 산뜻함 2 · `reassure` 든든함 2 · `flutter` 설렘 1 · `refresh` 기분전환 1 | (없음) |
+| 상황 | `work` 출근 7 · `daily` 데일리 4 · `gather` 파티 3 · `outing` 나들이 3 · `ceremony` 경조사 3 · `inlaws` 상견례 2 · `interview` 면접 1 · `workout` 운동 1 · `travel` 여행 1 · `blinddate` 소개팅 1 · `date` 데이트 1 | (없음) |
+| 감정 | `calm` 차분함 9 · `ease` 여유 6 · `confidence` 자신감 4 · `comfort` 편안함 3 · `fresh` 산뜻함 2 · `reassure` 든든함 2 · `flutter` 설렘 1 · `refresh` 기분전환 1 | (없음) |
 
 > `home`(집)·`gather`(모임)는 예전 1단계 칩이 쓰던 key라서 `gather` 를 `파티` 인덱스 단어와 같이 씁니다(`home` 은 인덱스 단어 없이 `집` 세트로만 남아 있다). `outing` **나들이**는 2026-12-18 두환님이 정한 상황어로, 예전 `주말`을 대표 단어에서 내리고 `주말·주말룩·주말코디`를 `aliases` 로만 남긴 것입니다(그래서 `주말` 검색도 나들이로 걸린다). 두 주말 세트는 1:1 규칙 때문에 각각 `home`·`gather` 로 두었고 `emptyHint` 로 안내합니다. 빈 단어는 세트를 새로 만들 때 채웁니다.
 
