@@ -191,3 +191,9 @@
 - 두 세트 카드: `shotImg` 로드 성공(`900x1200`·`864x1152`), 구성 항목 패널 0개, 캡션 `AI 생성 이미지 · 실제 인물 아님`, 합계·구매 버튼 없음, 카드 오른쪽 넘침 없음.
 - 히어로 `imgSrc`·`naturalWidth` 확인(상견례 `style-inlaws-warm.webp` 900×1200, 경조사 남성 `onnam-ceremony.webp` 864×1152), 깨진 이미지 0건, 390·980 가로 넘침 0건, 콘솔/JS 오류 0건.
 - 스크린샷 `shots/20261218-390-cuts-*.png`·`shots/20261218-980-cuts-*.png`, 결과 `shots/20261218-model-cuts-report.json`, 스크립트 `shots/run_verify_model_cuts.py`.
+
+### 라이브 확인 (2026-12-18, GitHub Pages)
+
+- `https://hohilee-cmyk.github.io/nyangbaksa-style/` 200 · `data/looks.json` 200(27세트) · 새 컷 3장(`onnam-ceremony.webp` 23,278B · `style-inlaws-warm.webp` 35,258B · `style-turtleneck.webp` 31,472B) 모두 `200 image/webp`.
+- 라이브 390·980에서 초기 코디 18·뷰티 9, 칩 `데일리` 1/3, 칩 `경조사` 2/0, 딥링크 3개(`style-daily-camel-cream`·`style-ceremony-men-navy`·`style-inlaws-warm`)에서 히어로가 해당 세트 사진으로 바뀌고 카드 캡션이 `AI 생성 이미지 · 실제 인물 아님`. 깨진 이미지 0·가로 넘침 0·콘솔 오류 0.
+- 결과 `shots/20261218-live-final-report.json`, 스크린샷 `shots/20261218-live-390-*.png`·`shots/20261218-live-980-*.png`, 스크립트 `shots/run_verify_live_final.py`.
