@@ -225,3 +225,9 @@
 - 초기 28장(코디 18 · 뷰티 10) → 칩 `경조사` 코디 2 · 뷰티 1 (뷰티 탭 전환 시 히어로가 `onsun-commute-beauty.jpg` 로 바뀜) → 검색 `경조사`·`하객`·`하객메이크업` 모두 코디 2 · 뷰티 1.
 - 딥링크 `?set=beauty-ceremony-rose`: 뷰티 탭으로 열리고 히어로·카드 모두 모델 컷 로드(864×1152), 카드 구성 3종·합계/구매 버튼 없음, 캡션 `AI 생성 이미지 · 실제 인물 아님`, 스토리 탭 `감성`·`상황`·`이야기`.
 - 390·980 가로 넘침 0건, 콘솔/JS 오류 0건, 깨진 이미지 0건. 스크린샷 `shots/20261218-390-cbeauty-*.png`·`shots/20261218-980-cbeauty-*.png`, 결과 `shots/20261218-ceremony-beauty-report.json`, 스크립트 `shots/run_verify_ceremony_beauty.py`.
+
+### 라이브 확인 (2026-12-18, GitHub Pages)
+
+- 커밋 `00465f0 feat: 경조사(ceremony) 겨울 하객 뷰티 세트 추가 …` → `origin/main` 푸시 후 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 200 · `data/looks.json` 200(28세트, `beauty-ceremony-rose` 포함) 확인.
+- 라이브 390·980에서 초기 코디 18 · 뷰티 10, 칩 `경조사` 코디 2 · 뷰티 1, 딥링크 `?set=beauty-ceremony-rose`(뷰티 탭 · 히어로 `onsun-commute-beauty.jpg` 864×1152), 검색 `경조사`·`하객`·`하객메이크업` 코디 2 · 뷰티 1. 깨진 이미지 0·가로 넘침 0·콘솔/JS 오류 0.
+- 결과 `shots/20261218-ceremony-beauty-live-report.json`, 스크린샷 `shots/20261218-live-390-cbeauty-*.png`·`shots/20261218-live-980-cbeauty-*.png`, 스크립트 `shots/run_verify_ceremony_beauty_live.py`.
