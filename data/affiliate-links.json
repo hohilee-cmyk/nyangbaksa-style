@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-17",
-  "note": "애드픽(adpick.co.kr, hohilee@naver.com)에서 실제 발급하고 목적지를 확인한 제휴 링크만 담았습니다. 각 링크는 bitl.bz → 302 → 제휴몰 트래커 → 해당 상품 페이지까지 확인했습니다. 쿠팡 파트너스 링크는 data/looks.json의 items[].url에 있습니다.",
+  "updated": "2026-12-18",
+  "note": "애드픽(adpick.co.kr, hohilee@naver.com)에서 실제 발급하고 목적지를 확인한 제휴 링크만 담았습니다. 각 링크는 bitl.bz → 302 → 제휴몰 트래커 → 해당 상품 페이지까지 확인했습니다. 쿠팡 파트너스 링크는 data/looks.json의 items[].url에 있습니다. 2026-12-18 올리브영 쇼핑 큐레이터로 전환한 뷰티 5종은 아래 oliveyoungCurator 섹션에 발급 링크와 goodsNo를 기록했습니다(oy.run → m.oliveyoung.co.kr 상품 상세로 확인).",
   "mediaRegistered": {
     "site": "https://hohilee-cmyk.github.io/nyangbaksa-style/",
     "title": "냥박사의 스타일 노트",
@@ -139,5 +139,96 @@
       "destination": "link.gmarket.co.kr target-url goodsCode=3166520733",
       "verifiedAt": "2026-12-17"
     }
-  ]
+  ],
+  "oliveyoungCurator": {
+    "program": "올리브영 쇼핑 큐레이터 (2026-12-18 14:08 가입 승인)",
+    "account": "hohilee@naver.com (카카오 로그인)",
+    "linkIssuedFrom": "https://m.oliveyoung.co.kr/m/mtn/affiliate/product/search (큐레이터 활동 > 링크 생성)",
+    "commission": "직접 기여 7% · 간접 기여 3% (기본 수수료, 부스트 기간 추가 수수료 별도)",
+    "disclosure": "이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.",
+    "issuedAt": "2026-12-18",
+    "links": [
+      {
+        "key": "centellian24-madeca-cream-time-reverse",
+        "label": "beauty-daily-moisture 2단계 — 마데카 크림 타임 리버스",
+        "seller": "올리브영",
+        "product": "센텔리안24 마데카 크림 타임 리버스 50ml",
+        "oyTitle": "[진정/흔적] 센텔리안24 마데카 크림 타임 리버스 50ml",
+        "price": 20900,
+        "origPrice": 38000,
+        "discount": 45,
+        "goodsNo": "A000000198892",
+        "affiliateUrl": "https://oy.run/xqFlCrEqgJzVVJ",
+        "status": "verified",
+        "destination": "m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=A000000198892",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "key": "innisfree-volcanic-bha-cleansing-foam",
+        "label": "beauty-cleansing 1단계 / beauty-daily-moisture 1단계",
+        "seller": "올리브영",
+        "product": "이니스프리 화산송이 바하 모공 클렌징폼 150g",
+        "oyTitle": "[5000만판매] 이니스프리 화산송이 바하 모공 클렌징폼 150g",
+        "price": 9100,
+        "origPrice": 13000,
+        "discount": 30,
+        "goodsNo": "A000000190589",
+        "affiliateUrl": "https://oy.run/tpMKWUNXfqO9Ye",
+        "status": "verified",
+        "destination": "m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=A000000190589",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "key": "hair_essence",
+        "label": "beauty-hair 2단계 / beauty-start 4단계",
+        "seller": "올리브영",
+        "product": "헤어플러스 단백질 본드 앰플 에센스 70ml",
+        "oyTitle": "[화해1위] 헤어플러스 단백질 본드 앰플 에센스 70ml(노워시 헤어팩)",
+        "price": 9900,
+        "origPrice": 9900,
+        "discount": 0,
+        "goodsNo": "A000000119707",
+        "affiliateUrl": "https://oy.run/k8AKknkPphQP8d",
+        "status": "verified",
+        "destination": "m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=A000000119707",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "key": "conditioner",
+        "label": "beauty-hair 1단계 / beauty-start 3단계",
+        "seller": "올리브영",
+        "product": "팬틴 극손상 케어 컨디셔너 750mL (샴푸/컨디셔너 2종 택1)",
+        "oyTitle": "[단품]팬틴 극손상 케어 샴푸/컨디셔너 단품 750mL",
+        "price": 9450,
+        "origPrice": 18900,
+        "discount": 50,
+        "goodsNo": "A000000204670",
+        "affiliateUrl": "https://oy.run/THI0yWH6hTa7sm",
+        "status": "verified",
+        "destination": "m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=A000000204670",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "key": "cushion",
+        "label": "beauty-base 1단계 / beauty-start 1단계",
+        "seller": "올리브영",
+        "product": "에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필)",
+        "oyTitle": "[리얼글로우] 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필)",
+        "price": 30400,
+        "origPrice": 38000,
+        "discount": 20,
+        "goodsNo": "A000000254935",
+        "affiliateUrl": "https://oy.run/r6aqdmNY6ugbmJ",
+        "status": "verified",
+        "destination": "m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=A000000254935",
+        "verifiedAt": "2026-12-18"
+      }
+    ],
+    "unmatched": [
+      {
+        "key": "liner",
+        "reason": "올리브영 큐레이터 상품 검색에서 '미샤 롱웨어 젤 펜슬 라이너' 결과 0건(2026-12-18). 기존 쿠팡 파트너스 링크 유지."
+      }
+    ]
+  }
 }

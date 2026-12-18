@@ -241,3 +241,20 @@
 - **공유 URL**: 언제나 라이브 딥링크 `https://hohilee-cmyk.github.io/nyangbaksa-style/?set={세트ID}`. 제목 `{keyMain} · 온핏 ONFIT`, 본문 `{name} — {keySub}`.
 - 캐시 버전: `assets/style.css?v=20261218sh1`, `assets/app.js?v=20261218sh1`, `assets/share.js?v=20261218sh1`.
 - **검증 (로컬 390·1440)**: 코디 18·뷰티 10 모든 카드에 버튼/URL 일치, 가로 넘침 0, 콘솔/JS 오류 0. 공유 버튼 클릭 → 모달(주소 일치) → 링크 복사 클립보드 일치 + `복사됨` 토스트, `mailto:` 주소에 공유 URL 포함, `navigator.share` 스텁에 `{title,text,url}` 전달 확인, AbortError 시 모달 표시. 딥링크 `?set=style-cold-commute` 단일 카드에도 버튼 1개. 스크린샷 `shots/20261218-share-*.png`, 결과 `work/share-btn-qa/report.json`.
+
+## 2026-12-18 추가 — 올리브영 쇼핑 큐레이터 전용 상품 링크 5종 (뷰티)
+
+- 올리브영 쇼핑 큐레이터 가입 승인(2026-12-18 14:08) 후, 큐레이터 대시보드(`m.oliveyoung.co.kr/m/mtn/affiliate/product/search`)의 `링크 생성`으로 뷰티 상품 5종의 전용 링크를 발급했다. 모두 `https://oy.run/...` → `m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=...`로 연결되는 것을 확인했다(2026-12-18).
+- 올리브영에는 같은 라인의 다른 사양만 있거나(용량·수량 차이) 기존 에디션이 없는 상품이 있어, 상품명·용량·가격을 올리브영 확인값으로 바꿨다. **미샤 롱웨어 젤 펜슬 라이너는 올리브영 검색 0건**이라 기존 쿠팡 파트너스 링크를 그대로 두었다.
+
+| # | item id | 올리브영 상품 | 가격(정가) | 할인 | goodsNo | 큐레이터 링크 | 바뀐 점 |
+|---|---|---|---|---|---|---|---|
+| 1 | `centellian24-madeca-cream-time-reverse` | 센텔리안24 마데카 크림 타임 리버스 50ml | 20,900 (38,000) | 45% | A000000198892 | https://oy.run/xqFlCrEqgJzVVJ | 21,400 → 20,900 (네이버 공식스토어 → 올리브영) |
+| 2 | `innisfree-volcanic-bha-cleansing-foam` | 이니스프리 화산송이 바하 모공 클렌징폼 150g | 9,100 (13,000) | 30% | A000000190589 | https://oy.run/tpMKWUNXfqO9Ye | 2개 13,000 → 1개 9,100 |
+| 3 | `hair_essence` | 헤어플러스 단백질 본드 앰플 에센스 70ml | 9,900 (9,900) | 0% | A000000119707 | https://oy.run/k8AKknkPphQP8d | 145ml → 70ml (같은 가격) |
+| 4 | `conditioner` | 팬틴 극손상 케어 컨디셔너 750mL (샴푸/컨디셔너 2종 택1) | 9,450 (18,900) | 50% | A000000204670 | https://oy.run/THI0yWH6hTa7sm | 1.8L 13,900 → 750mL 9,450 |
+| 5 | `cushion` | 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필) | 30,400 (38,000) | 20% | A000000254935 | https://oy.run/r6aqdmNY6ugbmJ | '샤이닝 드롭 에디션'(22,900) → 시그니처 에센스 팩트 인텐스 커버(30,400) |
+
+- 세트 합계: `beauty-base` 34,310원(쿠션 30,400 + 라이너 3,910) · `beauty-hair` 19,350원(컨디셔너 9,450 + 에센스 9,900) · `beauty-start` 53,660원 · `beauty-cleansing` 9,100원 · `beauty-daily-moisture` 30,000원(9,100 + 20,900).
+- 고지 문구: 사이트 하단·소개·개인정보처리방침·뷰티 글에 올리브영 쇼핑 큐레이터 제휴 사실과 필수 문구("이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.")를 넣었다. 수수료율은 직접 기여 7%·간접 기여 3% 기본.
+- 링크·가격 원장은 `data/affiliate-links.json`의 `oliveyoungCurator` 섹션에 남겼다.

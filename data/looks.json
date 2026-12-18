@@ -150,57 +150,66 @@
     },
     {
       "id": "cushion",
-      "name": "에이지투웨니스 샤이닝 드롭 에디션 뉴오리지널 에센스 커버 팩트 케이스 + 리필 12.5g x 3p, 23호 핑크라떼, 1개",
-      "price": 22900,
-      "origPrice": 45000,
-      "discount": 49,
-      "url": "https://link.coupang.com/a/jysYUTKCPY",
+      "name": "에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필), 1개",
+      "price": 30400,
+      "origPrice": 38000,
+      "discount": 20,
+      "url": "https://oy.run/r6aqdmNY6ugbmJ",
       "image": "assets/img/cushion.jpg",
       "category": "베이스",
       "axis": "beauty",
-      "volume": "12.5g 리필 3개 + 케이스",
-      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17",
+      "volume": "본품 + 리필",
+      "functionality": "올리브영 검색 화면에서 기능성화장품 표시를 확인하지 못함(2026-12-18) → 효능 문구 없이",
+      "checkedAt": "2026-12-18",
       "short": "쿠션 팩트",
-      "seller": "쿠팡",
+      "seller": "올리브영",
       "affiliate": true,
-      "network": "coupang"
+      "network": "oliveyoung",
+      "commission": "7%",
+      "linkCheckedAt": "2026-12-18",
+      "note": "올리브영에는 기존 '샤이닝 드롭 에디션'이 없어 같은 에센스 커버 팩트 라인의 시그니처 에센스 팩트 인텐스 커버(본품+리필)로 연결했습니다. 호수(색상)는 올리브영 상품 페이지에서 선택합니다. 가격은 2026-12-18 올리브영 확인값(정가 38,000원)입니다."
     },
     {
       "id": "hair_essence",
-      "name": "헤어플러스 단백질 본드 앰플 헤어에센스, 145ml, 1개",
+      "name": "헤어플러스 단백질 본드 앰플 에센스 70ml, 1개",
       "price": 9900,
-      "origPrice": 12400,
-      "discount": 20,
-      "url": "https://link.coupang.com/a/jysZ02w1YG",
+      "origPrice": 9900,
+      "discount": 0,
+      "url": "https://oy.run/k8AKknkPphQP8d",
       "image": "assets/img/hair_essence.jpg",
       "category": "헤어·바디",
       "axis": "beauty",
-      "volume": "145ml",
-      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17",
+      "volume": "70ml",
+      "functionality": "올리브영 검색 화면에서 기능성화장품 표시를 확인하지 못함(2026-12-18) → 효능 문구 없이",
+      "checkedAt": "2026-12-18",
       "short": "헤어에센스",
-      "seller": "쿠팡",
+      "seller": "올리브영",
       "affiliate": true,
-      "network": "coupang"
+      "network": "oliveyoung",
+      "commission": "7%",
+      "linkCheckedAt": "2026-12-18",
+      "note": "올리브영 판매 상품은 70ml 단품(9,900원)입니다. 기존 쿠팡 상품(145ml, 9,900원)과 용량이 다릅니다. 2026-12-18 확인."
     },
     {
       "id": "conditioner",
-      "name": "팬틴 극손상케어 컨디셔너, 1.8L, 1개",
-      "price": 13900,
+      "name": "팬틴 극손상 케어 컨디셔너 750mL (샴푸/컨디셔너 2종 택1)",
+      "price": 9450,
       "origPrice": 18900,
-      "discount": 26,
-      "url": "https://link.coupang.com/a/jys1aVFJfg",
+      "discount": 50,
+      "url": "https://oy.run/THI0yWH6hTa7sm",
       "image": "assets/img/conditioner.jpg",
       "category": "헤어·바디",
       "axis": "beauty",
-      "volume": "1.8L",
-      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-17 상품 페이지 접근 차단)",
-      "checkedAt": "2026-12-17",
+      "volume": "750mL",
+      "functionality": "올리브영 검색 화면에서 기능성화장품 표시를 확인하지 못함(2026-12-18) → 효능 문구 없이",
+      "checkedAt": "2026-12-18",
       "short": "컨디셔너",
-      "seller": "쿠팡",
+      "seller": "올리브영",
       "affiliate": true,
-      "network": "coupang"
+      "network": "oliveyoung",
+      "commission": "7%",
+      "linkCheckedAt": "2026-12-18",
+      "note": "올리브영 상품은 '샴푸/컨디셔너 2종 택1' 구성이라 판매 페이지에서 컨디셔너를 선택해야 합니다. 용량은 750mL이며, 가격은 2026-12-18 올리브영 확인값(정가 18,900원)입니다."
     },
     {
       "id": "liner",
@@ -222,21 +231,24 @@
     },
     {
       "id": "innisfree-volcanic-bha-cleansing-foam",
-      "name": "이니스프리 화산송이 바하 모공 블랙헤드 폼클렌징 150g, 2개",
-      "price": 13000,
-      "origPrice": 26000,
-      "discount": 50,
-      "url": "https://naver.me/FnsQeFfY",
+      "name": "이니스프리 화산송이 바하 모공 클렌징폼 150g, 1개",
+      "price": 9100,
+      "origPrice": 13000,
+      "discount": 30,
+      "url": "https://oy.run/tpMKWUNXfqO9Ye",
       "image": "assets/img/cleansing-foam.jpg",
       "category": "스킨케어·클렌징",
       "axis": "beauty",
-      "volume": "150g × 2개",
-      "functionality": "판매 페이지에서 기능성화장품 표시를 확인하지 못함(2026-12-18 상품 페이지 확인)",
+      "volume": "150g",
+      "functionality": "올리브영 검색 화면에서 기능성화장품 표시를 확인하지 못함(2026-12-18) → 효능 문구 없이",
       "checkedAt": "2026-12-18",
       "short": "모공 클렌징폼",
-      "seller": "이니스프리 공식스토어",
+      "seller": "올리브영",
       "affiliate": true,
-      "network": "naver"
+      "network": "oliveyoung",
+      "commission": "7%",
+      "linkCheckedAt": "2026-12-18",
+      "note": "올리브영 판매가는 150g 1개 기준 9,100원(정가 13,000원)입니다. 기존 2개 구성에서 1개 구성으로 바뀌었습니다."
     },
     {
       "id": "coat-camel",
@@ -521,20 +533,24 @@
     },
     {
       "id": "centellian24-madeca-cream-time-reverse",
-      "name": "동국제약 센텔리안24 마데카크림 타임리버스 시즌7 50ml, 1개",
-      "price": 21400,
-      "url": "https://naver.me/G3vNuULM",
+      "name": "센텔리안24 마데카 크림 타임 리버스 50ml, 1개",
+      "price": 20900,
+      "url": "https://oy.run/xqFlCrEqgJzVVJ",
       "image": "assets/img/madeca-cream.jpg",
       "category": "스킨케어·클렌징",
       "axis": "beauty",
       "volume": "50ml",
-      "functionality": "판매 페이지 상품정보에서 기능성화장품 표시를 확인하지 못함(2026-12-18 확인) → 효능 문구 없이 보습·마무리 단계로만 설명",
+      "functionality": "올리브영 검색 화면에서 기능성화장품 표시를 확인하지 못함(2026-12-18) → 효능 문구 없이 보습·마무리 단계로만 설명",
       "checkedAt": "2026-12-18",
       "short": "마데카크림",
-      "seller": "동국제약 센텔리안24 공식스토어",
+      "seller": "올리브영",
       "affiliate": true,
-      "network": "naver",
-      "note": "링크의 기본 선택은 2개 39,800원이고, 이 카드는 같은 페이지의 1개 옵션 21,400원 기준입니다. 상품 페이지에서 수량 1개를 골라야 합니다. 무료배송(제주·도서 3,000원 추가), 3개 옵션은 일시품절."
+      "network": "oliveyoung",
+      "note": "올리브영 판매가 20,900원(정가 38,000원) 기준입니다. 2026-12-18 올리브영 확인.",
+      "origPrice": 38000,
+      "discount": 45,
+      "commission": "7%",
+      "linkCheckedAt": "2026-12-18"
     }
   ],
   "looks": [
@@ -1527,7 +1543,8 @@
           "tab": "이야기",
           "body": "브라운 라이너가 눈이 부은 날에도 덜 튀는 이유는 무엇일까요? 검정보다 경계가 부드럽게 번지기 때문인데, 피부보다 한두 톤 어두운 브라운을 고르는 기준이 됩니다."
         }
-      ]
+      ],
+      "note": "쿠션은 2026-12-18 올리브영에서 확인한 값(시그니처 에센스 팩트 인텐스 커버 본품+리필, 30,400원), 라이너는 2026-12-17 쿠팡에서 확인한 값입니다."
     },
     {
       "id": "beauty-hair",
@@ -1572,7 +1589,8 @@
           "tab": "이야기",
           "body": "에센스를 마른 머리에 바르면 왜 겉만 코팅될까요? 젖은 모발은 표면이 열려 있어 그때 바른 것이 결에 고르게 앉기 때문입니다."
         }
-      ]
+      ],
+      "note": "가격은 2026-12-18 올리브영에서 확인한 값입니다. 컨디셔너는 750mL(샴푸/컨디셔너 2종 택1), 에센스는 70ml 단품 기준입니다."
     },
     {
       "id": "beauty-start",
@@ -1625,7 +1643,8 @@
           "tab": "이야기",
           "body": "화장품은 왜 종류보다 순서로 정리될까요? 베이스 다음 눈매, 헹굼 다음 마무리라는 순서만 잡으면 제품이 늘어도 헷갈리지 않는데, 개봉한 날부터 쓰는 기간이 따로 있다는 점도 함께 기억할 만합니다."
         }
-      ]
+      ],
+      "note": "가격은 2026-12-18 올리브영(쿠션·컨디셔너·에센스)과 2026-12-17 쿠팡(라이너)에서 확인한 값이며, 합계 53,660원입니다."
     },
     {
       "id": "beauty-cleansing",
@@ -1636,7 +1655,7 @@
       "why": "겨울에는 세안이 끝난 뒤 얼굴이 당기는지로 그날 저녁이 갈립니다. 손에 덜어 물을 조금씩 더하며 30초쯤 굴려 거품을 올린 다음, 코 옆과 턱처럼 피지가 몰리는 곳만 손끝으로 짧게 돌리고 바로 미온수로 헹구는 순서입니다. 거품을 오래 굴리면 세정이 세지는 대신 당김이 남기 때문에, 시간을 정해 두고 그 안에서 끝내는 편이 좋습니다. 물기를 살짝 남긴 채로 다음 단계(보습)로 넘어가는 것이 이 세트의 요점입니다.",
       "imageNote": "판매처 제공 상품 이미지",
       "modelImage": "assets/img/beauty-cleansing.jpg",
-      "modelAlt": "이니스프리 화산송이 바하 모공 블랙헤드 폼클렌징 튜브를 손에 들고 있는 모습 (판매처 제공 상품 사진)",
+      "modelAlt": "이니스프리 화산송이 바하 모공 클렌징폼 튜브를 손에 들고 있는 모습 (판매처 제공 상품 사진)",
       "items": [
         {
           "id": "innisfree-volcanic-bha-cleansing-foam",
@@ -1644,7 +1663,7 @@
           "match": "세안 1단계 — 덜어서 30초 거품"
         }
       ],
-      "note": "가격은 2026-12-18 이니스프리 공식스토어에서 확인한 2개 구성 값입니다. 성분·효능 문구는 판매처 표기를 확인하지 못해 쓰지 않았습니다.",
+      "note": "가격은 2026-12-18 올리브영에서 확인한 150g 1개 값(9,100원, 정가 13,000원)입니다. 성분·효능 문구는 판매처 표기를 확인하지 못해 쓰지 않았습니다.",
       "keyMain": "거품은 30초, 오래 굴리면 당깁니다",
       "keySub": "겨울 저녁 세안이 당기는 날",
       "situation": [
@@ -1691,7 +1710,7 @@
           "match": "2단계 — 물기 남은 얼굴에 소량씩 눌러 바르기"
         }
       ],
-      "note": "세트 합계는 1단계 13,000원(2개 구성) + 2단계 21,400원(1개 구성) = 34,400원입니다. 가격은 2026-12-18 각 판매처에서 확인한 값입니다. 성분·효능 문구는 판매처 표기를 확인하지 못해 쓰지 않았습니다.",
+      "note": "세트 합계는 1단계 9,100원(150g 1개) + 2단계 20,900원(50ml 1개) = 30,000원입니다. 가격은 2026-12-18 올리브영에서 확인한 값입니다. 성분·효능 문구는 판매처 표기를 확인하지 못해 쓰지 않았습니다.",
       "situation": [
         "daily"
       ],
