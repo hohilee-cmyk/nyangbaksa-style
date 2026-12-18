@@ -2,7 +2,7 @@
   "site": "냥박사의 스타일 노트",
   "updated": "2026-12-19",
   "priceCheckedAt": "2026-12-18",
-  "note": "가격은 항목마다 표시된 확인 날짜(2026-12-17~18)에 각 판매처 페이지에서 확인한 판매가입니다. 쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽 제휴 링크, 네이버 스마트스토어 상품은 네이버 쇼핑 커넥트(브랜드커넥트) 제휴 링크입니다. 그 밖의 판매처(로미스토리·패션플러스·무신사·나는마리·키메라제이·조아맘·혜언니네·29CM) 링크는 제휴가 아닌 일반 링크입니다. 쿠폰·기간 할인·재고에 따라 가격이 달라질 수 있으니 결제 전 판매처 페이지에서 확인하세요.",
+  "note": "가격은 항목마다 표시된 확인 날짜(2026-12-17~18)에 각 판매처 페이지에서 확인한 판매가입니다. 쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽 제휴 링크, 네이버 스마트스토어 상품은 네이버 쇼핑 커넥트(브랜드커넥트) 제휴 링크입니다. 그 밖의 판매처(로미스토리·패션플러스·무신사·나는마리·키메라제이·조아맘·혜언니네·29CM) 링크는 제휴가 아닌 일반 링크입니다. 쿠폰·기간 할인·재고에 따라 가격이 달라질 수 있으니 결제 전 판매처 페이지에서 확인하세요. 2026-12-19: 새로 합친 184세트에는 세트 구성 품목에 맞는 확인된 제휴 상품(같은 계열·색상은 다를 수 있음) 또는 상품 확정 전 쿠팡 검색 링크를 연결했습니다.",
   "items": [
     {
       "id": "knit",
@@ -551,6 +551,1823 @@
       "discount": 45,
       "commission": "7%",
       "linkCheckedAt": "2026-12-18"
+    },
+    {
+      "id": "v3-tights",
+      "name": "[케이에스몰] 기모레깅스/기모스타킹/타이즈",
+      "price": 2380,
+      "url": "https://bitl.bz/EuWAhI",
+      "category": "양말",
+      "axis": "style",
+      "checkedAt": "2026-12-17",
+      "short": "기모 타이즈",
+      "seller": "현대Hmall",
+      "affiliate": true,
+      "network": "adpick",
+      "commission": "1.15%",
+      "note": "기모레깅스·기모스타킹·타이즈 3종 택1 상품입니다. 색상·옵션은 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "v3-beanie",
+      "name": "[햇츠온] H5EL448AN 여성 겨울 니트 무지 골지 기본 비니",
+      "price": 8500,
+      "url": "https://bitl.bz/ac5zUa",
+      "category": "소품",
+      "axis": "style",
+      "checkedAt": "2026-12-17",
+      "short": "니트 비니",
+      "seller": "현대Hmall",
+      "affiliate": true,
+      "network": "adpick",
+      "commission": "1.15%",
+      "note": "여성용 겨울 니트 비니입니다. 색상은 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "v3-cardigan-men",
+      "name": "남자 브이넥 가디건 니트 스판 간절기 아우터 BCM011_P370794601",
+      "price": 19800,
+      "url": "https://bitl.bz/Docq3t",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-17",
+      "short": "브이넥 가디건",
+      "seller": "SSG.COM",
+      "affiliate": true,
+      "network": "adpick",
+      "commission": "1.6%",
+      "note": "남성 브이넥 가디건입니다. 색상·사이즈 옵션은 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "v3-padding-light",
+      "name": "(롯데백화점)LD18 남자 겨울 후드일체형 웰론 경량패딩자켓 KSJ6773M",
+      "price": 26980,
+      "url": "https://bitl.bz/uddk6g",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-17",
+      "short": "경량 패딩자켓",
+      "seller": "G마켓",
+      "affiliate": true,
+      "network": "adpick",
+      "commission": "2.6%",
+      "note": "남성 후드일체형 경량 패딩자켓입니다. 색상·사이즈는 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "v3-sneakers",
+      "name": "남자 스니커즈 캐주얼화 신발 운동화 런닝화 심플 화이트 250~270",
+      "price": 17820,
+      "url": "https://bitl.bz/9myKjw",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-17",
+      "short": "화이트 스니커즈",
+      "seller": "G마켓",
+      "affiliate": true,
+      "network": "adpick",
+      "commission": "2.6%",
+      "note": "남성 화이트 스니커즈(250~270)입니다. 사이즈·색상은 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "shampoo",
+      "name": "헤드앤숄더 두피 토탈 솔루션 샴푸 쿨 멘솔, 1.2L",
+      "price": 10900,
+      "origPrice": 15900,
+      "discount": 31,
+      "url": "https://link.coupang.com/a/jvz3Og2eqG",
+      "image": "assets/img/shampoo.jpg",
+      "category": "헤어·바디",
+      "axis": "beauty",
+      "checkedAt": "2026-12-16",
+      "short": "두피 샴푸",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "note": "가격은 2026-12-16 쿠팡 파트너스 확인값입니다. 실제 판매가와 다를 수 있습니다."
+    },
+    {
+      "id": "search-001",
+      "name": "쿠팡 검색 — 각질 정돈 토너 패드",
+      "url": "https://link.coupang.com/a/jAHDXFH8kC",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "각질 정돈 토너 패드",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "각질 정돈 토너 패드",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-002",
+      "name": "쿠팡 검색 — 고보습 세라마이드 바디크림",
+      "url": "https://link.coupang.com/a/jAHEmaVlhA",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "고보습 세라마이드 바디크림",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "고보습 세라마이드 바디크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-003",
+      "name": "쿠팡 검색 — 고보습 틴티드 립밤",
+      "url": "https://link.coupang.com/a/jAHEL5OyCO",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "고보습 틴티드 립밤",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "고보습 틴티드 립밤",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-004",
+      "name": "쿠팡 검색 — 그레이 헤링본 울 자켓",
+      "url": "https://link.coupang.com/a/jAHFauIu60",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "그레이 헤링본 울 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "그레이 헤링본 울 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-005",
+      "name": "쿠팡 검색 — 그린 컬러 코렉터",
+      "url": "https://link.coupang.com/a/jAHFCm517Q",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "그린 컬러 코렉터",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "그린 컬러 코렉터",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-046",
+      "name": "쿠팡 검색 — 블랙 크롭 울 자켓",
+      "url": "https://link.coupang.com/a/jAHrVozzWe",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "블랙 크롭 울 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "블랙 크롭 울 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-006",
+      "name": "쿠팡 검색 — 글리터 섀도우",
+      "url": "https://link.coupang.com/a/jAHHQg3HQO",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "글리터 섀도우",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "글리터 섀도우",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-007",
+      "name": "쿠팡 검색 — 네이비 기모 스웻셔츠",
+      "url": "https://link.coupang.com/a/jAHIgnEg0W",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "네이비 기모 스웻셔츠",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "네이비 기모 스웻셔츠",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-008",
+      "name": "쿠팡 검색 — 네이비 울 바시티 자켓",
+      "url": "https://link.coupang.com/a/jAHIDPPins",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "네이비 울 바시티 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "네이비 울 바시티 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-009",
+      "name": "쿠팡 검색 — 네이비 울 셔켓",
+      "url": "https://link.coupang.com/a/jAHKMdmSWG",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "네이비 울 셔켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "네이비 울 셔켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-010",
+      "name": "쿠팡 검색 — 네일 컬러",
+      "url": "https://link.coupang.com/a/jAHMhVYKGW",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "네일 컬러",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "네일 컬러",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-011",
+      "name": "쿠팡 검색 — 넥 크림",
+      "url": "https://link.coupang.com/a/jAHNXcW6U0",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "넥 크림",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "넥 크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-012",
+      "name": "쿠팡 검색 — 다크 네이비 수트",
+      "url": "https://link.coupang.com/a/jAHOlcCNC8",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "다크 네이비 수트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "다크 네이비 수트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-013",
+      "name": "쿠팡 검색 — 다크 차콜 그레이 울 싱글 숏 자켓",
+      "url": "https://link.coupang.com/a/jAHOKBxby0",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "다크 차콜 그레이 울 싱글 숏 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "다크 차콜 그레이 울 싱글 숏 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-014",
+      "name": "쿠팡 검색 — 데님 셔츠",
+      "url": "https://link.coupang.com/a/jAHQlOCKe4",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "데님 셔츠",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "데님 셔츠",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-015",
+      "name": "쿠팡 검색 — 데오드란트 스틱",
+      "url": "https://link.coupang.com/a/jAHQK21hJY",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "데오드란트 스틱",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "데오드란트 스틱",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-016",
+      "name": "쿠팡 검색 — 딥 네이비 벨벳 미디 원피스",
+      "url": "https://link.coupang.com/a/jAHRnDOCAu",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "딥 네이비 벨벳 미디 원피스",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "딥 네이비 벨벳 미디 원피스",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-017",
+      "name": "쿠팡 검색 — 딥 브라운 숏 푸퍼 패딩",
+      "url": "https://link.coupang.com/a/jAHRR1Gxoq",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "딥 브라운 숏 푸퍼 패딩",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "딥 브라운 숏 푸퍼 패딩",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-018",
+      "name": "쿠팡 검색 — 라벤더 아로마 버블 입욕제",
+      "url": "https://link.coupang.com/a/jAHSieS2do",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "라벤더 아로마 버블 입욕제",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "라벤더 아로마 버블 입욕제",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-019",
+      "name": "쿠팡 검색 — 라벤더 앙고라 라운드 니트",
+      "url": "https://link.coupang.com/a/jAHSIxCyt2",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "라벤더 앙고라 라운드 니트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "라벤더 앙고라 라운드 니트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-020",
+      "name": "쿠팡 검색 — 레더 자켓",
+      "url": "https://link.coupang.com/a/jAHUy2HbWe",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "레더 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "레더 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-021",
+      "name": "쿠팡 검색 — 롱래스팅 밀착 프라이머",
+      "url": "https://link.coupang.com/a/jAHU6eOLN6",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "롱래스팅 밀착 프라이머",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "롱래스팅 밀착 프라이머",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-022",
+      "name": "쿠팡 검색 — 리치 탄력 아이크림",
+      "url": "https://link.coupang.com/a/jAHVyhvHNc",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "리치 탄력 아이크림",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "리치 탄력 아이크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-023",
+      "name": "쿠팡 검색 — 마사지 볼",
+      "url": "https://link.coupang.com/a/jAHXI3bRsq",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "마사지 볼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "마사지 볼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-024",
+      "name": "쿠팡 검색 — 매킨토시 하프 코트",
+      "url": "https://link.coupang.com/a/jAHX5vizCK",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "매킨토시 하프 코트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "매킨토시 하프 코트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-025",
+      "name": "쿠팡 검색 — 매트 밀착 프라이머",
+      "url": "https://link.coupang.com/a/jAHYuN5J24",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "매트 밀착 프라이머",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "매트 밀착 프라이머",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-026",
+      "name": "쿠팡 검색 — 멀티 컨실러 팔레트",
+      "url": "https://link.coupang.com/a/jAHY37YZK8",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "멀티 컨실러 팔레트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "멀티 컨실러 팔레트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-027",
+      "name": "쿠팡 검색 — 메이크업 픽서",
+      "url": "https://link.coupang.com/a/jAH1kyuBjg",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "메이크업 픽서",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "메이크업 픽서",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-028",
+      "name": "쿠팡 검색 — 모델링 팩 파우더",
+      "url": "https://link.coupang.com/a/jAH1JSX0kS",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "모델링 팩 파우더",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "모델링 팩 파우더",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-029",
+      "name": "쿠팡 검색 — 모카 브라운 경량 숏패딩",
+      "url": "https://link.coupang.com/a/jAH2dvoRCm",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "모카 브라운 경량 숏패딩",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "모카 브라운 경량 숏패딩",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-030",
+      "name": "쿠팡 검색 — 미니 토너",
+      "url": "https://link.coupang.com/a/jAH3NSrejQ",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "미니 토너",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "미니 토너",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-031",
+      "name": "쿠팡 검색 — 미디 원피스",
+      "url": "https://link.coupang.com/a/jAH50YTuWy",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "미디 원피스",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "미디 원피스",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-032",
+      "name": "쿠팡 검색 — 미셀라 워터",
+      "url": "https://link.coupang.com/a/jAH7MiwVmm",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "미셀라 워터",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "미셀라 워터",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-033",
+      "name": "쿠팡 검색 — 바디 미스트",
+      "url": "https://link.coupang.com/a/jAH91c6Kmy",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "바디 미스트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "바디 미스트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-034",
+      "name": "쿠팡 검색 — 바디 스크럽",
+      "url": "https://link.coupang.com/a/jAIbOuUhSS",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "바디 스크럽",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "바디 스크럽",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-035",
+      "name": "쿠팡 검색 — 바디 워시",
+      "url": "https://link.coupang.com/a/jAIdsINWW4",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "바디 워시",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "바디 워시",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-036",
+      "name": "쿠팡 검색 — 발뒤꿈치 크림",
+      "url": "https://link.coupang.com/a/jAIfmTFPSC",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "발뒤꿈치 크림",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "발뒤꿈치 크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-037",
+      "name": "쿠팡 검색 — 방수 파카",
+      "url": "https://link.coupang.com/a/jAIg2r2SHY",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "방수 파카",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "방수 파카",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-038",
+      "name": "쿠팡 검색 — 방풍 구스 다운 파카",
+      "url": "https://link.coupang.com/a/jAIhy2S5Zc",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "방풍 구스 다운 파카",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "방풍 구스 다운 파카",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-039",
+      "name": "쿠팡 검색 — 방풍 아우터",
+      "url": "https://link.coupang.com/a/jAIjIXugkm",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "방풍 아우터",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "방풍 아우터",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-040",
+      "name": "쿠팡 검색 — 베이지 떡볶이 숏 코트",
+      "url": "https://link.coupang.com/a/jAIkcTMhPw",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "베이지 떡볶이 숏 코트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "베이지 떡볶이 숏 코트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-041",
+      "name": "쿠팡 검색 — 베이지 플리스 집업 자켓",
+      "url": "https://link.coupang.com/a/jAIkNInsIK",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "베이지 플리스 집업 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "베이지 플리스 집업 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-042",
+      "name": "쿠팡 검색 — 부클레 니트 가디건",
+      "url": "https://link.coupang.com/a/jAIlgZtByS",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "부클레 니트 가디건",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "부클레 니트 가디건",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-043",
+      "name": "쿠팡 검색 — 브로우 카라",
+      "url": "https://link.coupang.com/a/jAInw7yJae",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "브로우 카라",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "브로우 카라",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-044",
+      "name": "쿠팡 검색 — 브로우 펜슬",
+      "url": "https://link.coupang.com/a/jAIpCoqtTU",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "브로우 펜슬",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "브로우 펜슬",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-045",
+      "name": "쿠팡 검색 — 블랙 오프숄더 니트",
+      "url": "https://link.coupang.com/a/jAIqgkK2EK",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "블랙 오프숄더 니트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "블랙 오프숄더 니트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-047",
+      "name": "쿠팡 검색 — 블랙 크롭 트위드 자켓",
+      "url": "https://link.coupang.com/a/jAIqUtNKMe",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "블랙 크롭 트위드 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "블랙 크롭 트위드 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-048",
+      "name": "쿠팡 검색 — 블러 프라이머",
+      "url": "https://link.coupang.com/a/jAItc7RBWC",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "블러 프라이머",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "블러 프라이머",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-049",
+      "name": "쿠팡 검색 — 블레이저",
+      "url": "https://link.coupang.com/a/jAIva6U7gW",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "블레이저",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "블레이저",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-050",
+      "name": "쿠팡 검색 — 비타민C 세럼",
+      "url": "https://link.coupang.com/a/jAIwLjtLFs",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "비타민C 세럼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "비타민C 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-051",
+      "name": "쿠팡 검색 — 뿌리 볼륨 스프레이",
+      "url": "https://link.coupang.com/a/jAIxueVu4y",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "뿌리 볼륨 스프레이",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "뿌리 볼륨 스프레이",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-052",
+      "name": "쿠팡 검색 — 뿌리펌 세팅액",
+      "url": "https://link.coupang.com/a/jAIzpvtSjk",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "뿌리펌 세팅액",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "뿌리펌 세팅액",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-053",
+      "name": "쿠팡 검색 — 셔츠 원피스",
+      "url": "https://link.coupang.com/a/jAIA8ZnZRc",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "셔츠 원피스",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "셔츠 원피스",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-054",
+      "name": "쿠팡 검색 — 숏 다운 패딩",
+      "url": "https://link.coupang.com/a/jAIDnbAyho",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "숏 다운 패딩",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "숏 다운 패딩",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-055",
+      "name": "쿠팡 검색 — 수면 파자마 셋업",
+      "url": "https://link.coupang.com/a/jAIDOBF2zI",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "수면 파자마 셋업",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "수면 파자마 셋업",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-056",
+      "name": "쿠팡 검색 — 수분 진정 두피 앰플",
+      "url": "https://link.coupang.com/a/jAIEwKcVjM",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "수분 진정 두피 앰플",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "수분 진정 두피 앰플",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-057",
+      "name": "쿠팡 검색 — 쉐딩 스틱",
+      "url": "https://link.coupang.com/a/jAIGfvm1ue",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "쉐딩 스틱",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "쉐딩 스틱",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-058",
+      "name": "쿠팡 검색 — 쉐이빙 폼",
+      "url": "https://link.coupang.com/a/jAIHUo3waa",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "쉐이빙 폼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "쉐이빙 폼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-059",
+      "name": "쿠팡 검색 — 쉬머 섀도우",
+      "url": "https://link.coupang.com/a/jAIJvFgFgW",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "쉬머 섀도우",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "쉬머 섀도우",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-060",
+      "name": "쿠팡 검색 — 쉬폰 블라우스",
+      "url": "https://link.coupang.com/a/jAILXBGbQa",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "쉬폰 블라우스",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "쉬폰 블라우스",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-061",
+      "name": "쿠팡 검색 — 스팟 세럼",
+      "url": "https://link.coupang.com/a/jAIOdhuCT6",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "스팟 세럼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "스팟 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-062",
+      "name": "쿠팡 검색 — 시트 마스크",
+      "url": "https://link.coupang.com/a/jAIQgiQGNE",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "시트 마스크",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "시트 마스크",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-063",
+      "name": "쿠팡 검색 — 실크 셔링 원피스",
+      "url": "https://link.coupang.com/a/jAIQKk1TfE",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "실크 셔링 원피스",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "실크 셔링 원피스",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-064",
+      "name": "쿠팡 검색 — 아이 세럼",
+      "url": "https://link.coupang.com/a/jAISwEVjrw",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "아이 세럼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "아이 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-065",
+      "name": "쿠팡 검색 — 아이보리 더블브레스트 울 롱코트",
+      "url": "https://link.coupang.com/a/jAISW7ANgq",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "아이보리 더블브레스트 울 롱코트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "아이보리 더블브레스트 울 롱코트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-066",
+      "name": "쿠팡 검색 — 애교살 펜슬",
+      "url": "https://link.coupang.com/a/jAIURdoHxk",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "애교살 펜슬",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "애교살 펜슬",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-067",
+      "name": "쿠팡 검색 — 약산성 아미노산 겔 클렌저",
+      "url": "https://link.coupang.com/a/jAIVpGg3wG",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "약산성 아미노산 겔 클렌저",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "약산성 아미노산 겔 클렌저",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-068",
+      "name": "쿠팡 검색 — 약산성 저자극 바디워시",
+      "url": "https://link.coupang.com/a/jAIVQhS3xc",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "약산성 저자극 바디워시",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "약산성 저자극 바디워시",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-069",
+      "name": "쿠팡 검색 — 언더 펜슬",
+      "url": "https://link.coupang.com/a/jAIXHnilDE",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "언더 펜슬",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "언더 펜슬",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-070",
+      "name": "쿠팡 검색 — 에코레더 숏 패딩",
+      "url": "https://link.coupang.com/a/jAIYeDFUsu",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "에코레더 숏 패딩",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "에코레더 숏 패딩",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-071",
+      "name": "쿠팡 검색 — 열보호 스프레이",
+      "url": "https://link.coupang.com/a/jAIYQA8cG4",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "열보호 스프레이",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "열보호 스프레이",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-072",
+      "name": "쿠팡 검색 — 오 드 퍼퓸",
+      "url": "https://link.coupang.com/a/jAI0O4rAtg",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "오 드 퍼퓸",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "오 드 퍼퓸",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-073",
+      "name": "쿠팡 검색 — 오트밀 케이블 크루넥 니트",
+      "url": "https://link.coupang.com/a/jAI1u3KGES",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "오트밀 케이블 크루넥 니트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "오트밀 케이블 크루넥 니트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-074",
+      "name": "쿠팡 검색 — 옥스포드 셔츠",
+      "url": "https://link.coupang.com/a/jAI3VR88n6",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "옥스포드 셔츠",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "옥스포드 셔츠",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-075",
+      "name": "쿠팡 검색 — 워시오프 팩",
+      "url": "https://link.coupang.com/a/jAI50CSpWe",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "워시오프 팩",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "워시오프 팩",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-076",
+      "name": "쿠팡 검색 — 웜 베이지 케이프 코트",
+      "url": "https://link.coupang.com/a/jAI6wIxRL2",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "웜 베이지 케이프 코트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "웜 베이지 케이프 코트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-077",
+      "name": "쿠팡 검색 — 웜 브라운 스웨이드 자켓",
+      "url": "https://link.coupang.com/a/jAI6YXsjeK",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "웜 브라운 스웨이드 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "웜 브라운 스웨이드 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-078",
+      "name": "쿠팡 검색 — 웜톤 파운데이션",
+      "url": "https://link.coupang.com/a/jAI7CMu8TQ",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "웜톤 파운데이션",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "웜톤 파운데이션",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-079",
+      "name": "쿠팡 검색 — 음영 스틱",
+      "url": "https://link.coupang.com/a/jAI9NmzM16",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "음영 스틱",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "음영 스틱",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-080",
+      "name": "쿠팡 검색 — 인샤워 모이스처라이징 바디 오일",
+      "url": "https://link.coupang.com/a/jAJalMRH3c",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "인샤워 모이스처라이징 바디 오일",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "인샤워 모이스처라이징 바디 오일",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-081",
+      "name": "쿠팡 검색 — 잔머리 정리 헤어 스틱",
+      "url": "https://link.coupang.com/a/jAJaKR9JcW",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "잔머리 정리 헤어 스틱",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "잔머리 정리 헤어 스틱",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-082",
+      "name": "쿠팡 검색 — 진정 토너 패드",
+      "url": "https://link.coupang.com/a/jAJdibkYvI",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "진정 토너 패드",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "진정 토너 패드",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-083",
+      "name": "쿠팡 검색 — 차콜 그레이 무스탕 숏 자켓",
+      "url": "https://link.coupang.com/a/jAJdXf33wy",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "차콜 그레이 무스탕 숏 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "차콜 그레이 무스탕 숏 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-084",
+      "name": "쿠팡 검색 — 차콜 집업 니트 자켓",
+      "url": "https://link.coupang.com/a/jAJeBQdB9M",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "차콜 집업 니트 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "차콜 집업 니트 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-085",
+      "name": "쿠팡 검색 — 차콜 테일러드 울 자켓",
+      "url": "https://link.coupang.com/a/jAJe9ufI3U",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "차콜 테일러드 울 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "차콜 테일러드 울 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-086",
+      "name": "쿠팡 검색 — 카라 니트",
+      "url": "https://link.coupang.com/a/jAJg3eWIxg",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "카라 니트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "카라 니트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-087",
+      "name": "쿠팡 검색 — 카멜 코듀로이 셔츠 자켓",
+      "url": "https://link.coupang.com/a/jAJhFWsAdo",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "카멜 코듀로이 셔츠 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "카멜 코듀로이 셔츠 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-088",
+      "name": "쿠팡 검색 — 카키 필드 파카 자켓",
+      "url": "https://link.coupang.com/a/jAJicb0SJM",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "카키 필드 파카 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "카키 필드 파카 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-089",
+      "name": "쿠팡 검색 — 컬링 크림",
+      "url": "https://link.coupang.com/a/jAJj3bcl9U",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "컬링 크림",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "컬링 크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-090",
+      "name": "쿠팡 검색 — 케이블 니트 가디건",
+      "url": "https://link.coupang.com/a/jAJkCgVIaq",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "케이블 니트 가디건",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "케이블 니트 가디건",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-091",
+      "name": "쿠팡 검색 — 코듀로이 자켓",
+      "url": "https://link.coupang.com/a/jAJm2t6E3w",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "코듀로이 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "코듀로이 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-092",
+      "name": "쿠팡 검색 — 코듀로이 조거 팬츠",
+      "url": "https://link.coupang.com/a/jAJnIHPvoa",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "코듀로이 조거 팬츠",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "코듀로이 조거 팬츠",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-093",
+      "name": "쿠팡 검색 — 코랄 피치 아이섀도 팔레트",
+      "url": "https://link.coupang.com/a/jAJofpxcEC",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "코랄 피치 아이섀도 팔레트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "코랄 피치 아이섀도 팔레트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-094",
+      "name": "쿠팡 검색 — 쿨링 아이스 세럼",
+      "url": "https://link.coupang.com/a/jAJoJLLkaq",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "쿨링 아이스 세럼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "쿨링 아이스 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-095",
+      "name": "쿠팡 검색 — 큐티클 오일",
+      "url": "https://link.coupang.com/a/jAJq7baEAm",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "큐티클 오일",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "큐티클 오일",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-096",
+      "name": "쿠팡 검색 — 크림 블러셔",
+      "url": "https://link.coupang.com/a/jAJthojAFE",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "크림 블러셔",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "크림 블러셔",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-097",
+      "name": "쿠팡 검색 — 크림 시어링 무스탕 자켓",
+      "url": "https://link.coupang.com/a/jAJtWmHEw8",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "크림 시어링 무스탕 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "크림 시어링 무스탕 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-098",
+      "name": "쿠팡 검색 — 크림 아이보리 케이블 오버핏 니트 가디건",
+      "url": "https://link.coupang.com/a/jAJutbsdbw",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "크림 아이보리 케이블 오버핏 니트 가디건",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "크림 아이보리 케이블 오버핏 니트 가디건",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-099",
+      "name": "쿠팡 검색 — 크림 아이보리 하프집업 니트",
+      "url": "https://link.coupang.com/a/jAJu2jF9Sm",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "크림 아이보리 하프집업 니트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "크림 아이보리 하프집업 니트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-100",
+      "name": "쿠팡 검색 — 클렌징 밀크",
+      "url": "https://link.coupang.com/a/jAJxehxsMm",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "클렌징 밀크",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "클렌징 밀크",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-101",
+      "name": "쿠팡 검색 — 클렌징 밤",
+      "url": "https://link.coupang.com/a/jAJy3Z1cGq",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "클렌징 밤",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "클렌징 밤",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-102",
+      "name": "쿠팡 검색 — 탄력 리프팅 바디 세럼",
+      "url": "https://link.coupang.com/a/jAJzDlVG6C",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "탄력 리프팅 바디 세럼",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "탄력 리프팅 바디 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-103",
+      "name": "쿠팡 검색 — 토너 패드",
+      "url": "https://link.coupang.com/a/jAJBsgJj4e",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "토너 패드",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "토너 패드",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-104",
+      "name": "쿠팡 검색 — 톤업 선크림",
+      "url": "https://link.coupang.com/a/jAJC8EfXNs",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "톤업 선크림",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "톤업 선크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-105",
+      "name": "쿠팡 검색 — 트러커 자켓",
+      "url": "https://link.coupang.com/a/jAJFoICRcy",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "트러커 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "트러커 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-106",
+      "name": "쿠팡 검색 — 민트 울 크루넥 니트",
+      "url": "https://link.coupang.com/a/jAJF1XrDoa",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "민트 울 크루넥 니트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "민트 울 크루넥 니트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-107",
+      "name": "쿠팡 검색 — 파우더 팩트",
+      "url": "https://link.coupang.com/a/jAJHPdIz5o",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "파우더 팩트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "파우더 팩트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-108",
+      "name": "쿠팡 검색 — 퍼 자켓",
+      "url": "https://link.coupang.com/a/jAJJmAQ752",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "퍼 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "퍼 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-109",
+      "name": "쿠팡 검색 — 피지 브레이킹 클렌징 오일",
+      "url": "https://link.coupang.com/a/jAJJVeXycm",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "피지 브레이킹 클렌징 오일",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "피지 브레이킹 클렌징 오일",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-110",
+      "name": "쿠팡 검색 — 피코트",
+      "url": "https://link.coupang.com/a/jAJLfHkeLA",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "피코트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "피코트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-111",
+      "name": "쿠팡 검색 — 하이라이터 스틱",
+      "url": "https://link.coupang.com/a/jAJLOHcCdw",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "하이라이터 스틱",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "하이라이터 스틱",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-112",
+      "name": "쿠팡 검색 — 헤링턴 자켓",
+      "url": "https://link.coupang.com/a/jAJNMTx9Nc",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "헤링턴 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "헤링턴 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-113",
+      "name": "쿠팡 검색 — 헤비 니트 자켓",
+      "url": "https://link.coupang.com/a/jAJP1t3Cea",
+      "category": "검색",
+      "axis": "style",
+      "checkedAt": "2026-12-19",
+      "short": "헤비 니트 자켓",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "헤비 니트 자켓",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-114",
+      "name": "쿠팡 검색 — 헤어 스프레이",
+      "url": "https://link.coupang.com/a/jAJSbAfxds",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "헤어 스프레이",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "헤어 스프레이",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "search-115",
+      "name": "쿠팡 검색 — 헤어 퍼퓸 미스트",
+      "url": "https://link.coupang.com/a/jAJSHohu0q",
+      "category": "검색",
+      "axis": "beauty",
+      "checkedAt": "2026-12-19",
+      "short": "헤어 퍼퓸 미스트",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "search": true,
+      "query": "헤어 퍼퓸 미스트",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     }
   ],
   "looks": [
@@ -1988,8 +3805,14 @@
           "meta": "스웨이드·양털 안감 · 예상 6만~10만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 크림 화이트 부클 플리스 집업 자켓 · 웜 그레이 코튼 크루넥 티셔츠 · 미디엄 블루 와이드 겨울 데님 팬츠 · 웜 브라운 스웨이드 퍼 앵클 부츠입니다. 예상 가격대는 20만~33만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "tshirt",
+          "match": "세트 구성 '웜 그레이 코튼 크루넥 티셔츠'에 맞춘 20수 반팔티 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 크림 화이트 부클 플리스 집업 자켓 · 웜 그레이 코튼 크루넥 티셔츠 · 미디엄 블루 와이드 겨울 데님 팬츠 · 웜 브라운 스웨이드 퍼 앵클 부츠입니다. 예상 가격대는 20만~33만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -2048,8 +3871,14 @@
           "meta": "스웨이드 · 예상 7만~12만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 크롭 울 자켓 · 버건디 램스울 크루넥 니트 · 샴페인 베이지 새틴 미디 스커트 · 블랙 스웨이드 슬링백 힐 (5cm)입니다. 예상 가격대는 32만~50만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-046",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 블랙 크롭 울 자켓 · 버건디 램스울 크루넥 니트 · 샴페인 베이지 새틴 미디 스커트 · 블랙 스웨이드 슬링백 힐 (5cm)입니다. 예상 가격대는 32만~50만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -2108,8 +3937,14 @@
           "meta": "알파카 퍼·스웨이드 · 예상 5만~9만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 파우더 블루 알파카 블렌드 오버핏 가디건 · 화이트 워셔드 코튼 터틀넥 티셔츠 · 카멜 브라운 와이드 코듀로이 팬츠 · 크림 아이보리 알파카 퍼 뮬입니다. 예상 가격대는 22만~36만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '화이트 워셔드 코튼 터틀넥 티셔츠'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 파우더 블루 알파카 블렌드 오버핏 가디건 · 화이트 워셔드 코튼 터틀넥 티셔츠 · 카멜 브라운 와이드 코듀로이 팬츠 · 크림 아이보리 알파카 퍼 뮬입니다. 예상 가격대는 22만~36만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -2168,8 +4003,14 @@
           "meta": "방수 코팅·러버 솔 · 예상 5만~9만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 모카 브라운 경량 숏패딩 · 오트밀 베이지 기모 조거 셋업 맨투맨 · 멜란지 그레이 기모 조거 셋업 팬츠 · 차콜 그레이 방수 스니커즈입니다. 예상 가격대는 19만~32만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-029",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 모카 브라운 경량 숏패딩 · 오트밀 베이지 기모 조거 셋업 맨투맨 · 멜란지 그레이 기모 조거 셋업 팬츠 · 차콜 그레이 방수 스니커즈입니다. 예상 가격대는 19만~32만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -2228,8 +4069,18 @@
           "meta": "소가죽 · 예상 12만~18만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 다크 네이비 발마칸 롱코트 · 블랙 메리노 터틀넥 니트 · 블랙 울 테이퍼드 슬랙스 · 블랙 레더 첼시 부츠입니다. 예상 가격대는 50만~72만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "turtleneck-men",
+          "match": "세트 구성 '블랙 메리노 터틀넥 니트'에 맞춘 골지 터틀넥 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '블랙 울 테이퍼드 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 다크 네이비 발마칸 롱코트 · 블랙 메리노 터틀넥 니트 · 블랙 울 테이퍼드 슬랙스 · 블랙 레더 첼시 부츠입니다. 예상 가격대는 50만~72만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -2288,8 +4139,14 @@
           "meta": "소가죽 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 웜 브라운 스웨이드 자켓 · 웜 그레이 멜란지 크루넥 니트 · 미디엄 인디고 스트레이트 겨울 데님 · 다크 브라운 레더 앵클 부츠입니다. 예상 가격대는 34만~52만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-077",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 웜 브라운 스웨이드 자켓 · 웜 그레이 멜란지 크루넥 니트 · 미디엄 인디고 스트레이트 겨울 데님 · 다크 브라운 레더 앵클 부츠입니다. 예상 가격대는 34만~52만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -2348,8 +4205,14 @@
           "meta": "소가죽 · 예상 12만~18만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 차콜 그레이 울 블레이저 · 오트밀 베이지 니트 폴로 · 블랙 슬림 울 슬랙스 · 블랙 페니 로퍼입니다. 예상 가격대는 35만~53만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '블랙 슬림 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 차콜 그레이 울 블레이저 · 오트밀 베이지 니트 폴로 · 블랙 슬림 울 슬랙스 · 블랙 페니 로퍼입니다. 예상 가격대는 35만~53만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -2403,8 +4266,14 @@
           "meta": "스웨이드·양털 안감 · 예상 5만~8만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 크림 아이보리 하프집업 니트 · 차콜 멜란지 플란넬 와이드 팬츠 · 브라운 스웨이드 퍼 뮬입니다. 예상 가격대는 17만~27만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-099",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 크림 아이보리 하프집업 니트 · 차콜 멜란지 플란넬 와이드 팬츠 · 브라운 스웨이드 퍼 뮬입니다. 예상 가격대는 17만~27만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -2463,8 +4332,14 @@
           "meta": "방수 어퍼·러버 솔 · 예상 5만~9만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 퀄팅 패딩 베스트 · 차콜 멜란지 기모 후드 집업 · 블랙 기모 조거 팬츠 · 다크 그레이 방수 러닝 스니커즈입니다. 예상 가격대는 19만~31만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "vest",
+          "match": "세트 구성 '블랙 퀄팅 패딩 베스트'에 맞춘 발열조끼 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 블랙 퀄팅 패딩 베스트 · 차콜 멜란지 기모 후드 집업 · 블랙 기모 조거 팬츠 · 다크 그레이 방수 러닝 스니커즈입니다. 예상 가격대는 19만~31만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -2523,8 +4398,14 @@
           "meta": "소가죽 · 예상 10만~16만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 그레이 헤링본 울 자켓 · 아이보리 파인게이지 크루넥 니트 · 블랙 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 예상 가격대는 33만~51만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-004",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 그레이 헤링본 울 자켓 · 아이보리 파인게이지 크루넥 니트 · 블랙 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 예상 가격대는 33만~51만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -2583,8 +4464,14 @@
           "meta": "소가죽 · 예상 11만~17만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 다크 차콜 그레이 울 싱글 숏 자켓 · 더스티 핑크 골지 터틀넥 니트 · 네이비 하이웨이스트 와이드 슬랙스 · 블랙 블록힐 레더 앵클 부츠입니다. 예상 가격대는 34만~52만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-013",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 다크 차콜 그레이 울 싱글 숏 자켓 · 더스티 핑크 골지 터틀넥 니트 · 네이비 하이웨이스트 와이드 슬랙스 · 블랙 블록힐 레더 앵클 부츠입니다. 예상 가격대는 34만~52만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -2643,8 +4530,14 @@
           "meta": "스웨이드 · 예상 8만~13만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 올리브 그린 노카라 퀄팅 롱코트 · 크림 아이보리 버튼 크림 가디건 (화이트 티셔츠 레이어드) · 미디엄 블루 스트레이트 겨울 데님 · 다크 브라운 스웨이드 로퍼입니다. 예상 가격대는 28만~45만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "tshirt",
+          "match": "세트 구성 '크림 아이보리 버튼 크림 가디건 (화이트 티셔츠 레이어드)'에 맞춘 20수 반팔티 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 올리브 그린 노카라 퀄팅 롱코트 · 크림 아이보리 버튼 크림 가디건 (화이트 티셔츠 레이어드) · 미디엄 블루 스트레이트 겨울 데님 · 다크 브라운 스웨이드 로퍼입니다. 예상 가격대는 28만~45만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -2708,8 +4601,14 @@
           "meta": "소가죽·기모 안감 · 예상 12만~18만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 베이지 떡볶이 숏 코트 · 아이보리 라운드 니트 · 카멜 브라운 코듀로이 미디 스커트 · 브라운 체크 체크 울 머플러 · 블랙 레더 앵클 부츠입니다. 예상 가격대는 38만~60만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-040",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 베이지 떡볶이 숏 코트 · 아이보리 라운드 니트 · 카멜 브라운 코듀로이 미디 스커트 · 브라운 체크 체크 울 머플러 · 블랙 레더 앵클 부츠입니다. 예상 가격대는 38만~60만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -2768,8 +4667,14 @@
           "meta": "스웨이드·러버 솔 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 차콜 그레이 무스탕 숏 자켓 (시어링 카라) · 아이보리 크루넥 니트 · 딥 인디고 생지 스트레이트 데님 · 다크 브라운 스웨이드 레이스업 부츠입니다. 예상 가격대는 38만~59만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-083",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 차콜 그레이 무스탕 숏 자켓 (시어링 카라) · 아이보리 크루넥 니트 · 딥 인디고 생지 스트레이트 데님 · 다크 브라운 스웨이드 레이스업 부츠입니다. 예상 가격대는 38만~59만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -2828,8 +4733,14 @@
           "meta": "소가죽 · 예상 9만~14만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 크롭 트위드 자켓 · 아이보리 리본 타이 새틴 블라우스 · 블랙 플레어 미디 스커트 · 블랙 메리제인 블록힐 펌프스 (5cm)입니다. 예상 가격대는 30만~47만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-047",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 블랙 크롭 트위드 자켓 · 아이보리 리본 타이 새틴 블라우스 · 블랙 플레어 미디 스커트 · 블랙 메리제인 블록힐 펌프스 (5cm)입니다. 예상 가격대는 30만~47만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -2888,8 +4799,18 @@
           "meta": "스웨이드 · 예상 8만~13만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 딥 네이비 벨벳 미디 원피스 (퍼프 소매) · 펄 화이트 진주 드롭 이어링 · 블랙 시스루 블랙 타이츠 · 블랙 스웨이드 포인트 토 펌프스 (7cm)입니다. 예상 가격대는 23만~37만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-016",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "earrings",
+          "match": "세트 구성 '펄 화이트 진주 드롭 이어링'에 맞춘 진주 귀걸이 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 딥 네이비 벨벳 미디 원피스 (퍼프 소매) · 펄 화이트 진주 드롭 이어링 · 블랙 시스루 블랙 타이츠 · 블랙 스웨이드 포인트 토 펌프스 (7cm)입니다. 예상 가격대는 23만~37만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -2948,8 +4869,14 @@
           "meta": "소가죽 · 예상 15만~24만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 웜 베이지 케이프 코트 · 블랙 슬림 터틀넥 니트 · 블랙 미니 스커트 · 크림 아이보리 레더 롱부츠 (무릎 아래)입니다. 예상 가격대는 46만~70만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-076",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 웜 베이지 케이프 코트 · 블랙 슬림 터틀넥 니트 · 블랙 미니 스커트 · 크림 아이보리 레더 롱부츠 (무릎 아래)입니다. 예상 가격대는 46만~70만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -3003,8 +4930,14 @@
           "meta": "플리스·스웨이드 · 예상 3만~5만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 라벤더 앙고라 라운드 니트 · 아이보리 골지 니트 와이드 팬츠 · 크림 아이보리 퍼 슬리퍼입니다. 예상 가격대는 14만~23만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-019",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 라벤더 앙고라 라운드 니트 · 아이보리 골지 니트 와이드 팬츠 · 크림 아이보리 퍼 슬리퍼입니다. 예상 가격대는 14만~23만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -3063,8 +4996,14 @@
           "meta": "메쉬·러버 솔 · 예상 6만~10만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 딥 포레스트 그린 퀄팅 패딩 베스트 · 헤더 그레이 기모 후드 집업 · 차콜 그레이 기모 조거 팬츠 · 라이트 그레이·화이트 척타이 스니커즈입니다. 예상 가격대는 21만~34만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "vest",
+          "match": "세트 구성 '딥 포레스트 그린 퀄팅 패딩 베스트'에 맞춘 발열조끼 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 딥 포레스트 그린 퀄팅 패딩 베스트 · 헤더 그레이 기모 후드 집업 · 차콜 그레이 기모 조거 팬츠 · 라이트 그레이·화이트 척타이 스니커즈입니다. 예상 가격대는 21만~34만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -3123,8 +5062,14 @@
           "meta": "소가죽 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 그레이 싱글브레스트 글렌체크 울 코트 · 아이보리 라운드넥 니트 · 블랙 테이퍼드 울 슬랙스 · 블랙 레더 더비 슈즈입니다. 예상 가격대는 43만~64만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '블랙 테이퍼드 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 그레이 싱글브레스트 글렌체크 울 코트 · 아이보리 라운드넥 니트 · 블랙 테이퍼드 울 슬랙스 · 블랙 레더 더비 슈즈입니다. 예상 가격대는 43만~64만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -3183,8 +5128,14 @@
           "meta": "소가죽 · 예상 11만~17만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 카키 필드 파카 자켓 · 블랙 크루넥 니트 · 차콜 치노 팬츠 · 다크 브라운 레더 레이스업 부츠입니다. 예상 가격대는 33만~51만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-088",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 카키 필드 파카 자켓 · 블랙 크루넥 니트 · 차콜 치노 팬츠 · 다크 브라운 레더 레이스업 부츠입니다. 예상 가격대는 33만~51만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -3248,8 +5199,18 @@
           "meta": "소가죽 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 베이지 트렌치 울 코트 · 네이비 옥스포드 셔츠 · 차콜 그레이 브이넥 버튼 울 가디건 · 다크 차콜 울 슬랙스 · 브라운 레더 페니 로퍼입니다. 예상 가격대는 49만~72만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-cardigan-men",
+          "match": "세트 구성 '차콜 그레이 브이넥 버튼 울 가디건'에 맞춘 브이넥 가디건 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '다크 차콜 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 베이지 트렌치 울 코트 · 네이비 옥스포드 셔츠 · 차콜 그레이 브이넥 버튼 울 가디건 · 다크 차콜 울 슬랙스 · 브라운 레더 페니 로퍼입니다. 예상 가격대는 49만~72만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -3308,8 +5269,18 @@
           "meta": "소가죽·러버 솔 · 예상 6만~10만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 크림 시어링 플리스 자켓 · 화이트 코튼 크루넥 티셔츠 · 올리브 카키 카고 팬츠 · 오프화이트 레더 스니커즈입니다. 예상 가격대는 21만~35만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "tshirt",
+          "match": "세트 구성 '화이트 코튼 크루넥 티셔츠'에 맞춘 20수 반팔티 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "v3-sneakers",
+          "match": "세트 구성 '오프화이트 레더 스니커즈'에 맞춘 화이트 스니커즈 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 크림 시어링 플리스 자켓 · 화이트 코튼 크루넥 티셔츠 · 올리브 카키 카고 팬츠 · 오프화이트 레더 스니커즈입니다. 예상 가격대는 21만~35만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -3368,8 +5339,14 @@
           "meta": "소가죽 스웨이드 · 예상 9만~14만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 다크 그린 코듀로이 셔츠 자켓 · 화이트 코튼 크루넥 티셔츠 · 미디엄 인디고 스트레이트 겨울 데님 · 탄 브라운 스웨이드 데저트 부츠입니다. 예상 가격대는 23만~37만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "tshirt",
+          "match": "세트 구성 '화이트 코튼 크루넥 티셔츠'에 맞춘 20수 반팔티 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 다크 그린 코듀로이 셔츠 자켓 · 화이트 코튼 크루넥 티셔츠 · 미디엄 인디고 스트레이트 겨울 데님 · 탄 브라운 스웨이드 데저트 부츠입니다. 예상 가격대는 23만~37만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -3428,8 +5405,14 @@
           "meta": "소가죽 · 예상 11만~16만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 더블브레스트 울 자켓 · 버건디 메리노 터틀넥 니트 · 다크 차콜 울 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 예상 가격대는 38만~56만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '다크 차콜 울 테이퍼드 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 블랙 더블브레스트 울 자켓 · 버건디 메리노 터틀넥 니트 · 다크 차콜 울 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 예상 가격대는 38만~56만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -3488,8 +5471,14 @@
           "meta": "소가죽 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 카멜 싱글브레스트 울 코트 · 화이트 옥스포드 셔츠 · 미디엄 그레이 울 슬랙스 · 다크 브라운 레더 더비 슈즈입니다. 예상 가격대는 41만~61만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '미디엄 그레이 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 카멜 싱글브레스트 울 코트 · 화이트 옥스포드 셔츠 · 미디엄 그레이 울 슬랙스 · 다크 브라운 레더 더비 슈즈입니다. 예상 가격대는 41만~61만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -3543,8 +5532,14 @@
           "meta": "스웨이드·양털 안감 · 예상 5만~8만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 오트밀 케이블 크루넥 니트 · 네이비 와이드 코듀로이 팬츠 · 탄 브라운 스웨이드 퍼 뮬입니다. 예상 가격대는 17만~27만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-073",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 오트밀 케이블 크루넥 니트 · 네이비 와이드 코듀로이 팬츠 · 탄 브라운 스웨이드 퍼 뮬입니다. 예상 가격대는 17만~27만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -3598,8 +5593,14 @@
           "meta": "폴리에스터·러버 솔 · 예상 2만~4만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 네이비 기모 스웻셔츠 · 멜란지 그레이 와이드 스웻팬츠 · 차콜 슬라이드 샌들 + 도톰 화이트 삭스입니다. 예상 가격대는 8만~14만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-007",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 네이비 기모 스웻셔츠 · 멜란지 그레이 와이드 스웻팬츠 · 차콜 슬라이드 샌들 + 도톰 화이트 삭스입니다. 예상 가격대는 8만~14만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -3663,8 +5664,14 @@
           "meta": "메쉬·러버 솔 · 예상 5만~9만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 딥 브라운 숏 푸퍼 패딩 · 블랙 기모 크루넥 니트 · 블랙 기모 조거 팬츠 · 블랙 골지 니트 비니 · 블랙 스니커즈입니다. 예상 가격대는 25만~42만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-017",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 딥 브라운 숏 푸퍼 패딩 · 블랙 기모 크루넥 니트 · 블랙 기모 조거 팬츠 · 블랙 골지 니트 비니 · 블랙 스니커즈입니다. 예상 가격대는 25만~42만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -3723,8 +5730,14 @@
           "meta": "소가죽 · 예상 12만~18만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 아이보리 더블브레스트 울 롱코트 · 모카 브라운 파인게이지 크루넥 니트 · 다크 모카 브라운 테이퍼드 울 슬랙스 · 블랙 레더 블록힐 앵클 부츠입니다. 예상 가격대는 48만~70만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-065",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 아이보리 더블브레스트 울 롱코트 · 모카 브라운 파인게이지 크루넥 니트 · 다크 모카 브라운 테이퍼드 울 슬랙스 · 블랙 레더 블록힐 앵클 부츠입니다. 예상 가격대는 48만~70만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -3783,8 +5796,14 @@
           "meta": "소가죽·기모 안감 · 예상 12만~18만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 브라운 체크 브라운 체크 울 자켓 · 크림 아이보리 골지 터틀넥 니트 · 차콜 그레이 울 미디 펜슬 스커트 · 블랙 레더 블록힐 앵클 부츠입니다. 예상 가격대는 36만~54만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '크림 아이보리 골지 터틀넥 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 브라운 체크 브라운 체크 울 자켓 · 크림 아이보리 골지 터틀넥 니트 · 차콜 그레이 울 미디 펜슬 스커트 · 블랙 레더 블록힐 앵클 부츠입니다. 예상 가격대는 36만~54만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -3838,8 +5857,14 @@
           "meta": "소가죽 · 예상 10만~16만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 파스텔 민트 민트 울 크루넥 니트 · 화이트 하이웨이스트 와이드 슬랙스 · 아이보리 레더 로퍼입니다. 예상 가격대는 21만~33만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-106",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 파스텔 민트 민트 울 크루넥 니트 · 화이트 하이웨이스트 와이드 슬랙스 · 아이보리 레더 로퍼입니다. 예상 가격대는 21만~33만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -3898,8 +5923,14 @@
           "meta": "소가죽 스웨이드 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 크림 아이보리 시어링 롱 무스탕 자켓 · 아이보리 골지 크루넥 니트 · 미디엄 인디고 스트레이트 겨울 데님 · 다크 브라운 스웨이드 앵클 부츠입니다. 예상 가격대는 39만~60만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '아이보리 골지 크루넥 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 크림 아이보리 시어링 롱 무스탕 자켓 · 아이보리 골지 크루넥 니트 · 미디엄 인디고 스트레이트 겨울 데님 · 다크 브라운 스웨이드 앵클 부츠입니다. 예상 가격대는 39만~60만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -3958,8 +5989,14 @@
           "meta": "소가죽 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 카멜 코듀로이 셔츠 자켓 · 크림 화이트 크루넥 니트 · 카멜 코듀로이 스트레이트 팬츠 · 브라운 레더 로퍼입니다. 예상 가격대는 27만~41만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-087",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 카멜 코듀로이 셔츠 자켓 · 크림 화이트 크루넥 니트 · 카멜 코듀로이 스트레이트 팬츠 · 브라운 레더 로퍼입니다. 예상 가격대는 27만~41만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -4013,8 +6050,14 @@
           "meta": "스웨이드 · 예상 12만~18만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 오프숄더 니트 · 샴페인 베이지 새틴 플리츠 미디 스커트 · 블랙 스웨이드 포인트 토 앵클 부츠 (6cm)입니다. 예상 가격대는 22만~35만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-045",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 블랙 오프숄더 니트 · 샴페인 베이지 새틴 플리츠 미디 스커트 · 블랙 스웨이드 포인트 토 앵클 부츠 (6cm)입니다. 예상 가격대는 22만~35만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -4068,8 +6111,14 @@
           "meta": "소가죽 · 예상 16만~25만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 딥 와인 벨트드 울 미디 원피스 · 블랙 기모 타이츠 · 블랙 레더 롱부츠 (무릎 아래)입니다. 예상 가격대는 29만~45만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-tights",
+          "match": "세트 구성 '블랙 기모 타이츠'에 맞춘 기모 타이즈 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 딥 와인 벨트드 울 미디 원피스 · 블랙 기모 타이츠 · 블랙 레더 롱부츠 (무릎 아래)입니다. 예상 가격대는 29만~45만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -4128,8 +6177,18 @@
           "meta": "플리스·스웨이드 · 예상 3만~5만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 소프트 베이지 플리스 미디 원피스 · 크림 아이보리 케이블 오버핏 니트 가디건 · 크림 골지 니트 양말 · 베이지 퍼 뮬 슬리퍼입니다. 예상 가격대는 15만~25만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-098",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "socks",
+          "match": "세트 구성 '크림 골지 니트 양말'에 맞춘 수면양말 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 소프트 베이지 플리스 미디 원피스 · 크림 아이보리 케이블 오버핏 니트 가디건 · 크림 골지 니트 양말 · 베이지 퍼 뮬 슬리퍼입니다. 예상 가격대는 15만~25만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -4188,8 +6247,18 @@
           "meta": "메쉬·소가죽·러버 솔 · 예상 6만~10만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 롱 다운 패딩 (후드 일체형) · 아이보리 골지 크루넥 니트 · 차콜 그레이 기모 조거 팬츠 · 그레이·화이트 레더 스니커즈입니다. 예상 가격대는 32만~50만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "puffer-long",
+          "match": "세트 구성 '블랙 롱 다운 패딩 (후드 일체형)'에 맞춘 롱패딩 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "knit",
+          "match": "세트 구성 '아이보리 골지 크루넥 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 블랙 롱 다운 패딩 (후드 일체형) · 아이보리 골지 크루넥 니트 · 차콜 그레이 기모 조거 팬츠 · 그레이·화이트 레더 스니커즈입니다. 예상 가격대는 32만~50만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -4248,8 +6317,14 @@
           "meta": "소가죽 · 예상 11만~16만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 블랙 스탠카라 싱글 울 코트 · 미디엄 그레이 크루넥 니트 · 다크 그레이 테이퍼드 울 슬랙스 · 블랙 레더 더비 슈즈입니다. 예상 가격대는 44만~65만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '다크 그레이 테이퍼드 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 블랙 스탠카라 싱글 울 코트 · 미디엄 그레이 크루넥 니트 · 다크 그레이 테이퍼드 울 슬랙스 · 블랙 레더 더비 슈즈입니다. 예상 가격대는 44만~65만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -4308,8 +6383,14 @@
           "meta": "소가죽 · 예상 11만~17만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 차콜 스탠드 칼라 다운 자켓 · 네이비 크루넥 메리노울 니트 · 차콜 그레이 기모 울 슬랙스 · 블랙 레더 레이스업 부츠입니다. 예상 가격대는 37만~57만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '차콜 그레이 기모 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 차콜 스탠드 칼라 다운 자켓 · 네이비 크루넥 메리노울 니트 · 차콜 그레이 기모 울 슬랙스 · 블랙 레더 레이스업 부츠입니다. 예상 가격대는 37만~57만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -4368,8 +6449,14 @@
           "meta": "소가죽 스웨이드·러버 솔 · 예상 7만~11만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 네이비 울 셔켓(셔츠 자켓) · 라이트 그레이 후드 스웻셔츠 · 카키 베이지 치노 팬츠 · 그레이 스웨이드 스니커즈입니다. 예상 가격대는 30만~47만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-009",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 네이비 울 셔켓(셔츠 자켓) · 라이트 그레이 후드 스웻셔츠 · 카키 베이지 치노 팬츠 · 그레이 스웨이드 스니커즈입니다. 예상 가격대는 30만~47만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -4428,8 +6515,14 @@
           "meta": "소가죽·러버 솔 · 예상 7만~11만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 네이비 울 바시티(스타디움) 자켓 · 화이트 후드 스웻셔츠 · 다크 인디고 스트레이트 겨울 데님 · 블랙 레더 스니커즈입니다. 예상 가격대는 32만~50만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-008",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 네이비 울 바시티(스타디움) 자켓 · 화이트 후드 스웻셔츠 · 다크 인디고 스트레이트 겨울 데님 · 블랙 레더 스니커즈입니다. 예상 가격대는 32만~50만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -4488,8 +6581,14 @@
           "meta": "소가죽 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 브라운 울 블루종 · 크림 메리노 터틀넥 니트 · 다크 네이비 울 테이퍼드 슬랙스 · 다크 브라운 레더 첼시 부츠입니다. 예상 가격대는 38만~57만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '다크 네이비 울 테이퍼드 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 브라운 울 블루종 · 크림 메리노 터틀넥 니트 · 다크 네이비 울 테이퍼드 슬랙스 · 다크 브라운 레더 첼시 부츠입니다. 예상 가격대는 38만~57만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -4548,8 +6647,18 @@
           "meta": "소가죽 스웨이드 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 다크 그레이 버튼 울 니트 가디건 · 화이트 옥스포드 셔츠 · 블랙 테이퍼드 울 슬랙스 · 다크 브라운 스웨이드 더비 슈즈입니다. 예상 가격대는 25만~38만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-cardigan-men",
+          "match": "세트 구성 '다크 그레이 버튼 울 니트 가디건'에 맞춘 브이넥 가디건 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '블랙 테이퍼드 울 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 다크 그레이 버튼 울 니트 가디건 · 화이트 옥스포드 셔츠 · 블랙 테이퍼드 울 슬랙스 · 다크 브라운 스웨이드 더비 슈즈입니다. 예상 가격대는 25만~38만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -4608,8 +6717,14 @@
           "meta": "소가죽 스웨이드 · 예상 10만~15만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 크림 시어링 무스탕 자켓 · 블랙 골지 크루넥 니트 · 블랙 워시드 스트레이트 겨울 데님 · 다크 브라운 스웨이드 첼시 부츠입니다. 예상 가격대는 35만~54만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-097",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 크림 시어링 무스탕 자켓 · 블랙 골지 크루넥 니트 · 블랙 워시드 스트레이트 겨울 데님 · 다크 브라운 스웨이드 첼시 부츠입니다. 예상 가격대는 35만~54만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -4663,8 +6778,14 @@
           "meta": "나일론·퍼 안감 · 예상 3만~5만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 차콜 집업 니트 자켓 · 헤더 그레이 니트 팬츠 · 다크 차콜 패딩 퍼 슬리퍼입니다. 예상 가격대는 15만~24만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-084",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 차콜 집업 니트 자켓 · 헤더 그레이 니트 팬츠 · 다크 차콜 패딩 퍼 슬리퍼입니다. 예상 가격대는 15만~24만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -4718,8 +6839,18 @@
           "meta": "울·아크릴 혼방 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 베이지 플리스 집업 자켓 · 베이지 플리스 팬츠 · 오트밀 도톰 울 블렌드 삭스입니다. 예상 가격대는 10만~17만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-041",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "socks",
+          "match": "세트 구성 '오트밀 도톰 울 블렌드 삭스'에 맞춘 수면양말 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 베이지 플리스 집업 자켓 · 베이지 플리스 팬츠 · 오트밀 도톰 울 블렌드 삭스입니다. 예상 가격대는 10만~17만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -4778,8 +6909,14 @@
           "meta": "방수 어퍼·러버 솔 · 예상 6만~10만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 네이비 롱 다운 패딩 (후드 일체형) · 헤더 그레이 기모 맨투맨 · 블랙 기모 조거 팬츠 · 블랙 방수 스니커즈입니다. 예상 가격대는 31만~49만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "puffer-long",
+          "match": "세트 구성 '네이비 롱 다운 패딩 (후드 일체형)'에 맞춘 롱패딩 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 네이비 롱 다운 패딩 (후드 일체형) · 헤더 그레이 기모 맨투맨 · 블랙 기모 조거 팬츠 · 블랙 방수 스니커즈입니다. 예상 가격대는 31만~49만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -4833,8 +6970,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 하프 코트 · 터틀넥 니트 · 코듀로이 와이드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '터틀넥 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 하프 코트 · 터틀넥 니트 · 코듀로이 와이드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -4888,8 +7031,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 에코레더 숏 패딩 · 크루넥 니트 · 스트레이트 블랙진입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-070",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 에코레더 숏 패딩 · 크루넥 니트 · 스트레이트 블랙진입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -4943,8 +7092,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 차콜 테일러드 울 자켓 · 슬림 블라우스 · 기모 H라인 스커트입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-085",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 차콜 테일러드 울 자켓 · 슬림 블라우스 · 기모 H라인 스커트입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -4998,8 +7153,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 옥스포드 셔츠 · 케이블 니트 베스트 · 치노 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-074",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 옥스포드 셔츠 · 케이블 니트 베스트 · 치노 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -5053,8 +7214,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 블레이저 · 초경량 패딩 이너 · 테일러드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-049",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 블레이저 · 초경량 패딩 이너 · 테일러드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -5108,8 +7275,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 부클레 니트 가디건 · 부클레 롱스커트 · 로퍼입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-042",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 부클레 니트 가디건 · 부클레 롱스커트 · 로퍼입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -5163,8 +7336,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 울 블렌드 자켓 · 폴라 니트 · 플리츠 스커트입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '폴라 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 울 블렌드 자켓 · 폴라 니트 · 플리츠 스커트입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -5218,8 +7397,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 데님 셔츠 · 롱 니트 조끼 · 기모 스트레이트 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-014",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 데님 셔츠 · 롱 니트 조끼 · 기모 스트레이트 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -5273,8 +7458,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 셔츠 원피스 · 니트 베스트 · 숄더백입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-053",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 셔츠 원피스 · 니트 베스트 · 숄더백입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -5328,8 +7519,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 코듀로이 자켓 · 니트 톱 · 기모 미디 스커트입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-091",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 코듀로이 자켓 · 니트 톱 · 기모 미디 스커트입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -5383,8 +7580,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 방수 파카 · 기모 후드 집업 · 스노우부츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-037",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 방수 파카 · 기모 후드 집업 · 스노우부츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -5438,8 +7641,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 방풍 트레킹 자켓 · 기모 레깅스 · 넥워머입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-tights",
+          "match": "세트 구성 '기모 레깅스'에 맞춘 기모 타이즈 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 방풍 트레킹 자켓 · 기모 레깅스 · 넥워머입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -5493,8 +7702,18 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 숏 다운 패딩 · 후드 니트 · 니트 비니입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-054",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "v3-beanie",
+          "match": "세트 구성 '니트 비니'에 맞춘 니트 비니 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 숏 다운 패딩 · 후드 니트 · 니트 비니입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -5548,8 +7767,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 체크 머플러 · 케이블 니트 가디건 · 기모 와이드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-090",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 체크 머플러 · 케이블 니트 가디건 · 기모 와이드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -5603,8 +7828,18 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 실크 셔링 원피스 · 펄 드롭 이어링 · 퍼 숄입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-063",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "earrings",
+          "match": "세트 구성 '펄 드롭 이어링'에 맞춘 진주 귀걸이 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 실크 셔링 원피스 · 펄 드롭 이어링 · 퍼 숄입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -5658,8 +7893,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 쉬폰 블라우스 · 실크 미디 스커트 · 메탈릭 클러치입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-060",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 쉬폰 블라우스 · 실크 미디 스커트 · 메탈릭 클러치입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -5713,8 +7954,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 미디 원피스 · 진주 목걸이 · 플랫 슈즈입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-031",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 미디 원피스 · 진주 목걸이 · 플랫 슈즈입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "inlaws"
       ],
@@ -5768,8 +8015,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 레더 자켓 · 블랙 터틀넥 · 블랙 스트레이트 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-020",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 레더 자켓 · 블랙 터틀넥 · 블랙 스트레이트 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -5823,8 +8076,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 에코 스웨이드 구스 패딩 코트 · 기모 터틀넥 니트 · 패딩 앵클부츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '기모 터틀넥 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 에코 스웨이드 구스 패딩 코트 · 기모 터틀넥 니트 · 패딩 앵클부츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -5878,8 +8137,18 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 램스울 목폴라 니트 · 울 미디 스커트 · 진주 스터드 이어링입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "knit",
+          "match": "세트 구성 '램스울 목폴라 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "earrings",
+          "match": "세트 구성 '진주 스터드 이어링'에 맞춘 진주 귀걸이 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 램스울 목폴라 니트 · 울 미디 스커트 · 진주 스터드 이어링입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -5933,8 +8202,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 수면 파자마 셋업 · 롱 가운 · 퍼 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-055",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 수면 파자마 셋업 · 롱 가운 · 퍼 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -5988,8 +8263,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 코듀로이 조거 팬츠 · 베이직 맨투맨 · 어그부츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "sweatshirt",
+          "match": "세트 구성 '베이직 맨투맨'에 맞춘 기모 맨투맨 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 코듀로이 조거 팬츠 · 베이직 맨투맨 · 어그부츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -6043,8 +8324,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 기모 요가 레깅스 · 크롭 니트 · 니트 숄입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-tights",
+          "match": "세트 구성 '기모 요가 레깅스'에 맞춘 기모 타이즈 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 기모 요가 레깅스 · 크롭 니트 · 니트 숄입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -6098,8 +8385,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 카라 니트 · 니트 롱스커트 · 울 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-086",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 카라 니트 · 니트 롱스커트 · 울 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -6153,8 +8446,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 롱 가디건 · 기모 레깅스 · 앵클 부츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-tights",
+          "match": "세트 구성 '기모 레깅스'에 맞춘 기모 타이즈 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 롱 가디건 · 기모 레깅스 · 앵클 부츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -6208,8 +8507,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 네이비 맥 코트 · 차콜 크루넥 니트 · 와이드 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '와이드 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 네이비 맥 코트 · 차콜 크루넥 니트 · 와이드 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6263,8 +8568,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 피코트 · 메리노 라운드 니트 · 슬림 치노입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-110",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 피코트 · 메리노 라운드 니트 · 슬림 치노입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6318,8 +8629,18 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 패딩 라이너 자켓 · 라운드 니트 · 울 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-padding-light",
+          "match": "세트 구성 '패딩 라이너 자켓'에 맞춘 경량 패딩자켓 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '울 팬츠'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 패딩 라이너 자켓 · 라운드 니트 · 울 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6373,8 +8694,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 블레이저 · 옥스포드 셔츠 · 기모 치노입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-049",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 블레이저 · 옥스포드 셔츠 · 기모 치노입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6428,8 +8755,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 트러커 자켓 · 오프화이트 스웨트 · 기모 카고 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-105",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 트러커 자켓 · 오프화이트 스웨트 · 기모 카고 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6483,8 +8816,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 헤비 니트 자켓 · 옥스포드 셔츠 · 슬림 기모 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-113",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 헤비 니트 자켓 · 옥스포드 셔츠 · 슬림 기모 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6538,8 +8877,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 메리노울 립 가디건 · 와이드 트라우저 · 레더 로퍼입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-cardigan-men",
+          "match": "세트 구성 '메리노울 립 가디건'에 맞춘 브이넥 가디건 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 메리노울 립 가디건 · 와이드 트라우저 · 레더 로퍼입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6593,8 +8938,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 기모 터틀넥 · 싱글 브레스티드 자켓 · 테일러드 기모 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "turtleneck-men",
+          "match": "세트 구성 '기모 터틀넥'에 맞춘 골지 터틀넥 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 기모 터틀넥 · 싱글 브레스티드 자켓 · 테일러드 기모 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -6648,8 +8999,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 헤링턴 자켓 · 크루넥 니트 · 슬림 치노입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-112",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 헤링턴 자켓 · 크루넥 니트 · 슬림 치노입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -6703,8 +9060,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 보아 칼라 트러커 자켓 · 터틀넥 니트 · 블랙 치노입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "turtleneck-men",
+          "match": "세트 구성 '터틀넥 니트'에 맞춘 골지 터틀넥 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 보아 칼라 트러커 자켓 · 터틀넥 니트 · 블랙 치노입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -6758,8 +9121,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 방수 파카 · 기모 스웨트 · 스키 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-037",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 방수 파카 · 기모 스웨트 · 스키 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -6813,8 +9182,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 방풍 아우터 · 기모 트레킹 팬츠 · 트레킹화입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-039",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 방풍 아우터 · 기모 트레킹 팬츠 · 트레킹화입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -6868,8 +9243,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 매킨토시 하프 코트 · 스웨트셔츠 · 워커부츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-024",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 매킨토시 하프 코트 · 스웨트셔츠 · 워커부츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -6923,8 +9304,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 체크 머플러 · 모크넥 와플 니트 · 코튼 트윌 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "turtleneck-men",
+          "match": "세트 구성 '모크넥 와플 니트'에 맞춘 골지 터틀넥 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 체크 머플러 · 모크넥 와플 니트 · 코튼 트윌 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -6978,8 +9365,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 울 실크 블렌드 재킷 · 드레스 셔츠 · 슬림 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '슬림 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 울 실크 블렌드 재킷 · 드레스 셔츠 · 슬림 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -7033,8 +9426,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 다크 네이비 수트 · 화이트 셔츠 · 실크 타이입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-012",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 다크 네이비 수트 · 화이트 셔츠 · 실크 타이입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "inlaws"
       ],
@@ -7088,8 +9487,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 스트라이프 셔츠 · 더블 블레이저 · 울 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '울 팬츠'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 스트라이프 셔츠 · 더블 블레이저 · 울 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -7143,8 +9548,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 레더 블루종 · 블랙 셔츠 · 블랙 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '블랙 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 레더 블루종 · 블랙 셔츠 · 블랙 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -7198,8 +9609,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 방풍 구스 다운 파카 · 하이넥 스웨트 · 기모 스트레이트 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-038",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 방풍 구스 다운 파카 · 하이넥 스웨트 · 기모 스트레이트 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -7253,8 +9670,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 다크 브라운 울 블레이저 · 옥스포드 셔츠 · 다크 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "slacks-men",
+          "match": "세트 구성 '다크 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 다크 브라운 울 블레이저 · 옥스포드 셔츠 · 다크 슬랙스입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -7308,8 +9731,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 수면 파자마 셋업 · 타탄 가운 · 퍼 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-055",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 수면 파자마 셋업 · 타탄 가운 · 퍼 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -7363,8 +9792,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 코듀로이 조거 팬츠 · 래글런 스웨트 · 어그부츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-092",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 코듀로이 조거 팬츠 · 래글런 스웨트 · 어그부츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -7418,8 +9853,18 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 퍼 자켓 · 바라클라바 · 기모 방한 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-108",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "balaclava",
+          "match": "세트 구성 '바라클라바'에 맞춘 바라클라바 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 퍼 자켓 · 바라클라바 · 기모 방한 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -7473,8 +9918,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 카라 니트 · 기모 스트레이트 팬츠 · 슬립온입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-086",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 카라 니트 · 기모 스트레이트 팬츠 · 슬립온입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -7528,8 +9979,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 롱 가디건 · 기모 스트레이트 팬츠 · 울 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "v3-cardigan-men",
+          "match": "세트 구성 '롱 가디건'에 맞춘 브이넥 가디건 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 롱 가디건 · 기모 스트레이트 팬츠 · 울 슬리퍼입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -7580,8 +10037,14 @@
           "meta": "판테놀 밤 제형, 립·건조 부위 겸용 · 예상 1만~1.5만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 저자극 장벽 세럼 · 고보습 장벽 크림 · 보호 멀티밤 세 가지입니다. 예상 가격대는 총 6만~8.5만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '고보습 장벽 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 저자극 장벽 세럼 · 고보습 장벽 크림 · 보호 멀티밤 세 가지입니다. 예상 가격대는 총 6만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -7632,8 +10095,14 @@
           "meta": "세라마이드, 산뜻한 수분 젤-크림 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 수분 진정 토너 · 수분 세럼 · 수분 장벽 크림 세 가지입니다. 예상 가격대는 총 5.5만~8.5만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '수분 장벽 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 수분 진정 토너 · 수분 세럼 · 수분 장벽 크림 세 가지입니다. 예상 가격대는 총 5.5만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -7684,8 +10153,14 @@
           "meta": "일회용(약 60매), 저자극 · 예상 0.5만~1만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 약산성 아미노산 겔 클렌저 · 저자극 클렌징 워터 · 부드러운 세안 거즈·패드 세 가지입니다. 예상 가격대는 총 3.2만~5.5만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-067",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 약산성 아미노산 겔 클렌저 · 저자극 클렌징 워터 · 부드러운 세안 거즈·패드 세 가지입니다. 예상 가격대는 총 3.2만~5.5만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -7736,8 +10211,14 @@
           "meta": "2차 세안용, 아미노산 계열 · 예상 1.2만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 클렌징 밤 · 립·아이 리무버 · 약산성 젤 클렌저 세 가지입니다. 예상 가격대는 총 4만~6.5만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-101",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 클렌징 밤 · 립·아이 리무버 · 약산성 젤 클렌저 세 가지입니다. 예상 가격대는 총 4만~6.5만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "gather"
       ],
@@ -7788,8 +10269,14 @@
           "meta": "카페인·펩타이드, 부드러운 크림 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 나이트 리페어 앰플 · 슬리핑 마스크·나이트 크림 · 나이트 아이 크림 세 가지입니다. 예상 가격대는 총 7.5만~11만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '슬리핑 마스크·나이트 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 나이트 리페어 앰플 · 슬리핑 마스크·나이트 크림 · 나이트 아이 크림 세 가지입니다. 예상 가격대는 총 7.5만~11만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -7840,8 +10327,14 @@
           "meta": "히알루론산, 촉촉 세럼 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 각질 정돈 토너 패드 · 결 정돈 수분 토너 · 보습 세럼 세 가지입니다. 예상 가격대는 총 5.8만~8.8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-001",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 각질 정돈 토너 패드 · 결 정돈 수분 토너 · 보습 세럼 세 가지입니다. 예상 가격대는 총 5.8만~8.8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -7892,8 +10385,14 @@
           "meta": "제이드·스테인리스 롤러 헤드 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 쿨링 아이스 세럼 · 쿨링 수분 마스크 · 페이셜 아이스 롤러 세 가지입니다. 예상 가격대는 총 3.8만~6.3만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-094",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 쿨링 아이스 세럼 · 쿨링 수분 마스크 · 페이셜 아이스 롤러 세 가지입니다. 예상 가격대는 총 3.8만~6.3만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -7944,8 +10443,14 @@
           "meta": "시카·판테놀, 부드러운 젤-크림 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 진정 토너 · 시카 진정 세럼 · 수분 진정 크림 세 가지입니다. 예상 가격대는 총 6.3만~9.3만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '수분 진정 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 진정 토너 · 시카 진정 세럼 · 수분 진정 크림 세 가지입니다. 예상 가격대는 총 6.3만~9.3만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -7996,8 +10501,14 @@
           "meta": "T존용 오일프리 수분 겔 + U존용 리치 크림 (2종 구성) · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 복합성 밸런스 토너 · 모공 정돈 세럼 · 부위별 듀얼 크림 세 가지입니다. 예상 가격대는 총 5.5만~8.5만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '부위별 듀얼 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 복합성 밸런스 토너 · 모공 정돈 세럼 · 부위별 듀얼 크림 세 가지입니다. 예상 가격대는 총 5.5만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8048,8 +10559,14 @@
           "meta": "주 1회 모공 정돈, 부드러운 효소 팩 제형 · 예상 1.8만~2.8만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 탄력 결 세럼 · 탄력 크림 · 효소 클레이 팩 세 가지입니다. 예상 가격대는 총 7.3만~10.3만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '탄력 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 탄력 결 세럼 · 탄력 크림 · 효소 클레이 팩 세 가지입니다. 예상 가격대는 총 7.3만~10.3만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8100,8 +10617,14 @@
           "meta": "샴페인 베이지 · 번들거리지 않는 미세 펄 리퀴드 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 수분 광채 프라이머 · 글로우 세럼 쿠션 파운데이션 · 리퀴드 글로우 하이라이터 세 가지입니다. 예상 가격대는 총 6만~9만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "cushion",
+          "match": "세트 구성 '글로우 세럼 쿠션 파운데이션'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 수분 광채 프라이머 · 글로우 세럼 쿠션 파운데이션 · 리퀴드 글로우 하이라이터 세 가지입니다. 예상 가격대는 총 6만~9만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8152,8 +10675,14 @@
           "meta": "무색 · 마르면 가볍게 고정되는 미스트 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 매트 밀착 프라이머 · 세미매트 롱웨어 파운데이션 · 메이크업 세팅 픽서 미스트 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-025",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 매트 밀착 프라이머 · 세미매트 롱웨어 파운데이션 · 메이크업 세팅 픽서 미스트 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -8204,8 +10733,14 @@
           "meta": "뉴트럴 베이지 · 얇게 밀착되는 스틱 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 톤업 선크림 · 수분 선세럼 (SPF50+) · 내추럴 스팟 컨실러 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-104",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 톤업 선크림 · 수분 선세럼 (SPF50+) · 내추럴 스팟 컨실러 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8256,8 +10791,14 @@
           "meta": "라이트 베이지 · 뭉침 없는 실키 프레스드 파우더 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 멀티 컨실러 팔레트 · 언더아이 브라이트닝 컨실러 · 눈밑 세팅 파우더 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-026",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 멀티 컨실러 팔레트 · 언더아이 브라이트닝 컨실러 · 눈밑 세팅 파우더 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -8308,8 +10849,14 @@
           "meta": "내추럴 브라운 · 뭉침 적은 젤 펜슬 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 아이섀도 베이스 프라이머 · 9구 뉴트럴 아이섀도 팔레트 · 소프트 브라운 아이라이너 펜슬 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "liner",
+          "match": "세트 구성 '소프트 브라운 아이라이너 펜슬'에 맞춘 젤 라이너 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 아이섀도 베이스 프라이머 · 9구 뉴트럴 아이섀도 팔레트 · 소프트 브라운 아이라이너 펜슬 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8360,8 +10907,14 @@
           "meta": "투명·무색 · 번짐을 막아주는 젤 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 워터프루프 컬링 마스카라 · 워터프루프 브러시 아이라이너 · 아이 프라이머 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "liner",
+          "match": "세트 구성 '워터프루프 브러시 아이라이너'에 맞춘 젤 라이너 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 워터프루프 컬링 마스카라 · 워터프루프 브러시 아이라이너 · 아이 프라이머 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8412,8 +10965,14 @@
           "meta": "웜 브라운 · 속눈썹 사이를 메꿔 부드러운 인상을 만드는 젤 펜슬 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 내추럴 누드 아이섀도 · 브라운 컬러 마스카라 · 브라운 젤 아이라이너 펜슬 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "liner",
+          "match": "세트 구성 '브라운 젤 아이라이너 펜슬'에 맞춘 젤 라이너 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 내추럴 누드 아이섀도 · 브라운 컬러 마스카라 · 브라운 젤 아이라이너 펜슬 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "blinddate"
       ],
@@ -8464,8 +11023,14 @@
           "meta": "투명 젤 · 밀착되는 수분 하이드로겔 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 리치 탄력 아이크림 · 펩타이드 탄력 앰플 · 하이드로겔 아이 패치 세 가지입니다. 예상 가격대는 총 5만~9만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-022",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 리치 탄력 아이크림 · 펩타이드 탄력 앰플 · 하이드로겔 아이 패치 세 가지입니다. 예상 가격대는 총 5만~9만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8516,8 +11081,14 @@
           "meta": "화이트 · 두껍게 덮어도 겉돌지 않는 밤 크림 제형 · 예상 2만~4만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 쿨링 알로에 진정 젤 · 수분 진정 미스트 · 고보습 리페어 크림 세 가지입니다. 예상 가격대는 총 4만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '고보습 리페어 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 쿨링 알로에 진정 젤 · 수분 진정 미스트 · 고보습 리페어 크림 세 가지입니다. 예상 가격대는 총 4만~8만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "workout"
       ],
@@ -8568,8 +11139,14 @@
           "meta": "무색 · 요철 면이 있어 결을 닦아내는 워터 토너 패드 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 피지 브레이킹 클렌징 오일 · 카올린 딥 클레이 마스크 · 블랙헤드 정돈 토너 패드 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-109",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 피지 브레이킹 클렌징 오일 · 카올린 딥 클레이 마스크 · 블랙헤드 정돈 토너 패드 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8620,8 +11197,14 @@
           "meta": "무색·투명 · 에센스처럼 발리는 수분 젤 크림 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 올인원 수분 에센스 · 올인원 리페어 크림 · 데일리 올인원 선크림 (SPF50+ PA++++) 세 가지입니다. 예상 가격대는 총 6만~9만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '올인원 리페어 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 올인원 수분 에센스 · 올인원 리페어 크림 · 데일리 올인원 선크림 (SPF50+ PA++++) 세 가지입니다. 예상 가격대는 총 6만~9만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8672,8 +11255,14 @@
           "meta": "연한 핑크 베이지 · 각질을 정돈하는 고운 입자 스크럽 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 고보습 틴티드 립밤 · 오버나이트 립 마스크 · 부드러운 슈가 립 스크럽 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-003",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 고보습 틴티드 립밤 · 오버나이트 립 마스크 · 부드러운 슈가 립 스크럽 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8724,8 +11313,14 @@
           "meta": "라이트 베이지 · 자극 없이 눌러주는 미네랄 프레스드 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 그린 컬러 코렉터 · 진정 세미매트 파운데이션 · 민감 피부용 진정 파우더 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-005",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 그린 컬러 코렉터 · 진정 세미매트 파운데이션 · 민감 피부용 진정 파우더 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8776,8 +11371,14 @@
           "meta": "무색 · 뿌리면 빠르게 고정되는 미스트 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 롱래스팅 밀착 프라이머 · 워터프루프 롱웨어 파운데이션 · 세팅 픽서 스프레이 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-021",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 롱래스팅 밀착 프라이머 · 워터프루프 롱웨어 파운데이션 · 세팅 픽서 스프레이 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "outing"
       ],
@@ -8828,8 +11429,14 @@
           "meta": "토프 펄 · 눈두덩 중앙에 포인트로 올리는 젤 프레스드 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 세미스모키 6구 팔레트 · 스모키 젤 아이라이너 · 딥 토프 시머 섀도우 세 가지입니다. 예상 가격대는 총 4만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "liner",
+          "match": "세트 구성 '스모키 젤 아이라이너'에 맞춘 젤 라이너 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 세미스모키 6구 팔레트 · 스모키 젤 아이라이너 · 딥 토프 시머 섀도우 세 가지입니다. 예상 가격대는 총 4만~8만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8880,8 +11487,14 @@
           "meta": "로즈 브라운 · 컬을 자연스럽게 살려주는 롱래시 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 핑크·모브 9구 팔레트 · 모브 브라운 아이라이너 펜슬 · 로즈 브라운 컬러 마스카라 세 가지입니다. 예상 가격대는 총 4만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "liner",
+          "match": "세트 구성 '모브 브라운 아이라이너 펜슬'에 맞춘 젤 라이너 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 핑크·모브 9구 팔레트 · 모브 브라운 아이라이너 펜슬 · 로즈 브라운 컬러 마스카라 세 가지입니다. 예상 가격대는 총 4만~8만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "date"
       ],
@@ -8932,8 +11545,14 @@
           "meta": "내추럴 브라운 · 눈매를 부드럽게 또렷하게 잡아주는 롱래시 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 코랄 피치 아이섀도 팔레트 · 아이 브라이트닝 피치 베이스 · 볼륨 브라운 마스카라 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-093",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 코랄 피치 아이섀도 팔레트 · 아이 브라이트닝 피치 베이스 · 볼륨 브라운 마스카라 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -8984,8 +11603,14 @@
           "meta": "무색 · 뿌리면 즉시 시원한 워터 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 약산성 두피 스케일링 앰플 · 두피 딥클리어 약산성 샴푸 · 쿨링 두피 진정 토닉 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "shampoo",
+          "match": "세트 구성 '두피 딥클리어 약산성 샴푸'에 맞춘 두피 샴푸 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 약산성 두피 스케일링 앰플 · 두피 딥클리어 약산성 샴푸 · 쿨링 두피 진정 토닉 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9036,8 +11661,14 @@
           "meta": "골드 앰버 · 열로부터 모발을 지켜주는 실키 오일 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 집중 단백질 리페어 헤어팩 · 본드 리커넥트 트리트먼트 · 손상모 열보호 헤어 세럼 세 가지입니다. 예상 가격대는 총 6만~9만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "hair_essence",
+          "match": "세트 구성 '손상모 열보호 헤어 세럼'에 맞춘 헤어에센스 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 집중 단백질 리페어 헤어팩 · 본드 리커넥트 트리트먼트 · 손상모 열보호 헤어 세럼 세 가지입니다. 예상 가격대는 총 6만~9만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9088,8 +11719,18 @@
           "meta": "무색 · 뿌리에는 닿지 않게 바르는 라이트 로션 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 뿌리 탄력 볼륨 샴푸 · 뿌리 볼륨 리프팅 토닉 · 가벼운 볼륨 컨디셔너 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "shampoo",
+          "match": "세트 구성 '뿌리 탄력 볼륨 샴푸'에 맞춘 두피 샴푸 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        },
+        {
+          "id": "conditioner",
+          "match": "세트 구성 '가벼운 볼륨 컨디셔너'에 맞춘 컨디셔너 — 색·옵션은 상품 페이지에서 확인"
+        }
+      ],
+      "note": "구성은 뿌리 탄력 볼륨 샴푸 · 뿌리 볼륨 리프팅 토닉 · 가벼운 볼륨 컨디셔너 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9140,8 +11781,14 @@
           "meta": "무색 · 가볍게 펴발리는 밀키 로션 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 고보습 세라마이드 바디크림 · 보습 잠금 바디 오일 · 데일리 모이스처 바디 로션 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-002",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 고보습 세라마이드 바디크림 · 보습 잠금 바디 오일 · 데일리 모이스처 바디 로션 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9192,8 +11839,14 @@
           "meta": "투명 · 끈적임 없는 수분 젤 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 약산성 저자극 바디워시 · 트러블 진정 바디 미스트 · 바디 트러블 스팟 진정 젤 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-068",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 약산성 저자극 바디워시 · 트러블 진정 바디 미스트 · 바디 트러블 스팟 진정 젤 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9244,8 +11897,14 @@
           "meta": "무색 · 뿌리면 은은하게 퍼지는 워터 미스트 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 라벤더 아로마 버블 입욕제 · 아르간 모이스처 바디 오일 · 슬리핑 아로마 바디·필로우 미스트 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-018",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 라벤더 아로마 버블 입욕제 · 아르간 모이스처 바디 오일 · 슬리핑 아로마 바디·필로우 미스트 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9296,8 +11955,14 @@
           "meta": "무색 · 뿌리고 나면 끈적임 없는 워터 미스트 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 인샤워 모이스처라이징 바디 오일 · 샤워 후 수분 잠금 바디 로션 · 샤워 후 바디 수분 미스트 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-080",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 인샤워 모이스처라이징 바디 오일 · 샤워 후 수분 잠금 바디 로션 · 샤워 후 바디 수분 미스트 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9348,8 +12013,14 @@
           "meta": "무색 · 물처럼 흐르는 쿨링 젤 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 탄력 리프팅 바디 세럼 · 콜라겐 탄력 마사지 크림 · 스킨 탄력 마사지 젤 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-102",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 탄력 리프팅 바디 세럼 · 콜라겐 탄력 마사지 크림 · 스킨 탄력 마사지 젤 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9400,8 +12071,14 @@
           "meta": "무색 · 기름기를 잡는 파우더 스프레이 제형 · 예상 1만~2만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 잔머리 정리 헤어 스틱 · 앞머리 고정 스타일링 픽서 · 뿌리 번들거림 방지 헤어 프라이머 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-081",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 잔머리 정리 헤어 스틱 · 앞머리 고정 스타일링 픽서 · 뿌리 번들거림 방지 헤어 프라이머 세 가지입니다. 예상 가격대는 총 3만~6만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9452,8 +12129,14 @@
           "meta": "무색 · 모공에 착 붙는 수분 젤 마스크 제형 · 예상 2만~3만 원대"
         }
       ],
-      "items": [],
-      "note": "구성은 수분 진정 두피 앰플 · 각질 정돈 수분 두피 토닉 · 두피 진정 수분 수딩 팩 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-056",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 수분 진정 두피 앰플 · 각질 정돈 수분 두피 토닉 · 두피 진정 수분 수딩 팩 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9504,8 +12187,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 토너 패드 · 수분 로션 · 데일리 선크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-103",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 토너 패드 · 수분 로션 · 데일리 선크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -9556,8 +12245,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 미니 토너 · 미니 세럼 · 미니 수분크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-030",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 미니 토너 · 미니 세럼 · 미니 수분크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "travel"
       ],
@@ -9608,8 +12303,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 시트 마스크 · 수분 미스트 · 데일리 토너 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-062",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 시트 마스크 · 수분 미스트 · 데일리 토너 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -9660,8 +12361,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 워시오프 팩 · 팩 브러시 · 진정 미스트 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-075",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 워시오프 팩 · 팩 브러시 · 진정 미스트 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -9712,8 +12419,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 모델링 팩 파우더 · 스파출러 · 모델링 컵 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-028",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 모델링 팩 파우더 · 스파출러 · 모델링 컵 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -9764,8 +12477,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 클렌징 오일 · 폼 클렌저 · 클렌징 패드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "innisfree-volcanic-bha-cleansing-foam",
+          "match": "세트 구성 '폼 클렌저'에 맞춘 모공 클렌징폼 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 클렌징 오일 · 폼 클렌저 · 클렌징 패드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9816,8 +12535,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 클렌징 밀크 · 코튼 패드 · 토너 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-100",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 클렌징 밀크 · 코튼 패드 · 토너 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9868,8 +12593,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 미셀라 워터 · 립&아이 리무버 · 코튼 패드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-032",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 미셀라 워터 · 립&아이 리무버 · 코튼 패드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9920,8 +12651,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 비타민C 세럼 · 수분 토너 · 데일리 선크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-050",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 비타민C 세럼 · 수분 토너 · 데일리 선크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -9972,8 +12709,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 나이아신아마이드 세럼 · 수분 토너 · 수분 크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '수분 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 나이아신아마이드 세럼 · 수분 토너 · 수분 크림 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10024,8 +12767,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 펩타이드 세럼 · 탄력 크림 · 페이스 롤러 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "centellian24-madeca-cream-time-reverse",
+          "match": "세트 구성 '탄력 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 펩타이드 세럼 · 탄력 크림 · 페이스 롤러 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10076,8 +12825,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 아이 세럼 · 아이 패치 · 쿨링 아이 스틱 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-064",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 아이 세럼 · 아이 패치 · 쿨링 아이 스틱 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10128,8 +12883,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 스팟 세럼 · 스팟 패치 · 진정 토너 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-061",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 스팟 세럼 · 스팟 패치 · 진정 토너 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10180,8 +12941,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 진정 토너 패드 · 진정 세럼 · 진정 미스트 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-082",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 진정 토너 패드 · 진정 세럼 · 진정 미스트 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10232,8 +12999,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 넥 크림 · 데콜테 로션 · 넥 마사지 롤러 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-011",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 넥 크림 · 데콜테 로션 · 넥 마사지 롤러 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10284,8 +13057,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 쿨톤 쿠션 · 쿨톤 치크 · 퍼프 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "cushion",
+          "match": "세트 구성 '쿨톤 쿠션'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 쿨톤 쿠션 · 쿨톤 치크 · 퍼프 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10336,8 +13115,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 웜톤 파운데이션 · 웜 치크 · 메이크업 스펀지 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-078",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 웜톤 파운데이션 · 웜 치크 · 메이크업 스펀지 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10388,8 +13173,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 블러 프라이머 · 모공 커버 밤 · 퍼프 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-048",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 블러 프라이머 · 모공 커버 밤 · 퍼프 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10440,8 +13231,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 메이크업 픽서 · 블로팅 페이퍼 · 미니 파우더 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-027",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 메이크업 픽서 · 블로팅 페이퍼 · 미니 파우더 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10492,8 +13289,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 쉐딩 스틱 · 브론저 · 블렌딩 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-057",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 쉐딩 스틱 · 브론저 · 블렌딩 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10544,8 +13347,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 하이라이터 스틱 · 하이라이트 파우더 · 팬 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-111",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 하이라이터 스틱 · 하이라이트 파우더 · 팬 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10596,8 +13405,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 글리터 섀도우 · 글리터 펜슬 · 포인트 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-006",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 글리터 섀도우 · 글리터 펜슬 · 포인트 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10648,8 +13463,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 쉬머 섀도우 · 아이 베이스 · 섀도우 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-059",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 쉬머 섀도우 · 아이 베이스 · 섀도우 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10700,8 +13521,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 애교살 펜슬 · 애교살 섀도우 · 앵글 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-066",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 애교살 펜슬 · 애교살 섀도우 · 앵글 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10752,8 +13579,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 언더 펜슬 · 컨실러 브러시 · 언더 섀도우 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-069",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 언더 펜슬 · 컨실러 브러시 · 언더 섀도우 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10804,8 +13637,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 브로우 펜슬 · 브로우 파우더 · 스크루 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-044",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 브로우 펜슬 · 브로우 파우더 · 스크루 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10856,8 +13695,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 브로우 카라 · 브로우 젤 · 브로우 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-043",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 브로우 카라 · 브로우 젤 · 브로우 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10908,8 +13753,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 컬러 아이라이너 · 스머지 브러시 · 리무버 티슈 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "liner",
+          "match": "세트 구성 '컬러 아이라이너'에 맞춘 젤 라이너 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 컬러 아이라이너 · 스머지 브러시 · 리무버 티슈 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -10960,8 +13811,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 음영 스틱 · 스머지 브러시 · 아이 섀도우 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-079",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 음영 스틱 · 스머지 브러시 · 아이 섀도우 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11012,8 +13869,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 쿠션 · 브로우 펜슬 · 치크 스틱 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "cushion",
+          "match": "세트 구성 '쿠션'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 쿠션 · 브로우 펜슬 · 치크 스틱 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "work"
       ],
@@ -11064,8 +13927,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 크림 블러셔 · 치크 브러시 · 퍼프 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-096",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 크림 블러셔 · 치크 브러시 · 퍼프 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11116,8 +13985,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 파우더 팩트 · 퍼프 · 블로팅 티슈 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-107",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 파우더 팩트 · 퍼프 · 블로팅 티슈 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11168,8 +14043,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 뿌리 볼륨 스프레이 · 드라이 샴푸 · 원형 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-051",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 뿌리 볼륨 스프레이 · 드라이 샴푸 · 원형 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11220,8 +14101,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 뿌리펌 세팅액 · 와인딩 롤 · 헤어 클립 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-052",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 뿌리펌 세팅액 · 와인딩 롤 · 헤어 클립 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -11272,8 +14159,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 컬링 크림 · 컬 브러시 · 헤어 밴드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-089",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 컬링 크림 · 컬 브러시 · 헤어 밴드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11324,8 +14217,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 열보호 스프레이 · 컴브 · 헤어 캡 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-071",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 열보호 스프레이 · 컴브 · 헤어 캡 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11376,8 +14275,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 헤어 스프레이 · 헤어 왁스 · 스프레이 컴브 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-114",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 헤어 스프레이 · 헤어 왁스 · 스프레이 컴브 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11428,8 +14333,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 헤어 퍼퓸 미스트 · 헤어 브러시 · 미니 향수 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-115",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 헤어 퍼퓸 미스트 · 헤어 브러시 · 미니 향수 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11480,8 +14391,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 바디 미스트 · 바디 스플래시 · 미니 휴대용 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-033",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 바디 미스트 · 바디 스플래시 · 미니 휴대용 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11532,8 +14449,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 오 드 퍼퓸 · 롤온 향수 · 향수 파우치 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-072",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 오 드 퍼퓸 · 롤온 향수 · 향수 파우치 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11584,8 +14507,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 발뒤꿈치 크림 · 풋 패치 · 풋 스크럽 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-036",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 발뒤꿈치 크림 · 풋 패치 · 풋 스크럽 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -11636,8 +14565,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 큐티클 오일 · 큐티클 푸셔 · 네일 파일 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-095",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 큐티클 오일 · 큐티클 푸셔 · 네일 파일 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "home"
       ],
@@ -11688,8 +14623,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 네일 컬러 · 탑코트 · 베이스코트 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-010",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 네일 컬러 · 탑코트 · 베이스코트 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11740,8 +14681,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 바디 스크럽 · 등 스크럽 브러시 · 바디 워시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-034",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 바디 스크럽 · 등 스크럽 브러시 · 바디 워시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11792,8 +14739,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 바디 워시 · 샤워 타월 · 바디 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-035",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 바디 워시 · 샤워 타월 · 바디 브러시 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11844,8 +14797,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 쉐이빙 폼 · 애프터셰이브 젤 · 진정 패드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-058",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 쉐이빙 폼 · 애프터셰이브 젤 · 진정 패드 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11896,8 +14855,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 마사지 볼 · 쿨링 젤 · 온열 패치 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-023",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 마사지 볼 · 쿨링 젤 · 온열 패치 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],
@@ -11948,8 +14913,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 미니 샴푸 · 미니 바디워시 · 여행 파우치 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "shampoo",
+          "match": "세트 구성 '미니 샴푸'에 맞춘 두피 샴푸 — 색·옵션은 상품 페이지에서 확인",
+          "key": true
+        }
+      ],
+      "note": "구성은 미니 샴푸 · 미니 바디워시 · 여행 파우치 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
       "situation": [
         "travel"
       ],
@@ -12000,8 +14971,14 @@
           "meta": "가격 미확인 · 상품 링크 전"
         }
       ],
-      "items": [],
-      "note": "구성은 데오드란트 스틱 · 데오 미스트 · 바디 클렌징 티슈 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 확인된 상품 링크가 없어 세트 합계·구매 버튼은 넣지 않았습니다.",
+      "items": [
+        {
+          "id": "search-015",
+          "key": true,
+          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        }
+      ],
+      "note": "구성은 데오드란트 스틱 · 데오 미스트 · 바디 클렌징 티슈 세 가지입니다. 가격은 상품 확인 전이라 미확인이며, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
       "situation": [
         "daily"
       ],

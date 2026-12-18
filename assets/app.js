@@ -412,12 +412,13 @@
     if (btn) { btn.href = '#look-' + look.id; btn.textContent = '이 세트 보기'; }
 
     if (state.data && (itemsEl || sumEl)) {
-      var names = [];
       var total = 0;
+      var pricedCount = 0;
       (look.items || []).forEach(function (entry) {
         var it = itemById(state.data, lookItemId(entry));
         if (!it) return;
-        total += it.price;
+        /* 검색 링크(가격 미확인) 상품은 합계에서 뺀다 */
+        if (typeof it.price === 'number' && it.price > 0) { total += it.price; pricedCount++; }
       });
       var labels = [];
       (look.items || []).forEach(function (entry) {
@@ -428,8 +429,10 @@
       var shown = labels.length ? labels : (look.pieces || []).map(function (p) { return p.name || ''; }).filter(Boolean);
       if (itemsEl) itemsEl.textContent = shown.length ? ('구성 ' + shown.length + '종 · ' + shown.join(' · ')) : '';
       /* 관리자 편집에서 세트 합계를 지정했으면 그 금액을 보여 준다(look.priceOverride) */
-      var shownTotal = (typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : total;
-      if (sumEl) sumEl.textContent = labels.length ? ('세트 합계 ' + won(shownTotal)) : '';
+      var overrideTotal = (typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : 0;
+      var shownTotal = overrideTotal || total;
+      var partialTotal = !overrideTotal && !!(look.pieces && look.pieces.length && pricedCount > 0 && pricedCount < look.pieces.length);
+      if (sumEl) sumEl.textContent = labels.length && (pricedCount > 0 || overrideTotal) ? ((partialTotal ? '연결 상품 합계 ' : '세트 합계 ') + won(shownTotal)) : '';
     }
   }
 
@@ -498,8 +501,9 @@
     a.appendChild(body);
 
     var right = el('span', 'pick-right');
-    right.appendChild(el('span', 'pick-price', won(item.price)));
-    right.appendChild(el('span', 'pick-go', '상품 보러 가기 →'));
+    /* 상품 확정 전 검색 링크(search)는 가격을 지어내지 않고 '가격 미확인'으로 둔다 */
+    right.appendChild(el('span', 'pick-price' + (item.search ? ' pick-price--tbd' : ''), item.search ? '가격 미확인' : won(item.price)));
+    right.appendChild(el('span', 'pick-go', item.search ? '검색 결과 보기 →' : '상품 보러 가기 →'));
     a.appendChild(right);
     li.appendChild(a);
     return li;
@@ -656,6 +660,7 @@
     if (look.type !== 'beauty' && look.keyMain && look.name) body.appendChild(el('p', 'look-name', look.name));
     var picks = el('ul', 'picks');
     var total = 0;
+    var pricedCount = 0;
     var keyItem = null;
     var rows = [];
     /* 상품 없이 착장만 보여 주는 스타일링 세트도 있다 — 그때는 구성 목록·합계·구매 버튼을 그리지 않는다 */
@@ -663,7 +668,8 @@
       var id = lookItemId(entry);
       var it = itemById(data, id);
       if (!it) return;
-      total += it.price;
+      /* 검색 링크(가격 미확인) 상품은 합계에 더하지 않는다 */
+      if (typeof it.price === 'number' && it.price > 0) { total += it.price; pricedCount++; }
       if (!keyItem) keyItem = it;
       if (typeof entry !== 'string' && entry.key) keyItem = it;
       rows.push(buildPick(it, i, typeof entry === 'string' ? null : entry));
@@ -672,16 +678,23 @@
 
     if (keyItem) {
       var foot = el('div', 'look-foot');
+      var overrideTotal = (typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : 0;
       var sum = el('p', 'sum');
-      sum.appendChild(el('small', null, '세트 합계'));
-      sum.appendChild(el('b', null, won((typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : total)));
+      if (pricedCount > 0 || overrideTotal) {
+        /* 확인된 가격이 세트 구성(pieces) 일부만 덮으면 '연결 상품 합계'로 표시 */
+        var partialTotal = !overrideTotal && !!(look.pieces && look.pieces.length && pricedCount < look.pieces.length);
+        sum.appendChild(el('small', null, partialTotal ? '연결 상품 합계' : '세트 합계'));
+        sum.appendChild(el('b', null, won(overrideTotal || total)));
+      } else {
+        sum.appendChild(el('small', null, '가격 미확인 · 검색 결과에서 확인'));
+      }
       foot.appendChild(sum);
 
-      var buy = el('a', 'buy', '이 세트 상품 보기 →');
+      var buy = el('a', 'buy', keyItem.search ? '쿠팡 검색 결과 보기 →' : '이 세트 상품 보기 →');
       buy.href = keyItem.url;
       buy.target = '_blank';
       buy.rel = keyItem.affiliate === false ? 'noopener' : 'sponsored noopener';
-      buy.setAttribute('aria-label', look.name + ' 세트의 핵심 상품 페이지로 이동');
+      buy.setAttribute('aria-label', look.name + (keyItem.search ? ' 세트의 핵심 품목 쿠팡 검색 결과로 이동' : ' 세트의 핵심 상품 페이지로 이동'));
       foot.appendChild(buy);
       body.appendChild(foot);
     }
