@@ -435,7 +435,7 @@ a{color:var(--accent-ink)}
   .look-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
   .look{display:flex;flex-direction:column;height:100%}
   .look-body{flex:1 1 auto;display:flex;flex-direction:column}
-  .look-foot{margin-top:auto;padding-top:16px}
+  .look-foot{padding-top:16px}
   .look-title{font-size:26px}
   .shot img{aspect-ratio:3 / 4;object-position:50% 15%}
   .shot--wide img{aspect-ratio:4 / 3;object-position:50% 25%}

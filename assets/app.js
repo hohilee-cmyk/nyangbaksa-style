@@ -1104,12 +1104,6 @@
         state.failed = false;
         var host = document.getElementById('load-error');
         if (host) host.hidden = true;
-        /* 공용 세트가 없으면 공용 필터는 숨긴다 */
-        var unisexChip = document.querySelector('[data-axis="style"] .chip[data-gender="unisex"]');
-        if (unisexChip) {
-          var hasUnisex = data.looks.some(function (l) { return l.type === 'style' && l.gender === 'unisex'; });
-          unisexChip.hidden = !hasUnisex;
-        }
         renderPosts(data);
         renderLooks('style');
         renderLooks('beauty');
