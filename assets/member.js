@@ -21,7 +21,7 @@
   var K_USER = 'nb_member_user_v1';
 
   var BASES = {
-    onfit: 'https://onfit.kro.kr/',
+    onfit: 'http://onfit.kro.kr/',
     nyangbaksa: 'https://nyangbaksa.kro.kr/'
   };
 

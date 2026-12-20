@@ -8,7 +8,7 @@
    · 편집:  세트 목록에서 하나를 골라 제목·카테고리(코디 5 / 뷰티 6)·가격·설명·모델 이미지를 고치고 저장.
              Supabase 가 설정되면 set_edits 표에 저장(사이트가 읽어 반영), 설정 전에는 이 브라우저에 저장 +
              [변경분 JSON 내려받기].
-   · 주소:  https://onfit.kro.kr/admin.html  (사이트 어디에도 링크하지 않는다)
+   · 주소:  http://onfit.kro.kr/admin.html  (사이트 어디에도 링크하지 않는다)
              미리보기 샘플 통계: admin.html?demo=1 */
 (function () {
   'use strict';

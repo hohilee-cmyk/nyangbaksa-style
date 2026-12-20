@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://onfit.kro.kr/sitemap.xml
+Sitemap: http://onfit.kro.kr/sitemap.xml

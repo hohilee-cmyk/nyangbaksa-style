@@ -601,7 +601,7 @@
   /* ── 공유하기: 공유 주소는 세트별 정적 공유 페이지 s/<세트ID>.html ──
      카카오톡 스크래퍼는 JS를 실행하지 않으므로, 그 세트 사진·제목을 og:* 메타에 박아 둔
      정적 페이지(scripts/build-share-pages.py 생성)를 공유한다. 사람이 열면 ../?set=<세트ID> 로 이동. */
-  var SHARE_BASE = 'https://onfit.kro.kr/';
+  var SHARE_BASE = 'http://onfit.kro.kr/';
   var SHARE_ICON =
     '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
@@ -1687,7 +1687,7 @@
     });
   }
 
-  /* ── 「이 상품 링크 복사」 — data-copy-link 속성의 주소(https://onfit.kro.kr/p/<상품ID>)를 복사한다.
+  /* ── 「이 상품 링크 복사」 — data-copy-link 속성의 주소(http://onfit.kro.kr/p/<상품ID>)를 복사한다.
         지금 그려진 카드·나중에 그려지는 카드 모두 이벤트 위임 하나로 받는다. ── */
   function copyToast(msg) {
     var t = document.getElementById('copy-toast');

@@ -30,9 +30,11 @@ P_DIR = ROOT / "p"
 OG_DIR = ROOT / "assets" / "img" / "og"
 SITEMAP = ROOT / "sitemap.xml"
 
-BASE = "https://onfit.kro.kr/"
+BASE = "http://onfit.kro.kr/"   # HTTPS 인증서가 bad_authz 라 http 기준 (2026-12-21)
 SITE_NAME = "온핏 ONFIT"
 OG_WIDTH = 800
+OG_RATIO = 1.91                 # 카톡·X 미리보기 큰 카드 비율 (1.91:1)
+OG_HEIGHT = round(OG_WIDTH / OG_RATIO)   # 419
 OG_QUALITY = 86
 LASTMOD = "2026-12-21"
 
@@ -48,8 +50,8 @@ def won(n) -> str:
     return f"{int(n):,}원"
 
 
-def to_og_jpg(src: Path, dst: Path) -> tuple[int, int]:
-    """원본 이미지를 800px 폭 JPG로 변환한다(비율 유지, 투명 배경은 흰색)."""
+def to_og_jpg(src: Path, dst: Path, anchor: float = 0.5) -> tuple[int, int]:
+    """원본 이미지를 800×419(1.91:1) JPG로 자른다(가운데 기준, 투명 배경은 흰색)."""
     with Image.open(src) as im:
         if im.mode in ("RGBA", "LA", "P"):
             rgba = im.convert("RGBA")
@@ -59,9 +61,16 @@ def to_og_jpg(src: Path, dst: Path) -> tuple[int, int]:
         else:
             im = im.convert("RGB")
         w, h = im.size
-        if w != OG_WIDTH:
-            nh = max(1, round(h * OG_WIDTH / w))
-            im = im.resize((OG_WIDTH, nh), Image.LANCZOS)
+        tw, th = OG_WIDTH, OG_HEIGHT
+        if w / h > tw / th:
+            nw = max(1, round(h * tw / th))
+            x0 = round((w - nw) * 0.5)
+            im = im.crop((x0, 0, x0 + nw, h))
+        else:
+            nh = max(1, round(w * th / tw))
+            y0 = round((h - nh) * max(0.0, min(1.0, anchor)))
+            im = im.crop((0, y0, w, y0 + nh))
+        im = im.resize((tw, th), Image.LANCZOS)
         dst.parent.mkdir(parents=True, exist_ok=True)
         im.save(dst, "JPEG", quality=OG_QUALITY, optimize=True, progressive=True)
         return im.size

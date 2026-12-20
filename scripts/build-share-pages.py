@@ -28,9 +28,11 @@ DATA = ROOT / "data" / "looks.json"
 S_DIR = ROOT / "s"
 OG_DIR = ROOT / "assets" / "img" / "og"
 
-BASE = "https://onfit.kro.kr/"
+BASE = "http://onfit.kro.kr/"   # HTTPS 인증서가 bad_authz 라 http 기준 (2026-12-21)
 SITE_NAME = "온핏 ONFIT"
 OG_WIDTH = 800
+OG_RATIO = 1.91                 # 카톡·X 미리보기 큰 카드 비율 (1.91:1)
+OG_HEIGHT = round(OG_WIDTH / OG_RATIO)   # 419
 OG_QUALITY = 86
 
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -40,8 +42,10 @@ def esc(s: str) -> str:
     return html.escape(str(s or ""), quote=True)
 
 
-def to_og_jpg(src: Path, dst: Path) -> tuple[int, int]:
-    """원본 이미지를 800px 폭 JPG로 변환한다(비율 유지, 투명 배경은 흰색)."""
+def to_og_jpg(src: Path, dst: Path, anchor: float = 0.5) -> tuple[int, int]:
+    """원본 이미지를 800×419(1.91:1) JPG로 자른다.
+    세로로 긴 사진을 자를 때 anchor(0=위, 0.5=가운데)가 남길 위치를 정한다:
+    모델 전신 컷은 0(얼굴·상의가 남게), 뷰티 클로즈업·상품 사진은 0.4~0.5."""
     with Image.open(src) as im:
         if im.mode in ("RGBA", "LA", "P"):
             rgba = im.convert("RGBA")
@@ -51,20 +55,36 @@ def to_og_jpg(src: Path, dst: Path) -> tuple[int, int]:
         else:
             im = im.convert("RGB")
         w, h = im.size
-        if w != OG_WIDTH:
-            nh = max(1, round(h * OG_WIDTH / w))
-            im = im.resize((OG_WIDTH, nh), Image.LANCZOS)
+        tw, th = OG_WIDTH, OG_HEIGHT
+        if w / h > tw / th:
+            # 원본이 더 가로로 길다 → 좌우를 가운데 기준으로 자른다
+            nw = max(1, round(h * tw / th))
+            x0 = round((w - nw) * 0.5)
+            im = im.crop((x0, 0, x0 + nw, h))
+        else:
+            # 원본이 더 세로로 길다 → 위아래를 anchor 기준으로 자른다
+            nh = max(1, round(w * th / tw))
+            y0 = round((h - nh) * max(0.0, min(1.0, anchor)))
+            im = im.crop((0, y0, w, y0 + nh))
+        im = im.resize((tw, th), Image.LANCZOS)
         dst.parent.mkdir(parents=True, exist_ok=True)
         im.save(dst, "JPEG", quality=OG_QUALITY, optimize=True, progressive=True)
         return im.size
 
 
-def pick_image(look: dict, items_by_id: dict) -> tuple[str | None, str]:
-    """그 세트의 대표 사진: 모델 컷 → key 상품 → 첫 상품 순."""
+def og_anchor(look: dict, is_model: bool) -> float:
+    """OG 세로 자르기 기준 — 스타일 모델 컷은 위(얼굴·상의), 뷰티 클로즈업은 0.4, 상품 사진은 0.5."""
+    if not is_model:
+        return 0.5
+    return 0.0 if look.get("type") == "style" else 0.4
+
+
+def pick_image(look: dict, items_by_id: dict) -> tuple[str | None, str, bool]:
+    """그 세트의 대표 사진: 모델 컷 → key 상품 → 첫 상품 순. (경로, alt, 모델컷 여부)"""
     mi = look.get("modelImage")
     if mi and (ROOT / mi).is_file():
         alt = look.get("modelAlt") or f"{look.get('name', '')} 모델 컷"
-        return mi, alt
+        return mi, alt, True
 
     entries = list(look.get("items") or [])
     keyed = [e for e in entries if isinstance(e, dict) and e.get("key")]
@@ -74,8 +94,8 @@ def pick_image(look: dict, items_by_id: dict) -> tuple[str | None, str]:
         it = items_by_id.get(iid)
         img = (it or {}).get("image")
         if img and (ROOT / img).is_file():
-            return img, f"{it.get('name', '상품')} 상품 사진"
-    return None, ""
+            return img, f"{it.get('name', '상품')} 상품 사진", False
+    return None, "", False
 
 
 def share_page(look_id: str, key_main: str, name: str, desc: str,
@@ -160,7 +180,7 @@ def update_posts(data: dict, ids: set[str]) -> None:
             m_alt = re.search(r'alt="([^"]*)"', m_img.group(0))
             alt = html.unescape(m_alt.group(1)) if m_alt else title
             img_file = OG_DIR / f"post-{p.stem}.jpg"
-            to_og_jpg(ROOT / src_rel, img_file)
+            to_og_jpg(ROOT / src_rel, img_file, anchor=0.5)
         with Image.open(img_file) as im:
             w, h = im.size
         img_url = f"{BASE}assets/img/og/{img_file.name}"
@@ -213,11 +233,11 @@ def main() -> int:
         name = look.get("name") or key_main
         desc = f"{name} — {key_sub}" if key_sub and key_sub != name else name
 
-        src, alt = pick_image(look, items_by_id)
+        src, alt, is_model = pick_image(look, items_by_id)
         if not src:
             raise SystemExit(f"{look_id}: 모델 컷도 상품 사진도 없습니다")
         dst = OG_DIR / f"{look_id}.jpg"
-        size = to_og_jpg(ROOT / src, dst)
+        size = to_og_jpg(ROOT / src, dst, anchor=og_anchor(look, is_model))
         img_url = f"{BASE}assets/img/og/{look_id}.jpg"
 
         out = S_DIR / f"{look_id}.html"
@@ -230,9 +250,9 @@ def main() -> int:
     # 홈 기본 og:image — 히어로 세트(첫 hero)의 모델 컷
     hero = next((l for l in looks if l.get("hero")), looks[0] if looks else None)
     if hero:
-        src, alt = pick_image(hero, items_by_id)
+        src, alt, is_model = pick_image(hero, items_by_id)
         if src:
-            size = to_og_jpg(ROOT / src, OG_DIR / "home.jpg")
+            size = to_og_jpg(ROOT / src, OG_DIR / "home.jpg", anchor=og_anchor(hero, is_model))
             print(f"  assets/img/og/home.jpg  <-  {src}  ({size[0]}x{size[1]})")
 
     # 세트 목록에서 빠진 이전 산출물 정리
