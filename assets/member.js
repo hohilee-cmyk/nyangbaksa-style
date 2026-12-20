@@ -22,7 +22,7 @@
 
   var BASES = {
     onfit: 'https://onfit.kro.kr/',
-    nyangbaksa: 'https://hohilee-cmyk.github.io/nyangbaksa-deals/'
+    nyangbaksa: 'https://nyangbaksa.kro.kr/'
   };
 
   var SITE = 'onfit';
