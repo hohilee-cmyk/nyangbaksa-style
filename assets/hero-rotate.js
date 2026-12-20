@@ -33,7 +33,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261221h3';
+  var VERSION = '20261221h4';
   var CONFIG_URL = 'data/hero-config.json';
   var STATS_URL = 'data/hero-stats.json';
 
