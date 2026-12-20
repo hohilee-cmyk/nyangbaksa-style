@@ -695,3 +695,6 @@ a{color:var(--accent-ink)}
   .living-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   .living-grid--single{grid-template-columns:minmax(0,1fr)}
 }
+
+/* 히어로 구성·합계는 setHero()가 채운다 — 값이 빌 때 빈 줄이 보이지 않게 */
+.hero-items:empty,.hero-sum:empty{display:none}
