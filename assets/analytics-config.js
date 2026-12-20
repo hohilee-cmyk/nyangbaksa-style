@@ -9,6 +9,6 @@
    Supabase 에 만들어야 하는 표·정책은 work/supabase/002_init_analytics_admin.sql 참고
    (analytics_events · set_edits) */
 window.ONFIT_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://yyutbpzzapfbgtcdmtwi.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5dXRicHp6YXBmYmd0Y2RtdHdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzMxNTMsImV4cCI6MjExMzM0OTE1M30.8xJHLAN-qI-J6ZaN8Yw0oeG5Jork0ZxIALvPTXsU3Es'
 };
