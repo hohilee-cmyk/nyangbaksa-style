@@ -381,9 +381,11 @@
       if (sumR > 0) {
         rankUsed = true;
         rankMean = sumR / n;
+        /* 사전 클릭 수 = 사전 노출(priorImpressions) × 기준 CTR(globalCtrFallback) — 원 CTR 계산과 같은 의미.
+           (mean 대비 배율이 0클릭 후보도 죽지 않게 평활한다) */
+        var priorClicks = Math.max(0.01, k0 * pFb);
         scored.forEach(function (d, i) {
-          /* 평균 대비 배율 + 사전 노출(priorImpressions) 평활 → 0클릭도 1배(중립)로 살아 있다 */
-          var rr = clamp((rScores[i] + k0 * rankMean) / ((1 + k0) * rankMean), 0.25, 4.0);
+          var rr = clamp((rScores[i] + priorClicks) / (rankMean + priorClicks), 0.25, 4.0);
           var fr = wt.enabled ? clamp(Math.pow(rr, wt.clickInfluence), wt.minFactor, wt.maxFactor) : 1;
           d.rankScore = rScores[i];
           d.rankR = rr;
