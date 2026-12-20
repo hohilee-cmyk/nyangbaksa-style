@@ -788,8 +788,8 @@
     if (!data || !data.looks) return [];
     return data.looks.filter(function (l) {
       if (l.type !== axis) return false;
-      /* ?p= 로 만든 단품 임시 세트는 그 상품을 열고 있을 때만 보여 준다 */
-      if (l.solo && l.id !== state.focusId) return false;
+      /* ?p= 로 만든 단품 임시 세트는 전체 목록·개수에서 빠지고, 포커스로 열었을 때만 그려진다 */
+      if (l.solo) return false;
       if (!matchesIndex(l)) return false;
       if (axis === 'style') {
         return state.styleGender === 'all' || l.gender === state.styleGender;
@@ -1016,7 +1016,7 @@
     var axis = item.axis === 'beauty' ? 'beauty' : 'style';
     var look = {
       id: id, type: axis, solo: true,
-      name: item.short || item.name,
+      name: item.name,
       keyMain: item.short || item.name,
       keySub: '세트에 묶이지 않은 단품 상품',
       hook: item.name,
