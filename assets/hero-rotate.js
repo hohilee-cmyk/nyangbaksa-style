@@ -13,11 +13,19 @@
    ─────────────────────────────────────────────────────────────────────────────
    설정 파일: data/hero-config.json (없거나 깨지면 내장 DEFAULT_CONFIG 사용)
    로컬 우선순위: localStorage.onfit_hero_config_v1 > data/hero-config.json > DEFAULT_CONFIG
+
+   ■ 자동 넘김(2026-12-21 추가)
+     · 화면의 히어로 배너를 일정 간격(초)마다 같은 탭의 다음 후보 배너로 넘긴다(페이드 350ms 유지).
+     · 간격 우선순위: Supabase site_settings(ranking 행) heroIntervalSec
+                      → data/hero-config.json rotation.intervalSeconds → 기본 3초(1~600초)
+     · site_settings 의 heroRotateOn === false 이면 자동 넘김을 멈춘다.
+     · 히어로에 마우스를 올리거나 탭/포커스하면 남은 시간을 처음부터 다시 센다.
+     · prefers-reduced-motion: reduce 이면 자동 넘김을 하지 않는다.
 */
 (function () {
   'use strict';
 
-  var VERSION = '20261221h1';
+  var VERSION = '20261221h2';
   var CONFIG_URL = 'data/hero-config.json';
   var STATS_URL = 'data/hero-stats.json';
 
@@ -54,6 +62,7 @@
     updatedBy: 'default',
     rotation: {
       enabled: true,
+      intervalSeconds: 3,
       intervalHours: 4,
       anchorAt: '2026-12-21T00:00:00+09:00',
       changeOnVisit: true,
@@ -163,6 +172,9 @@
     rot.enabled = bool(r.enabled, def.rotation.enabled);
     var ih = num(r.intervalHours, def.rotation.intervalHours);
     rot.intervalHours = ih <= 0 ? 0 : clamp(Math.round(ih), 1, 168);
+    /* 화면 자동 넘김 간격(초) — 관리자 site_settings.heroIntervalSec 이 저장돼 있으면 그 값이 우선 */
+    var isec = num(r.intervalSeconds, def.rotation.intervalSeconds);
+    rot.intervalSeconds = clamp(Math.round(isec), 1, 600);
     if (typeof r.anchorAt === 'string' && isFinite(Date.parse(r.anchorAt))) rot.anchorAt = r.anchorAt;
     rot.changeOnVisit = bool(r.changeOnVisit, def.rotation.changeOnVisit);
     rot.visitCooldownMinutes = clamp(num(r.visitCooldownMinutes, def.rotation.visitCooldownMinutes), 0, 1440);
@@ -430,6 +442,12 @@
   var sessionId = null;
   var liveTimer = null;
 
+  /* 자동 넘김 상태 */
+  var siteSettings = null;   /* Supabase site_settings(ranking 행)의 hero* 저장값 (없으면 null) */
+  var autoTimer = null;
+  var autoOrder = {};        /* axis → 후보 배너 id 순서(설정 banners 순) */
+  var pendingAuto = null;    /* 다음 autoTick 에서 choose() 에 요구할 배너 */
+
   function nowMs() { return Date.now(); }
 
   var ssOk = null;
@@ -537,6 +555,29 @@
     var candIds = cands.map(function (c) { return c.id; });
     var order = [];
     cfg.banners.forEach(function (b) { if (candIds.indexOf(b.id) !== -1) order.push(b.id); });
+    autoOrder[axis] = order.slice();
+
+    /* 자동 넘김: autoTick 이 요청한 다음 배너를 먼저 처리 */
+    if (pendingAuto && pendingAuto.axis === axis) {
+      var wantId = pendingAuto.bannerId;
+      pendingAuto = null;
+      if (candIds.indexOf(wantId) !== -1) {
+        var nowA = nowMs();
+        var rtA = loadRuntime();
+        var idxA = slotIndex(nowA, cfg);
+        var sKeyA = slotKey(axis, nowA, cfg);
+        var sidA = getSessionId();
+        rtA.lastShown[axis] = { id: wantId, slotKey: sKeyA, pickedAt: nowA, basis: 'auto', sid: sidA, rev: cfg.revision || 1 };
+        var recA = Array.isArray(rtA.recent[axis]) ? rtA.recent[axis] : [];
+        var keptA = recA.filter(function (r) { return r && r.id && r.id !== wantId; });
+        keptA.push({ id: wantId, t: nowA });
+        rtA.recent[axis] = keptA.slice(-12);
+        rtA.sessionId = sidA;
+        rtA.visitAt = nowA;
+        saveRuntime(rtA);
+        return makePick(wantId, 'auto', idxA, sKeyA, nowA, cfg, cands, null);
+      }
+    }
 
     var res = computeShares(cfg, currentDaysMap(), axis, now);
     var shares = {};
@@ -728,8 +769,73 @@
         setTimeout(done, 30);
       }
     }
+    bindHeroInteractions(heroEl);
     recordImpression(axis, pick);
     scheduleLiveSwap(axis, heroEl);
+    if (!autoTimer) scheduleAuto();
+  }
+
+  /* ── 자동 넘김(초 단위) ─────────────────────────────────────────────── */
+  function reducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function autoRotateEnabled() {
+    if (!config.rotation.enabled) return false;
+    if (siteSettings && siteSettings.heroRotateOn === false) return false;
+    if (reducedMotion()) return false;
+    return true;
+  }
+  function effectiveIntervalSeconds() {
+    var s = siteSettings ? num(siteSettings.heroIntervalSec, NaN) : NaN;
+    if (isFinite(s) && s >= 1) return clamp(Math.round(s), 1, 600);
+    var c = num(config.rotation.intervalSeconds, DEFAULT_CONFIG.rotation.intervalSeconds);
+    return clamp(Math.round(isFinite(c) ? c : 3), 1, 600);
+  }
+  function clearAuto() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
+  function scheduleAuto() {
+    clearAuto();
+    if (!autoRotateEnabled()) return;
+    if (!current || !current.axis) return;
+    autoTimer = setTimeout(autoTick, effectiveIntervalSeconds() * 1000);
+  }
+  function autoTick() {
+    autoTimer = null;
+    if (!autoRotateEnabled()) return;
+    if (!current || !current.axis) return;
+    if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') { scheduleAuto(); return; }
+    var axis = current.axis;
+    var order = autoOrder[axis] || [];
+    if (order.length > 1) {
+      var pos = order.indexOf(current.bannerId);
+      var nextId = order[(pos + 1) % order.length];
+      pendingAuto = { axis: axis, bannerId: nextId };
+      try { refresh(axis); } catch (e) {}
+    }
+    scheduleAuto();
+  }
+  /* 탭·호버·포커스하면 남은 시간을 처음부터 다시 센다 */
+  function bindHeroInteractions(heroEl) {
+    if (!heroEl || heroEl.__onfitHeroAutoBound) return;
+    heroEl.__onfitHeroAutoBound = true;
+    var reset = function () { if (autoTimer) scheduleAuto(); };
+    ['pointerenter', 'pointerdown', 'touchstart', 'click', 'focusin', 'keydown'].forEach(function (ev) {
+      try { heroEl.addEventListener(ev, reset, { passive: true }); } catch (e) { try { heroEl.addEventListener(ev, reset, false); } catch (e2) {} }
+    });
+  }
+  function applySiteSettings(s) {
+    siteSettings = (isObj(s) && (s.heroIntervalSec != null || typeof s.heroRotateOn === 'boolean')) ? s : null;
+    if (autoTimer || (current && current.axis)) scheduleAuto();
+  }
+  function loadSiteSettings() {
+    var R = window.ONFIT_RANKING;
+    if (!R) return;
+    try {
+      if (typeof R.loadHeroSettings === 'function') {
+        Promise.resolve(R.loadHeroSettings()).then(applySiteSettings).catch(function () {});
+      } else if (typeof R.loadSettings === 'function') {
+        Promise.resolve(R.loadSettings()).then(applySiteSettings).catch(function () {});
+      }
+    } catch (e) {}
   }
 
   /* ── liveSwap(기본 false): 페이지를 열어 둔 채 슬롯 경계에서만 페이드 교체 ── */
@@ -810,6 +916,15 @@
     ensureStyle();
     loadConfigAsync();
     loadSnapshotAsync();
+    loadSiteSettings();
+    try {
+      var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (mq) {
+        var onMq = function () { if (reducedMotion()) clearAuto(); else if (!autoTimer) scheduleAuto(); };
+        if (mq.addEventListener) mq.addEventListener('change', onMq);
+        else if (mq.addListener) mq.addListener(onMq);
+      }
+    } catch (e) {}
     if (typeof document !== 'undefined' && document.addEventListener) {
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible' && current) recordImpression(current.axis, current);
@@ -831,7 +946,14 @@
       rendered: rendered,
       current: current ? { axis: current.axis, bannerId: current.bannerId, basis: current.basis, slotIndex: current.slotIndex } : null,
       events: st.events.length,
-      snapshot: !!statsSnapshot
+      snapshot: !!statsSnapshot,
+      heroAuto: {
+        enabled: autoRotateEnabled(),
+        intervalSec: effectiveIntervalSeconds(),
+        timer: !!autoTimer,
+        siteSettings: siteSettings || null,
+        order: autoOrder
+      }
     };
   }
 
@@ -844,6 +966,16 @@
     refresh: refresh,
     setRefreshHandler: setRefreshHandler,
     getConfig: function () { return config; },
+    getAutoInfo: function () {
+      return {
+        enabled: autoRotateEnabled(),
+        intervalSec: effectiveIntervalSeconds(),
+        timer: !!autoTimer,
+        siteSettings: siteSettings || null,
+        current: current ? { axis: current.axis, bannerId: current.bannerId, basis: current.basis } : null
+      };
+    },
+    resetAutoTimer: function () { if (autoTimer) scheduleAuto(); },
     debug: debug,
     engine: {
       DEFAULT_CONFIG: DEFAULT_CONFIG,
@@ -855,7 +987,9 @@
       slotKey: slotKey,
       mergeStats: mergeStats,
       computeShares: computeShares,
-      pickWeighted: pickWeighted
+      pickWeighted: pickWeighted,
+      applySiteSettings: applySiteSettings,
+      effectiveIntervalSeconds: effectiveIntervalSeconds
     }
   };
 

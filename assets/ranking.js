@@ -2,6 +2,9 @@
    ─────────────────────────────────────────────────────────────────────────────
    · 설정 원본: Supabase site_settings (site='onfit', key='ranking') — anon SELECT 공개
      행이 없거나 읽지 못하면 아래 DEFAULTS 로 동작한다.
+   · 같은 행(value JSON)에 히어로 배너 자동 넘김 설정도 함께 담는다:
+       heroIntervalSec (초, 1~600, 기본 3) · heroRotateOn (자동 넘김 켜기/끄기, 기본 true)
+     assets/hero-rotate.js 가 이 값을 먼저 읽고, 없으면 data/hero-config.json 의 intervalSeconds → 기본 3 순으로 쓴다.
    · 점수(score) = 7일 card_click × wCardClick7d
                   + 7일 set_view   × wSetView7d
                   + 기간 card_click × wCardClick30d
@@ -28,7 +31,9 @@
     wCardClick30d: 1,
     wBuyClick30d: 5,
     rotationOn: true,
-    shuffleMinutes: 60
+    shuffleMinutes: 60,
+    heroIntervalSec: 3,
+    heroRotateOn: true
   };
 
   var RANGES = {
@@ -39,8 +44,12 @@
     wSetView7d: { min: 0, max: 1000, int: false, label: '가중치 · 7일 공유 유입' },
     wCardClick30d: { min: 0, max: 1000, int: false, label: '가중치 · 30일 카드 클릭' },
     wBuyClick30d: { min: 0, max: 1000, int: false, label: '가중치 · 30일 구매 클릭' },
-    shuffleMinutes: { min: 1, max: 1440, int: true, label: '무데이터 셔플 주기(분)' }
+    shuffleMinutes: { min: 1, max: 1440, int: true, label: '무데이터 셔플 주기(분)' },
+    heroIntervalSec: { min: 1, max: 600, int: true, label: '히어로 배너 넘김 간격(초)' }
   };
+
+  /* 참/거짓 설정 키 (normalize 기본값 = DEFAULTS) */
+  var BOOL_KEYS = ['rotationOn', 'heroRotateOn'];
 
   function isNum(v) {
     return v !== null && v !== '' && typeof v !== 'undefined' && isFinite(Number(v));
@@ -50,7 +59,7 @@
     var src = (raw && typeof raw === 'object') ? raw : {};
     var out = {};
     Object.keys(DEFAULTS).forEach(function (k) {
-      if (k === 'rotationOn') {
+      if (BOOL_KEYS.indexOf(k) !== -1) {
         out[k] = (typeof src[k] === 'boolean') ? src[k] : DEFAULTS[k];
         return;
       }
@@ -80,6 +89,8 @@
     });
     if (typeof raw.rotationOn !== 'boolean') errors.push('로테이션 켜기/끄기: 켜짐 또는 꺼짐을 골라 주세요.');
     else out.rotationOn = raw.rotationOn;
+    if (typeof raw.heroRotateOn !== 'boolean') errors.push('히어로 배너 자동 넘김 켜기/끄기: 켜짐 또는 꺼짐을 골라 주세요.');
+    else out.heroRotateOn = raw.heroRotateOn;
     return errors.length ? { ok: false, errors: errors } : { ok: true, value: normalize(out) };
   }
 
@@ -99,6 +110,36 @@
     }).then(function (rows) {
       return normalize(rows && rows[0] && rows[0].value ? rows[0].value : {});
     }).catch(function () { return normalize({}); });
+  }
+
+  /* 사이트 설정(site_settings ranking 행)에 저장된 히어로 배너 자동 넘김 값만 읽는다.
+     저장돼 있지 않으면 null — hero-rotate.js 는 이 값 → data/hero-config.json rotation.intervalSeconds → 기본 3 순으로 쓴다. */
+  function loadHeroSettings() {
+    var CFG = window.ONFIT_CONFIG || {};
+    var URL = String(CFG.supabaseUrl || window.SUPABASE_URL || '').replace(/\/+$/, '');
+    var KEY = String(CFG.supabaseAnonKey || window.SUPABASE_ANON_KEY || '');
+    if (!/^https?:\/\//i.test(URL) || KEY.length < 20) return Promise.resolve(null);
+    var url = URL + '/rest/v1/site_settings?select=value&site=eq.onfit&key=eq.ranking&limit=1';
+    return fetch(url, {
+      cache: 'no-store',
+      headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (rows) {
+      var v = rows && rows[0] && rows[0].value;
+      if (!v || typeof v !== 'object') return null;
+      var out = null;
+      if (isNum(v.heroIntervalSec)) {
+        out = out || {};
+        out.heroIntervalSec = Math.round(Math.min(600, Math.max(1, Number(v.heroIntervalSec))));
+      }
+      if (typeof v.heroRotateOn === 'boolean') {
+        out = out || {};
+        out.heroRotateOn = v.heroRotateOn;
+      }
+      return out;
+    }).catch(function () { return null; });
   }
 
   /* 문자열 → 32비트 해시 (FNV-1a) */
@@ -226,6 +267,7 @@
     normalize: normalize,
     validate: validate,
     loadSettings: loadSettings,
+    loadHeroSettings: loadHeroSettings,
     scoreOf: scoreOf,
     slotInfo: slotInfo,
     analyze: analyze,

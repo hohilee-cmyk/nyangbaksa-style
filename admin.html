@@ -217,6 +217,13 @@
             <input type="number" id="set-wBuyClick30d" min="0" max="1000" step="0.1" inputmode="decimal"></label>
         </div>
         <label class="check" style="margin:4px 0 14px"><input type="checkbox" id="set-rotationOn"> 1등 로테이션 켜기 (끄면 점수 1등으로 고정)</label>
+        <h2 style="font-size:15px;margin:18px 0 8px">히어로 배너</h2>
+        <div class="settings-grid">
+          <label class="fld"><span>히어로 배너 넘김 간격 (초) <small>1~600 · 기본 3</small></span>
+            <input type="number" id="set-heroIntervalSec" min="1" max="600" step="1" inputmode="numeric"></label>
+        </div>
+        <label class="check" style="margin:4px 0 6px"><input type="checkbox" id="set-heroRotateOn"> 히어로 배너 자동 넘김 켜기 (끄면 히어로 배너를 넘기지 않아요)</label>
+        <p class="hint" style="margin:0 0 14px">3초는 배너를 빠르게 보여주기, 15~30초는 천천히 읽히게 하는 간격이에요. 히어로에 마우스를 올리거나 탭하면 남은 시간이 새로 시작되고, 기기의 ‘동작 줄이기’ 설정에서는 자동으로 넘기지 않아요.</p>
         <div class="ed-buttons">
           <button type="submit" class="btn btn--primary" id="rank-save">저장</button>
           <button type="button" class="btn btn--ghost" id="rank-reset">기본값으로 되돌리기</button>
@@ -241,9 +248,9 @@
 </div>
 
 <script src="assets/analytics-config.js?v=20261219a1"></script>
-<script src="assets/ranking.js?v=20261221r1"></script>
+<script src="assets/ranking.js?v=20261221r2"></script>
 <script src="assets/edits.js?v=20261221r1"></script>
 <script src="assets/analytics.js?v=20261221r1" data-page="admin"></script>
-<script src="assets/admin.js?v=20261221r1"></script>
+<script src="assets/admin.js?v=20261221r2"></script>
 </body>
 </html>

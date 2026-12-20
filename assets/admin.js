@@ -5,6 +5,7 @@
              access token 으로 set_edits·analytics_events·site_settings 를 읽고 쓴다.
    · 통계:  오늘/7일/전체 방문자(UV) · 기간별(오늘/7일/30일) 세트별 클릭 수 — Supabase 또는 localStorage
    · 순위:  public_set_ranking 집계 + site_settings(ranking) 설정으로 A/B/C 구간·점수·현재 1등을 보여 준다.
+             같은 설정에 히어로 배너 자동 넘김(heroIntervalSec 초 · heroRotateOn)도 함께 저장한다.
    · 편집:  세트 목록에서 하나를 골라 제목·카테고리(코디 5 / 뷰티 6)·가격·설명·모델 이미지를 고치고 저장.
              Supabase 가 설정되면 set_edits 표에 저장(사이트가 읽어 반영), 설정 전에는 이 브라우저에 저장 +
              [변경분 JSON 내려받기].
@@ -337,18 +338,20 @@
   function fillRankSettingsForm(s) {
     var R = window.ONFIT_RANKING; if (!R) return;
     var cfg = R.normalize(s || {});
-    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes'].forEach(function (k) {
+    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes', 'heroIntervalSec'].forEach(function (k) {
       var elm = $('set-' + k); if (elm) elm.value = cfg[k];
     });
     var cb = $('set-rotationOn'); if (cb) cb.checked = !!cfg.rotationOn;
+    var hcb = $('set-heroRotateOn'); if (hcb) hcb.checked = !!cfg.heroRotateOn;
     var errs = $('rank-errors'); if (errs) { errs.hidden = true; errs.textContent = ''; }
   }
   function readRankSettingsForm() {
     var out = {};
-    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes'].forEach(function (k) {
+    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes', 'heroIntervalSec'].forEach(function (k) {
       var elm = $('set-' + k); out[k] = elm ? elm.value.trim() : '';
     });
     var cb = $('set-rotationOn'); out.rotationOn = !!(cb && cb.checked);
+    var hcb = $('set-heroRotateOn'); out.heroRotateOn = !!(hcb && hcb.checked);
     return out;
   }
   function showRankStatus(kind, msg) {
