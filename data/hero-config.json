@@ -4,7 +4,7 @@
   "revision": 1,
   "updatedAt": "2026-12-21T05:00:00+09:00",
   "updatedBy": "init",
-  "_note": "온핏 히어로 로테이션 설정. rotation.intervalSeconds = 화면에서 히어로 배너를 자동으로 넘기는 간격(초). 관리자 페이지 [순위 설정]에서 저장한 Supabase site_settings(ranking 행)의 heroIntervalSec 이 있으면 그 값이 우선하고, 없을 때만 이 파일의 intervalSeconds → 내장 기본 3초 순으로 쓴다. rotation.intervalHours 는 후보 배너를 고르는 시간 슬롯(4시간)에만 쓰는 값이라 화면 자동 넘김 간격과 다르다.",
+  "_note": "온핏 히어로 로테이션 설정. 후보는 data/looks.json 의 코디·뷰티 세트 중 대표 모델 컷이 있는 세트 전체이며, 이 파일의 banners 배열은 '전체 후보' 목록이 아니라 고정 노출(pinned)·수동 우선순위(배열 순서·weight)·문구(label) 지정용이다. 배열에 없는 세트도 후보에 들어가고, enabled:false 로 둔 세트만 후보에서 빠진다. rotation.intervalSeconds = 화면 자동 넘김 간격(초) — 관리자 [순위 설정]의 site_settings(ranking 행) heroIntervalSec 이 있으면 그 값이 우선한다. rotation.intervalHours 는 후보 배너를 고르는 시간 슬롯(4시간)에만 쓰는 값이라 화면 자동 넘김 간격과 다르다. weights 는 Supabase public_set_ranking 집계 기반 가중치에 쓰이며, 관리자 site_settings 의 heroClickInfluence·heroMinShare·heroMaxShare 가 있으면 그 값이 우선한다.",
   "rotation": {
     "enabled": true,
     "intervalSeconds": 3,

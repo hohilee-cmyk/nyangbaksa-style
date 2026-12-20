@@ -1924,10 +1924,13 @@
       state.rankingSettings = res[0] || R.normalize({});
       state.ranking = res[1] || {};
       state.rankingReady = true;
+      /* 히어로 로테이션 가중치(pickWeighted)에 Supabase 집계(public_set_ranking)+순위 설정을 넘긴다 */
+      if (window.ONFIT_HERO_ROTATE && window.ONFIT_HERO_ROTATE.setRanking) window.ONFIT_HERO_ROTATE.setRanking(state.ranking, state.rankingSettings);
     }).catch(function () {
       state.rankingSettings = R.normalize({});
       state.ranking = {};
       state.rankingReady = true;
+      if (window.ONFIT_HERO_ROTATE && window.ONFIT_HERO_ROTATE.setRanking) window.ONFIT_HERO_ROTATE.setRanking(state.ranking, state.rankingSettings);
     });
   }
 
@@ -1989,6 +1992,7 @@
 
   function init() {
     if (window.ONFIT_RANKING) state.rankingSettings = window.ONFIT_RANKING.normalize({});
+    if (window.ONFIT_HERO_ROTATE && window.ONFIT_HERO_ROTATE.setRanking) window.ONFIT_HERO_ROTATE.setRanking({}, state.rankingSettings);
     var dateEl = document.getElementById('today');
     if (dateEl) dateEl.textContent = today();
 

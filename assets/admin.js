@@ -5,7 +5,8 @@
              access token 으로 set_edits·analytics_events·site_settings 를 읽고 쓴다.
    · 통계:  오늘/7일/전체 방문자(UV) · 기간별(오늘/7일/30일) 세트별 클릭 수 — Supabase 또는 localStorage
    · 순위:  public_set_ranking 집계 + site_settings(ranking) 설정으로 A/B/C 구간·점수·현재 1등을 보여 준다.
-             같은 설정에 히어로 배너 자동 넘김(heroIntervalSec 초 · heroRotateOn)도 함께 저장한다.
+             같은 설정에 히어로 배너 자동 넘김(heroIntervalSec 초 · heroRotateOn)과
+             히어로 가중치(heroClickInfluence · heroMinShare · heroMaxShare)도 함께 저장한다.
    · 편집:  세트 목록에서 하나를 골라 제목·카테고리(코디 5 / 뷰티 6)·가격·설명·모델 이미지를 고치고 저장.
              Supabase 가 설정되면 set_edits 표에 저장(사이트가 읽어 반영), 설정 전에는 이 브라우저에 저장 +
              [변경분 JSON 내려받기].
@@ -28,7 +29,7 @@
     selectedId: null, imgMode: 'keep', newImage: '',
     demo: /[?&]demo=1(&|$)/.test(window.location.search),
     view: 'stats', session: null,
-    ranking: {}, rankSettings: null, rankingRows: []
+    ranking: {}, rankSettings: null, rankingRows: [], heroCfg: null
   };
 
   /* ── 인증(Supabase Auth) ───────────────────────────────────────────── */
@@ -323,22 +324,45 @@
     });
     return list;
   }
+  function heroCandidateCounts() {
+    var looks = (state.data && state.data.looks) || [];
+    var dis = {};
+    ((state.heroCfg && state.heroCfg.banners) || []).forEach(function (b) {
+      if (b && b.enabled === false) dis[b.lookId || b.id] = 1;
+    });
+    var out = { style: 0, beauty: 0, total: 0 };
+    looks.forEach(function (l) {
+      if (!l || (l.type !== 'style' && l.type !== 'beauty')) return;
+      if (!l.modelImage || l.solo || l.hidden || l.soldout || dis[l.id]) return;
+      out[l.type] += 1;
+    });
+    out.total = out.style + out.beauty;
+    return out;
+  }
+  function renderHeroCandidateCount() {
+    var elx = $('hero-cand-count'); if (!elx) return;
+    var c = heroCandidateCounts();
+    elx.textContent = '지금 히어로 후보: ' + c.total + '개 (코디 ' + c.style + '개 · 뷰티 ' + c.beauty + '개) — data/looks.json 세트 중 대표 모델 컷이 있는 세트 전체';
+  }
   function loadRankingData() {
     var R = window.ONFIT_RANKING, A = window.ONFIT_ANALYTICS;
     if (!R) return;
     var pSettings = R.loadSettings();
     var pRows = (A && A.fetchRanking) ? A.fetchRanking(30).catch(function () { return {}; }) : Promise.resolve({});
-    Promise.all([pSettings, pRows]).then(function (res) {
+    var pCfg = fetch('data/hero-config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([pSettings, pRows, pCfg]).then(function (res) {
       state.rankSettings = res[0] || R.normalize({});
       state.ranking = res[1] || {};
+      state.heroCfg = res[2] || null;
       fillRankSettingsForm(state.rankSettings);
+      renderHeroCandidateCount();
       renderRankTable();
     });
   }
   function fillRankSettingsForm(s) {
     var R = window.ONFIT_RANKING; if (!R) return;
     var cfg = R.normalize(s || {});
-    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes', 'heroIntervalSec'].forEach(function (k) {
+    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes', 'heroIntervalSec', 'heroClickInfluence', 'heroMinShare', 'heroMaxShare'].forEach(function (k) {
       var elm = $('set-' + k); if (elm) elm.value = cfg[k];
     });
     var cb = $('set-rotationOn'); if (cb) cb.checked = !!cfg.rotationOn;
@@ -347,7 +371,7 @@
   }
   function readRankSettingsForm() {
     var out = {};
-    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes', 'heroIntervalSec'].forEach(function (k) {
+    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes', 'heroIntervalSec', 'heroClickInfluence', 'heroMinShare', 'heroMaxShare'].forEach(function (k) {
       var elm = $('set-' + k); out[k] = elm ? elm.value.trim() : '';
     });
     var cb = $('set-rotationOn'); out.rotationOn = !!(cb && cb.checked);

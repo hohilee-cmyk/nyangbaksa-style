@@ -4,6 +4,8 @@
      행이 없거나 읽지 못하면 아래 DEFAULTS 로 동작한다.
    · 같은 행(value JSON)에 히어로 배너 자동 넘김 설정도 함께 담는다:
        heroIntervalSec (초, 1~600, 기본 3) · heroRotateOn (자동 넘김 켜기/끄기, 기본 true)
+       heroClickInfluence (클릭 가중치 세기, 0~2, 기본 0.8) · heroMinShare (최소 노출 비율, 0~1, 기본 0.08)
+       · heroMaxShare (최대 노출 비율, 0~1, 기본 0.45)
      assets/hero-rotate.js 가 이 값을 먼저 읽고, 없으면 data/hero-config.json 의 intervalSeconds → 기본 3 순으로 쓴다.
    · 점수(score) = 7일 card_click × wCardClick7d
                   + 7일 set_view   × wSetView7d
@@ -33,7 +35,10 @@
     rotationOn: true,
     shuffleMinutes: 60,
     heroIntervalSec: 3,
-    heroRotateOn: true
+    heroRotateOn: true,
+    heroClickInfluence: 0.8,
+    heroMinShare: 0.08,
+    heroMaxShare: 0.45
   };
 
   var RANGES = {
@@ -45,7 +50,10 @@
     wCardClick30d: { min: 0, max: 1000, int: false, label: '가중치 · 30일 카드 클릭' },
     wBuyClick30d: { min: 0, max: 1000, int: false, label: '가중치 · 30일 구매 클릭' },
     shuffleMinutes: { min: 1, max: 1440, int: true, label: '무데이터 셔플 주기(분)' },
-    heroIntervalSec: { min: 1, max: 600, int: true, label: '히어로 배너 넘김 간격(초)' }
+    heroIntervalSec: { min: 1, max: 600, int: true, label: '히어로 배너 넘김 간격(초)' },
+    heroClickInfluence: { min: 0, max: 2, int: false, label: '히어로 클릭 가중치 세기(clickInfluence)' },
+    heroMinShare: { min: 0, max: 1, int: false, label: '히어로 최소 노출 비율(minShare)' },
+    heroMaxShare: { min: 0, max: 1, int: false, label: '히어로 최대 노출 비율(maxShare)' }
   };
 
   /* 참/거짓 설정 키 (normalize 기본값 = DEFAULTS) */
@@ -91,6 +99,9 @@
     else out.rotationOn = raw.rotationOn;
     if (typeof raw.heroRotateOn !== 'boolean') errors.push('히어로 배너 자동 넘김 켜기/끄기: 켜짐 또는 꺼짐을 골라 주세요.');
     else out.heroRotateOn = raw.heroRotateOn;
+    if (!errors.length && out.heroMinShare > out.heroMaxShare) {
+      errors.push('히어로 최소 노출 비율은 최대 노출 비율보다 클 수 없어요.');
+    }
     return errors.length ? { ok: false, errors: errors } : { ok: true, value: normalize(out) };
   }
 
@@ -137,6 +148,18 @@
       if (typeof v.heroRotateOn === 'boolean') {
         out = out || {};
         out.heroRotateOn = v.heroRotateOn;
+      }
+      if (isNum(v.heroClickInfluence)) {
+        out = out || {};
+        out.heroClickInfluence = Math.min(2, Math.max(0, Number(v.heroClickInfluence)));
+      }
+      if (isNum(v.heroMinShare)) {
+        out = out || {};
+        out.heroMinShare = Math.min(1, Math.max(0, Number(v.heroMinShare)));
+      }
+      if (isNum(v.heroMaxShare)) {
+        out = out || {};
+        out.heroMaxShare = Math.min(1, Math.max(0, Number(v.heroMaxShare)));
       }
       return out;
     }).catch(function () { return null; });

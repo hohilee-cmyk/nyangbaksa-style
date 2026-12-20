@@ -14,6 +14,14 @@
    설정 파일: data/hero-config.json (없거나 깨지면 내장 DEFAULT_CONFIG 사용)
    로컬 우선순위: localStorage.onfit_hero_config_v1 > data/hero-config.json > DEFAULT_CONFIG
 
+   ■ 후보 확장(2026-12-21 추가)
+     · 후보는 data/hero-config.json 의 banners 뿐 아니라 data/looks.json 의 해당 탭 세트 중
+       대표 모델 컷(modelImage)이 있는 세트 전체다. banners 는 고정 노출(pinned)·수동 우선순위(배열 순서·weight)·
+       문구(label) 지정용이며, 배열에 없는 세트도 후보로 들어온다(enabled:false 인 세트만 제외).
+     · 가중치 DB: window.ONFIT_HERO_ROTATE.setRanking(map, settings) 로 넘어온 Supabase public_set_ranking 집계
+       (카드 클릭·조회·구매 클릭)를 weights 설정(clickInfluence·priorImpressions·minFactor/maxFactor·
+       explorationEps·minShare/maxShare)으로 후보별 배율에 반영한다. 같은 슬롯·세션에서는 결정적 시드 유지.
+
    ■ 자동 넘김(2026-12-21 추가)
      · 화면의 히어로 배너를 일정 간격(초)마다 같은 탭의 다음 후보 배너로 넘긴다(페이드 350ms 유지).
      · 간격 우선순위: Supabase site_settings(ranking 행) heroIntervalSec
@@ -25,7 +33,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261221h2';
+  var VERSION = '20261221h3';
   var CONFIG_URL = 'data/hero-config.json';
   var STATS_URL = 'data/hero-stats.json';
 
@@ -302,7 +310,7 @@
 
   /* ── 가중 확률 계산 (설계서 §4.2) ──
      config: 검증된 설정, daysMap: mergeStats 결과, axis: 'style'|'beauty', nowMs */
-  function computeShares(config, daysMap, axis, nowMs) {
+  function computeShares(config, daysMap, axis, nowMs, rankingMap, rankSettings) {
     config = config || DEFAULT_CONFIG;
     daysMap = daysMap || {};
     var wt = config.weights;
@@ -350,6 +358,43 @@
       var s = weight * f;
       return { b: b, C: C, I: I, ctr: ctr, r: r, f: f, weight: weight, s: s };
     });
+    /* ⑤' Supabase public_set_ranking 집계(카드 클릭·조회·구매 클릭) 가중 — 데이터 없는 세트는 0점(중립 배율 1) */
+    var rankUsed = false, rankMean = 0;
+    if (rankingMap && typeof rankingMap === 'object' && Object.keys(rankingMap).length) {
+      var rs = (rankSettings && typeof rankSettings === 'object') ? rankSettings : {};
+      var RDEF = (window.ONFIT_RANKING && window.ONFIT_RANKING.defaults) ? window.ONFIT_RANKING.defaults : {};
+      var wC7 = Math.max(0, num(rs.wCardClick7d, num(RDEF.wCardClick7d, 3)));
+      var wV7 = Math.max(0, num(rs.wSetView7d, num(RDEF.wSetView7d, 1)));
+      var wC30 = Math.max(0, num(rs.wCardClick30d, num(RDEF.wCardClick30d, 1)));
+      var wB30 = Math.max(0, num(rs.wBuyClick30d, num(RDEF.wBuyClick30d, 5)));
+      var rScores = scored.map(function (d) {
+        var row = rankingMap[d.b.lookId || d.b.id] || rankingMap[d.b.id] || null;
+        if (!row) return 0;
+        return Math.max(0,
+          num(row.card_click_7d, 0) * wC7 +
+          num(row.set_view_7d, 0) * wV7 +
+          num(row.card_click, 0) * wC30 +
+          num(row.buy_click, 0) * wB30);
+      });
+      var sumR = 0;
+      rScores.forEach(function (v) { sumR += v; });
+      if (sumR > 0) {
+        rankUsed = true;
+        rankMean = sumR / n;
+        scored.forEach(function (d, i) {
+          /* 평균 대비 배율 + 사전 노출(priorImpressions) 평활 → 0클릭도 1배(중립)로 살아 있다 */
+          var rr = clamp((rScores[i] + k0 * rankMean) / ((1 + k0) * rankMean), 0.25, 4.0);
+          var fr = wt.enabled ? clamp(Math.pow(rr, wt.clickInfluence), wt.minFactor, wt.maxFactor) : 1;
+          d.rankScore = rScores[i];
+          d.rankR = rr;
+          d.rankFactor = fr;
+          d.s = d.s * fr;
+        });
+      }
+    }
+    result.rankUsed = rankUsed;
+    result.rankMean = rankMean;
+
     var sumS = 0;
     scored.forEach(function (d) { sumS += d.s; });
     scored.forEach(function (d) { d.q = sumS > 0 ? d.s / sumS : 1 / n; });
@@ -358,11 +403,14 @@
     var eps = clamp(num(wt.explorationEps, 0.15), 0, 1);
     scored.forEach(function (d) { d.p1 = (1 - eps) * d.q + eps * (1 / n); });
 
-    /* ⑦ 하한·상한 투영 (water-filling) */
+    /* ⑦ 하한·상한 투영 (water-filling)
+       후보가 많아 n×minShare>1 이면 minShare 를 '균등 지분(1/n) 대비 비율'로 해석해 균등으로 평탄해지지 않게 한다
+       (예: n=116, minShare 0.08 → 지분 하한 0.08/n = 0.00069). maxShare 도 같은 방식. */
+    var uniShare = 1 / n;
     var globalFloor = clamp(num(wt.minShare, 0), 0, 1);
     var globalCap = clamp(num(wt.maxShare, 1), 0, 1);
-    if (n * globalFloor > 1) globalFloor = 1 / n;
-    if (n * globalCap < 1) globalCap = 1 / n;
+    if (n * globalFloor > 1) globalFloor = Math.min(uniShare, globalFloor * uniShare);
+    if (n * globalCap < 1) globalCap = Math.max(uniShare, globalCap * uniShare);
     scored.forEach(function (d) {
       var m = Math.max(globalFloor, d.b.minShareOverride == null ? 0 : num(d.b.minShareOverride, 0));
       var M = Math.min(globalCap, d.b.maxShareOverride == null ? 1 : num(d.b.maxShareOverride, 1));
@@ -372,7 +420,7 @@
     });
 
     var frozen = {};
-    for (var iter = 0; iter < 8; iter++) {
+    for (var iter = 0; iter < 24; iter++) {
       var S = 1, T = 0;
       scored.forEach(function (d, i) {
         if (frozen[i]) S -= d.p; else T += d.p;
@@ -396,6 +444,7 @@
       result.shares[d.b.id] = d.p;
       result.details[d.b.id] = {
         I: d.I, C: d.C, ctr: d.ctr, r: d.r, f: d.f, weight: d.weight,
+        rankScore: d.rankScore || 0, rankR: d.rankR == null ? null : d.rankR, rankFactor: d.rankFactor == null ? 1 : d.rankFactor,
         q: d.q, p1: d.p1, min: d.m, max: d.M, share: d.p
       };
     });
@@ -441,6 +490,11 @@
   var current = null;   /* 지금 화면의 로테이션 배너(필터·포커스·기본 히어로면 null) */
   var sessionId = null;
   var liveTimer = null;
+
+  /* 가중치 DB: Supabase public_set_ranking 집계 + 순위 설정 */
+  var rankingMap = null;
+  var rankSettings = null;
+  var lastCandidateCount = { style: 0, beauty: 0 };
 
   /* 자동 넘김 상태 */
   var siteSettings = null;   /* Supabase site_settings(ranking 행)의 hero* 저장값 (없으면 null) */
@@ -510,20 +564,64 @@
     return mergeStats(statsSnapshot, loadStatsLocal().events);
   }
 
-  /* ── 후보: 설정의 배너 중 looks.json 에 실제로 있는 세트만 ── */
+  /* ── 후보: looks.json 의 해당 탭 세트 중 대표 모델 컷(modelImage)이 있는 세트 전체 ──
+     hero-config.json banners 는 pinned(고정)·수동 우선순위(배열 순서·weight)·label 문구 지정용으로만 쓰고,
+     배열에 없는 세트도 후보에 포함한다. banners 에서 enabled:false 로 둔 세트만 후보에서 뺀다. */
   function candidatesFor(axis, data, cfg) {
-    var byId = {};
-    ((data && data.looks) || []).forEach(function (l) { byId[l.id] = l; });
-    var out = [];
-    cfg.banners.forEach(function (b) {
-      if (!b || b.axis !== axis || b.enabled === false) return;
-      var look = b.lookId ? byId[b.lookId] : null;
-      if (!look) return;                    /* looks.json 에 없는 세트는 건너뛴다 */
-      if (look.type !== axis) return;
-      if (look.solo || look.hidden || look.soldout) return;
-      out.push({ banner: b, look: look, id: b.id });
+    var looks = ((data && data.looks) || []).filter(function (l) {
+      return l && l.type === axis && l.modelImage && !l.solo && !l.hidden && !l.soldout;
     });
+    var byId = {};
+    looks.forEach(function (l) { byId[l.id] = l; });
+    var bannerByLook = {};
+    (cfg.banners || []).forEach(function (b) {
+      if (!b || b.axis !== axis) return;
+      var lid = b.lookId || b.id;
+      if (lid) bannerByLook[lid] = b;
+    });
+    var out = [];
+    var used = {};
+    function pushLook(look) {
+      if (!look || used[look.id]) return;
+      var b = bannerByLook[look.id] || null;
+      if (b && b.enabled === false) return;
+      var title = look.keyMain || look.hook || look.name || look.id;
+      var label = (b && b.label) ? String(b.label).slice(0, 60) : String(title).slice(0, 60);
+      var banner = b ? {
+        id: b.id, axis: axis, lookId: look.id, enabled: true, weight: b.weight,
+        label: label || look.id, minShareOverride: b.minShareOverride, maxShareOverride: b.maxShareOverride, overrides: b.overrides
+      } : {
+        id: look.id, axis: axis, lookId: look.id, enabled: true, weight: 1.0,
+        label: label || look.id, minShareOverride: null, maxShareOverride: null, overrides: null
+      };
+      used[look.id] = 1;
+      out.push({ banner: banner, look: look, id: banner.id });
+    }
+    /* ① 수동 우선순위: banners 배열 순서 */
+    (cfg.banners || []).forEach(function (b) {
+      if (!b || b.axis !== axis || b.enabled === false) return;
+      var lid = b.lookId || b.id;
+      if (lid && byId[lid]) pushLook(byId[lid]);
+    });
+    /* ② 나머지 전체 세트(looks.json 순서) */
+    looks.forEach(pushLook);
+    lastCandidateCount[axis] = out.length;
     return out;
+  }
+
+  /* 사이트 설정(site_settings)이 있으면 weights 값 일부를 덮어쓴다 */
+  function effectiveWeights() {
+    var w = clone(config.weights);
+    if (siteSettings) {
+      var ci = num(siteSettings.heroClickInfluence, NaN);
+      if (isFinite(ci)) w.clickInfluence = clamp(ci, 0, 2);
+      var mn = num(siteSettings.heroMinShare, NaN);
+      if (isFinite(mn)) w.minShare = clamp(mn, 0, 1);
+      var mx = num(siteSettings.heroMaxShare, NaN);
+      if (isFinite(mx)) w.maxShare = clamp(mx, 0, 1);
+      if (w.minShare > w.maxShare) w.maxShare = w.minShare;
+    }
+    return w;
   }
 
   function makePick(chosenId, basis, idx, sKey, now, cfg, cands, shares) {
@@ -553,8 +651,8 @@
     var cands = candidatesFor(axis, data, cfg);
     if (!cands.length) return null;
     var candIds = cands.map(function (c) { return c.id; });
-    var order = [];
-    cfg.banners.forEach(function (b) { if (candIds.indexOf(b.id) !== -1) order.push(b.id); });
+    /* 후보 전체 순서 = candidatesFor 순서(설정 배너 수동 우선순위 → 나머지 세트 looks.json 순) */
+    var order = candIds.slice();
     autoOrder[axis] = order.slice();
 
     /* 자동 넘김: autoTick 이 요청한 다음 배너를 먼저 처리 */
@@ -579,7 +677,8 @@
       }
     }
 
-    var res = computeShares(cfg, currentDaysMap(), axis, now);
+    var cfgCands = { banners: cands.map(function (c) { return c.banner; }), weights: effectiveWeights() };
+    var res = computeShares(cfgCands, currentDaysMap(), axis, now, rankingMap, rankSettings);
     var shares = {};
     var sum = 0;
     candIds.forEach(function (id) { var v = res.shares[id] || 0; shares[id] = v; sum += v; });
@@ -823,7 +922,9 @@
     });
   }
   function applySiteSettings(s) {
-    siteSettings = (isObj(s) && (s.heroIntervalSec != null || typeof s.heroRotateOn === 'boolean')) ? s : null;
+    var hasAny = isObj(s) && (s.heroIntervalSec != null || typeof s.heroRotateOn === 'boolean' ||
+      s.heroClickInfluence != null || s.heroMinShare != null || s.heroMaxShare != null);
+    siteSettings = hasAny ? s : null;
     if (autoTimer || (current && current.axis)) scheduleAuto();
   }
   function loadSiteSettings() {
@@ -953,7 +1054,9 @@
         timer: !!autoTimer,
         siteSettings: siteSettings || null,
         order: autoOrder
-      }
+      },
+      candidateCount: { style: lastCandidateCount.style, beauty: lastCandidateCount.beauty },
+      rankingRows: rankingMap ? Object.keys(rankingMap).length : 0
     };
   }
 
@@ -966,13 +1069,25 @@
     refresh: refresh,
     setRefreshHandler: setRefreshHandler,
     getConfig: function () { return config; },
+    setRanking: function (map, settings) {
+      rankingMap = (map && typeof map === 'object') ? map : null;
+      rankSettings = (settings && typeof settings === 'object') ? settings : null;
+    },
+    getCandidates: function (axis, data) {
+      return candidatesFor(axis, data, config).map(function (c) {
+        return { id: c.id, lookId: c.look.id, label: c.banner.label, weight: c.banner.weight };
+      });
+    },
     getAutoInfo: function () {
       return {
         enabled: autoRotateEnabled(),
         intervalSec: effectiveIntervalSeconds(),
         timer: !!autoTimer,
         siteSettings: siteSettings || null,
-        current: current ? { axis: current.axis, bannerId: current.bannerId, basis: current.basis } : null
+        current: current ? { axis: current.axis, bannerId: current.bannerId, basis: current.basis } : null,
+        candidateCount: { style: lastCandidateCount.style, beauty: lastCandidateCount.beauty },
+        rankingRows: rankingMap ? Object.keys(rankingMap).length : 0,
+        weights: effectiveWeights()
       };
     },
     resetAutoTimer: function () { if (autoTimer) scheduleAuto(); },
