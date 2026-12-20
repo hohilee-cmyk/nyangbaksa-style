@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "site": "onfit",
+  "generatedAt": "2026-12-21T00:00:00+09:00",
+  "snapshotAt": "2026-12-21T00:00:00+09:00",
+  "windowDays": 60,
+  "totals": {
+    "impressions": 0,
+    "clicks": 0
+  },
+  "banners": {
+    "style-turtleneck": {
+      "axis": "style",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "style-cold-commute": {
+      "axis": "style",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "style-travel-longflight": {
+      "axis": "style",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "style-onsun-party": {
+      "axis": "style",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "style-interview-turtleneck": {
+      "axis": "style",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "style-weekend-home": {
+      "axis": "style",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "beauty-base": {
+      "axis": "beauty",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "beauty-hair": {
+      "axis": "beauty",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "beauty-winter-barrier-care": {
+      "axis": "beauty",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    "beauty-onsun-party": {
+      "axis": "beauty",
+      "impressions": 0,
+      "clicks": 0,
+      "days": {},
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    }
+  }
+}

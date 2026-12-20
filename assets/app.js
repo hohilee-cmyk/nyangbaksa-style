@@ -477,7 +477,11 @@
   /* ── 히어로: 탭마다 대표 세트를 크게 ──
         인덱스·성별·카테고리 필터가 걸려 있으면 그 결과 중 사진이 있는 첫 세트를 보여 주고,
         고를 세트가 없으면 기본 대표 세트로 돌아간다. ── */
+  /* 2026-12-21 히어로 로테이션: 이번 setHero가 고른 로테이션 배너(필터·포커스·기본값이면 null) */
+  var heroPick = null;
+
   function heroLook(axis) {
+    heroPick = null;
     var data = state.data;
     if (!data || !data.looks) return null;
     /* 세트 코드로 들어왔으면 그 세트가 히어로 대표 컷이 된다 */
@@ -496,6 +500,11 @@
       }
       if (hit.length) return hit[0];
     }
+    /* 히어로 로테이션(hero-rotate.js): 필터·세트 코드 포커스가 없을 때만. 후보 0개면 아래 기존 고정 히어로로 폴백 */
+    if (!state.focusId && !filtering && window.ONFIT_HERO_ROTATE) {
+      var rotated = window.ONFIT_HERO_ROTATE.choose(axis, data);
+      if (rotated && rotated.look) { heroPick = rotated; return rotated.look; }
+    }
     var list = data.looks.filter(function (l) { return l.type === axis && !l.solo; });
     for (var j = 0; j < list.length; j++) if (list[j].hero) return list[j];
     return list[0] || null;
@@ -511,8 +520,10 @@
     var sumEl = document.getElementById('hero-sum');
     var look = heroLook(axis);
     if (!look) return;
+    var rotatedPick = heroPick;
     /* 모델 컷이 없는 세트가 히어로가 되면 사진을 숨기고 문장 패널로 그린다(다른 세트 사진이 남지 않게) */
     var heroEl = document.getElementById('hero');
+    if (window.ONFIT_HERO_ROTATE) window.ONFIT_HERO_ROTATE.beforeRender(axis, rotatedPick, heroEl);
     var hasShot = !!look.modelImage;
     /* ?p= 로 연 단품 상품(임시 세트)은 히어로를 띄우지 않는다 — 상품 카드만 보여 준다 */
     if (heroEl) heroEl.hidden = !!look.solo;
@@ -556,6 +567,7 @@
       var partialTotal = !overrideTotal && pricedCount > 0 && ((labels.length > 0 && pricedCount < labels.length) || !!(look.pieces && look.pieces.length && pricedCount < look.pieces.length));
       if (sumEl) sumEl.textContent = labels.length && (pricedCount > 0 || overrideTotal) ? ((partialTotal ? '연결 상품 합계 ' : '세트 합계 ') + won(shownTotal)) : '';
     }
+    if (window.ONFIT_HERO_ROTATE) window.ONFIT_HERO_ROTATE.afterRender(axis, rotatedPick, heroEl);
   }
 
   /* ── 최근 글(맨 아래 작은 목록) ── */
@@ -1853,6 +1865,7 @@
       var card = document.getElementById(href.slice(1));
       if (!card) return;
       e.preventDefault();
+      if (window.ONFIT_HERO_ROTATE) window.ONFIT_HERO_ROTATE.clicked();
       var tb = document.querySelector('.tabbar');
       var top = card.getBoundingClientRect().top + window.scrollY - ((tb ? tb.offsetHeight : 0) + 8);
       try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
@@ -1950,13 +1963,14 @@
         renderPosts(data);
         renderLooks('style');
         renderLooks('beauty');
-        setHero(state.axis);
-        /* 세트 코드(?set=<id> 등)가 있으면 데이터가 온 지금 그 세트로 바로 연다 */
+        /* 세트·상품 코드로 들어왔으면 그 세트를 먼저 연다 — 열기 전에 로테이션 히어로를 그려 노출을 세지 않는다 */
         var wanted = deepLinkId();
+        var pWanted = productDeepLinkId();
+        if (!wanted && !pWanted) setHero(state.axis);
+        /* 세트 코드(?set=<id> 등)가 있으면 데이터가 온 지금 그 세트로 바로 연다 */
         if (wanted) applyDeepLink(wanted);
         /* 상품 직링크(?p=<상품ID>) — 코디·뷰티 상품이면 그 상품이 든 세트를 열고 상품 줄을 강조한다.
            생활·핫딜 상품은 loadLiving 쪽에서 처리한다. */
-        var pWanted = productDeepLinkId();
         if (pWanted && !applyProductDeepLink(pWanted) && pWanted.indexOf('living-') !== 0) {
           state.productFocus = null;
           state.focusId = null;
@@ -1984,6 +1998,12 @@
     bindHeroButton();
     bindLivingView();
     bindCopyButtons();
+    /* 히어로 로테이션: 설정이 늦게 바뀌거나 liveSwap 슬롯 경계일 때 지금 탭 히어로만 다시 그린다(필터·포커스 중이면 그대로) */
+    if (window.ONFIT_HERO_ROTATE) window.ONFIT_HERO_ROTATE.setRefreshHandler(function (axis) {
+      if (state.axis !== axis) return;
+      if (state.focusId || state.indexQuery || state.cats[axis] || (axis === 'style' && state.styleGender !== 'all')) return;
+      setHero(axis);
+    });
 
     var hash = String(window.location.hash || '');
     if (hash === '#beauty') showTab('beauty');

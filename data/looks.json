@@ -167,7 +167,13 @@
       "network": "oliveyoung",
       "commission": "7%",
       "linkCheckedAt": "2026-12-18",
-      "note": "올리브영에는 기존 '샤이닝 드롭 에디션'이 없어 같은 에센스 커버 팩트 라인의 시그니처 에센스 팩트 인텐스 커버(본품+리필)로 연결했습니다. 호수(색상)는 올리브영 상품 페이지에서 선택합니다. 가격은 2026-12-18 올리브영 확인값(정가 38,000원)입니다."
+      "note": "올리브영에는 기존 '샤이닝 드롭 에디션'이 없어 같은 에센스 커버 팩트 라인의 시그니처 에센스 팩트 인텐스 커버(본품+리필)로 연결했습니다. 호수(색상)는 올리브영 상품 페이지에서 선택합니다. 가격은 2026-12-18 올리브영 확인값(정가 38,000원)입니다.",
+      "matchedUrl": "https://www.coupang.com/vp/products/9583005521?itemId=28605543663&vendorItemId=95549080632",
+      "matchedName": "에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 세트, 21N, 1개",
+      "matchedColor": "21N",
+      "matchedPlatform": "coupang",
+      "matchedQuery": "에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 21N",
+      "matchedAt": "2026-12-21"
     },
     {
       "id": "hair_essence",
@@ -188,7 +194,13 @@
       "network": "oliveyoung",
       "commission": "7%",
       "linkCheckedAt": "2026-12-18",
-      "note": "올리브영 판매 상품은 70ml 단품(9,900원)입니다. 기존 쿠팡 상품(145ml, 9,900원)과 용량이 다릅니다. 2026-12-18 확인."
+      "note": "올리브영 판매 상품은 70ml 단품(9,900원)입니다. 기존 쿠팡 상품(145ml, 9,900원)과 용량이 다릅니다. 2026-12-18 확인.",
+      "matchedUrl": "https://www.coupang.com/vp/products/8438818383?itemId=29090096762&vendorItemId=96443531551",
+      "matchedName": "헤어플러스 단백질 본드 헤어 앰플, 70ml, 1개",
+      "matchedColor": "해당 없음",
+      "matchedPlatform": "coupang",
+      "matchedQuery": "헤어플러스 단백질 본드 앰플 에센스 70ml",
+      "matchedAt": "2026-12-21"
     },
     {
       "id": "conditioner",
@@ -209,7 +221,13 @@
       "network": "oliveyoung",
       "commission": "7%",
       "linkCheckedAt": "2026-12-18",
-      "note": "올리브영 상품은 '샴푸/컨디셔너 2종 택1' 구성이라 판매 페이지에서 컨디셔너를 선택해야 합니다. 용량은 750mL이며, 가격은 2026-12-18 올리브영 확인값(정가 18,900원)입니다."
+      "note": "올리브영 상품은 '샴푸/컨디셔너 2종 택1' 구성이라 판매 페이지에서 컨디셔너를 선택해야 합니다. 용량은 750mL이며, 가격은 2026-12-18 올리브영 확인값(정가 18,900원)입니다.",
+      "matchedUrl": "https://www.coupang.com/vp/products/8085379688?itemId=22293595882&vendorItemId=89339135026",
+      "matchedName": "팬틴 케라틴 극손상케어 컨디셔너 프루티플로럴향, 750ml, 1개",
+      "matchedColor": "해당 없음",
+      "matchedPlatform": "coupang",
+      "matchedQuery": "팬틴 극손상 케어 컨디셔너 750ml",
+      "matchedAt": "2026-12-21"
     },
     {
       "id": "liner",
@@ -227,7 +245,13 @@
       "short": "젤 라이너",
       "seller": "쿠팡",
       "affiliate": true,
-      "network": "coupang"
+      "network": "coupang",
+      "matchedUrl": "https://www.coupang.com/vp/products/140401459?itemId=412295494&vendorItemId=4011214635",
+      "matchedName": "미샤 롱웨어 젤 펜슬 라이너 0.14g, 피칸브라운, 1개",
+      "matchedColor": "피칸브라운",
+      "matchedPlatform": "coupang",
+      "matchedQuery": "미샤 롱웨어 젤 펜슬 라이너 피칸브라운",
+      "matchedAt": "2026-12-21"
     },
     {
       "id": "innisfree-volcanic-bha-cleansing-foam",
@@ -248,7 +272,13 @@
       "network": "oliveyoung",
       "commission": "7%",
       "linkCheckedAt": "2026-12-18",
-      "note": "올리브영 판매가는 150g 1개 기준 9,100원(정가 13,000원)입니다. 기존 2개 구성에서 1개 구성으로 바뀌었습니다."
+      "note": "올리브영 판매가는 150g 1개 기준 9,100원(정가 13,000원)입니다. 기존 2개 구성에서 1개 구성으로 바뀌었습니다.",
+      "matchedUrl": "https://www.coupang.com/vp/products/8135360314?itemId=23108659219",
+      "matchedName": "이니스프리 화산송이 바하 모공 클렌징폼, 150g, 1개",
+      "matchedColor": "해당 없음",
+      "matchedPlatform": "coupang",
+      "matchedQuery": "이니스프리 화산송이 바하 모공 클렌징폼 150g",
+      "matchedAt": "2026-12-21"
     },
     {
       "id": "coat-camel",
@@ -613,7 +643,8 @@
       "network": "coupang",
       "search": true,
       "query": "각질 정돈 토너 패드",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-exfoliating-toner-pad-d1.webp"
     },
     {
       "id": "search-002",
@@ -643,7 +674,8 @@
       "network": "coupang",
       "search": true,
       "query": "고보습 틴티드 립밤",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-onsun-commute-d1.webp"
     },
     {
       "id": "search-004",
@@ -1483,7 +1515,8 @@
       "network": "coupang",
       "search": true,
       "query": "쉬머 섀도우",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-onsun-party-d1.webp"
     },
     {
       "id": "search-060",
@@ -1603,7 +1636,8 @@
       "network": "coupang",
       "search": true,
       "query": "약산성 아미노산 겔 클렌저",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-lowph-gel-cleansing-d1.webp"
     },
     {
       "id": "search-068",
@@ -1768,7 +1802,8 @@
       "network": "coupang",
       "search": true,
       "query": "웜톤 파운데이션",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-inlaws-glow-d1.webp"
     },
     {
       "id": "search-079",
@@ -1994,7 +2029,8 @@
       "network": "coupang",
       "search": true,
       "query": "코랄 피치 아이섀도 팔레트",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-inlaws-glow-d2.webp"
     },
     {
       "id": "search-094",
@@ -2009,7 +2045,8 @@
       "network": "coupang",
       "search": true,
       "query": "쿨링 아이스 세럼",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-morning-cooling-d1.webp"
     },
     {
       "id": "search-095",
@@ -2115,7 +2152,8 @@
       "network": "coupang",
       "search": true,
       "query": "클렌징 밤",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-oil-balm-cleansing-d1.webp"
     },
     {
       "id": "search-102",
@@ -2460,6 +2498,285 @@
       "network": "coupang",
       "search": true,
       "query": "벨벳 로즈 립스틱",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-ceremony-rose-d2.webp"
+    },
+    {
+      "id": "beauty-exfoliating-toner-pad-toner",
+      "name": "결 정돈 수분 토너",
+      "url": "https://www.coupang.com/np/search?q=%EA%B2%B0%20%EC%A0%95%EB%8F%88%20%EC%88%98%EB%B6%84%20%ED%86%A0%EB%84%88",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "결 정돈 수분 토너",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "결 정돈 수분 토너",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beauty-exfoliating-toner-pad-serum",
+      "name": "보습 세럼",
+      "url": "https://www.coupang.com/np/search?q=%EB%B3%B4%EC%8A%B5%20%EC%84%B8%EB%9F%BC",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "보습 세럼",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "보습 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beauty-heater-hydration-toner",
+      "name": "수분 진정 토너",
+      "url": "https://www.coupang.com/np/search?q=%EC%88%98%EB%B6%84%20%EC%A7%84%EC%A0%95%20%ED%86%A0%EB%84%88",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "수분 진정 토너",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "수분 진정 토너",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beauty-heater-hydration-serum",
+      "name": "수분 세럼",
+      "url": "https://www.coupang.com/np/search?q=%EC%88%98%EB%B6%84%20%EC%84%B8%EB%9F%BC",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "수분 세럼",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "수분 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-heater-hydration-d2.webp"
+    },
+    {
+      "id": "beauty-lowph-gel-cleansing-water",
+      "name": "저자극 클렌징 워터",
+      "url": "https://www.coupang.com/np/search?q=%EC%A0%80%EC%9E%90%EA%B7%B9%20%ED%81%B4%EB%A0%8C%EC%A7%95%20%EC%9B%8C%ED%84%B0",
+      "category": "cleansing",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "저자극 클렌징 워터",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "저자극 클렌징 워터",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beauty-lowph-gel-cleansing-gauze",
+      "name": "부드러운 세안 거즈·패드",
+      "url": "https://www.coupang.com/np/search?q=%EB%B6%80%EB%93%9C%EB%9F%AC%EC%9A%B4%20%EC%84%B8%EC%95%88%20%EA%B1%B0%EC%A6%88%C2%B7%ED%8C%A8%EB%93%9C",
+      "category": "cleansing",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "부드러운 세안 거즈·패드",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "부드러운 세안 거즈·패드",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beauty-morning-cooling-mask",
+      "name": "쿨링 수분 마스크",
+      "url": "https://www.coupang.com/np/search?q=%EC%BF%A8%EB%A7%81%20%EC%88%98%EB%B6%84%20%EB%A7%88%EC%8A%A4%ED%81%AC",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "쿨링 수분 마스크",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "쿨링 수분 마스크",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-morning-cooling-d2.webp"
+    },
+    {
+      "id": "beauty-morning-cooling-roller",
+      "name": "페이셜 아이스 롤러",
+      "url": "https://www.coupang.com/np/search?q=%ED%8E%98%EC%9D%B4%EC%85%9C%20%EC%95%84%EC%9D%B4%EC%8A%A4%20%EB%A1%A4%EB%9F%AC",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "페이셜 아이스 롤러",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "페이셜 아이스 롤러",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-morning-cooling-d3.webp"
+    },
+    {
+      "id": "beauty-night-repair-ampoule",
+      "name": "나이트 리페어 앰플",
+      "url": "https://www.coupang.com/np/search?q=%EB%82%98%EC%9D%B4%ED%8A%B8%20%EB%A6%AC%ED%8E%98%EC%96%B4%20%EC%95%B0%ED%94%8C",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "나이트 리페어 앰플",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "나이트 리페어 앰플",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beauty-night-repair-eye-cream",
+      "name": "나이트 아이 크림",
+      "url": "https://www.coupang.com/np/search?q=%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%95%84%EC%9D%B4%20%ED%81%AC%EB%A6%BC",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "나이트 아이 크림",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "나이트 아이 크림",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-night-repair-d2.webp"
+    },
+    {
+      "id": "beauty-oil-balm-cleansing-remover",
+      "name": "립·아이 리무버",
+      "url": "https://www.coupang.com/np/search?q=%EB%A6%BD%C2%B7%EC%95%84%EC%9D%B4%20%EB%A6%AC%EB%AC%B4%EB%B2%84",
+      "category": "cleansing",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "립·아이 리무버",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "립·아이 리무버",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-oil-balm-cleansing-d2.webp"
+    },
+    {
+      "id": "beauty-oil-balm-cleansing-gel",
+      "name": "약산성 젤 클렌저",
+      "url": "https://www.coupang.com/np/search?q=%EC%95%BD%EC%82%B0%EC%84%B1%20%EC%A0%A4%20%ED%81%B4%EB%A0%8C%EC%A0%80",
+      "category": "cleansing",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "약산성 젤 클렌저",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "약산성 젤 클렌저",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-oil-balm-cleansing-d3.webp"
+    },
+    {
+      "id": "beauty-winter-barrier-care-serum",
+      "name": "저자극 장벽 세럼",
+      "url": "https://www.coupang.com/np/search?q=%EC%A0%80%EC%9E%90%EA%B7%B9%20%EC%9E%A5%EB%B2%BD%20%EC%84%B8%EB%9F%BC",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "저자극 장벽 세럼",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "저자극 장벽 세럼",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-winter-barrier-care-d1.webp"
+    },
+    {
+      "id": "beauty-winter-barrier-care-balm",
+      "name": "보호 멀티밤",
+      "url": "https://www.coupang.com/np/search?q=%EB%B3%B4%ED%98%B8%20%EB%A9%80%ED%8B%B0%EB%B0%A4",
+      "category": "skincare",
+      "axis": "beauty",
+      "checkedAt": "2026-12-21",
+      "short": "보호 멀티밤",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "보호 멀티밤",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-winter-barrier-care-d2.webp"
+    },
+    {
+      "id": "beige-puffer-outing-knit",
+      "name": "노벨스튜디오 캐시미어 100% 크루넥 홀가먼트 니트 (블랙/그레이/베이지/아이보리 라운드넥)",
+      "url": "https://smartstore.naver.com/main/products/12464522643",
+      "category": "outing",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "노벨스튜디오 캐시미어 100% 크루넥 홀가먼트 니트 (블랙/그레이/베이지/아이보리 라운드넥)",
+      "seller": "네이버",
+      "affiliate": false,
+      "network": "naver",
+      "search": true,
+      "query": "아이보리 라운드넥 니트 여성",
+      "note": "가격 미확인 — 상품 페이지에서 가격·옵션을 확인하세요."
+    },
+    {
+      "id": "beige-puffer-outing-skirt",
+      "name": "앞트임 골덴 스커트 (코듀로이 겨울, 카멜 브라운)",
+      "url": "https://smartstore.naver.com/main/products/11076475336",
+      "category": "outing",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "앞트임 골덴 스커트 (코듀로이 겨울, 카멜 브라운)",
+      "seller": "네이버",
+      "affiliate": false,
+      "network": "naver",
+      "search": true,
+      "query": "카멜 브라운 코듀로이 미디 스커트 여성",
+      "note": "가격 미확인 — 상품 페이지에서 가격·옵션을 확인하세요."
+    },
+    {
+      "id": "beige-puffer-outing-muffler",
+      "name": "브라운 체크 울 머플러",
+      "url": "https://www.coupang.com/np/search?q=%EB%B8%8C%EB%9D%BC%EC%9A%B4%20%EC%B2%B4%ED%81%AC%20%EC%9A%B8%20%EB%A8%B8%ED%94%8C%EB%9F%AC",
+      "category": "outing",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "브라운 체크 울 머플러",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "브라운 체크 울 머플러",
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "beige-puffer-outing-boots",
+      "name": "블랙 레더 앵클 부츠",
+      "url": "https://www.coupang.com/np/search?q=%EC%97%AC%EC%84%B1%20%EB%B8%94%EB%9E%99%20%EB%A0%88%EB%8D%94%20%EC%95%B5%ED%81%B4%EB%B6%80%EC%B8%A0",
+      "category": "outing",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "블랙 레더 앵클 부츠",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "search": true,
+      "query": "여성 블랙 레더 앵클부츠",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     }
   ],
@@ -4909,6 +5226,22 @@
           "id": "search-040",
           "key": true,
           "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beige-puffer-outing-knit",
+          "match": "세트 구성 '노벨스튜디오 캐시미어 100% 크루넥 홀가먼트 니트 (블랙/그레이/베이지/아이보리 라운드넥)' — 상품 페이지에서 확인"
+        },
+        {
+          "id": "beige-puffer-outing-skirt",
+          "match": "세트 구성 '앞트임 골덴 스커트 (코듀로이 겨울, 카멜 브라운)' — 상품 페이지에서 확인"
+        },
+        {
+          "id": "beige-puffer-outing-muffler",
+          "match": "세트 구성 '브라운 체크 울 머플러' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beige-puffer-outing-boots",
+          "match": "세트 구성 '블랙 레더 앵클 부츠' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 베이지 떡볶이 숏 코트 · 아이보리 라운드 니트 · 카멜 브라운 코듀로이 미디 스커트 · 브라운 체크 체크 울 머플러 · 블랙 레더 앵클 부츠입니다. 예상 가격대는 38만~60만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
@@ -10530,6 +10863,14 @@
           "id": "centellian24-madeca-cream-time-reverse",
           "match": "세트 구성 '고보습 장벽 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
           "key": true
+        },
+        {
+          "id": "beauty-winter-barrier-care-serum",
+          "match": "세트 구성 '저자극 장벽 세럼' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-winter-barrier-care-balm",
+          "match": "세트 구성 '보호 멀티밤' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 저자극 장벽 세럼 · 고보습 장벽 크림 · 보호 멀티밤 세 가지입니다. 예상 가격대는 총 6만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
@@ -10590,6 +10931,14 @@
           "id": "centellian24-madeca-cream-time-reverse",
           "match": "세트 구성 '수분 장벽 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
           "key": true
+        },
+        {
+          "id": "beauty-heater-hydration-toner",
+          "match": "세트 구성 '수분 진정 토너' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-heater-hydration-serum",
+          "match": "세트 구성 '수분 세럼' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 수분 진정 토너 · 수분 세럼 · 수분 장벽 크림 세 가지입니다. 예상 가격대는 총 5.5만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
@@ -10649,6 +10998,14 @@
           "id": "search-067",
           "key": true,
           "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-lowph-gel-cleansing-water",
+          "match": "세트 구성 '저자극 클렌징 워터' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-lowph-gel-cleansing-gauze",
+          "match": "세트 구성 '부드러운 세안 거즈·패드' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 약산성 아미노산 겔 클렌저 · 저자극 클렌징 워터 · 부드러운 세안 거즈·패드 세 가지입니다. 예상 가격대는 총 3.2만~5.5만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
@@ -10709,6 +11066,14 @@
           "id": "search-101",
           "key": true,
           "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-oil-balm-cleansing-remover",
+          "match": "세트 구성 '립·아이 리무버' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-oil-balm-cleansing-gel",
+          "match": "세트 구성 '약산성 젤 클렌저' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 클렌징 밤 · 립·아이 리무버 · 약산성 젤 클렌저 세 가지입니다. 예상 가격대는 총 4만~6.5만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
@@ -10769,6 +11134,14 @@
           "id": "centellian24-madeca-cream-time-reverse",
           "match": "세트 구성 '슬리핑 마스크·나이트 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
           "key": true
+        },
+        {
+          "id": "beauty-night-repair-ampoule",
+          "match": "세트 구성 '나이트 리페어 앰플' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-night-repair-eye-cream",
+          "match": "세트 구성 '나이트 아이 크림' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 나이트 리페어 앰플 · 슬리핑 마스크·나이트 크림 · 나이트 아이 크림 세 가지입니다. 예상 가격대는 총 7.5만~11만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
@@ -10829,6 +11202,14 @@
           "id": "search-001",
           "key": true,
           "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-exfoliating-toner-pad-toner",
+          "match": "세트 구성 '결 정돈 수분 토너' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-exfoliating-toner-pad-serum",
+          "match": "세트 구성 '보습 세럼' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 각질 정돈 토너 패드 · 결 정돈 수분 토너 · 보습 세럼 세 가지입니다. 예상 가격대는 총 5.8만~8.8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
@@ -10889,6 +11270,14 @@
           "id": "search-094",
           "key": true,
           "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-morning-cooling-mask",
+          "match": "세트 구성 '쿨링 수분 마스크' — 쿠팡 검색 결과 보기"
+        },
+        {
+          "id": "beauty-morning-cooling-roller",
+          "match": "세트 구성 '페이셜 아이스 롤러' — 쿠팡 검색 결과 보기"
         }
       ],
       "note": "구성은 쿨링 아이스 세럼 · 쿨링 수분 마스크 · 페이셜 아이스 롤러 세 가지입니다. 예상 가격대는 총 3.8만~6.3만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
