@@ -295,3 +295,28 @@
 - **공용 칩 제거**: `index.html`의 `data-gender="unisex"` 공용 칩 삭제, `app.js`의 공용 칩 숨김 로직 삭제. `style-newyear-down-parka-couple`은 `gender: "women"`으로 여성 코디 편입(여성 필터 60→61세트). ※ 이 세트의 기존 컷은 남성 모델 단독 스튜디오 컷이라 사진과 성별 라벨이 어긋남(가이드 P1-10) — AI 이미지 생성 금지로 새 컷 없이 진행했고, 재생성 대상으로 남김.
 - **카드 합계줄 공백 수정**: `@media (min-width:760px)` `.look-foot{margin-top:auto;padding-top:16px}` → `margin-top:auto` 제거. 짧은 카드 9장에서 제목과 합계 사이에 생기던 빈 공백이 사라짐(1440 기준 전 카드 합계줄 바로 위 여백 최대 16px), 카드 높이 균형은 `align-items:stretch`+`.look{height:100%}`로 유지. 캐시버스팅 `style.css`·`app.js` `v=20261220v2`.
 - **검증(로컬 1440×900·390×844)**: 카드 212(코디 116·뷰티 96), `-v2.webp` 48장 `naturalWidth>0`·깨진 이미지 0, 가로 넘침 0, 콘솔/JS 오류 0, 성별 칩 `전체·여성·남성`(공용 없음), 여성 필터 61세트에 `style-newyear-down-parka-couple` 포함, 딥링크 `?set=style-onsun-party` → 새 v2 컷 로드. 스크린샷·리포트 `shots/20261220-v2-*`, 스크립트 `shots/run_verify_v2_local.py`.
+
+## 2026-12-20 추가 — 무수익 세트 수익 링크 패치 반영 (김 태블 점검분)
+
+김 태블(`@kimeunjeong560`)의 온핏 212세트 무수익 링크 점검(2026-12-20 11:44 수령) 패치안을 `data/looks.json`에 반영했습니다. 쿠팡 파트너스 로그인·신규 링크 발급은 하지 않았습니다.
+
+- **상품 대체(전역)**: `cardigan-knit`(나는마리) → `search-098`(쿠팡 검색 — 크림 아이보리 케이블 오버핏 니트 가디건), `coat-charcoal-w`(패션플러스) → `search-085`(쿠팡 검색 — 차콜 테일러드 울 자켓). 기존 `match` 유지. 대상 세트 4개 — `style-blinddate-cardigan`·`style-weekend-out`(아래 패치 13세트) + `style-weekend-home`·`style-ceremony-guest`(전역 치환).
+- **13세트 items 채우기·교체**
+  - `style-blinddate-cardigan`: `search-098`(key) · `slacks-wide` · `boots-ankle`
+  - `style-weekend-out`: `sweatshirt-boa`(key) · `search-085` · `scarf-knit` · `slacks-wide` · `boots-ankle`
+  - `style-onsun-commute`: `search-073`(key, 오트밀 니트 계열 검색 링크)
+  - `style-onsun-outing`: `search-065`(key, 아이보리/오트밀 롱코트 톤 근접 대체)
+  - `style-onal-outing`: `search-065`(key, 오트밀 롱코트 톤 근접 대체)
+  - `beauty-onsun-commute`: `cushion`(key) · `search-003`
+  - `beauty-onsun-party`: `cushion`(key) · `liner` · `search-059`
+  - `beauty-onsun-outing`: `cushion`(key) · `search-003`
+  - `style-inlaws-warm`: `search-065`(key, 오트밀/아이보리 울 롱코트 톤 근접 대체)
+  - `style-daily-camel-cream`: `knit`(key, 크림 골지 목폴라 니트)
+  - `style-ceremony-men-navy`: `slacks-men`(key) · `search-099`(아이보리 니트 톤 근접 대체)
+  - `beauty-inlaws-glow`: `search-078`(key) · `search-093` · `search-003`
+  - `beauty-ceremony-rose`: `cushion`(key) · `search-025`
+  - 문자열 id는 기존 관례대로 `{"id", "match", "key": true}` 객체로 변환(첫 품목에만 `key: true`). `items` 마스터(152개)는 변경 없음.
+- **note 갱신**: 링크가 붙어 더 이상 맞지 않게 된 14세트의 안내 문구를 새 연결 상태에 맞게 고침(합계·확인 가격·검색 링크 안내). `pieces`는 그대로 유지.
+- **search-links.json 원장**: 같은 검색 링크를 쓰게 된 세트를 각 링크의 `sets` 배열에 추가(10개 링크·12세트). `updated` 2026-12-20.
+- **결과**: 상품(items) 있는 세트 200 → **211/212**(빈 세트는 `style-onsun-party` 1개, 김 태블 신규 발급 대기). 전 품목 비제휴 세트는 `style-date-camel-sage` 1개만 남음. 비제휴 상품 슬롯 26 → 22.
+- **검증**: `python3 scripts/build-share-pages.py` 재실행(변경 없음 — 모델 컷·제목 그대로). 로컬·라이브 390/1440에서 13세트 카드의 items·합계·구매 버튼·note 확인.
