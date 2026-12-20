@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://hohilee-cmyk.github.io/nyangbaksa-style/sitemap.xml
+Sitemap: https://onfit.kro.kr/sitemap.xml
