@@ -135,6 +135,9 @@ def update_posts(data: dict, ids: set[str]) -> None:
     og_dir = OG_DIR
     post_dir = ROOT / "posts"
     for p in sorted(post_dir.glob("*.html")):
+        # 글 목록 페이지(posts/index.html)는 글 하나가 아니므로 og 메타 자동 갱신 대상에서 뺀다
+        if p.name == "index.html":
+            continue
         text = p.read_text(encoding="utf-8")
         rel = f"posts/{p.name}"
         m_title = re.search(r"<title>(.*?)</title>", text, re.S)
