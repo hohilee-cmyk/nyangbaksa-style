@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-20",
-  "note": "쿠팡 파트너스 간편 링크 만들기(link-to-any-page)로 2026-12-19 생성한 검색 결과 단축 링크 115개. 각 링크는 link.coupang.com 302(HTML 리다이렉트)에서 trac_lptag=AF9747118·trac_ctag=검색어를 확인했습니다. 온핏 184세트 중 상품 매칭이 없거나 액세서리만 매칭된 119세트의 핵심 품목에 연결되어 있습니다(items[]의 search-### 상품). 2026-12-20: 무수익 세트 패치로 일부 링크를 아래 세트에도 함께 연결했습니다(sets 배열에 반영).",
-  "count": 115,
+  "note": "쿠팡 파트너스 간편 링크 만들기(link-to-any-page)로 생성한 검색 결과 단축 링크 모음. 각 링크는 link.coupang.com 302(HTML 리다이렉트)에서 trac_lptag=AF9747118·trac_ctag=검색어를 확인했습니다. 2026-12-19: 온핏 184세트 중 상품 매칭이 없거나 액세서리만 매칭된 119세트의 핵심 품목에 연결(items[]의 search-### 상품) — 115개. 2026-12-20: 무수익 세트 패치로 일부 링크를 아래 세트에도 함께 연결(sets 배열 반영). 2026-12-20 최종: 남아 있던 비제휴 상품 10종을 쿠팡 검색 링크로 전환하고(같은 id 유지) 신규 검색 링크 9개를 추가해 총 134개 — 212세트 전수 제휴 링크 연결.",
+  "count": 134,
   "links": [
     {
       "no": "001",
@@ -24,10 +24,10 @@
       "query": "고보습 틴티드 립밤",
       "url": "https://link.coupang.com/a/jAHEL5OyCO",
       "sets": [
-        "beauty-lip-sleeping-mask",
         "beauty-onsun-commute",
         "beauty-onsun-outing",
-        "beauty-inlaws-glow"
+        "beauty-inlaws-glow",
+        "beauty-lip-sleeping-mask"
       ]
     },
     {
@@ -211,8 +211,7 @@
       "query": "매트 밀착 프라이머",
       "url": "https://link.coupang.com/a/jAHYuN5J24",
       "sets": [
-        "beauty-semi-matte-base",
-        "beauty-ceremony-rose"
+        "beauty-semi-matte-base"
       ]
     },
     {
@@ -479,8 +478,8 @@
       "query": "쉬머 섀도우",
       "url": "https://link.coupang.com/a/jAIJvFgFgW",
       "sets": [
-        "beauty-lid-center-shimmer",
-        "beauty-onsun-party"
+        "beauty-onsun-party",
+        "beauty-lid-center-shimmer"
       ]
     },
     {
@@ -528,10 +527,9 @@
       "query": "아이보리 더블브레스트 울 롱코트",
       "url": "https://link.coupang.com/a/jAISW7ANgq",
       "sets": [
-        "style-ivory-double-coat",
         "style-onsun-outing",
-        "style-onal-outing",
-        "style-inlaws-warm"
+        "style-inlaws-warm",
+        "style-ivory-double-coat"
       ]
     },
     {
@@ -595,8 +593,8 @@
       "query": "오트밀 케이블 크루넥 니트",
       "url": "https://link.coupang.com/a/jAI1u3KGES",
       "sets": [
-        "style-oatmeal-cable-knit",
-        "style-onsun-commute"
+        "style-onsun-commute",
+        "style-oatmeal-cable-knit"
       ]
     },
     {
@@ -636,8 +634,8 @@
       "query": "웜톤 파운데이션",
       "url": "https://link.coupang.com/a/jAI7CMu8TQ",
       "sets": [
-        "beauty-warm-ivory-foundation",
-        "beauty-inlaws-glow"
+        "beauty-inlaws-glow",
+        "beauty-warm-ivory-foundation"
       ]
     },
     {
@@ -693,9 +691,9 @@
       "query": "차콜 테일러드 울 자켓",
       "url": "https://link.coupang.com/a/jAJe9ufI3U",
       "sets": [
-        "style-tailored-wool-jacket",
         "style-weekend-out",
-        "style-ceremony-guest"
+        "style-ceremony-guest",
+        "style-tailored-wool-jacket"
       ]
     },
     {
@@ -703,8 +701,8 @@
       "query": "카라 니트",
       "url": "https://link.coupang.com/a/jAJg3eWIxg",
       "sets": [
-        "style-holiday-collar-knit-men",
-        "style-holiday-collar-knit-skirt"
+        "style-holiday-collar-knit-skirt",
+        "style-holiday-collar-knit-men"
       ]
     },
     {
@@ -760,8 +758,8 @@
       "query": "코랄 피치 아이섀도 팔레트",
       "url": "https://link.coupang.com/a/jAJofpxcEC",
       "sets": [
-        "beauty-coral-peach-brightening",
-        "beauty-inlaws-glow"
+        "beauty-inlaws-glow",
+        "beauty-coral-peach-brightening"
       ]
     },
     {
@@ -801,9 +799,9 @@
       "query": "크림 아이보리 케이블 오버핏 니트 가디건",
       "url": "https://link.coupang.com/a/jAJutbsdbw",
       "sets": [
-        "style-beige-fleece-home",
         "style-weekend-home",
-        "style-blinddate-cardigan"
+        "style-blinddate-cardigan",
+        "style-beige-fleece-home"
       ]
     },
     {
@@ -811,8 +809,8 @@
       "query": "크림 아이보리 하프집업 니트",
       "url": "https://link.coupang.com/a/jAJu2jF9Sm",
       "sets": [
-        "style-cream-halfzip-healing",
-        "style-ceremony-men-navy"
+        "style-ceremony-men-navy",
+        "style-cream-halfzip-healing"
       ]
     },
     {
@@ -941,6 +939,170 @@
       "url": "https://link.coupang.com/a/jAJSHohu0q",
       "sets": [
         "beauty-hair-perfume"
+      ]
+    },
+    {
+      "no": "116",
+      "query": "여성 겨울 와이드 슬랙스",
+      "url": "https://link.coupang.com/a/jCRUUEztsa",
+      "sets": [
+        "style-turtleneck",
+        "style-weekend-out",
+        "style-ceremony-guest",
+        "style-blinddate-cardigan"
+      ]
+    },
+    {
+      "no": "117",
+      "query": "겨울 니트 머플러",
+      "url": "https://link.coupang.com/a/jCRV2U3N80",
+      "sets": [
+        "style-turtleneck",
+        "style-weekend-out",
+        "style-date-camel-sage"
+      ]
+    },
+    {
+      "no": "118",
+      "query": "여성 블랙 앵클부츠",
+      "url": "https://link.coupang.com/a/jCRXrsrGMu",
+      "sets": [
+        "style-turtleneck",
+        "style-weekend-out",
+        "style-blinddate-cardigan"
+      ]
+    },
+    {
+      "no": "119",
+      "query": "여성 기모 보아 맨투맨",
+      "url": "https://link.coupang.com/a/jCRYNYEs3w",
+      "sets": [
+        "style-weekend-home",
+        "style-weekend-out",
+        "style-date-camel-sage"
+      ]
+    },
+    {
+      "no": "120",
+      "query": "남성 블랙 더비구두",
+      "url": "https://link.coupang.com/a/jCRZIyR5ie",
+      "sets": [
+        "style-men-tee",
+        "style-men-vest",
+        "style-interview-turtleneck"
+      ]
+    },
+    {
+      "no": "121",
+      "query": "여성 카멜 울 롱코트",
+      "url": "https://link.coupang.com/a/jCR0I9ZsMm",
+      "sets": [
+        "style-turtleneck",
+        "style-date-camel-sage"
+      ]
+    },
+    {
+      "no": "122",
+      "query": "여성 크림 와이드 팬츠",
+      "url": "https://link.coupang.com/a/jCR1BVl02K",
+      "sets": [
+        "style-weekend-home"
+      ]
+    },
+    {
+      "no": "123",
+      "query": "남성 블랙 울 코트",
+      "url": "https://link.coupang.com/a/jCR2wFCb0u",
+      "sets": [
+        "style-men-tee"
+      ]
+    },
+    {
+      "no": "124",
+      "query": "남성 캐시미어 울 머플러",
+      "url": "https://link.coupang.com/a/jCR3rAdOKa",
+      "sets": [
+        "style-men-tee"
+      ]
+    },
+    {
+      "no": "125",
+      "query": "남성 네이비 울 코트",
+      "url": "https://link.coupang.com/a/jCR4pafuH6",
+      "sets": [
+        "style-men-vest"
+      ]
+    },
+    {
+      "no": "126",
+      "query": "여성 버건디 모크넥 니트",
+      "url": "https://link.coupang.com/a/jCR5LLQEsm",
+      "sets": [
+        "style-onsun-party"
+      ]
+    },
+    {
+      "no": "127",
+      "query": "여성 차콜 와이드 슬랙스",
+      "url": "https://link.coupang.com/a/jCR6JEDTOe",
+      "sets": [
+        "style-onsun-party"
+      ]
+    },
+    {
+      "no": "128",
+      "query": "여성 회색 울 코트",
+      "url": "https://link.coupang.com/a/jCR7VDvUWG",
+      "sets": [
+        "style-onsun-commute"
+      ]
+    },
+    {
+      "no": "129",
+      "query": "여성 스카이블루 니트",
+      "url": "https://link.coupang.com/a/jCR83I6cTI",
+      "sets": [
+        "style-onsun-outing"
+      ]
+    },
+    {
+      "no": "130",
+      "query": "남성 오트밀 울 코트",
+      "url": "https://link.coupang.com/a/jCR94JkVNY",
+      "sets": [
+        "style-onal-outing"
+      ]
+    },
+    {
+      "no": "131",
+      "query": "모카 브라운 플리츠 스커트",
+      "url": "https://link.coupang.com/a/jCSbpS02N2",
+      "sets": [
+        "style-inlaws-warm"
+      ]
+    },
+    {
+      "no": "132",
+      "query": "다크 브라운 로우힐 펌프스",
+      "url": "https://link.coupang.com/a/jCScwmPaWO",
+      "sets": [
+        "style-inlaws-warm"
+      ]
+    },
+    {
+      "no": "133",
+      "query": "뮤트 로즈 모브 아이섀도우 팔레트",
+      "url": "https://link.coupang.com/a/jCSdO1S3I4",
+      "sets": [
+        "beauty-ceremony-rose"
+      ]
+    },
+    {
+      "no": "134",
+      "query": "벨벳 로즈 립스틱",
+      "url": "https://link.coupang.com/a/jCSePqCGE8",
+      "sets": [
+        "beauty-ceremony-rose"
       ]
     }
   ]

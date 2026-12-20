@@ -431,7 +431,8 @@
       /* 관리자 편집에서 세트 합계를 지정했으면 그 금액을 보여 준다(look.priceOverride) */
       var overrideTotal = (typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : 0;
       var shownTotal = overrideTotal || total;
-      var partialTotal = !overrideTotal && !!(look.pieces && look.pieces.length && pricedCount > 0 && pricedCount < look.pieces.length);
+      /* 가격 미확인(검색 링크) 품목이 하나라도 있으면 확인된 가격만 더한 '연결 상품 합계'로 표시 */
+      var partialTotal = !overrideTotal && pricedCount > 0 && ((labels.length > 0 && pricedCount < labels.length) || !!(look.pieces && look.pieces.length && pricedCount < look.pieces.length));
       if (sumEl) sumEl.textContent = labels.length && (pricedCount > 0 || overrideTotal) ? ((partialTotal ? '연결 상품 합계 ' : '세트 합계 ') + won(shownTotal)) : '';
     }
   }
@@ -681,8 +682,8 @@
       var overrideTotal = (typeof look.priceOverride === 'number' && look.priceOverride > 0) ? look.priceOverride : 0;
       var sum = el('p', 'sum');
       if (pricedCount > 0 || overrideTotal) {
-        /* 확인된 가격이 세트 구성(pieces) 일부만 덮으면 '연결 상품 합계'로 표시 */
-        var partialTotal = !overrideTotal && !!(look.pieces && look.pieces.length && pricedCount < look.pieces.length);
+        /* 확인된 가격이 세트 구성(pieces)이나 연결된 상품(items) 일부만 덮으면 '연결 상품 합계'로 표시 */
+        var partialTotal = !overrideTotal && (pricedCount < rows.length || !!(look.pieces && look.pieces.length && pricedCount < look.pieces.length));
         sum.appendChild(el('small', null, partialTotal ? '연결 상품 합계' : '세트 합계'));
         sum.appendChild(el('b', null, won(overrideTotal || total)));
       } else {

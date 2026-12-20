@@ -320,3 +320,33 @@
 - **search-links.json 원장**: 같은 검색 링크를 쓰게 된 세트를 각 링크의 `sets` 배열에 추가(10개 링크·12세트). `updated` 2026-12-20.
 - **결과**: 상품(items) 있는 세트 200 → **211/212**(빈 세트는 `style-onsun-party` 1개, 김 태블 신규 발급 대기). 전 품목 비제휴 세트는 `style-date-camel-sage` 1개만 남음. 비제휴 상품 슬롯 26 → 22.
 - **검증**: `python3 scripts/build-share-pages.py` 재실행(변경 없음 — 모델 컷·제목 그대로). 로컬·라이브 390/1440에서 13세트 카드의 items·합계·구매 버튼·note 확인.
+
+## 2026-12-20 추가 — 신규 쿠팡 링크 19개 최종 반영 · 온핏 212세트 전수 제휴 링크 연결(무수익 0%)
+
+김 태블이 쿠팡 파트너스(`AF9747118`)에서 새로 발급한 단축 링크 19개(`work/onfit-new-coupang-links.json`)를 반영했습니다. 19개 모두 `curl -s -o /dev/null -D - "{url}" -A 'Mozilla/5.0'` → 302 → `coupang.com/np/search` 리다이렉트에서 `lptag=AF9747118`·`ctag=검색어`를 확인했습니다(`work/onfit-link-verification-20261220.json`).
+
+- **기존 비제휴 상품 10종 → 쿠팡 검색 링크로 전환** (기존 id 유지, `search:true`·`category:"검색"`·`seller:"쿠팡"`·`affiliate:true`·`network:"coupang"`·`checkedAt:"2026-12-20"`, 기존 고정 가격·상품 사진·할인 정보 제거 → 카드에 `가격 미확인`·검색 결과 보기):
+  - `slacks-wide` → 여성 겨울 와이드 슬랙스 `jCRUUEztsa`
+  - `scarf-knit` → 겨울 니트 머플러 `jCRV2U3N80`
+  - `boots-ankle` → 여성 블랙 앵클부츠 `jCRXrsrGMu`
+  - `sweatshirt-boa` → 여성 기모 보아 맨투맨 `jCRYNYEs3w`
+  - `derby-men` → 남성 블랙 더비구두 `jCRZIyR5ie`
+  - `coat-camel` → 여성 카멜 울 롱코트 `jCR0I9ZsMm`
+  - `pants-cream` → 여성 크림 와이드 팬츠 `jCR1BVl02K`
+  - `coat-men-black` → 남성 블랙 울 코트 `jCR2wFCb0u`
+  - `scarf-men-wool` → 남성 캐시미어 울 머플러 `jCR3rAdOKa`
+  - `coat-men-navy` → 남성 네이비 울 코트 `jCR4pafuH6`
+- **신규 검색 상품 9종 추가**(items 마스터 152 → 161, 이 중 더 이상 참조하지 않는 비제휴 상품 `cardigan-knit`·`coat-charcoal-w` 2종 제거 → 159):
+  - `style-onsun-party`: `onsun-party-knit`(여성 버건디 모크넥 니트 `jCR5LLQEsm`, **key**) · `onsun-party-slacks`(여성 차콜 와이드 슬랙스 `jCR6JEDTOe`) — 빈 세트였던 `items: []`를 채움
+  - `style-onsun-commute`: `onsun-commute-coat`(여성 회색 울 코트 `jCR7VDvUWG`) 추가 (`search-073` key 유지)
+  - `style-onsun-outing`: `onsun-outing-knit`(여성 스카이블루 니트 `jCR83I6cTI`) 추가 (`search-065` key 유지)
+  - `style-onal-outing`: `onal-outing-coat`(남성 오트밀 울 코트 `jCR94JkVNY`, **key**) — 톤 근접 대체였던 `search-065`를 남성 전용 검색 링크로 교체
+  - `style-inlaws-warm`: `inlaws-warm-skirt`(모카 브라운 플리츠 스커트 `jCSbpS02N2`) · `inlaws-warm-pumps`(다크 브라운 로우힐 펌프스 `jCScwmPaWO`) 추가 (`search-065` key 유지)
+  - `beauty-ceremony-rose`: `beauty-ceremony-palette`(뮤트 로즈 모브 아이섀도우 팔레트 `jCSdO1S3I4`) · `beauty-ceremony-lip`(벨벳 로즈 립스틱 `jCSePqCGE8`) 추가 — 프라이머 대체였던 `search-025`를 팔레트 검색 링크로 교체 (`cushion` key 유지)
+- **note 갱신 15세트**: 위 6세트 + 기존 가격 안내가 더 이상 맞지 않는 9세트(`style-turtleneck`·`style-weekend-home`·`style-men-tee`·`style-weekend-out`·`style-men-vest`·`style-ceremony-guest`·`style-interview-turtleneck`·`style-blinddate-cardigan`·`style-date-camel-sage`)를 새 연결 상태(가격 미확인 검색 링크·확인 가격 합계)에 맞게 수정. top-level `note`도 2026-12-20 최종 상태로 갱신.
+- **합계 라벨(app.js)**: 세트에 `pieces`가 없어도 가격 미확인 품목이 하나라도 있으면 확인된 가격만 더한 `연결 상품 합계`로 표시하도록 `partialTotal` 조건 수정(히어로·카드 동일). 예: `style-turtleneck` 연결 상품 합계 49,600원, `style-weekend-home` 7,900원, `style-men-tee` 33,200원, `style-men-vest` 74,730원, `style-ceremony-guest` 19,800원, `style-interview-turtleneck` 44,930원. `index.html` 캐시 버스팅 `app.js?v=20261220v3`.
+- **search-links.json 원장**: 신규 19개를 `116`~`134`번으로 추가(총 134개), `sets` 배열은 현재 `looks.json` 기준으로 재계산, `updated` 2026-12-20.
+- **글 정리(posts)**: 옛 비제휴 상품 블록 15곳을 새 검색 링크 블록(옷걸이 안내 아이콘 · `쿠팡 · 제휴 링크` · `가격 미확인` · `검색 결과 보기`, `rel="sponsored noopener"`)으로 교체 — `camel-coat-commute`(4) · `men-coat-layers`(4) · `sage-sweatshirt-weekend`(7: `coat-charcoal-w`→`search-085`, `cardigan-knit`→`search-098` 포함). `next-set` 합계 문구도 새 상태에 맞게 수정: `camel-coat-commute`·`knit-layering` → 연결 상품 합계 49,600원, `men-coat-layers`·`fit-and-fabric` → 연결 상품 합계 33,200원, `three-colors` → 연결 상품 합계 7,900원, `sage-sweatshirt-weekend` → 가격 미확인 · 검색 결과에서 확인.
+- **올리브영 링크 보강(김 태블 검수 지적)**: `posts/winter-hair.html`의 '오늘 메이크업 정리' 본문에 팬틴(`oy.run/THI0yWH6hTa7sm`)·헤어플러스(`oy.run/k8AKKnkPphQP8d`) 제품명을, `posts/quick-base.html`에 에이지투웨니스(`oy.run/r6aqdmNY6ugbmJ`) 제품명을 각각 `rel="sponsored noopener"` 인라인 링크로 연결(두 글 모두 하단 상품 목록의 `oy.run` 링크는 이미 존재했으며 본문에도 추가).
+- **고지 문구 정리**: `index.html`·`about.html`의 "그 밖의 판매처는 제휴가 아닌 일반 링크" 문장을 "모든 상품 링크는 위 제휴 프로그램 중 하나로 연결, 상품 미확정 품목은 쿠팡 검색 링크로 연결해 가격 미확인 표시"로 교체.
+- **검증(로컬 1440·390)**: 카드 212(코디 116·뷰티 96) · 무수익 세트 0 · 비제휴 픽 0 · 비제휴 href 0 · 깨진 이미지 0 · 가로 넘침 0 · 콘솔/JS 오류 0. 딥링크 `?set=style-onsun-party`에서 검색 링크 2개(key `onsun-party-knit`)와 구매 버튼 `쿠팡 검색 결과 보기 →` 확인. 글 8편 모두 옛 비제휴 도메인 0, 상품 링크 전부 `sponsored noopener`, `winter-hair` oy.run 링크 4개(본문 2+목록 2), `quick-base` 2개(본문 1+목록 1). 리포트 `shots/20261220-final-links-local-report.json`, 스크린샷 `shots/20261220-final-1440.png`·`shots/20261220-final-390.png`·`shots/20261220-final-390-sage-shop.png`, 스크립트 `shots/run_verify_final_links_local.py`.
