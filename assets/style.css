@@ -301,6 +301,23 @@ a{color:var(--accent-ink)}
 .pick-price{font-size:13.5px;font-weight:800;white-space:nowrap}
 .pick-go{font-size:10.5px;font-weight:800;color:var(--accent-ink);white-space:nowrap}
 
+/* ── 상품 직링크(?p=<상품ID>)로 연 상품 줄 강조 · 「이 상품 링크 복사」 버튼 ── */
+.pick-row{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.pick-row .pick{border-bottom:0}
+.pick-row--focus{background:var(--rose-soft);border-radius:10px;box-shadow:0 0 0 2px var(--rose);margin:4px 0;padding:0 8px}
+.copy-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid var(--line-strong,var(--line));background:transparent;color:var(--accent-ink);
+  border-radius:999px;min-height:28px;padding:0 10px;font-family:inherit;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer;white-space:nowrap;
+}
+.copy-btn:hover{border-color:var(--rose,var(--brand));color:var(--rose-ink,var(--brand-dark))}
+.copy-btn:active{background:var(--rose-soft,var(--brand-soft))}
+.copy-btn:focus-visible{outline:2px solid var(--rose,var(--brand));outline-offset:2px}
+.copy-btn--pick{align-self:flex-end;margin:-8px 0 8px;min-height:26px;border:0;border-bottom:1px dashed #e2b9ad;border-radius:0;padding:0 0 1px}
+.pick-row--focus .copy-btn--pick{margin-top:-4px}
+.copy-btn--lcard{flex:1 1 100%;min-height:32px}
+
 /* 합계 + 주 버튼 */
 .look-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
 .sum{margin:0;display:flex;flex-direction:column;line-height:1.25}

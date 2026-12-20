@@ -251,3 +251,12 @@ python3 -m http.server 8099
 - 홈 `index.html`의 기본 `og:image`는 `assets/img/og/home.jpg`(히어로 세트의 모델 컷).
 - 세트·글을 추가하거나 고친 뒤에는 저장소 루트에서 `python3 scripts/build-share-pages.py`를 실행해
   `s/*.html`·`assets/img/og/*.jpg`·글 og 메타를 다시 만든다(세트 목록에서 빠진 이전 산출물은 지운다).
+
+## 상품별 직링크 페이지 (`p/*.html`, `scripts/build-product-pages.py`) — 2026-12-21 추가
+
+- 블로그·유튜브 설명란에 상품 하나만 붙여 넣는 주소다. `https://onfit.kro.kr/p/{상품ID}` (파일은 `p/{상품ID}.html`, GitHub Pages가 확장자 없는 주소도 같은 파일로 연결한다).
+- 코디·뷰티 상품 159개(`data/looks.json` items) + 생활·핫딜 상품 37개(`data/living.json` items) = 196개. 상품·가격·링크는 두 데이터 파일에서 읽기만 한다.
+- 각 페이지는 상품 이미지·상품명·가격(확인된 값만)을 `og:*` 메타에 담아 카톡·X 미리보기를 띄우고, 사람이 열면 `../?p={상품ID}`로 이동한다. 사진이 없는 상품(검색 링크 등)은 그 상품이 든 세트의 모델 컷, 그것도 없으면 `assets/img/og/home.jpg`를 대신 쓴다.
+- `assets/app.js`의 `?p={상품ID}` 처리: 코디·뷰티 상품이면 그 상품이 든 세트를 열고 그 상품 줄로 스크롤·강조(`.pick-row--focus`), 세트가 없는 단품은 그 상품만 담은 임시 세트 카드로 보여 준다. 생활·핫딜 상품은 기존 한 상품 보기(`?item=`)와 같은 화면으로 연다.
+- 상품 줄(세트 카드 안)과 생활·핫딜 상품 카드 아래에 「이 상품 링크 복사」 버튼(`[data-copy-link]`)이 있다 — `https://onfit.kro.kr/p/{상품ID}`를 클립보드에 넣는다.
+- `scripts/build-product-pages.py`는 `p/*.html`·`assets/img/og/p-*.jpg`(상품 사진 800px JPG)를 다시 만들고 `sitemap.xml`에 `/s/` 212개·`/p/` 196개 항목을 갱신한다(나머지 항목은 유지). 상품이 바뀌면 `python3 scripts/build-product-pages.py`를 다시 실행한다.

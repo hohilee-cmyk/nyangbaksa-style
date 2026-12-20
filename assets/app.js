@@ -26,6 +26,8 @@
     indexQuery: '', index: null,
     axis: 'style', data: null, failed: false,
     focusId: null, focusMissing: '',
+    /* ?p=<상품ID> 로 상품 직링크를 열었을 때: 그 상품을 강조할 세트 id와 상품 id */
+    productFocus: null,
     /* 생활·핫딜: living = data/living.json, livingView = 'card' | 'sheet'(생활 용품 시트 표 보기),
        itemFocus = 딥링크(#living-<상품> / #hotdeal-<상품>)로 한 상품만 볼 때의 상품 id */
     living: null, livingFailed: false, livingView: 'card',
@@ -398,7 +400,7 @@
       }
       if (hit.length) return hit[0];
     }
-    var list = data.looks.filter(function (l) { return l.type === axis; });
+    var list = data.looks.filter(function (l) { return l.type === axis && !l.solo; });
     for (var j = 0; j < list.length; j++) if (list[j].hero) return list[j];
     return list[0] || null;
   }
@@ -416,6 +418,8 @@
     /* 모델 컷이 없는 세트가 히어로가 되면 사진을 숨기고 문장 패널로 그린다(다른 세트 사진이 남지 않게) */
     var heroEl = document.getElementById('hero');
     var hasShot = !!look.modelImage;
+    /* ?p= 로 연 단품 상품(임시 세트)은 히어로를 띄우지 않는다 — 상품 카드만 보여 준다 */
+    if (heroEl) heroEl.hidden = !!look.solo;
     if (heroEl) heroEl.classList.toggle('hero--text', !hasShot);
     if (img) {
       if (hasShot) {
@@ -491,9 +495,22 @@
     return s;
   }
 
+  /* ── 상품 직링크 주소(/p/<상품ID>)와 「이 상품 링크 복사」 버튼 ── */
+  function productLinkUrl(id) { return SHARE_BASE + 'p/' + encodeURIComponent(id); }
+
+  function buildCopyProductBtn(item, extraCls) {
+    var btn = el('button', 'copy-btn' + (extraCls ? ' ' + extraCls : ''), '이 상품 링크 복사');
+    btn.type = 'button';
+    btn.setAttribute('data-copy-link', productLinkUrl(item.id));
+    btn.setAttribute('aria-label', (item.short || item.name) + ' 직링크 주소 복사');
+    return btn;
+  }
+
   /* ── 세트 카드 ── */
   function buildPick(item, idx, entry) {
-    var li = el('li');
+    var li = el('li', 'pick-row');
+    li.setAttribute('data-item-id', item.id);
+    if (state.productFocus && state.productFocus.id === item.id) li.classList.add('pick-row--focus');
     var a = el('a', 'pick');
     a.href = item.url;
     a.target = '_blank';
@@ -528,6 +545,7 @@
     right.appendChild(el('span', 'pick-go', item.search ? '검색 결과 보기 →' : '상품 보러 가기 →'));
     a.appendChild(right);
     li.appendChild(a);
+    li.appendChild(buildCopyProductBtn(item, 'copy-btn--pick'));
     return li;
   }
 
@@ -770,6 +788,8 @@
     if (!data || !data.looks) return [];
     return data.looks.filter(function (l) {
       if (l.type !== axis) return false;
+      /* ?p= 로 만든 단품 임시 세트는 그 상품을 열고 있을 때만 보여 준다 */
+      if (l.solo && l.id !== state.focusId) return false;
       if (!matchesIndex(l)) return false;
       if (axis === 'style') {
         return state.styleGender === 'all' || l.gender === state.styleGender;
@@ -826,7 +846,8 @@
     if (!window.history || !window.history.replaceState) return;
     var params = String(window.location.search || '').replace(/^\?/, '').split('&').filter(function (pair) {
       if (!pair) return false;
-      return DEEP_KEYS.indexOf(decodePart(pair.split('=')[0]).toLowerCase()) === -1;
+      var k = decodePart(pair.split('=')[0]).toLowerCase();
+      return DEEP_KEYS.indexOf(k) === -1 && k !== 'p';
     });
     var hash = String(window.location.hash || '');
     if (hash && hash !== '#beauty' && hash !== '#style') hash = '';
@@ -835,9 +856,10 @@
   }
 
   function clearFocus() {
-    if (!state.focusId && !state.focusMissing) return false;
+    if (!state.focusId && !state.focusMissing && !state.productFocus) return false;
     state.focusId = null;
     state.focusMissing = '';
+    state.productFocus = null;
     stripDeepLink();
     updateFocusBars();
     return true;
@@ -866,6 +888,19 @@
       bar.className = 'focus-bar';
       if (look && look.type === axis) {
         bar.hidden = false;
+        var pf = (state.productFocus && state.productFocus.lookId === look.id && state.data)
+          ? itemById(state.data, state.productFocus.id) : null;
+        if (pf) {
+          bar.appendChild(el('span', 'focus-bar-label', '상품 코드'));
+          bar.appendChild(el('strong', 'focus-bar-name', pf.short || pf.name));
+          var allP = looksFor(axis).length;
+          bar.appendChild(el('span', 'focus-bar-note', '이 상품이 들어간 세트를 열었습니다 · ' + look.name + ' · 이 탭 ' + allP + '세트'));
+          var btnP = el('button', 'focus-bar-btn', '전체 세트 보기');
+          btnP.type = 'button';
+          btnP.addEventListener('click', exitFocus);
+          bar.appendChild(btnP);
+          return;
+        }
         bar.appendChild(el('span', 'focus-bar-label', '세트 코드'));
         bar.appendChild(el('strong', 'focus-bar-name', look.name));
         var all = looksFor(axis).length;
@@ -910,6 +945,7 @@
     id = String(id || '').trim();
     if (!id) return false;
     if (state.itemFocus || state.itemFocusMissing) clearItemFocus();
+    if (state.productFocus && state.productFocus.lookId !== id) state.productFocus = null;
     var look = findLookById(id);
     if (!look) {
       var raw = lookByIdRaw(id);
@@ -931,6 +967,93 @@
     if (!(opts && opts.noScroll)) {
       /* 이미지 높이가 잡혀 있어 레이아웃이 바로 서지만, 폰트·탭바 높이 반영을 한 틱 미룬다 */
       setTimeout(function () { scrollToFocus(look.type); }, 60);
+    }
+    return true;
+  }
+
+  /* ══ 상품 직링크(?p=<상품ID>) ══════════════════════════════════
+     p/{상품ID}.html 페이지가 ../?p=<상품ID> 로 보낸다. 블로그·유튜브 설명란에 상품 하나만
+     붙여 넣는 주소다.
+       · 코디·뷰티 상품: 그 상품이 들어간 세트를 열고 그 상품 줄로 스크롤·강조
+       · 세트에 없는 단품: 그 상품만 담은 임시 세트 카드로 보여 준다(데이터 파일은 건드리지 않는다)
+       · 생활·핫딜 상품: itemDeepLink 의 한 상품 보기(?item=)와 같은 화면으로 보낸다 */
+  function productDeepLinkId() {
+    var q = String(window.location.search || '').replace(/^\?/, '');
+    var out = '';
+    q.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var kv = pair.split('=');
+      if (decodePart(kv[0]).toLowerCase() !== 'p') return;
+      var v = decodePart(kv.slice(1).join('=')).trim();
+      if (v) out = v;
+    });
+    return out;
+  }
+
+  /* 그 상품이 들어간 세트 — key 상품으로 쓰인 세트를 먼저, 없으면 처음 나오는 세트 */
+  function lookForItem(itemId) {
+    if (!state.data || !state.data.looks) return null;
+    var first = null;
+    for (var i = 0; i < state.data.looks.length; i++) {
+      var l = state.data.looks[i];
+      if (l.solo || l.hidden || l.soldout) continue;
+      var entries = l.items || [];
+      for (var k = 0; k < entries.length; k++) {
+        var e = entries[k];
+        if (lookItemId(e) !== itemId) continue;
+        if (typeof e !== 'string' && e.key) return l;
+        if (!first) first = l;
+      }
+    }
+    return first;
+  }
+
+  /* 세트가 없는 단품 상품: 그 상품 하나만 담은 임시 세트를 메모리에만 만든다 */
+  function ensureSoloLook(item) {
+    var id = 'p-' + item.id;
+    var existing = lookByIdRaw(id);
+    if (existing) return existing;
+    var axis = item.axis === 'beauty' ? 'beauty' : 'style';
+    var look = {
+      id: id, type: axis, solo: true,
+      name: item.short || item.name,
+      keyMain: item.short || item.name,
+      keySub: '세트에 묶이지 않은 단품 상품',
+      hook: item.name,
+      why: item.note || '',
+      items: [{ id: item.id, key: true }],
+      category: item.category || null,
+      situation: [], mood: [], seasons: []
+    };
+    state.data.looks.push(look);
+    return look;
+  }
+
+  /* 세트 카드 안의 그 상품 줄을 탭바 바로 밑에 맞추고 강조한다 */
+  function focusPickRow(look) {
+    var card = document.getElementById('look-' + look.id);
+    if (!card) return;
+    card.classList.add('look--focus');
+    var row = card.querySelector('.pick-row--focus') || card.querySelector('.pick-row');
+    if (!row) return;
+    var tb = document.querySelector('.tabbar');
+    var top = row.getBoundingClientRect().top + window.scrollY - ((tb ? tb.offsetHeight : 0) + 8);
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function applyProductDeepLink(itemId, opts) {
+    itemId = String(itemId || '').trim();
+    if (!itemId || !state.data) return false;
+    var item = itemById(state.data, itemId);
+    if (!item) return false;
+    if (state.itemFocus || state.itemFocusMissing) clearItemFocus();
+    var look = lookForItem(itemId);
+    if (!look) look = ensureSoloLook(item);
+    state.productFocus = { id: itemId, lookId: look.id };
+    applyDeepLink(look.id, { noScroll: true });
+    if (!(opts && opts.noScroll)) {
+      setTimeout(function () { focusPickRow(look); }, 70);
     }
     return true;
   }
@@ -1164,6 +1287,7 @@
     perm.href = isHot ? ('#hotdeal-' + item.slug) : ('#' + item.id);
     perm.title = '이 상품만 열리는 주소로 이동';
     foot.appendChild(perm);
+    foot.appendChild(buildCopyProductBtn(item, 'copy-btn--lcard'));
     body.appendChild(foot);
 
     card.appendChild(body);
@@ -1351,6 +1475,12 @@
         renderLiving('hotdeal');
         updateIndexStatus();
         var req = itemDeepLink();
+        var pWant = productDeepLinkId();
+        if (!req && pWant && (livingItemById(pWant) || pWant.indexOf('living-') === 0)) {
+          var pItem = livingItemById(pWant);
+          var pAxis = (pItem && (pItem.tabs || []).indexOf('living') === -1) ? 'hotdeal' : 'living';
+          req = { axis: pAxis, id: pWant };
+        }
         if (req) applyItemDeepLink(req);
       })
       .catch(function () {
@@ -1401,7 +1531,7 @@
     var params = String(window.location.search || '').replace(/^\?/, '').split('&').filter(function (pair) {
       if (!pair) return false;
       var k = decodePart(pair.split('=')[0]).toLowerCase();
-      return ['item', 'living', 'hotdeal'].indexOf(k) === -1;
+      return ['item', 'living', 'hotdeal', 'p'].indexOf(k) === -1;
     });
     var url = window.location.pathname + (params.length ? '?' + params.join('&') : '') + hash;
     try { window.history.replaceState(null, '', url); } catch (e) { /* 주소를 못 바꿔도 화면은 그대로 */ }
@@ -1437,6 +1567,7 @@
     if (!item) {
       state.itemFocus = null;
       state.itemFocusAxis = null;
+      state.productFocus = null;
       state.itemFocusMissing = '‘' + req.id + '’ 상품을 찾을 수 없어 전체 목록을 보여 드립니다.';
       /* 이 탭으로 토기고 그 탭 안내 줄에 “상품을 찾을 수 없다”를 띄운다 */
       showTab(req.axis === 'hotdeal' ? 'hotdeal' : 'living', { keepFocus: true, noScroll: true });
@@ -1449,6 +1580,7 @@
     state.itemFocus = item.id;
     state.itemFocusAxis = axis;
     state.itemFocusMissing = '';
+    state.productFocus = null;
     var tab = livingTabDef(axis);
     var cat = livingCatOf(tab, item.id);
     state.cats[axis] = cat ? cat.id : null;
@@ -1483,7 +1615,8 @@
     /* 히어로(모델 컷)와 AI 안내 줄은 코디·뷰티 탭 전용 — 생활·핫딜 탭에서는 통째로 숨긴다 */
     var isLivingTab = LIVING_AXES.indexOf(axis) !== -1;
     var heroEl = document.getElementById('hero');
-    if (heroEl) heroEl.hidden = isLivingTab;
+    var soloLook = state.focusId ? lookByIdRaw(state.focusId) : null;
+    if (heroEl) heroEl.hidden = isLivingTab || !!(soloLook && soloLook.solo);
     var aiNote = document.querySelector('.ai-note');
     if (aiNote) aiNote.hidden = isLivingTab;
     /* 성별 칩은 코디 탭에서만 — 뷰티 세트에는 성별 구분이 없다 */
@@ -1537,6 +1670,67 @@
     var btns = document.querySelectorAll('.view-btn');
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () { setLivingView(b.getAttribute('data-view')); });
+    });
+  }
+
+  /* ── 「이 상품 링크 복사」 — data-copy-link 속성의 주소(https://onfit.kro.kr/p/<상품ID>)를 복사한다.
+        지금 그려진 카드·나중에 그려지는 카드 모두 이벤트 위임 하나로 받는다. ── */
+  function copyToast(msg) {
+    var t = document.getElementById('copy-toast');
+    if (!t) {
+      t = el('div', 'share-toast');
+      t.id = 'copy-toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.hidden = false;
+    if (t._timer) clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+
+  function legacyCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function bindCopyButtons() {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = (t && t.closest) ? t.closest('[data-copy-link]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      var url = btn.getAttribute('data-copy-link') || '';
+      if (!url) return;
+      var label = btn.textContent;
+      function done() {
+        btn.textContent = '복사됨 ✓';
+        copyToast('상품 링크를 복사했습니다');
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      }
+      function fail() {
+        if (legacyCopyText(url)) { done(); return; }
+        copyToast('주소를 직접 복사해 주세요: ' + url);
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try { navigator.clipboard.writeText(url).then(done, fail); }
+        catch (err) { fail(); }
+      } else {
+        fail();
+      }
     });
   }
 
@@ -1628,6 +1822,19 @@
         /* 세트 코드(?set=<id> 등)가 있으면 데이터가 온 지금 그 세트로 바로 연다 */
         var wanted = deepLinkId();
         if (wanted) applyDeepLink(wanted);
+        /* 상품 직링크(?p=<상품ID>) — 코디·뷰티 상품이면 그 상품이 든 세트를 열고 상품 줄을 강조한다.
+           생활·핫딜 상품은 loadLiving 쪽에서 처리한다. */
+        var pWanted = productDeepLinkId();
+        if (pWanted && !applyProductDeepLink(pWanted) && pWanted.indexOf('living-') !== 0) {
+          state.productFocus = null;
+          state.focusId = null;
+          state.focusMissing = '‘' + pWanted + '’ 상품을 찾을 수 없어 전체 세트를 보여 드립니다.';
+          state.axis = 'style';
+          showTab('style', { keepFocus: true, noScroll: true });
+          renderLooks('style');
+          renderLooks('beauty');
+          updateFocusBars();
+        }
         var upd = document.getElementById('updated');
         if (upd) upd.textContent = data.priceCheckedAt;
       })
@@ -1643,6 +1850,7 @@
     bindFilters();
     bindHeroButton();
     bindLivingView();
+    bindCopyButtons();
 
     var hash = String(window.location.hash || '');
     if (hash === '#beauty') showTab('beauty');
