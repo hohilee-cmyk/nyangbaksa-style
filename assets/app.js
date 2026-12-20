@@ -894,7 +894,10 @@
           bar.appendChild(el('span', 'focus-bar-label', '상품 코드'));
           bar.appendChild(el('strong', 'focus-bar-name', pf.short || pf.name));
           var allP = looksFor(axis).length;
-          bar.appendChild(el('span', 'focus-bar-note', '이 상품이 들어간 세트를 열었습니다 · ' + look.name + ' · 이 탭 ' + allP + '세트'));
+          var noteP = look.solo
+            ? ('단품 상품만 보고 있습니다 · 이 탭 ' + allP + '세트')
+            : ('이 상품이 들어간 세트를 열었습니다 · ' + look.name + ' · 이 탭 ' + allP + '세트');
+          bar.appendChild(el('span', 'focus-bar-note', noteP));
           var btnP = el('button', 'focus-bar-btn', '전체 세트 보기');
           btnP.type = 'button';
           btnP.addEventListener('click', exitFocus);
