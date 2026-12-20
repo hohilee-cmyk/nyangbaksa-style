@@ -9,7 +9,11 @@
   var SEASON_LABEL = { winter: '겨울', spring: '봄', summer: '여름', autumn: '가을' };
   var BEAUTY_LABEL = { all: '전체', skincare: '스킨케어', cleansing: '클렌징·팩', base: '베이스', eye_lip: '아이·립', hair: '헤어', body_scent: '바디·향' };
   var SITUATION_LABEL = { all: '전체', work: '데일리', date: '데이트', gather: '모임', home: '집' };
-  var AXIS_LABEL = { style: '코디', beauty: '뷰티' };
+  var AXIS_LABEL = { style: '코디', beauty: '뷰티', living: '생활', hotdeal: '핫딜' };
+  /* 2026-12-20: 상위 탭 4개(코디·뷰티·생활·핫딜). 생활·핫딜은 data/living.json 의 상품(items)을
+     탭별 categories[].itemIds 로 묶어 보여 준다 — 생활 6칩(용도) · 핫딜 4칩(상황·감정). */
+  var TAB_ORDER = ['style', 'beauty', 'living', 'hotdeal'];
+  var LIVING_AXES = ['living', 'hotdeal'];
   /* 통합 카테고리(2026-12-19 양이 구조안 · 2026-12-20 사이트 반영)
      코디 5개 · 뷰티 6개. data/index.json categories[axis][] 가 화면 칩의 원본이고,
      각 세트의 looks[].category 가 같은 key다. 관리자 편집(edits.js)도 look.category 를 쓴다.
@@ -18,10 +22,14 @@
   var BEAUTY_CAT_BY_LEGACY = { base: 'base', skin: 'skincare', 'hair-body': 'hair' };
 
   var state = {
-    cats: { style: null, beauty: null }, styleGender: 'all',
+    cats: { style: null, beauty: null, living: null, hotdeal: null }, styleGender: 'all',
     indexQuery: '', index: null,
     axis: 'style', data: null, failed: false,
-    focusId: null, focusMissing: ''
+    focusId: null, focusMissing: '',
+    /* 생활·핫딜: living = data/living.json, livingView = 'card' | 'sheet'(생활 용품 시트 표 보기),
+       itemFocus = 딥링크(#living-<상품> / #hotdeal-<상품>)로 한 상품만 볼 때의 상품 id */
+    living: null, livingFailed: false, livingView: 'card',
+    itemFocus: null, itemFocusAxis: null, itemFocusMissing: ''
   };
 
   function today() {
@@ -209,13 +217,18 @@
     updateIndexPressed();
     renderLooks('style');
     renderLooks('beauty');
-    setHero(state.axis);
+    renderLiving('living');
+    renderLiving('hotdeal');
+    if (state.axis === 'style' || state.axis === 'beauty') setHero(state.axis);
   }
 
   function clearIndexFilter() {
     state.indexQuery = '';
     state.cats.style = null;
     state.cats.beauty = null;
+    state.cats.living = null;
+    state.cats.hotdeal = null;
+    if (state.itemFocusAxis === 'living' || state.itemFocusAxis === 'hotdeal') clearItemFocus();
     var q = document.getElementById('index-q');
     if (q) q.value = '';
     refreshIndexViews();
@@ -228,6 +241,8 @@
       var q = document.getElementById('index-q');
       if (q) q.value = '';
     }
+    /* 생활·핫딜: 상품 코드로 한 상품만 보고 있었으면 칩을 누를 때 포커스를 푼다 */
+    if (state.itemFocusAxis === axis) clearItemFocus();
     state.cats[axis] = (state.cats[axis] === key) ? null : key;
     refreshIndexViews();
   }
@@ -252,6 +267,14 @@
     var host = document.getElementById('index-terms');
     if (!host) return;
     var bar = document.getElementById('index-bar');
+    /* 탭마다 검색 영역의 이름·안내 글이 바뀐다(코디·뷰티 = 상황·감정 인덱스 / 생활 = 용도 / 핫딜 = 상황·감정) */
+    var labelEl = document.getElementById('index-label');
+    if (labelEl) labelEl.textContent = state.axis === 'living' ? '생활 용도' : (state.axis === 'hotdeal' ? '핫딜 상황·감정' : '상황·감정 인덱스');
+    var qEl = document.getElementById('index-q');
+    if (qEl) {
+      var tabDef = (state.axis === 'living' || state.axis === 'hotdeal') ? livingTabDef(state.axis) : null;
+      qEl.placeholder = (tabDef && tabDef.searchPlaceholder) || (state.index && state.index.searchPlaceholder) || '상황·감정으로 찾기 (예: 출근 단정)';
+    }
     var cats = categoryList(state.axis);
     var hasAnything = indexTerms().length > 0 || Object.keys((state.index && state.index.categories) || {}).some(function (k) {
       return categoryList(k).length > 0;
@@ -295,9 +318,18 @@
     var b = state.data ? countLooks('beauty') : 0;
     host.innerHTML = '';
     host.hidden = false;
-    var text = state.indexQuery
-      ? '‘' + label + '’ — 코디 ' + s + '세트 · 뷰티 ' + b + '세트'
-      : '‘' + label + '’ — ' + (AXIS_LABEL[axis] || axis) + ' ' + (axis === 'style' ? s : b) + '세트';
+    var lv = state.living ? countLiving('living') : 0;
+    var hd = state.living ? countLiving('hotdeal') : 0;
+    var text;
+    if (axis === 'living' || axis === 'hotdeal') {
+      text = state.indexQuery
+        ? '‘' + label + '’ — 생활 ' + lv + '종 · 핫딜 ' + hd + '종'
+        : '‘' + label + '’ — ' + (AXIS_LABEL[axis] || axis) + ' ' + (axis === 'living' ? lv : hd) + '종';
+    } else {
+      text = state.indexQuery
+        ? '‘' + label + '’ — 코디 ' + s + '세트 · 뷰티 ' + b + '세트' + ((lv + hd) ? ' · 생활 ' + lv + '종 · 핫딜 ' + hd + '종' : '')
+        : '‘' + label + '’ — ' + (AXIS_LABEL[axis] || axis) + ' ' + (axis === 'style' ? s : b) + '세트';
+    }
     host.appendChild(el('span', 'index-status-text', text));
     var clear = el('button', 'index-clear', '지우기');
     clear.type = 'button';
@@ -307,7 +339,11 @@
 
   function applyQuery(value) {
     state.indexQuery = String(value || '').trim();
-    if (state.indexQuery) { state.cats.style = null; state.cats.beauty = null; }
+    if (state.indexQuery) {
+      state.cats.style = null; state.cats.beauty = null;
+      state.cats.living = null; state.cats.hotdeal = null;
+      if (state.itemFocus) clearItemFocus();
+    }
     refreshIndexViews();
   }
 
@@ -765,7 +801,9 @@
     });
     if (id) return id;
     var h = String(window.location.hash || '').replace(/^#/, '').trim();
-    if (!h || h === 'beauty' || h === 'style') return '';
+    if (!h || h === 'beauty' || h === 'style' || h === 'living' || h === 'hotdeal') return '';
+    /* 생활·핫딜 상품 해시(#living-<상품> · #hotdeal-<상품> · #item-<상품>)는 itemDeepLink 가 맡는다 */
+    if (h.indexOf('living-') === 0 || h.indexOf('hotdeal-') === 0 || h.indexOf('item-') === 0) return '';
     return h.indexOf('look-') === 0 ? h.slice(5) : h;
   }
 
@@ -871,6 +909,7 @@
   function applyDeepLink(id, opts) {
     id = String(id || '').trim();
     if (!id) return false;
+    if (state.itemFocus || state.itemFocusMissing) clearItemFocus();
     var look = findLookById(id);
     if (!look) {
       var raw = lookByIdRaw(id);
@@ -939,12 +978,497 @@
     updateFocusBars();
   }
 
+  /* ══ 생활 · 핫딜 (2026-12-20) ═══════════════════════════════════════
+     data/living.json — 상품 items 37종을 탭별 categories[].itemIds 로 묶는다.
+       생활: 용도 6칩(kitchen·clean·winter-laundry·pantry·body·rest) · 카드 보기 ↔ 용품 시트(표) 보기
+       핫딜: 상황·감정 4칩(snack·meal·home-care·self-care) · 특가 사이트(냥박사 특가) 병행 안내
+     기존 코디·뷰티(data/looks.json)는 건드리지 않고 이 블록만 따로 동작한다. */
+  function livingTabDef(axis) {
+    var lv = state.living;
+    if (!lv || !lv.tabs) return null;
+    for (var i = 0; i < lv.tabs.length; i++) if (lv.tabs[i].id === axis) return lv.tabs[i];
+    return null;
+  }
+
+  function livingItemById(id) {
+    var lv = state.living;
+    if (!lv || !lv.items) return null;
+    for (var i = 0; i < lv.items.length; i++) if (lv.items[i].id === id) return lv.items[i];
+    return null;
+  }
+
+  function livingTabTotal(axis) {
+    var tab = livingTabDef(axis);
+    if (!tab) return 0;
+    var n = 0;
+    tab.categories.forEach(function (c) { n += (c.itemIds || []).length; });
+    return n;
+  }
+
+  function livingCatOf(tab, id) {
+    if (!tab) return null;
+    for (var i = 0; i < tab.categories.length; i++) {
+      if ((tab.categories[i].itemIds || []).indexOf(id) !== -1) return tab.categories[i];
+    }
+    return null;
+  }
+
+  /* 검색어: 상품명·짧은 이름·카테고리·키워드·상황/감정 라벨(기존 index.json terms) 어디서든 부분일치(띄어쓰기 무시) */
+  function livingMatchesQuery(it, cat, query) {
+    var toks = String(query || '').split(/\s+/).map(norm).filter(Boolean);
+    if (!toks.length) return true;
+    var tags = [it.categoryId || '', cat.id || '', it.hotdealCategoryId || ''].concat(it.situation || [], it.mood || []);
+    var hay = [it.name, it.short, it.category, it.hotdealCategory || '', cat.label || '', (it.keywords || []).join(' '), it.angle || '', it.note || '', it.priceNote || ''];
+    /* 카테고리 공통 keywords(예: 겨울나기·빨래의 '가습기')는 그 카테고리 모든 상품에 걸리므로 쓰지 않는다 —
+       검색은 상품명·짧은 이름·카테고리 이름·상품별 keywords(it.keywords)에서만 찾는다. */
+    (it.situation || []).concat(it.mood || []).forEach(function (k) {
+      var t = termByKey(k);
+      if (t) { hay.push(t.label); hay.push(t.key); (t.aliases || []).forEach(function (a) { hay.push(a); }); }
+    });
+    var text = norm(hay.join(' '));
+    for (var i = 0; i < toks.length; i++) {
+      var tok = toks[i];
+      if (text.indexOf(tok) !== -1) continue;
+      var ok = tokenMatch(tok, tags);
+      if (ok === true) continue;
+      return false;
+    }
+    return true;
+  }
+
+  /* 그 탭에서 지금 칩·검색에 맞는 카드 목록(카테고리 순서 · itemIds 순서) */
+  function livingCards(axis) {
+    var tab = livingTabDef(axis);
+    if (!tab) return [];
+    var sel = state.cats[axis];
+    var query = state.indexQuery;
+    var out = [];
+    tab.categories.forEach(function (c) {
+      if (sel && c.id !== sel) return;
+      (c.itemIds || []).forEach(function (id) {
+        var it = livingItemById(id);
+        if (!it) return;
+        if (query && !livingMatchesQuery(it, c, query)) return;
+        out.push({ item: it, cat: c });
+      });
+    });
+    return out;
+  }
+
+  function countLiving(axis) { return livingCards(axis).length; }
+
+  function livingEmptyMessage(axis) {
+    var kind = axis === 'living' ? '생활용품' : '핫딜 상품';
+    if (state.livingFailed) return kind + '을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+    if (state.indexQuery) return '“' + state.indexQuery + '” ' + kind + '은 아직 없습니다. 다른 단어로 찾아보세요.';
+    var sel = state.cats[axis];
+    if (sel) return '“' + categoryLabel(axis, sel) + '” ' + kind + '은 아직 없습니다. 다른 칩을 눌러 보세요.';
+    return kind + '은 아직 없습니다.';
+  }
+
+  /* 사진이 없는 상품의 용도 아이콘 — 깔끔한 선(線) 아이콘 + 용도 이름. 다른 상품 사진으로 대신 채우지 않는다 */
+  var LIVING_PH_ICONS = {
+    kitchen: '<path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6z"/><path d="M2.5 10h19"/><path d="M9 7c0-1 1-1.4 1-2.4"/><path d="M14 7c0-1 1-1.4 1-2.4"/>',
+    clean: '<path d="M3 8h9.5a2.3 2.3 0 1 0-2.3-2.3"/><path d="M3 12h13a2.3 2.3 0 1 1-2.3 2.3"/><path d="M3 16h6.5"/>',
+    'winter-laundry': '<path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5L4.2 16.5"/><path d="M10 4.5 12 6l2-1.5"/><path d="M10 19.5 12 18l2 1.5"/>',
+    pantry: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8.5c0-1.1.9-1.2.9-2.3"/><path d="M14 8.5c0-1.1.9-1.2.9-2.3"/>',
+    body: '<path d="M12 3.5c3.1 4 6 6.9 6 10.5a6 6 0 0 1-12 0c0-3.6 2.9-6.5 6-10.5z"/>',
+    rest: '<path d="M3 18v-7"/><path d="M3 14h18v4"/><path d="M21 18v-4a2 2 0 0 0-2-2h-7v2"/><circle cx="7" cy="11.5" r="1.6"/>',
+    default: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
+  };
+
+  function livingPlaceholder(item) {
+    var key = LIVING_PH_ICONS[item.categoryId] ? item.categoryId : 'default';
+    var box = el('span', 'lcard-ph');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', (item.short || item.name) + ' — 사진 없음, ' + (item.category || '생활용품') + ' 아이콘');
+    box.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + LIVING_PH_ICONS[key] + '</svg>';
+    box.appendChild(el('span', 'lcard-ph-label', item.category || '생활용품'));
+    return box;
+  }
+
+  function sellerLabel(item) {
+    if (item.network === 'naver') return '네이버';
+    return item.seller || '쿠팡';
+  }
+
+  /* ── 상품 카드 (생활·핫딜 공용) ──
+     카드 id = 생활 카드 'living-<상품>' · 핫딜 카드 'hotdeal-<상품>' → 주소창 해시로 그 카드만 열 수 있다. */
+  function buildLivingCard(item, cat, axis) {
+    var isHot = axis === 'hotdeal';
+    var card = el('article', 'lcard');
+    card.id = isHot ? ('hotdeal-' + item.slug) : item.id;
+    if (state.itemFocus === item.id && state.itemFocusAxis === axis) card.classList.add('lcard--focus');
+
+    var media = el('div', 'lcard-media');
+    if (item.image) {
+      var img = el('img');
+      img.src = item.image;
+      img.alt = item.name + ' 상품 사진';
+      img.loading = 'lazy';
+      img.width = 320; img.height = 320;
+      img.addEventListener('error', function () { if (img.parentNode === media) media.replaceChild(livingPlaceholder(item), img); });
+      media.appendChild(img);
+    } else {
+      media.appendChild(livingPlaceholder(item));
+    }
+    var badges = el('div', 'lcard-badges');
+    if (isHot) {
+      badges.appendChild(el('span', 'lcard-badge lcard-badge--hot', '오늘의 특가'));
+    } else if ((item.tabs || []).indexOf('hotdeal') !== -1) {
+      var hb = el('a', 'lcard-badge lcard-badge--link', '핫딜에도 →');
+      hb.href = '#hotdeal-' + item.slug;
+      hb.setAttribute('aria-label', (item.short || item.name) + ' 핫딜 카드로 이동');
+      badges.appendChild(hb);
+    }
+    if (badges.childNodes.length) media.appendChild(badges);
+    card.appendChild(media);
+
+    var body = el('div', 'lcard-body');
+    body.appendChild(el('p', 'lcard-kicker', (cat && cat.label) || item.hotdealCategory || item.category || (isHot ? '핫딜' : '생활')));
+    body.appendChild(el('h3', 'lcard-title', item.short || item.name));
+    if (item.short && item.name && item.name !== item.short) body.appendChild(el('p', 'lcard-name', item.name));
+
+    var price = el('p', 'lcard-price');
+    if (typeof item.price === 'number' && item.price > 0) price.appendChild(el('b', null, won(item.price)));
+    else price.appendChild(el('b', null, '가격 미확인'));
+    if (item.origPrice) price.appendChild(el('s', null, won(item.origPrice)));
+    if (item.discount) price.appendChild(el('span', 'lcard-disc', item.discount + '%'));
+    body.appendChild(price);
+    if (item.priceNote) body.appendChild(el('p', 'lcard-sub', item.priceNote));
+
+    var meta = [sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크')];
+    if (item.rating) meta.push('평점 ' + item.rating);
+    if (item.ratingNote) meta.push(item.ratingNote);
+    if (item.reviewCount) meta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
+    meta.push(item.checkedAt ? (item.checkedAt + ' 확인') : '원본 목록 기준');
+    body.appendChild(el('p', 'lcard-meta', meta.join(' · ')));
+
+    if (item.angle) body.appendChild(el('p', 'lcard-angle', item.angle));
+    if (item.note) {
+      var noteEl = el('p', 'lcard-note', item.note);
+      noteEl.title = item.note;
+      body.appendChild(noteEl);
+    }
+    if (item.imageNote) body.appendChild(el('p', 'lcard-note', item.imageNote));
+
+    var foot = el('div', 'lcard-foot');
+    var go = el('a', 'lcard-go', '상품 보러 가기 →');
+    go.href = item.url;
+    go.target = '_blank';
+    go.rel = item.affiliate === false ? 'noopener' : 'sponsored noopener';
+    go.setAttribute('aria-label', (item.short || item.name) + ' 상품 페이지로 이동 (' + sellerLabel(item) + ')');
+    foot.appendChild(go);
+    var perm = el('a', 'lcard-link', '이 상품 링크');
+    perm.href = isHot ? ('#hotdeal-' + item.slug) : ('#' + item.id);
+    perm.title = '이 상품만 열리는 주소로 이동';
+    foot.appendChild(perm);
+    body.appendChild(foot);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  /* ── 생활 용품 시트: 한눈에 보는 표 (용도 · 상품 · 가격 · 확인일 · 링크) ── */
+  function renderLivingSheet(cards) {
+    var host = document.getElementById('living-sheet');
+    if (!host) return;
+    host.innerHTML = '';
+    var wrap = el('div', 'sheet-scroll');
+    var table = el('table', 'sheet-table');
+    table.appendChild(el('caption', 'sheet-caption', '생활 용품 시트 ' + cards.length + '종 — 가격은 확인일 기준, 결제 전 판매처에서 확인'));
+    var thead = el('thead');
+    var tr = el('tr');
+    ['용도', '상품', '가격', '확인일', '링크'].forEach(function (t) {
+      var th = el('th', null, t);
+      th.scope = 'col';
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tb = el('tbody');
+    cards.forEach(function (c) {
+      var it = c.item;
+      var row = el('tr');
+      var tdCat = el('td', 'sheet-cat-td');
+      tdCat.appendChild(el('span', 'sheet-cat', (c.cat && c.cat.label) || it.category || ''));
+      row.appendChild(tdCat);
+      var tdName = el('td');
+      var a = el('a', 'sheet-short', it.short || it.name);
+      a.href = '#' + it.id;
+      a.title = '이 상품 카드로 보기';
+      tdName.appendChild(a);
+      tdName.appendChild(el('span', 'sheet-full', it.name));
+      if (it.priceNote) tdName.appendChild(el('span', 'sheet-sub', it.priceNote));
+      /* 좁은 화면에서는 확인일 열을 숨기고(표 폭 확보) 상품 칸 안에 같은 날짜를 보여 준다 */
+      tdName.appendChild(el('span', 'sheet-sub sheet-date-inline', it.checkedAt ? (it.checkedAt + ' 확인') : '원본 목록 기준'));
+      row.appendChild(tdName);
+      var tdPrice = el('td', 'sheet-price');
+      tdPrice.appendChild(el('b', null, typeof it.price === 'number' ? won(it.price) : '가격 미확인'));
+      if (it.origPrice) tdPrice.appendChild(el('s', null, won(it.origPrice)));
+      if (it.discount) tdPrice.appendChild(el('span', 'sheet-disc', it.discount + '%'));
+      row.appendChild(tdPrice);
+      row.appendChild(el('td', 'sheet-date', it.checkedAt || '원본 목록 기준'));
+      var tdLink = el('td', 'sheet-links');
+      var go = el('a', null, '상품 보기 →');
+      go.href = it.url;
+      go.target = '_blank';
+      go.rel = it.affiliate === false ? 'noopener' : 'sponsored noopener';
+      tdLink.appendChild(go);
+      row.appendChild(tdLink);
+      tb.appendChild(row);
+    });
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    host.appendChild(wrap);
+    if (!cards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage('living')));
+  }
+
+  function updateLivingViewButtons() {
+    var btns = document.querySelectorAll('.view-btn');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === state.livingView ? 'true' : 'false');
+    });
+  }
+
+  function setLivingView(v) {
+    v = v === 'sheet' ? 'sheet' : 'card';
+    if (state.itemFocusAxis === 'living') clearItemFocus();
+    state.livingView = v;
+    updateLivingViewButtons();
+    renderLiving('living');
+  }
+
+  /* ── 한 상품만 보기(딥링크) 안내 줄 ── */
+  function updateItemFocusBars() {
+    LIVING_AXES.forEach(function (axis) {
+      var bar = document.getElementById('focus-' + axis);
+      if (!bar) return;
+      bar.innerHTML = '';
+      bar.className = 'focus-bar';
+      var item = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
+      if (item) {
+        bar.hidden = false;
+        bar.appendChild(el('span', 'focus-bar-label', '상품 코드'));
+        bar.appendChild(el('strong', 'focus-bar-name', item.short || item.name));
+        bar.appendChild(el('span', 'focus-bar-note', '이 상품만 보고 있습니다 · 이 탭 ' + livingTabTotal(axis) + '종'));
+        var btn = el('button', 'focus-bar-btn', '전체 상품 보기');
+        btn.type = 'button';
+        btn.addEventListener('click', exitItemFocus);
+        bar.appendChild(btn);
+        return;
+      }
+      if (state.itemFocusMissing && axis === state.axis) {
+        bar.hidden = false;
+        bar.className = 'focus-bar focus-bar--none';
+        bar.appendChild(el('span', null, state.itemFocusMissing));
+        var x = el('button', 'focus-bar-btn', '확인');
+        x.type = 'button';
+        x.addEventListener('click', function () { clearItemFocus(); renderLiving(axis); });
+        bar.appendChild(x);
+        return;
+      }
+      bar.hidden = true;
+    });
+  }
+
+  function exitItemFocus() {
+    var axis = state.itemFocusAxis || state.axis;
+    clearItemFocus();
+    state.cats[axis] = null;
+    updateIndexPressed();
+    renderLiving(axis);
+    var bar = document.querySelector('.tabbar');
+    var sec = document.getElementById('sec-' + axis);
+    if (!sec) return;
+    var top = sec.getBoundingClientRect().top + window.scrollY - ((bar ? bar.offsetHeight : 0) + 8);
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function renderLiving(axis) {
+    var host = document.getElementById(axis + '-looks');
+    if (!host) return;
+    var countEl = document.getElementById(axis + '-count');
+    var sheetEl = document.getElementById('living-sheet');
+    var tab = livingTabDef(axis);
+    var introEl = document.getElementById(axis + '-intro');
+    if (tab && introEl) introEl.textContent = tab.intro || '';
+    if (axis === 'hotdeal') {
+      var asOf = document.getElementById('hotdeal-asof');
+      if (asOf && tab && tab.asOf) { asOf.textContent = '기준 · ' + tab.asOf; asOf.hidden = false; }
+      var banner = document.getElementById('deals-banner');
+      if (banner && state.living && state.living.dealsSite && state.living.dealsSite.url) banner.href = state.living.dealsSite.url;
+    }
+    if (!state.living) {
+      host.hidden = false;
+      host.className = 'living-grid';
+      host.innerHTML = '';
+      host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
+      if (countEl) countEl.textContent = state.livingFailed ? '0종' : '불러오는 중';
+      if (sheetEl && axis === 'living') sheetEl.hidden = true;
+      updateItemFocusBars();
+      return;
+    }
+    var total = livingTabTotal(axis);
+    var focused = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
+    var cards;
+    if (focused) {
+      var fcat = livingCatOf(tab, focused.id) || { id: focused.categoryId, label: focused.category };
+      cards = [{ item: focused, cat: fcat }];
+    } else {
+      cards = livingCards(axis);
+    }
+    /* 표(용품 시트) 보기는 생활 탭에서만 · 상품 하나에 포커스가 걸리면 카드로 보여 준다 */
+    var showSheet = (axis === 'living' && state.livingView === 'sheet' && !focused);
+    if (axis === 'living' && sheetEl) {
+      if (showSheet) renderLivingSheet(cards);
+      sheetEl.hidden = !showSheet;
+    }
+    host.hidden = showSheet;
+    host.className = 'living-grid' + (focused ? ' living-grid--single' : '');
+    host.innerHTML = '';
+    if (!showSheet) {
+      if (!cards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
+      else cards.forEach(function (c) { host.appendChild(buildLivingCard(c.item, c.cat, axis)); });
+    }
+    if (countEl) {
+      if (focused) countEl.textContent = total + '종 중 1';
+      else if (cards.length === total) countEl.textContent = total + '종';
+      else countEl.textContent = total + '종 중 ' + cards.length + '종';
+    }
+    updateIndexStatus();
+    updateItemFocusBars();
+  }
+
+  function loadLiving() {
+    fetch('data/living.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        state.living = data;
+        state.livingFailed = false;
+        renderLiving('living');
+        renderLiving('hotdeal');
+        updateIndexStatus();
+        var req = itemDeepLink();
+        if (req) applyItemDeepLink(req);
+      })
+      .catch(function () {
+        state.livingFailed = true;
+        renderLiving('living');
+        renderLiving('hotdeal');
+      });
+  }
+
+  /* ── 생활·핫딜 상품 코드(딥링크) ─────────────────────────────────
+     블로그·유튜브에서 그 상품으로 바로 열기:
+       #living-<상품>   예) #living-scrubber · #living-humidifier   → 생활 탭 · 그 용도 칩 · 그 카드만
+       #hotdeal-<상품>  예) #hotdeal-margaret                     → 핫딜 탭 · 그 상황 칩 · 그 카드만
+       ?item=<상품id>   예) ?item=living-scrubber                 → 생활 탭 카드
+       ?living=<상품> · ?hotdeal=<상품> · #item-<상품> 도 같다. */
+  function livingIdFrom(v) {
+    v = String(v || '').trim();
+    if (v.indexOf('item-') === 0) v = v.slice(5);
+    if (v.indexOf('living-') !== 0) v = 'living-' + v;
+    return v;
+  }
+
+  function itemDeepLink() {
+    var q = String(window.location.search || '').replace(/^\?/, '');
+    var params = {};
+    q.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var kv = pair.split('=');
+      params[decodePart(kv[0]).toLowerCase()] = decodePart(kv.slice(1).join('=')).trim();
+    });
+    if (params.hotdeal) return { axis: 'hotdeal', id: livingIdFrom(params.hotdeal) };
+    if (params.living) return { axis: 'living', id: livingIdFrom(params.living) };
+    if (params.item) return { axis: null, id: livingIdFrom(params.item) };
+    var h = String(window.location.hash || '').replace(/^#/, '').trim();
+    if (!h) return null;
+    h = decodePart(h);
+    if (h.indexOf('hotdeal-') === 0) return { axis: 'hotdeal', id: 'living-' + h.slice('hotdeal-'.length) };
+    if (h.indexOf('item-living-') === 0) return { axis: null, id: h.slice('item-'.length) };
+    if (h.indexOf('item-') === 0) return { axis: null, id: livingIdFrom(h.slice('item-'.length)) };
+    if (h.indexOf('living-') === 0) return { axis: 'living', id: h };
+    return null;
+  }
+
+  function stripItemLink() {
+    if (!window.history || !window.history.replaceState) return;
+    var hash = String(window.location.hash || '');
+    if (/^#(living-|hotdeal-|item-)/.test(hash)) hash = '';
+    var params = String(window.location.search || '').replace(/^\?/, '').split('&').filter(function (pair) {
+      if (!pair) return false;
+      var k = decodePart(pair.split('=')[0]).toLowerCase();
+      return ['item', 'living', 'hotdeal'].indexOf(k) === -1;
+    });
+    var url = window.location.pathname + (params.length ? '?' + params.join('&') : '') + hash;
+    try { window.history.replaceState(null, '', url); } catch (e) { /* 주소를 못 바꿔도 화면은 그대로 */ }
+  }
+
+  function clearItemFocus() {
+    if (!state.itemFocus && !state.itemFocusMissing) return false;
+    var axis = state.itemFocusAxis;
+    state.itemFocus = null;
+    state.itemFocusAxis = null;
+    state.itemFocusMissing = '';
+    /* 딥링크가 걸어 둔 그 상품의 카테고리 칩도 함께 푼다 — 포커스를 풀면 그 탭 전체가 보인다 */
+    if (axis && state.cats[axis]) { state.cats[axis] = null; updateIndexPressed(); }
+    stripItemLink();
+    return true;
+  }
+
+  function scrollToItemFocus(axis) {
+    var host = document.getElementById(axis + '-looks');
+    var card = host ? host.querySelector('.lcard--focus') : null;
+    var bar = document.getElementById('focus-' + axis);
+    var node = (bar && !bar.hidden) ? bar : card;
+    if (!node) return;
+    var tb = document.querySelector('.tabbar');
+    var top = node.getBoundingClientRect().top + window.scrollY - ((tb ? tb.offsetHeight : 0) + 8);
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function applyItemDeepLink(req, opts) {
+    if (!req || !req.id) return false;
+    var item = livingItemById(req.id);
+    if (!item) {
+      state.itemFocus = null;
+      state.itemFocusAxis = null;
+      state.itemFocusMissing = '‘' + req.id + '’ 상품을 찾을 수 없어 전체 목록을 보여 드립니다.';
+      /* 이 탭으로 토기고 그 탭 안내 줄에 “상품을 찾을 수 없다”를 띄운다 */
+      showTab(req.axis === 'hotdeal' ? 'hotdeal' : 'living', { keepFocus: true, noScroll: true });
+      renderLiving(state.axis);
+      return false;
+    }
+    var axis = req.axis;
+    if (axis === 'hotdeal' && (item.tabs || []).indexOf('hotdeal') === -1) axis = 'living';
+    if (!axis) axis = 'living';
+    state.itemFocus = item.id;
+    state.itemFocusAxis = axis;
+    state.itemFocusMissing = '';
+    var tab = livingTabDef(axis);
+    var cat = livingCatOf(tab, item.id);
+    state.cats[axis] = cat ? cat.id : null;
+    if (axis === 'living') state.livingView = 'card';
+    updateLivingViewButtons();
+    showTab(axis, { keepFocus: true, noScroll: true });
+    renderLiving(axis);
+    if (!(opts && opts.noScroll)) {
+      setTimeout(function () { scrollToItemFocus(axis); }, 60);
+    }
+    return true;
+  }
+
   /* ── 탭: 데이터와 무관하게 항상 동작 ── */
   function showTab(axis, opts) {
     opts = opts || {};
-    if (axis !== 'style' && axis !== 'beauty') axis = 'style';
+    if (TAB_ORDER.indexOf(axis) === -1) axis = 'style';
     /* 탭을 직접 누르면 세트 코드 포커스는 풀린다(그 탭 세트를 모두 본다) */
     if (state.focusId && !opts.keepFocus) { clearFocus(); state.focusMissing = ''; }
+    if (state.itemFocus && !opts.keepFocus) clearItemFocus();
     state.axis = axis;
     var tabs = document.querySelectorAll('.tab');
     Array.prototype.forEach.call(tabs, function (t) {
@@ -952,18 +1476,28 @@
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
     });
-    var styleSec = document.getElementById('sec-style');
-    var beautySec = document.getElementById('sec-beauty');
-    if (styleSec) styleSec.hidden = axis !== 'style';
-    if (beautySec) beautySec.hidden = axis !== 'beauty';
+    TAB_ORDER.forEach(function (a) {
+      var sec = document.getElementById('sec-' + a);
+      if (sec) sec.hidden = axis !== a;
+    });
+    /* 히어로(모델 컷)와 AI 안내 줄은 코디·뷰티 탭 전용 — 생활·핫딜 탭에서는 통째로 숨긴다 */
+    var isLivingTab = LIVING_AXES.indexOf(axis) !== -1;
+    var heroEl = document.getElementById('hero');
+    if (heroEl) heroEl.hidden = isLivingTab;
+    var aiNote = document.querySelector('.ai-note');
+    if (aiNote) aiNote.hidden = isLivingTab;
     /* 성별 칩은 코디 탭에서만 — 뷰티 세트에는 성별 구분이 없다 */
     var genderChips = document.getElementById('gender-chips');
     if (genderChips) genderChips.hidden = axis !== 'style';
-    /* 상단 칩은 지금 탭의 통합 카테고리로 바뀐다(코디 5개 ↔ 뷰티 6개) */
+    /* 상단 칩은 지금 탭의 통합 카테고리로 바뀐다(코디 5개 ↔ 뷰티 6개 ↔ 생활 6개 ↔ 핫딜 4개) */
     renderIndexTerms();
     updateIndexStatus();
-    setHero(axis);
-    renderLooks(axis);
+    if (isLivingTab) {
+      renderLiving(axis);
+    } else {
+      setHero(axis);
+      renderLooks(axis);
+    }
     /* 탭은 카테고리 영역 맨 위(히어로 아래)에 있다 — 스크롤 중 탭이 바뀌어도 화면을 위로 튕겨 올리지 않고,
        섹션이 화면 위로 다 지나가 글·푸터 쪽을 보고 있을 때만 새 탭 섹션 맨 위로 안내한다 */
     var bar = document.querySelector('.tabbar');
@@ -988,11 +1522,21 @@
       });
       tab.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        var next = tab.getAttribute('data-tab') === 'style' ? 'beauty' : 'style';
+        var i = TAB_ORDER.indexOf(tab.getAttribute('data-tab'));
+        if (i === -1) i = 0;
+        var next = TAB_ORDER[(i + (e.key === 'ArrowRight' ? 1 : TAB_ORDER.length - 1)) % TAB_ORDER.length];
         showTab(next);
         var target = document.querySelector('.tab[data-tab="' + next + '"]');
         if (target) target.focus();
       });
+    });
+  }
+
+  /* 생활 탭: 카드 보기 ↔ 용품 시트(표) 보기 토글 */
+  function bindLivingView() {
+    var btns = document.querySelectorAll('.view-btn');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () { setLivingView(b.getAttribute('data-view')); });
     });
   }
 
@@ -1098,20 +1642,41 @@
     bindTabs();
     bindFilters();
     bindHeroButton();
+    bindLivingView();
 
     var hash = String(window.location.hash || '');
     if (hash === '#beauty') showTab('beauty');
+    else if (hash === '#living') showTab('living');
+    else if (hash === '#hotdeal') showTab('hotdeal');
 
-    /* 주소의 해시가 바뀌면(=세트 코드를 붙여 넣거나 뒤로 가기) 그 세트로 따라간다 */
+    /* 주소의 해시가 바뀌면(=세트·상품 코드를 붙여 넣거나 뒤로 가기) 그 세트·상품으로 따라간다 */
     window.addEventListener('hashchange', function () {
+      var req = itemDeepLink();
+      if (req) {
+        if (state.living) applyItemDeepLink(req);
+        return;
+      }
+      var hh = String(window.location.hash || '');
+      if (hh === '#living' || hh === '#hotdeal') { showTab(hh.slice(1)); return; }
       var id = deepLinkId();
-      if (!id) { if (clearFocus()) { renderLooks('style'); renderLooks('beauty'); setHero(state.axis); } return; }
+      if (!id) {
+        var lookCleared = clearFocus();
+        /* 뒤로 가기로 상품 해시가 사라졌으면 상품 포커스도 푼다 */
+        if (clearItemFocus()) {
+          updateIndexPressed();
+          renderLiving('living');
+          renderLiving('hotdeal');
+        }
+        if (lookCleared) { renderLooks('style'); renderLooks('beauty'); setHero(state.axis); }
+        return;
+      }
       if (!state.data) return; /* 데이터가 오면 loadData에서 적용된다 */
       applyDeepLink(id);
     });
 
     loadData();
     loadIndex();
+    loadLiving();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

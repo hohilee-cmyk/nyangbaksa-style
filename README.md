@@ -1,24 +1,27 @@
 # 온핏 ONFIT — 냥박사의 스타일 노트 (nyangbaksa-style)
 
-패션 코디 · 뷰티(화장품·미용) 두 축으로 운영하는 정적 사이트입니다. 사이트 이름은 「온핏 ONFIT」이며, 로고·파비콘은 CI(`assets/img/onfit-logo.svg`, 아치 테두리 + 단풍잎 심볼)를 씁니다. 색은 CI의 살구·로즈·라벤더에서 가져와 아이보리 바탕(`#fdf8f5`)에 연한 포인트로만 씁니다.
+패션 코디 · 뷰티(화장품·미용) · 생활(생활용품 시트) · 핫딜(오늘의 특가) 네 탭으로 운영하는 정적 사이트입니다. 사이트 이름은 「온핏 ONFIT」이며, 로고·파비콘은 CI(`assets/img/onfit-logo.svg`, 아치 테두리 + 단풍잎 심볼)를 씁니다. 색은 CI의 살구·로즈·라벤더에서 가져와 아이보리 바탕(`#fdf8f5`)에 연한 포인트로만 씁니다.
 GitHub Pages(`main` 브랜치 `/ (root)`)에 올려 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 로 서비스하는 것을 전제로 만들었습니다.
-- 특가 사이트(`nyangbaksa-deals`)와는 별개의 저장소이며, 그 저장소의 파일과 `data/items.json` 은 이 사이트와 무관합니다.
-- 프레임워크·빌드 없음. HTML + CSS + 바닐라 JS + JSON 하나(`data/looks.json`).
+- 특가 사이트(`nyangbaksa-deals`)와는 별개의 저장소입니다. 핫딜 탭은 같은 상품(같은 단축 링크)을 따로 담아 보여 주고, 더 많은 특가는 `https://hohilee-cmyk.github.io/nyangbaksa-deals/` 로 바로가기 배너를 겁니다.
+- 프레임워크·빌드 없음. HTML + CSS + 바닐라 JS + JSON(`data/looks.json`, `data/index.json`, `data/living.json`).
 
 ## 폴더
 
 ```
-index.html                 홈(히어로 → 코디 세트 → 뷰티 세트 → 최근 글 → 고지)
+index.html                 홈(히어로 → 코디 세트 → 뷰티 세트 → 생활 용품 시트 → 오늘의 핫딜 → 최근 글 → 고지)
 about.html                 사이트 소개
 privacy.html               개인정보처리방침
 posts/                     글 8편 (코디 6 + 뷰티 2)
 assets/style.css           스타일 (모바일 우선)
-assets/app.js              data/looks.json 을 읽어 세트·글 목록 렌더
+assets/app.js              data/looks.json·data/index.json·data/living.json 을 읽어 세트·생활·핫딜·글 목록 렌더
 assets/img/                상품 사진(판매처 제공 실제 이미지) + 온핏 로고·심볼·앱 아이콘
+assets/img/living/         생활·핫딜 상품 사진 36장(쿠팡 파트너스 상품 컷 24 + 특가 사이트와 같은 상품 12) — 1종은 사진 없음(용도 아이콘)
 assets/img/og/             og:image 용 800px 폭 JPG(세트별·홈·글) — 자동 생성
 s/{세트ID}.html            세트별 정적 공유 페이지(카톡 미리보기용 og:* + ?set= 리다이렉트) — 자동 생성
 scripts/build-share-pages.py  looks.json 과 posts/*.html 로 s/*.html·og 이미지·글 og 메타를 다시 만드는 스크립트
-data/looks.json            세트·상품·글 데이터 (아래 스키마)
+data/looks.json            코디·뷰티 세트·상품·글 데이터 (아래 스키마, 212세트·159상품)
+data/index.json            탭별 통합 카테고리 칩(코디 5 · 뷰티 6 · 생활 6 · 핫딜 4) + 검색어(상황·감정) 색인
+data/living.json           생활·핫딜 상품 37종 + 탭별 카테고리 정의 (아래 「생활·핫딜」 절)
 robots.txt / sitemap.xml
 .nojekyll                  GitHub Pages 에서 Jekyll 처리 생략
 notes.md                   확인한 링크 표·가격·추가 예정 목록(운영 메모)
@@ -133,7 +136,7 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 ### data/index.json — 상황·감정 인덱스 · 탭별 통합 카테고리
 
 헤더 아래 인덱스 검색 영역과 칩은 이 파일 하나로 만들어진다(단어·카테고리가 비면 영역 전체가 숨는다).
-2026-12-20부터 상단 칩은 **탭마다 6개 이하 통합 카테고리**다 — 2026-12-19 김은정 님(양이) 통합 구조안을 그대로 반영했다. `코디` 탭을 누르면 코디 5개, `뷰티` 탭을 누르면 뷰티 6개 칩 한 줄로 바뀐다. 추후 `생활` 탭을 붙일 때는 `categories.living` 배열을 추가하면 된다.
+2026-12-20부터 상단 칩은 **탭마다 6개 이하 통합 카테고리**다 — 2026-12-19 김은정 님(양이) 통합 구조안을 그대로 반영했다. `코디` 탭을 누르면 코디 5개, `뷰티` 탭을 누르면 뷰티 6개, `생활` 탭을 누르면 생활 6개(용도), `핫딜` 탭을 누르면 핫딜 4개(상황·감정) 칩 한 줄로 바뀐다. `categories.living`·`categories.hotdeal` 은 2026-12-20 생활·핫딜 탭과 함께 추가됐고, 상품 목록은 `data/living.json` 에 따로 둔다.
 
 ```json
 {
@@ -155,6 +158,51 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 - 검색어를 입력하면 그 검색은 코디·뷰티 두 탭 모두에 걸리고(상태 줄 `‘출근 단정’ — 코디 15세트 · 뷰티 3세트`), 카테고리 선택은 비워진다.
 - `코디` / `뷰티` 탭 바는 헤더 바로 아래, 상황·감정 인덱스 검색 영역 **위**에 있다. 스크롤 중에는 화면 위에 고정되고, 다른 탭으로 옮기면 그 카테고리 시작점으로 스크롤된다.
 - 세트 수(2026-12-20): 코디 `daily` 35 · `outing` 33 · `date` 24 · `formal` 6 · `home` 18 / 뷰티 `skincare` 22 · `cleansing` 10 · `base` 21 · `eye_lip` 15 · `hair` 13 · `body_scent` 15.
+
+### data/living.json — 생활 · 핫딜 (2026-12-20 추가)
+
+`data/looks.json`(코디·뷰티 212세트·159상품)은 건드리지 않고, 생활용품·특가 상품만 이 파일에 따로 담는다. 김은정 님(`@kimeunjeong727`, 양이)이 2026-12-20 보낸 `onfit-living-hotdeal-20261220.json` 초안을 검수해 반영한 것.
+
+```json
+{
+  "site": "온핏", "updated": "2026-12-20", "priceCheckedAt": "2026-12-16~2026-12-19",
+  "dealsSite": { "label": "냥박사 특가", "url": "https://hohilee-cmyk.github.io/nyangbaksa-deals/" },
+  "tabs": [
+    { "id": "living", "label": "생활", "kind": "용품 시트", "title": "생활 용품 시트", "intro": "…",
+      "searchPlaceholder": "생활용품 찾기 (예: 가습기 건조기)",
+      "categories": [ { "id": "kitchen", "label": "주방·설거지", "kind": "용도", "desc": "…", "keywords": [ … ], "itemIds": [ "living-scrubber", … ] }, … 6개 ] },
+    { "id": "hotdeal", "label": "핫딜", "kind": "오늘의 특가", "title": "오늘의 핫딜", "asOf": "2026-12-19 목록 유지 (…)",
+      "categories": [ { "id": "snack", "label": "출출할 때", "itemIds": [ … ] }, … 4개 ] }
+  ],
+  "items": [
+    { "id": "living-scrubber", "slug": "scrubber", "short": "3M 수세미", "name": "…", "price": 7990, "origPrice": 19800, "discount": 59,
+      "priceNote": null, "url": "https://link.coupang.com/a/…", "image": "assets/img/living/scrubber.jpg",
+      "categoryId": "kitchen", "category": "주방·설거지", "hotdealCategoryId": null,
+      "axis": "living", "tabs": [ "living" ], "checkedAt": "2026-12-16", "seller": "쿠팡", "affiliate": true, "network": "coupang",
+      "reviewCount": null, "rating": null, "angle": null, "note": null,
+      "situation": [ "daily", "home" ], "mood": [ "ease" ], "keywords": [ … ] }
+  ]
+}
+```
+
+- **상품 37종** = `2-products.md` 유래 25종 + `1-daily-products.md` 사이트 특가 목록(12/19 유지) 12종. 핫딜 12종은 모두 생활 탭에도 있고, 같은 `id`(예: `living-margaret`)를 쓴다.
+- **하위 카테고리(탭별 6개 이하)** — 생활 6개(용도): `kitchen` 주방·설거지 6 · `clean` 청소·공기 8 · `winter-laundry` 겨울나기·빨래 6 · `pantry` 먹거리·간식·건강 9 · `body` 몸·위생 3 · `rest` 침구·휴식·반려 5 / 핫딜 4개(상황·감정): `snack` 출출할 때 4 · `meal` 한 끼 뚝딱 3 · `home-care` 집안·가족 챙길 때 3 · `self-care` 나를 챙길 때 2. 칩 구성의 원본은 `tabs[].categories` 이고 `data/index.json` `categories.living`·`categories.hotdeal` 에 같은 key·label 이 들어 있다(칩 그리기·검색용).
+- **카드 요소**: `short` 제목 · `name` 부제 · `price`(+`origPrice`·`discount`) · `priceNote` 조건 · `checkedAt` 확인일(`null` 이면 `원본 목록 기준`) · `rating`·`reviewCount`·`ratingNote` · `angle` 해결 고민 · `note` 주의 메모 · `situation`·`mood`(기존 slug) · `keywords`(검색 보조: 라면·과자·음료·반려동물 등 상품명에 없는 말).
+- **이미지**: `image` 는 `assets/img/living/{slug}.jpg` 또는 `null`. 36종은 실제 상품 사진(쿠팡 파트너스 상품 컷 24종 + 특가 사이트 `nyangbaksa-deals` 와 같은 단축 링크의 같은 상품 사진 12종), `living-ravili-feeder` 1종만 원본에 사진이 없어(CDN 404) **용도 아이콘 + `imageNote`** 로 표시하고 다른 상품 사진으로 대신하지 않는다.
+- **버튼 링크**: `url` 은 원본 단축 링크 그대로(쿠팡 36 · 네이버 `naver.me` 1 = `living-omega3`). `affiliate: true` 면 `rel="sponsored noopener"`, 새 창.
+- **제외(초안대로)**: 링크 미발급 후보 4종 · 가격검증 탈락 4종 · 기존 뷰티 상품 중복(헤드앤숄더 샴푸) 1 · 파트너스 블랙리스트 2 · 검색 링크/가격 미확인 4건.
+
+#### 생활 · 핫딜 화면 동작 (`assets/app.js`)
+
+- 상위 탭은 `코디 · 뷰티 · 생활 · 핫딜` 4개(`.tab[data-tab="style|beauty|living|hotdeal"]`). 히어로(모델 컷)와 AI 안내 줄은 코디·뷰티에서만 보이고, 생활·핫딜에서는 숨는다.
+- **생활 탭**: 용도 6칩 + 보기 방식 토글 `카드 보기` / `용품 시트 (표)`. 용품 시트는 용도·상품·가격·확인일·링크 5칸 표이고(휴대폰은 확인일 칸을 상품 칸 안으로 넣어 4칸), 위 칩·검색과 연동된다. 표의 상품 이름을 누르면 그 상품 카드로 간다.
+- **핫딜 탭**: 상황·감정 4칩 + 기준 줄(`asOf`) + `냥박사 특가에서도 보기` 바로가기 배너(`dealsSite.url`).
+- **검색(상황·감정 인덱스)**: 생활·핫딜 탭에서는 `상품명 · 짧은 이름 · 카테고리 이름 · keywords · situation/mood 라벨(기존 terms)` 부분일치로 거른다. 상태 줄은 `‘가습기’ — 생활 1종 · 핫딜 0종` 처럼 개수를 보여 준다.
+- **딥링크(상품 코드)** — 블로그·유튜브에서 그 상품으로 바로 열기:
+  - `#living-<slug>` 예) `#living-scrubber`, `#living-humidifier` → 생활 탭 · 그 용도 칩 · 그 카드만
+  - `#hotdeal-<slug>` 예) `#hotdeal-margaret` → 핫딜 탭 · 그 상황 칩 · 그 카드만
+  - `?item=living-<slug>`(생활) · `?living=<slug>` · `?hotdeal=<slug>` · `#item-<slug>` 도 같다. `#living` / `#hotdeal` 만 붙이면 그 탭만 연다.
+  - 카드의 `이 상품 링크` 가 이 주소를 만들고, 딥링크로 들어가면 `상품 코드` 안내 줄과 `전체 상품 보기` 버튼이 뜬다. 없는 상품 코드면 그 탭 전체 목록을 보여 주고 `찾을 수 없다` 안내를 띄운다. 뒤로 가기로 해시가 사라지면 포커스도 풀린다.
 
 ## 세트·상품 추가 절차
 

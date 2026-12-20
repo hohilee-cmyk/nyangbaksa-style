@@ -540,3 +540,141 @@ a{color:var(--accent-ink)}
 .post-more{display:inline-block;margin:14px 0 0;font-size:13px;font-weight:800;text-decoration:none;color:var(--accent-ink)}
 .article .subtitle{margin:6px 0 0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.5}
 .share-row{margin:10px 0 0}
+
+/* ══ 생활 · 핫딜 탭 (2026-12-20) ══════════════════════════════════════
+   상위 4탭(코디 · 뷰티 · 생활 · 핫딜). 생활 = 용도 6칩 + 용품 시트(카드 ↔ 표),
+   핫딜 = 상황·감정 4칩 + 냥박사 특가 병행 안내. 카드 클래스는 기존 .look 과 섞이지 않게 .lcard 로 따로 둔다. */
+.hero[hidden],.ai-note[hidden]{display:none}
+.sec-intro{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+
+/* 보기 방식 토글: 카드 보기 ↔ 용품 시트(표) */
+.sheet-tools{display:flex;gap:6px;margin:0 0 12px}
+.view-btn{
+  flex:1 1 0;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line-strong);
+  background:var(--paper-2);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+}
+.view-btn[aria-pressed="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink)}
+
+/* 핫딜: 기준 줄 + 냥박사 특가 바로가기 배너 */
+.deal-asof{margin:0 0 10px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.deal-asof[hidden]{display:none}
+.deals-banner{
+  display:flex;flex-direction:column;gap:3px;margin:0 0 14px;padding:12px 14px;
+  border:1px solid var(--line-strong);border-radius:14px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(135deg,#f9ece3 0%,#f3e6ef 100%);
+}
+.deals-banner-k{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--accent-ink)}
+.deals-banner-t{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+
+/* 상품 카드 그리드 */
+.living-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow-anchor:none}
+.living-grid[hidden]{display:none}
+.living-grid>.empty-note{grid-column:1/-1;margin:0}
+.living-grid--single{grid-template-columns:minmax(0,1fr);max-width:420px}
+.lcard{
+  display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;min-width:0;
+}
+.lcard--focus{border-color:var(--line-strong);box-shadow:0 0 0 2px var(--rose-soft)}
+.lcard-media{position:relative;aspect-ratio:1/1;background:#faf3ee;overflow:hidden}
+.lcard-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.lcard-badges{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.lcard-badge{
+  display:inline-block;font-size:10px;font-weight:800;line-height:1;letter-spacing:.02em;
+  padding:5px 7px;border-radius:999px;background:rgba(24,18,15,.66);color:#fff;text-decoration:none;white-space:nowrap;
+}
+.lcard-badge--link{background:var(--paper-2);color:var(--rose-ink);border:1px solid #f2cdc0}
+/* 사진이 없는 상품: 용도 선 아이콘 + 용도 이름 (다른 상품 사진으로 대신하지 않는다) */
+.lcard-ph{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  width:100%;height:100%;color:#b6a396;background:linear-gradient(180deg,#f8f1ea,#efe4da);
+}
+.lcard-ph svg{display:block}
+.lcard-ph-label{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.lcard-body{flex:1 1 auto;display:flex;flex-direction:column;gap:3px;padding:10px 11px 12px;min-width:0}
+.lcard-kicker{margin:0;font-size:10.5px;letter-spacing:.06em;font-weight:800;color:var(--accent-ink)}
+.lcard-title{margin:0;font-size:15px;line-height:1.3;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
+.lcard-name{
+  margin:0;font-size:11px;line-height:1.45;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.lcard-price{margin:3px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;line-height:1.25}
+.lcard-price b{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.lcard-price s{font-size:11px;color:var(--muted)}
+.lcard-disc{font-size:11px;font-weight:800;color:var(--rose-ink)}
+.lcard-sub{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.lcard-meta{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.lcard-angle{margin:0;font-size:11.5px;line-height:1.55;color:#4a413b;word-break:keep-all}
+.lcard-note{
+  margin:0;font-size:10.5px;line-height:1.45;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;
+}
+.lcard-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.lcard-go{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;
+  border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;
+  font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+}
+.lcard-go:active{background:var(--accent-ink)}
+.lcard-link{font-size:10.5px;font-weight:700;color:var(--accent-ink);text-decoration:none;white-space:nowrap;border-bottom:1px dashed #e2b9ad}
+
+/* 용품 시트: 한눈에 보는 표 */
+.living-sheet[hidden]{display:none}
+.sheet-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+.sheet-table{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
+.sheet-caption{caption-side:top;text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
+.sheet-table th{
+  text-align:left;padding:8px 10px;font-size:10.5px;letter-spacing:.08em;font-weight:800;
+  color:var(--muted);background:#faf3ee;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.sheet-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sheet-table tbody tr:last-child td{border-bottom:0}
+.sheet-cat{display:inline-block;font-size:10px;font-weight:800;color:var(--accent-ink);background:var(--rose-soft);border-radius:999px;padding:3px 8px;white-space:nowrap;word-break:keep-all}
+.sheet-short{display:block;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.4;letter-spacing:-.01em}
+.sheet-short:hover{color:var(--accent-ink)}
+.sheet-full{display:block;font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.sheet-sub{display:block;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.sheet-price{white-space:nowrap}
+.sheet-price b{font-weight:800;font-size:12.5px;color:var(--ink)}
+.sheet-price s{display:block;font-size:10.5px;color:var(--muted)}
+.sheet-disc{display:block;font-size:10.5px;font-weight:800;color:var(--rose-ink)}
+.sheet-date{white-space:nowrap;font-size:11px;color:var(--muted)}
+.sheet-date-inline{display:none}
+.sheet-links{white-space:nowrap}
+.sheet-links a{font-size:11.5px;font-weight:800;color:var(--accent-ink);text-decoration:none}
+
+/* 모바일 좁은 화면: 탭 4개 + 성별 칩이 한 줄에 들어가게 간격을 줄인다 */
+@media (max-width:479px){
+  .tabs{gap:8px}
+  .tab{padding:13px 2px;min-width:0;font-size:15.5px;letter-spacing:-.03em}
+  /* 용품 시트: 좁은 화면에서는 확인일 열을 빼고 상품 칸 안에 날짜를 넣어 다섯 칸을 다 보이게 한다 */
+  .sheet-table{min-width:0;font-size:11px}
+  .sheet-table th,.sheet-table td{padding:7px 6px}
+  .sheet-table th:nth-child(4),.sheet-table td.sheet-date{display:none}
+  .sheet-date-inline{display:block}
+  .sheet-cat{font-size:9.5px;padding:2px 5px;white-space:normal;line-height:1.35;text-align:center}
+  .sheet-short{font-size:12px}
+  .sheet-full{font-size:10.5px}
+  .sheet-price b{font-size:11.5px}
+  .sheet-links a{font-size:10.5px}
+}
+@media (max-width:359px){
+  .tabs{gap:5px}
+  .tab{padding:13px 1px;font-size:14.5px}
+  .tabbar-gender{gap:3px}
+  .tabbar-gender .chip--sub{padding:0 6px;font-size:11px}
+  .sheet-table th,.sheet-table td{padding:6px 4px}
+  .sheet-links a{font-size:10px}
+  .sheet-price b{font-size:11px}
+}
+@media (min-width:760px){
+  .sheet-tools{max-width:360px}
+  .sheet-table{min-width:600px}
+  .living-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .living-grid--single{grid-template-columns:minmax(0,1fr)}
+  .lcard-title{font-size:16.5px}
+}
+@media (min-width:1100px){
+  .living-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .living-grid--single{grid-template-columns:minmax(0,1fr)}
+}

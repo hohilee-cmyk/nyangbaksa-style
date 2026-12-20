@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온핏 ONFIT — 고민 하나에 세트 하나</title>
-<meta name="description" content="크림 목폴라에 카멜 코트, 세이지그린 맨투맨에 코트 한 겹, 남자 코트 안 세 가지 겹. 스타일 고민 하나에 세트 하나로 답하는 온핏(ONFIT)의 코디·뷰티 노트입니다.">
+<meta name="description" content="크림 목폴라에 카멜 코트, 세이지그린 맨투맨에 코트 한 겹, 남자 코트 안 세 가지 겹. 스타일 고민 하나에 세트 하나로 답하는 온핏(ONFIT)의 코디·뷰티·생활·핫딜 노트입니다.">
 <meta name="author" content="온핏 ONFIT">
 <meta property="og:title" content="온핏 ONFIT — 고민 하나에 세트 하나">
-<meta property="og:description" content="스타일 고민 하나에 세트 하나. 사진으로 먼저 보고, 그대로 고르는 코디·뷰티 노트.">
+<meta property="og:description" content="스타일 고민 하나에 세트 하나. 사진으로 먼저 보고, 그대로 고르는 코디·뷰티·생활·핫딜 노트.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="온핏 ONFIT">
 <meta property="og:url" content="https://hohilee-cmyk.github.io/nyangbaksa-style/">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hohilee-cmyk.github.io/nyangbaksa-style/">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261220v4">
+<link rel="stylesheet" href="assets/style.css?v=20261220v5">
 <link rel="stylesheet" href="assets/member.css?v=20261218m1">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -37,12 +37,14 @@
   </div>
 </header>
 
-<!-- 코디 / 뷰티 탭: 헤더 바로 아래, 상황·감정 인덱스 검색 위에 둔다. 스크롤 중에는 위에 고정된다 -->
-<nav class="tabbar" aria-label="코디와 뷰티">
+<!-- 코디 · 뷰티 · 생활 · 핫딜 탭: 헤더 바로 아래, 상황·감정 인덱스 검색 위에 둔다. 스크롤 중에는 위에 고정된다 -->
+<nav class="tabbar" aria-label="코디·뷰티·생활·핫딜">
   <div class="wrap tabbar-in">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-style" data-tab="style" aria-selected="true" aria-controls="sec-style">코디</button>
       <button class="tab" role="tab" id="tab-beauty" data-tab="beauty" aria-selected="false" aria-controls="sec-beauty" tabindex="-1">뷰티</button>
+      <button class="tab" role="tab" id="tab-living" data-tab="living" aria-selected="false" aria-controls="sec-living" tabindex="-1">생활</button>
+      <button class="tab" role="tab" id="tab-hotdeal" data-tab="hotdeal" aria-selected="false" aria-controls="sec-hotdeal" tabindex="-1">핫딜</button>
     </div>
     <!-- 성별 칩: 탭 바로 옆에 둔다(코디 탭에서만 보인다 — 뷰티 세트에는 성별 구분이 없다) -->
     <div class="tabbar-gender" id="gender-chips" data-axis="style" role="group" aria-label="성별">
@@ -56,7 +58,7 @@
 <!-- 상황·감정 인덱스: data/index.json 의 categories[탭] 으로 탭별 통합 카테고리 칩(코디 5·뷰티 6, 6개 이하)이 탭을 누를 때마다 바뀐다. 검색은 terms(상황·감정 단어)와 별칭으로 걸린다. -->
 <section class="index-bar" id="index-bar" aria-label="상황·감정 인덱스" hidden>
   <div class="wrap index-bar-in">
-    <label class="index-label" for="index-q">상황·감정 인덱스</label>
+    <label class="index-label" id="index-label" for="index-q">상황·감정 인덱스</label>
     <input class="index-search" id="index-q" type="search" autocomplete="off" placeholder="상황·감정으로 찾기 (예: 출근 단정)">
     <div class="index-terms" id="index-terms" role="group" aria-label="카테고리"></div>
     <p class="index-status" id="index-status" hidden></p>
@@ -112,7 +114,44 @@
     </div>
   </section>
 
-  <!-- ③ 최근 글: 맨 아래 작은 목록 -->
+  <!-- ③ 생활: 용품 시트 (용도 6칩 동적 전환 + 카드 보기 ↔ 용품 시트 표 보기) -->
+  <section id="sec-living" class="sec" role="tabpanel" aria-labelledby="tab-living" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>생활 용품 시트</h2>
+        <span class="count" id="living-count">불러오는 중</span>
+      </div>
+      <p class="sec-intro" id="living-intro"></p>
+      <div class="sheet-tools" role="group" aria-label="생활 탭 보기 방식">
+        <button type="button" class="view-btn" id="living-view-card" data-view="card" aria-pressed="true">카드 보기</button>
+        <button type="button" class="view-btn" id="living-view-sheet" data-view="sheet" aria-pressed="false">용품 시트 (표)</button>
+      </div>
+      <div class="focus-bar" id="focus-living" hidden></div>
+      <!-- 용품 시트: 한눈에 보는 표 (용도·상품·가격·확인일·링크). 위 칩·검색과 연동된다 -->
+      <div class="living-sheet" id="living-sheet" hidden></div>
+      <div class="living-grid" id="living-looks"></div>
+    </div>
+  </section>
+
+  <!-- ④ 핫딜: 오늘의 특가 (상황·감정 4칩 동적 전환 + 냥박사 특가 사이트 병행 안내) -->
+  <section id="sec-hotdeal" class="sec" role="tabpanel" aria-labelledby="tab-hotdeal" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>오늘의 핫딜</h2>
+        <span class="count" id="hotdeal-count">불러오는 중</span>
+      </div>
+      <p class="sec-intro" id="hotdeal-intro"></p>
+      <p class="deal-asof" id="hotdeal-asof" hidden></p>
+      <a class="deals-banner" id="deals-banner" href="https://hohilee-cmyk.github.io/nyangbaksa-deals/" target="_blank" rel="noopener">
+        <span class="deals-banner-k">냥박사 특가에서도 보기</span>
+        <span class="deals-banner-t">오늘의 특가 전체 목록 · 지난 특가 모아보기 →</span>
+      </a>
+      <div class="focus-bar" id="focus-hotdeal" hidden></div>
+      <div class="living-grid" id="hotdeal-looks"></div>
+    </div>
+  </section>
+
+  <!-- ⑤ 최근 글: 맨 아래 작은 목록 -->
   <section class="posts-sec" aria-labelledby="h-posts">
     <div class="wrap">
       <div class="sec-head">
@@ -138,7 +177,7 @@
     <div class="wrap">
       <p>이 사이트는 쿠팡 파트너스, 애드픽, 네이버 쇼핑 커넥트(브랜드커넥트), 올리브영 쇼핑 큐레이터 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다. 쿠팡 상품은 쿠팡 파트너스, G마켓·SSG·현대Hmall 상품 일부는 애드픽 제휴 링크, 네이버 스마트스토어 상품은 네이버 쇼핑 커넥트 제휴 링크, 올리브영 상품은 올리브영 쇼핑 큐레이터 제휴 링크이며, 상품이 확정되지 않은 품목은 쿠팡 검색 링크로 연결해 가격을 '가격 미확인'으로 표시합니다. 모든 상품 링크는 위 제휴 프로그램 중 하나로 연결되며, 제휴 링크로 구매해도 구매 가격은 달라지지 않습니다.</p>
       <p>모델 컷은 AI로 생성한 이미지이며 실제 인물이 아닙니다. 판매 상품과 색·핏이 다를 수 있으니, 상품 사진과 상세 페이지를 함께 확인하세요. 상품 사진은 판매처가 제공한 실제 상품 이미지이며, 사진을 불러오지 못한 상품은 옷걸이 안내 아이콘으로 표시했습니다.</p>
-      <p>가격은 항목마다 표시된 확인 날짜(2026-12-17~18)에 각 판매처 페이지에서 확인한 값이며 실제 판매가와 다를 수 있습니다. 구매 전 판매처 페이지에서 최종 가격을 확인하세요.</p>
+      <p>가격은 항목마다 표시된 확인 날짜(코디·뷰티 2026-12-17~18 · 생활·핫딜 2026-12-16~19)에 각 판매처 페이지에서 확인한 값이며 실제 판매가와 다를 수 있습니다. 쿠폰·기간 할인·재고에 따라 달라질 수 있으니 구매 전 판매처 페이지에서 최종 가격을 확인하세요. 생활·핫딜 탭의 상품 중 확인일이 없는 항목은 '원본 목록 기준'으로 표시했으며, 사진이 없는 상품은 용도 아이콘으로 표시했습니다.</p>
       <p><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · 문의 hohilee@naver.com</p>
     </div>
   </div>
@@ -157,7 +196,7 @@
 <script src="assets/edits.js?v=20261219a1"></script>
 <script src="assets/analytics.js?v=20261219a1" data-page="home"></script>
 <script src="assets/share.js?v=20261218sh1"></script>
-<script src="assets/app.js?v=20261220v4"></script>
+<script src="assets/app.js?v=20261220v5"></script>
 <script src="assets/member.js?v=20261218m1"></script>
 </body>
 </html>
