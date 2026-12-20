@@ -5,7 +5,7 @@
  "note": "가격은 항목마다 표시된 확인일(checkedAt)에 원본 파일(1-daily-products.md · 2-products.md)에 기록된 판매가입니다. 2-products.md 유래 상품은 2026-12-16 확인가이고, 1-daily-products.md 사이트 특가 목록 상품은 2026-12-17~12-19 확인가입니다. 쿠팡 상품은 쿠팡 파트너스 단축 링크(link.coupang.com, 2026-12-16 lptag=AF9747118 확인분 포함), 순수식품 rTG 오메가3 1종은 네이버 단축 링크(naver.me)입니다. 명가 찰떡파이·재미스 사과쿠키·순수식품 rTG 오메가3 3종은 원본 목록에 개별 확인일이 적혀 있지 않아 checkedAt을 null로 두었습니다. 쿠폰·기간 할인·재고에 따라 가격이 달라질 수 있으니 결제 전 판매처 페이지에서 확인하세요. 2026-12-20 쿠팡 파트너스 세션 만료로 오늘의 특가 갱신은 없었고(0건), 핫딜 탭은 2026-12-19 목록 유지분 12종입니다. 기존 온핏 코디·뷰티 상품(3-looks.json items·looks)은 변경하지 않았습니다.",
  "dealsSite": {
   "label": "냥박사 특가",
-  "url": "https://hohilee-cmyk.github.io/nyangbaksa-deals/"
+  "url": "http://nyangbaksa.kro.kr/"
  },
  "tabs": [
   {

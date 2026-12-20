@@ -28,7 +28,7 @@ DATA = ROOT / "data" / "looks.json"
 S_DIR = ROOT / "s"
 OG_DIR = ROOT / "assets" / "img" / "og"
 
-BASE = "https://hohilee-cmyk.github.io/nyangbaksa-style/"
+BASE = "https://onfit.kro.kr/"
 SITE_NAME = "온핏 ONFIT"
 OG_WIDTH = 800
 OG_QUALITY = 86

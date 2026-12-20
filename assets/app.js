@@ -31,7 +31,9 @@
     /* 생활·핫딜: living = data/living.json, livingView = 'card' | 'sheet'(생활 용품 시트 표 보기),
        itemFocus = 딥링크(#living-<상품> / #hotdeal-<상품>)로 한 상품만 볼 때의 상품 id */
     living: null, livingFailed: false, livingView: 'card',
-    itemFocus: null, itemFocusAxis: null, itemFocusMissing: ''
+    itemFocus: null, itemFocusAxis: null, itemFocusMissing: '',
+    /* 인기 순위·로테이션: public_set_ranking 집계 map + site_settings 설정 */
+    ranking: {}, rankingSettings: {}, rankingReady: false
   };
 
   function today() {
@@ -1083,7 +1085,12 @@
     /* 세트 코드로 한 세트를 보고 있으면 그 탭은 그 세트 하나만 그린다 */
     var wanted = state.focusId ? findLookById(state.focusId) : null;
     var focused = (wanted && wanted.type === axis) ? wanted : null;
-    if (focused) list = [focused];
+    if (focused) {
+      list = [focused];
+    } else if (window.ONFIT_RANKING) {
+      /* 카테고리·검색·성별로 거른 현재 목록 안에서 A(인기 고정) → B(성장 가중셔플) → C(무데이터 랜덤) 순으로 정렬 */
+      list = window.ONFIT_RANKING.order(list, function (l) { return l.id; }, state.ranking, state.rankingSettings);
+    }
 
     /* 다시 그리는 동안 목록 높이가 무너져 문서가 줄고 스크롤이 위로 튕기지 않게, 지금 높이를 잠시 잡아 둔다 */
     var prevMinH = host.style.minHeight;
@@ -1162,7 +1169,7 @@
     return true;
   }
 
-  /* 그 탭에서 지금 칩·검색에 맞는 카드 목록(카테고리 순서 · itemIds 순서) */
+  /* 그 탭에서 지금 칩·검색에 맞는 카드 목록 — 생활·핫딜도 같은 인기·로테이션 규칙으로 정렬한다 */
   function livingCards(axis) {
     var tab = livingTabDef(axis);
     if (!tab) return [];
@@ -1178,6 +1185,9 @@
         out.push({ item: it, cat: c });
       });
     });
+    if (window.ONFIT_RANKING) {
+      out = window.ONFIT_RANKING.order(out, function (c) { return c.item.id; }, state.ranking, state.rankingSettings);
+    }
     return out;
   }
 
@@ -1225,6 +1235,7 @@
     var isHot = axis === 'hotdeal';
     var card = el('article', 'lcard');
     card.id = isHot ? ('hotdeal-' + item.slug) : item.id;
+    card.setAttribute('data-set-id', item.id);
     if (state.itemFocus === item.id && state.itemFocusAxis === axis) card.classList.add('lcard--focus');
 
     var media = el('div', 'lcard-media');
@@ -1797,7 +1808,29 @@
     renderLooks('beauty');
   }
 
+  function loadRanking() {
+    var R = window.ONFIT_RANKING, A = window.ONFIT_ANALYTICS;
+    if (!R) { state.rankingReady = true; return Promise.resolve(); }
+    var pSettings = R.loadSettings();
+    var pRows = (A && A.fetchRanking) ? A.fetchRanking(30).catch(function () { return {}; }) : Promise.resolve({});
+    return Promise.all([pSettings, pRows]).then(function (res) {
+      state.rankingSettings = res[0] || R.normalize({});
+      state.ranking = res[1] || {};
+      state.rankingReady = true;
+    }).catch(function () {
+      state.rankingSettings = R.normalize({});
+      state.ranking = {};
+      state.rankingReady = true;
+    });
+  }
+
   function loadData() {
+    var pRank = loadRanking();
+    pRank.then(function () {
+      /* 순위 집계가 첫 렌더보다 늦게 오면 지금 목록을 한 번 다시 그린다 */
+      if (!state.data) return;
+      renderLooks('style'); renderLooks('beauty'); renderLiving('living'); renderLiving('hotdeal');
+    });
     fetch('data/looks.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
@@ -1806,7 +1839,9 @@
         var editsP = (window.ONFIT_EDITS && window.ONFIT_EDITS.ready)
           ? Promise.race([window.ONFIT_EDITS.ready, new Promise(function (res) { setTimeout(function () { res(null); }, 1500); })])
           : Promise.resolve(null);
-        return editsP.then(function (edits) {
+        var rankWait = Promise.race([pRank, new Promise(function (res) { setTimeout(res, 1200); })]);
+        return Promise.all([editsP, rankWait]).then(function (res) {
+          var edits = res[0];
           if (edits && window.ONFIT_EDITS && window.ONFIT_EDITS.apply) {
             try { window.ONFIT_EDITS.apply(data, edits); } catch (e) {}
           }
@@ -1845,6 +1880,7 @@
   }
 
   function init() {
+    if (window.ONFIT_RANKING) state.rankingSettings = window.ONFIT_RANKING.normalize({});
     var dateEl = document.getElementById('today');
     if (dateEl) dateEl.textContent = today();
 

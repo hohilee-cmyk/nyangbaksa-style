@@ -154,16 +154,17 @@ a{color:var(--rose-ink)}
 .ed-status--warn{background:var(--warn-soft);color:var(--warn);border-color:#f0d9a8}
 .ed-status--bad{background:var(--bad-soft);color:var(--bad);border-color:#ecc4c4}
 
-/* ── 비밀번호 탭 ── */
-.pass-box{max-width:520px}
-.pass-box h2{margin:0 0 4px;font-size:17px}
-.pass-box p{margin:0 0 10px;font-size:13px;color:var(--muted)}
-.pass-box .fld{margin-bottom:10px}
-.pass-status{margin-top:10px;font-size:13px;font-weight:700}
-.pass-status--ok{color:var(--ok)}
-.pass-status--bad{color:var(--bad)}
-.pass-reset{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-strong)}
-.pass-reset h3{margin:0 0 4px;font-size:14px}
+/* ── 순위 설정 ── */
+.settings-grid{display:grid;grid-template-columns:1fr;gap:0 14px}
+.rank-settings h2{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+.rank-wrap{max-height:520px;overflow:auto}
+.seg{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.seg--a{background:var(--ok-soft);color:var(--ok)}
+.seg--b{background:var(--warn-soft);color:var(--warn)}
+.seg--c{background:#eef0f4;color:#5a6275}
+.seg--top{background:var(--rose);color:#fff}
+.seg--pool{background:var(--rose-soft);color:var(--rose-ink)}
+.muted{color:var(--muted);font-size:12px}
 
 .adm-foot{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--muted)}
 
@@ -172,6 +173,7 @@ a{color:var(--rose-ink)}
   .ed-layout.editing .set-list{display:none}
 }
 @media (min-width:760px){
+  .settings-grid{grid-template-columns:1fr 1fr}
   .gate-card{padding:34px 30px 28px}
   .kpi{padding:14px 16px}
   .kpi b{font-size:30px}

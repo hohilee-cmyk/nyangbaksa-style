@@ -7,32 +7,36 @@
 <title>온핏 ONFIT 관리자</title>
 <meta name="theme-color" content="#fdf8f5">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
-<link rel="stylesheet" href="assets/admin.css?v=20261219a3">
+<link rel="stylesheet" href="assets/admin.css?v=20261221r1">
 </head>
 <body class="adm">
 
-<!-- ① 로그인 게이트: 비밀번호를 넣기 전에는 이 화면만 보이고, 관리자 내용(#app)은 DOM에도 그리지 않는다 -->
+<!-- ① 로그인 게이트: Supabase Auth 로그인 전에는 이 화면만 보이고, 관리자 내용(#app)은 hidden -->
 <section class="gate" id="gate" aria-labelledby="gate-title">
   <div class="gate-card">
     <p class="gate-kicker">ONFIT ADMIN</p>
     <h1 id="gate-title">온핏 관리자</h1>
     <p class="gate-sub">김은정 님 전용 · 통계와 세트 편집</p>
     <form id="gate-form" autocomplete="off" novalidate>
+      <label for="gate-email">관리자 이메일</label>
+      <div class="gate-row" style="margin-bottom:10px">
+        <input id="gate-email" type="email" inputmode="email" autocomplete="username" value="hohilee@gmail.com" placeholder="관리자 이메일" required>
+      </div>
       <label for="gate-pw">비밀번호</label>
       <div class="gate-row">
         <input id="gate-pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호를 넣어 주세요" aria-describedby="gate-err" required>
-        <button type="submit" class="btn btn--primary" id="gate-btn">들어가기</button>
+        <button type="submit" class="btn btn--primary" id="gate-btn">로그인</button>
       </div>
       <p class="gate-err" id="gate-err" role="alert" hidden></p>
     </form>
     <div class="howto">
       <h2>사용법 3줄</h2>
       <ol>
-        <li>비밀번호를 넣고 들어와요. (비밀번호는 두환님이 알려 주는 값이에요)</li>
+        <li>관리자 계정(이메일·비밀번호)으로 로그인해요. (비밀번호는 두환님 vault에 보관돼 있어요)</li>
         <li><b>세트 편집</b>에서 고칠 세트를 목록에서 하나 누르고, 제목·카테고리·가격·설명·모델 이미지를 고쳐요.</li>
-        <li><b>저장</b>을 누르면 사이트에 반영돼요. (Supabase 연결 전에는 <b>변경분 JSON 내려받기</b>로 받아 두환님께 보내면 반영돼요)</li>
+        <li><b>저장</b>을 누르면 Supabase에 저장되고 사이트에 반영돼요. <b>순위 설정</b>에서는 임계값·로테이션 주기·가중치를 바꿀 수 있어요.</li>
       </ol>
-      <p class="howto-foot">비밀번호를 잊었어요? → 두환님께 말씀하시면 vault에 보관된 비밀번호를 꺼내 드려요. 로그인한 뒤 [비밀번호] 탭에서 새 비밀번호로 바꿀 수 있어요.</p>
+      <p class="howto-foot">로그인은 이 탭을 닫으면 풀려요(세션은 이 탭의 sessionStorage에만 보관). 다른 기기에서 쓰려면 같은 관리자 계정으로 로그인하세요.</p>
     </div>
   </div>
 </section>
@@ -43,17 +47,17 @@
   <div class="bar-in">
     <div class="bar-brand">
       <img src="assets/img/onfit-logo.svg" alt="온핏 ONFIT" width="104" height="48">
-      <div><p class="bar-title">관리자</p><p class="bar-sub">김은정 님 전용</p></div>
+      <div><p class="bar-title">관리자</p><p class="bar-sub" id="admin-who">김은정 님 전용</p></div>
     </div>
     <div class="bar-actions">
       <span class="conn" id="conn-pill">…</span>
-      <button type="button" class="btn btn--ghost btn--sm" id="lock-btn">잠금</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="logout-btn">로그아웃</button>
     </div>
   </div>
   <nav class="admtabs" role="tablist" aria-label="관리자 메뉴">
     <button type="button" class="admtab" role="tab" data-view="stats" aria-selected="true">통계</button>
     <button type="button" class="admtab" role="tab" data-view="edit" aria-selected="false">세트 편집</button>
-    <button type="button" class="admtab" role="tab" data-view="pass" aria-selected="false">비밀번호</button>
+    <button type="button" class="admtab" role="tab" data-view="ranking" aria-selected="false">순위 설정</button>
   </nav>
 </header>
 
@@ -95,6 +99,22 @@
       </div>
       <p class="src" id="stats-src"></p>
       <button type="button" class="btn btn--ghost btn--sm" id="refresh-stats">통계 새로고침</button>
+    </div>
+
+    <!-- 인기 순위 · 1등 로테이션 -->
+    <div class="panel" style="margin-top:14px">
+      <div class="panel-head">
+        <h2>인기 순위 · 1등 로테이션 <small>A 인기 · B 성장 · C 무데이터</small></h2>
+        <button type="button" class="btn btn--ghost btn--sm" id="refresh-ranking">순위 새로고침</button>
+      </div>
+      <p class="src" id="rank-summary"></p>
+      <div class="tbl-wrap rank-wrap">
+        <table class="tbl" id="rank-table">
+          <thead><tr><th>순위</th><th>세트·상품</th><th>구간</th><th class="num">7일 클릭</th><th class="num">누적 클릭</th><th class="num">구매 클릭</th><th class="num">점수</th><th>1등 자리</th></tr></thead>
+          <tbody id="stats-body-rank"></tbody>
+        </table>
+      </div>
+      <p class="src" id="rank-note">점수 = 7일 카드 클릭×3 + 7일 공유 유입×1 + 30일 카드 클릭×1 + 30일 구매 클릭×5 (가중치는 [순위 설정]에서 변경). 구간 A는 7일 카드 클릭 100건 이상(기본), B는 1~99건, C는 0건(또는 데이터 없음)이에요.</p>
     </div>
   </section>
 
@@ -172,27 +192,47 @@
     </div>
   </section>
 
-  <!-- 비밀번호 -->
-  <section id="view-pass" class="view" role="tabpanel" aria-label="비밀번호" hidden>
-    <div class="panel pass-box">
-      <h2>비밀번호 바꾸기</h2>
-      <p>기본 비밀번호는 두환님이 vault에 보관한 값이에요. 여기서 바꾸면 <b>이 브라우저에만</b> 새 비밀번호가 저장돼요.
-        (Supabase 연결 시에는 계정 기반 비밀번호로 바뀝니다.)</p>
-      <p id="pass-state" class="hint"></p>
-      <form id="pass-form" autocomplete="off" novalidate>
-        <label class="fld"><span>지금 비밀번호</span>
-          <input type="password" id="pass-cur" autocomplete="current-password"></label>
-        <label class="fld"><span>새 비밀번호 <small>6자 이상</small></span>
-          <input type="password" id="pass-new" autocomplete="new-password"></label>
-        <label class="fld"><span>새 비밀번호 확인</span>
-          <input type="password" id="pass-new2" autocomplete="new-password"></label>
-        <button type="submit" class="btn btn--primary" id="pass-save">비밀번호 바꾸기</button>
-        <p class="pass-status" id="pass-status" role="status" hidden></p>
+  <!-- 순위 설정 -->
+  <section id="view-ranking" class="view" role="tabpanel" aria-label="순위 설정" hidden>
+    <div class="panel rank-settings">
+      <h2>순위·로테이션 설정</h2>
+      <p class="hint">저장하면 공개 사이트가 다음에 열릴 때 바로 적용돼요. (사이트는 설정을 캐시 없이 읽어요 · 브라우저 캐시로 늦어도 최대 5분)</p>
+      <form id="rank-form" autocomplete="off" novalidate>
+        <div class="settings-grid">
+          <label class="fld"><span>인기 임계값 (7일 카드 클릭) <small>1~100000 · 기본 100</small></span>
+            <input type="number" id="set-popularThreshold" min="1" max="100000" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>1등 로테이션 시간 (시간) <small>1~168 · 기본 3</small></span>
+            <input type="number" id="set-rotationHours" min="1" max="168" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>상위권 풀 크기 <small>1~50 · 기본 5</small></span>
+            <input type="number" id="set-topPoolSize" min="1" max="50" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>C 무데이터 셔플 주기 (분) <small>1~1440 · 기본 60</small></span>
+            <input type="number" id="set-shuffleMinutes" min="1" max="1440" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>가중치 · 7일 카드 클릭 <small>0~1000 · 기본 3</small></span>
+            <input type="number" id="set-wCardClick7d" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>가중치 · 7일 공유 유입 <small>0~1000 · 기본 1</small></span>
+            <input type="number" id="set-wSetView7d" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>가중치 · 30일 카드 클릭 <small>0~1000 · 기본 1</small></span>
+            <input type="number" id="set-wCardClick30d" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>가중치 · 30일 구매 클릭 <small>0~1000 · 기본 5</small></span>
+            <input type="number" id="set-wBuyClick30d" min="0" max="1000" step="0.1" inputmode="decimal"></label>
+        </div>
+        <label class="check" style="margin:4px 0 14px"><input type="checkbox" id="set-rotationOn"> 1등 로테이션 켜기 (끄면 점수 1등으로 고정)</label>
+        <div class="ed-buttons">
+          <button type="submit" class="btn btn--primary" id="rank-save">저장</button>
+          <button type="button" class="btn btn--ghost" id="rank-reset">기본값으로 되돌리기</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="rank-reload">서버 값 다시 읽기</button>
+        </div>
+        <p class="ed-status" id="rank-status" role="status" hidden></p>
+        <p class="gate-err" id="rank-errors" role="alert" hidden></p>
       </form>
-      <div class="pass-reset">
-        <h3>비밀번호를 잊었을 때</h3>
-        <p>아래 버튼을 누르면 이 브라우저에 저장된 바꾼 비밀번호를 지우고, <b>기본 비밀번호</b>(두환님 vault 보관)로 돌아가요.</p>
-        <button type="button" class="btn btn--danger btn--sm" id="pass-reset-btn">이 브라우저의 비밀번호 저장값 지우기</button>
+      <div class="howto" style="margin-top:16px">
+        <h2>구간 규칙</h2>
+        <ol>
+          <li><b>A 인기</b>: 7일 카드 클릭 ≥ 임계값 → 점수 내림차순 상단 고정. 상위 풀(기본 5개)에서 1등 자리만 로테이션 시간(기본 3시간)마다 교대.</li>
+          <li><b>B 성장</b>: 7일 카드 클릭 1~임계값 미만 → 점수 가중 셔플(클릭이 많을수록 위로 올 확률이 높지만 고정은 아님).</li>
+          <li><b>C 무데이터</b>: 7일 카드 클릭 0 또는 데이터 없음 → 셔플 주기(기본 60분)마다 결정적 랜덤. 같은 시간대에는 새로고침해도 같은 순서.</li>
+        </ol>
+        <p class="howto-foot">이 설정은 순위·로테이션 숫자만 바꿔요. 비밀번호·권한·결제 같은 값은 이 표에 넣지 않습니다.</p>
       </div>
     </div>
   </section>
@@ -201,9 +241,9 @@
 </div>
 
 <script src="assets/analytics-config.js?v=20261219a1"></script>
-<script src="assets/admin-auth.js?v=20261219a1"></script>
-<script src="assets/edits.js?v=20261219a1"></script>
-<script src="assets/analytics.js?v=20261219a1" data-page="admin"></script>
-<script src="assets/admin.js?v=20261219a2"></script>
+<script src="assets/ranking.js?v=20261221r1"></script>
+<script src="assets/edits.js?v=20261221r1"></script>
+<script src="assets/analytics.js?v=20261221r1" data-page="admin"></script>
+<script src="assets/admin.js?v=20261221r1"></script>
 </body>
 </html>

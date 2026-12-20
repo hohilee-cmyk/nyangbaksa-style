@@ -147,7 +147,20 @@
         var t = e.target;
         if (t && t.nodeType !== 1) t = t.parentElement;
         if (!t || !t.closest) return;
-        if (t.closest('[data-share]') || t.closest('.wish-btn') || t.closest('.member-modal') || t.closest('.member-drawer')) return;
+        if (t.closest('[data-share]') || t.closest('.wish-btn') || t.closest('.member-modal') || t.closest('.member-drawer') || t.closest('.copy-btn')) return;
+        /* 생활·핫딜 카드(.lcard) — data-set-id 에 상품 ID(living-...) */
+        var lcard = t.closest('.lcard');
+        if (lcard) {
+          var lid = lcard.getAttribute('data-set-id') || '';
+          if (!lid) return;
+          if (t.closest('a.lcard-link') || t.closest('[data-copy-link]')) return;
+          var lIsBuy = !!(t.closest('a.lcard-go'));
+          var lKey = lid + (lIsBuy ? '|buy' : '|card');
+          if (seen[lKey]) return;
+          seen[lKey] = 1;
+          track(lIsBuy ? 'buy_click' : 'card_click', lid);
+          return;
+        }
         var card = t.closest('.look');
         if (!card || !card.id || card.id.indexOf('look-') !== 0) return;
         var id = card.id.slice(5);
@@ -215,12 +228,14 @@
     return out;
   }
 
-  /* Supabase analytics_events → 정규화 이벤트 (한 번에 최대 limit개) */
-  function fetchRemoteEvents(limit) {
+  /* Supabase analytics_events → 정규화 이벤트 (관리자 로그인 세션의 access token 필요)
+     — analytics_events SELECT 는 관리자만 가능하므로 반드시 accessToken 을 넘긴다. */
+  function fetchRemoteEvents(limit, accessToken) {
     if (!SB_ON) return Promise.resolve(null);
+    if (!accessToken) return Promise.reject(new Error('관리자 로그인이 필요해요.'));
     var url = SB_URL + '/rest/v1/analytics_events?select=kind,set_id,visitor_id,created_at' +
       '&site=eq.' + encodeURIComponent(SITE) + '&order=created_at.desc&limit=' + (limit || 30000);
-    return fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } })
+    return fetch(url, { cache: 'no-store', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + accessToken } })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
         var out = [];
@@ -229,6 +244,36 @@
           out.push({ kind: r.kind, date: kstDate(isNaN(t) ? Date.now() : t), visitorId: r.visitor_id || 'x', setId: r.set_id || null, t: t || 0 });
         });
         return out;
+      });
+  }
+
+  /* 공개 순위 집계 RPC — anon key 로 호출 가능. 원본 행 없이 set_id별 집계만 돌려준다. */
+  function fetchRanking(days) {
+    if (!SB_ON) return Promise.resolve({});
+    var d = Math.round(Number(days) || 30);
+    if (!(d >= 1)) d = 1;
+    if (d > 365) d = 365;
+    return fetch(SB_URL + '/rest/v1/rpc/public_set_ranking', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY },
+      body: JSON.stringify({ days: d })
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (rows) {
+        var map = {};
+        (rows || []).forEach(function (r) {
+          if (!r || !r.set_id) return;
+          map[r.set_id] = {
+            set_id: r.set_id,
+            card_click: Number(r.card_click) || 0,
+            set_view: Number(r.set_view) || 0,
+            buy_click: Number(r.buy_click) || 0,
+            card_click_7d: Number(r.card_click_7d) || 0,
+            set_view_7d: Number(r.set_view_7d) || 0,
+            score: Number(r.score) || 0
+          };
+        });
+        return map;
       });
   }
 
@@ -249,6 +294,7 @@
     track: track,
     localEvents: localEvents,
     fetchRemoteEvents: fetchRemoteEvents,
+    fetchRanking: fetchRanking,
     summarize: summarize,
     clearLocal: clearLocal
   };

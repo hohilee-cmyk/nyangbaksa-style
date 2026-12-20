@@ -1,8 +1,8 @@
 # 온핏 ONFIT — 냥박사의 스타일 노트 (nyangbaksa-style)
 
 패션 코디 · 뷰티(화장품·미용) · 생활(생활용품 시트) · 핫딜(오늘의 특가) 네 탭으로 운영하는 정적 사이트입니다. 사이트 이름은 「온핏 ONFIT」이며, 로고·파비콘은 CI(`assets/img/onfit-logo.svg`, 아치 테두리 + 단풍잎 심볼)를 씁니다. 색은 CI의 살구·로즈·라벤더에서 가져와 아이보리 바탕(`#fdf8f5`)에 연한 포인트로만 씁니다.
-GitHub Pages(`main` 브랜치 `/ (root)`)에 올려 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 로 서비스하는 것을 전제로 만들었습니다.
-- 특가 사이트(`nyangbaksa-deals`)와는 별개의 저장소입니다. 핫딜 탭은 같은 상품(같은 단축 링크)을 따로 담아 보여 주고, 더 많은 특가는 `https://hohilee-cmyk.github.io/nyangbaksa-deals/` 로 바로가기 배너를 겁니다.
+GitHub Pages(`main` 브랜치 `/ (root)`)에 올려 `http://onfit.kro.kr/` 로 서비스하는 것을 전제로 만들었습니다.
+- 특가 사이트(`nyangbaksa-deals`)와는 별개의 저장소입니다. 핫딜 탭은 같은 상품(같은 단축 링크)을 따로 담아 보여 주고, 더 많은 특가는 `http://nyangbaksa.kro.kr/` 로 바로가기 배너를 겁니다.
 - 프레임워크·빌드 없음. HTML + CSS + 바닐라 JS + JSON(`data/looks.json`, `data/index.json`, `data/living.json`).
 
 ## 폴더
@@ -166,7 +166,7 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 ```json
 {
   "site": "온핏", "updated": "2026-12-20", "priceCheckedAt": "2026-12-16~2026-12-19",
-  "dealsSite": { "label": "냥박사 특가", "url": "https://hohilee-cmyk.github.io/nyangbaksa-deals/" },
+  "dealsSite": { "label": "냥박사 특가", "url": "http://nyangbaksa.kro.kr/" },
   "tabs": [
     { "id": "living", "label": "생활", "kind": "용품 시트", "title": "생활 용품 시트", "intro": "…",
       "searchPlaceholder": "생활용품 찾기 (예: 가습기 건조기)",
@@ -227,7 +227,7 @@ notes.md                   확인한 링크 표·가격·추가 예정 목록(�
 1. GitHub 에서 `nyangbaksa-style` 저장소를 **Public** 으로 만든다(빈 저장소, README 체크 안 함).
 2. `git remote add origin https://github.com/hohilee-cmyk/nyangbaksa-style.git && git push -u origin main`
 3. 저장소 Settings → Pages → Source `Deploy from a branch`, Branch `main`, 폴더 `/ (root)` → Save.
-4. 1~3분 뒤 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 접속 확인.
+4. 1~3분 뒤 `http://onfit.kro.kr/` 접속 확인.
 
 ## 로컬 확인
 
@@ -241,7 +241,7 @@ python3 -m http.server 8099
 
 - 카카오톡·메신저 스크래퍼는 JavaScript를 실행하지 않고 HTML의 `og:*` 메타만 읽는다. 그래서 세트마다
   그 세트의 모델/상품 사진을 `og:image`로 담은 정적 페이지 `s/{세트ID}.html`을 만들어 두고, 카드의
-  `공유하기` 버튼은 `https://hohilee-cmyk.github.io/nyangbaksa-style/s/{세트ID}.html`을 공유한다.
+  `공유하기` 버튼은 `http://onfit.kro.kr/s/{세트ID}.html`을 공유한다.
   이 주소를 사람이 열면 바로 `../?set={세트ID}`로 이동한다(meta refresh + `location.replace` + 폴백 링크).
 - `og:title` = `{keyMain} · 온핏 ONFIT`, `og:description` = `{name} — {keySub}`,
   `og:image` = `assets/img/og/{세트ID}.jpg`(800px 폭 JPG, 모델 컷 `.webp`·`.jpg` 또는 모델 컷이 없는

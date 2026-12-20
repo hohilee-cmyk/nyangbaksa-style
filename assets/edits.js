@@ -93,21 +93,35 @@
     };
   }
 
-  function fetchRemoteMap() {
+  /* accessToken 이 있으면 관리자 로그인 세션으로 set_edits 표를 직접 읽는다.
+     없으면(공개 사이트) 읽기 전용 RPC public_set_edits() 로 공개 표시용 칸만 읽는다.
+     — set_edits 표 직접 SELECT 는 anon 에게 닫혀 있다. */
+  function fetchRemoteMap(accessToken) {
     if (!SB_ON) return Promise.resolve({});
-    var url = SB_URL + '/rest/v1/set_edits?select=*&site=eq.' + SITE + '&limit=1000';
-    return fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } })
+    var req;
+    if (accessToken) {
+      var url = SB_URL + '/rest/v1/set_edits?select=*&site=eq.' + SITE + '&limit=1000';
+      req = fetch(url, { cache: 'no-store', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + accessToken } });
+    } else {
+      req = fetch(SB_URL + '/rest/v1/rpc/public_set_edits', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY },
+        body: '{}'
+      });
+    }
+    return req
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
         var m = {};
-        (rows || []).forEach(function (r) { m[r.id] = rowToEdit(r); });
+        (rows || []).forEach(function (r) { if (r && r.id) m[r.id] = rowToEdit(r); });
         return m;
       })
       .catch(function () { return {}; });
   }
 
   /* ready → 수정값 map (키: 세트 ID). 로컬과 Supabase 값을 updatedAt 이 더 새로운 쪽으로 합친다. */
-  var ready = Promise.all([fetchRemoteMap(), Promise.resolve(localEdits())]).then(function (res) {
+  var ready = Promise.all([fetchRemoteMap(null), Promise.resolve(localEdits())]).then(function (res) {
     var remote = res[0] || {}, local = res[1] || {}, out = {};
     Object.keys(remote).forEach(function (k) { out[k] = remote[k]; });
     Object.keys(local).forEach(function (k) {
@@ -152,15 +166,16 @@
     return n;
   }
 
-  function putRemote(edit) {
+  function putRemote(edit, accessToken) {
     if (!SB_ON) return Promise.resolve({ ok: false, skipped: true });
+    if (!accessToken) return Promise.resolve({ ok: false, error: '관리자 로그인이 필요해요.' });
     var row = editToRow(edit);
     return fetch(SB_URL + '/rest/v1/set_edits?on_conflict=id', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'apikey': SB_KEY,
-        'Authorization': 'Bearer ' + SB_KEY,
+        'Authorization': 'Bearer ' + accessToken,
         'Prefer': 'resolution=merge-duplicates,return=minimal'
       },
       body: JSON.stringify([row])
@@ -169,11 +184,12 @@
       return { ok: true };
     }).catch(function (err) { return { ok: false, error: String(err && err.message || err) }; });
   }
-  function deleteRemote(id) {
+  function deleteRemote(id, accessToken) {
     if (!SB_ON) return Promise.resolve({ ok: false, skipped: true });
+    if (!accessToken) return Promise.resolve({ ok: false, error: '관리자 로그인이 필요해요.' });
     return fetch(SB_URL + '/rest/v1/set_edits?id=eq.' + encodeURIComponent(id) + '&site=eq.' + SITE, {
       method: 'DELETE',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Prefer': 'return=minimal' }
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + accessToken, 'Prefer': 'return=minimal' }
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return { ok: true }; })
       .catch(function (err) { return { ok: false, error: String(err && err.message || err) }; });
   }

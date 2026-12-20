@@ -194,7 +194,7 @@
 
 ### 라이브 확인 (2026-12-18, GitHub Pages)
 
-- `https://hohilee-cmyk.github.io/nyangbaksa-style/` 200 · `data/looks.json` 200(27세트) · 새 컷 3장(`onnam-ceremony.webp` 23,278B · `style-inlaws-warm.webp` 35,258B · `style-turtleneck.webp` 31,472B) 모두 `200 image/webp`.
+- `http://onfit.kro.kr/` 200 · `data/looks.json` 200(27세트) · 새 컷 3장(`onnam-ceremony.webp` 23,278B · `style-inlaws-warm.webp` 35,258B · `style-turtleneck.webp` 31,472B) 모두 `200 image/webp`.
 - 라이브 390·980에서 초기 코디 18·뷰티 9, 칩 `데일리` 1/3, 칩 `경조사` 2/0, 딥링크 3개(`style-daily-camel-cream`·`style-ceremony-men-navy`·`style-inlaws-warm`)에서 히어로가 해당 세트 사진으로 바뀌고 카드 캡션이 `AI 생성 이미지 · 실제 인물 아님`. 깨진 이미지 0·가로 넘침 0·콘솔 오류 0.
 - 결과 `shots/20261218-live-final-report.json`, 스크린샷 `shots/20261218-live-390-*.png`·`shots/20261218-live-980-*.png`, 스크립트 `shots/run_verify_live_final.py`.
 
@@ -203,7 +203,7 @@
 - 뽀송(`@leechaewon145`)이 온남이 기준(반삭·링 귀걸이·회색 스튜디오 배경)으로 재제작한 컷 `0-onfit-onnam-cut-v2.jpg`(864×1152 JPG 458KB)가 도착해 `assets/img/models/onnam-ceremony.webp`를 덮어썼습니다.
 - 변환: 864×1152 · 21,092B (WebP 품질 82, method 6). 이전 컷은 23,278B. `looks.json`·HTML 수정 없음(파일명 그대로).
 - 커밋 `1a525c6 feat: 온남이 하객룩 v2 컷으로 교체 …` → `origin/main` 푸시.
-- 라이브 확인: `https://hohilee-cmyk.github.io/nyangbaksa-style/?set=style-ceremony-men-navy` 390 뷰포트에서 히어로가 새 컷으로 뜸(864×1152, `imgOk`), 서빙 파일 200 `image/webp` · 21,092B · sha256 `99d176c4…6143` 로 새 파일과 일치, 깨진 이미지 0·가로 넘침 0·콘솔 오류 0.
+- 라이브 확인: `http://onfit.kro.kr/?set=style-ceremony-men-navy` 390 뷰포트에서 히어로가 새 컷으로 뜸(864×1152, `imgOk`), 서빙 파일 200 `image/webp` · 21,092B · sha256 `99d176c4…6143` 로 새 파일과 일치, 깨진 이미지 0·가로 넘침 0·콘솔 오류 0.
 - 스크린샷 `shots/20261218-onnam-v2-390.png`, 결과 `shots/20261218-onnam-v2-report.json`, 스크립트 `shots/run_verify_onnam_v2.py`(shots는 gitignore 대상).
 
 ## 2026-12-18 추가 — 경조사(`ceremony`) 겨울 하객 메이크업 뷰티 세트 (`beauty-ceremony-rose`)
@@ -228,7 +228,7 @@
 
 ### 라이브 확인 (2026-12-18, GitHub Pages)
 
-- 커밋 `00465f0 feat: 경조사(ceremony) 겨울 하객 뷰티 세트 추가 …` → `origin/main` 푸시 후 `https://hohilee-cmyk.github.io/nyangbaksa-style/` 200 · `data/looks.json` 200(28세트, `beauty-ceremony-rose` 포함) 확인.
+- 커밋 `00465f0 feat: 경조사(ceremony) 겨울 하객 뷰티 세트 추가 …` → `origin/main` 푸시 후 `http://onfit.kro.kr/` 200 · `data/looks.json` 200(28세트, `beauty-ceremony-rose` 포함) 확인.
 - 라이브 390·980에서 초기 코디 18 · 뷰티 10, 칩 `경조사` 코디 2 · 뷰티 1, 딥링크 `?set=beauty-ceremony-rose`(뷰티 탭 · 히어로 `onsun-commute-beauty.jpg` 864×1152), 검색 `경조사`·`하객`·`하객메이크업` 코디 2 · 뷰티 1. 깨진 이미지 0·가로 넘침 0·콘솔/JS 오류 0.
 - 결과 `shots/20261218-ceremony-beauty-live-report.json`, 스크린샷 `shots/20261218-live-390-cbeauty-*.png`·`shots/20261218-live-980-cbeauty-*.png`, 스크립트 `shots/run_verify_ceremony_beauty_live.py`.
 
@@ -238,7 +238,7 @@
 - **동작 (`assets/share.js`, 이벤트 위임)**:
   - `navigator.share` 지원(안드로이드 크롬·iOS 사파리 등) → `navigator.share({ title, text, url })` 로 폰 공유 시트(카카오톡·문자·메일·메모)를 엽니다. 취소·실패(AbortError 포함) 시에는 아래 대안 모달을 보여 줍니다.
   - 미지원(PC 등) → 작은 공유 모달: 공유 주소 표시 + **① 링크 복사**(클립보드 + `복사됨` 토스트) + **② 이메일로 보내기**(`mailto:?subject=...&body=...`). Esc·배경 클릭·`닫기`로 닫힙니다.
-- **공유 URL**: 언제나 라이브 딥링크 `https://hohilee-cmyk.github.io/nyangbaksa-style/?set={세트ID}`. 제목 `{keyMain} · 온핏 ONFIT`, 본문 `{name} — {keySub}`.
+- **공유 URL**: 언제나 라이브 딥링크 `http://onfit.kro.kr/?set={세트ID}`. 제목 `{keyMain} · 온핏 ONFIT`, 본문 `{name} — {keySub}`.
 - 캐시 버전: `assets/style.css?v=20261218sh1`, `assets/app.js?v=20261218sh1`, `assets/share.js?v=20261218sh1`.
 - **검증 (로컬 390·1440)**: 코디 18·뷰티 10 모든 카드에 버튼/URL 일치, 가로 넘침 0, 콘솔/JS 오류 0. 공유 버튼 클릭 → 모달(주소 일치) → 링크 복사 클립보드 일치 + `복사됨` 토스트, `mailto:` 주소에 공유 URL 포함, `navigator.share` 스텁에 `{title,text,url}` 전달 확인, AbortError 시 모달 표시. 딥링크 `?set=style-cold-commute` 단일 카드에도 버튼 1개. 스크린샷 `shots/20261218-share-*.png`, 결과 `work/share-btn-qa/report.json`.
 
@@ -375,7 +375,7 @@
 - **UI(`index.html`·`assets/app.js`·`assets/style.css`, v=20261220v5)**:
   - 상단 탭 `코디 · 뷰티 · 생활 · 핫딜` 4개(`.tab[data-tab]`, 좌우 화살표 순환). 히어로·AI 안내 줄은 생활·핫딜 탭에서 숨김. 모바일 320px까지 가로 넘침 0이 되게 탭 간격·성별 칩을 좁게.
   - **생활**: 용도 6칩 동적 전환 + 보기 토글 `카드 보기` ↔ `용품 시트 (표)`(용도·상품·가격·확인일·링크 5칸, 모바일은 확인일을 상품 칸 안으로 넣어 4칸). 칩·검색과 연동, 표의 상품 이름을 누르면 그 상품 카드로.
-  - **핫딜**: 상황·감정 4칩 + 기준 줄(`2026-12-19 목록 유지 (2026-12-20 갱신 0건 · 쿠팡 파트너스 세션 만료)`) + `냥박사 특가에서도 보기` 배너(`https://hohilee-cmyk.github.io/nyangbaksa-deals/`). 카드에 `오늘의 특가` 배지, 생활 카드 중 핫딜에도 있는 12종에는 `핫딜에도 →` 배지.
+  - **핫딜**: 상황·감정 4칩 + 기준 줄(`2026-12-19 목록 유지 (2026-12-20 갱신 0건 · 쿠팡 파트너스 세션 만료)`) + `냥박사 특가에서도 보기` 배너(`http://nyangbaksa.kro.kr/`). 카드에 `오늘의 특가` 배지, 생활 카드 중 핫딜에도 있는 12종에는 `핫딜에도 →` 배지.
   - 카드: 짧은 이름·상품명·가격(정가·할인%)·`priceNote`·판매처/제휴 여부·평점/리뷰·확인일(null 이면 `원본 목록 기준`)·`angle`·`note`·`상품 보러 가기 →`(`rel="sponsored noopener"`)·`이 상품 링크`. 판매처는 `network: naver` 면 `네이버`.
   - 검색: 생활·핫딜에서는 상품명·짧은 이름·카테고리 이름·상품별 keywords·situation/mood 라벨(기존 terms)로 거르고, 상태 줄에 `‘가습기’ — 생활 1종 · 핫딜 0종` 처럼 개수 표시. 코디·뷰티 탭에서 검색해도 상태 줄에 생활·핫딜 개수를 덧붙임.
   - **딥링크**: `#living-<slug>`(예 `#living-scrubber`) → 생활 탭·그 용도 칩·그 카드만 + `상품 코드` 안내 줄·`전체 상품 보기` 버튼, `#hotdeal-<slug>`(예 `#hotdeal-margaret`) → 핫딜 탭·그 상황 칩·그 카드만, `?item=living-<slug>`·`?living=<slug>`·`?hotdeal=<slug>`·`#item-<slug>` 도 동일. 없는 코드면 그 탭 전체 + `찾을 수 없다` 안내, 뒤로 가기로 해시가 사라지면 포커스 해제. 기존 `?set=`·`#look-` 딥링크는 그대로 동작(테스트 확인).

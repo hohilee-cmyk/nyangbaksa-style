@@ -1,9 +1,10 @@
 /* 온핏 ONFIT 관리자 페이지 (admin.html)
    ─────────────────────────────────────────────────────────────────────────────
-   · 로그인: assets/admin-auth.js 의 salt+hash (sha256(salt + ':' + 비밀번호)) 와 비교
-             비밀번호를 3회부터 틀리면 3초 동안 다시 시도할 수 없다.
-             페이지 안 [비밀번호] 탭에서 바꾼 비밀번호는 localStorage(onfit_admin_pw_v1)에 솔트+해시로만 저장된다.
+   · 로그인: Supabase Auth signInWithPassword (관리자 계정 hohilee@gmail.com)
+             세션은 sessionStorage(onfit_admin_session_v2)에만 보관하고, 로그아웃 버튼으로 지운다.
+             access token 으로 set_edits·analytics_events·site_settings 를 읽고 쓴다.
    · 통계:  오늘/7일/전체 방문자(UV) · 기간별(오늘/7일/30일) 세트별 클릭 수 — Supabase 또는 localStorage
+   · 순위:  public_set_ranking 집계 + site_settings(ranking) 설정으로 A/B/C 구간·점수·현재 1등을 보여 준다.
    · 편집:  세트 목록에서 하나를 골라 제목·카테고리(코디 5 / 뷰티 6)·가격·설명·모델 이미지를 고치고 저장.
              Supabase 가 설정되면 set_edits 표에 저장(사이트가 읽어 반영), 설정 전에는 이 브라우저에 저장 +
              [변경분 JSON 내려받기].
@@ -13,55 +14,106 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var AUTH = window.ONFIT_ADMIN_AUTH || null;
-  var PWL = 'onfit_admin_pw_v1';
-  var SESS = 'onfit_admin_ok_v1';
+  var SESSION_KEY = 'onfit_admin_session_v2';
   var ANALYTICS = window.ONFIT_ANALYTICS || {};
   var EDITS = window.ONFIT_EDITS || {};
   var SB_ON = !!(EDITS.sbOn || ANALYTICS.sbOn);
 
   var state = {
-    data: null, looks: [], items: {}, edits: {}, loaded: false,
+    data: null, looks: [], items: {}, livingItems: [], edits: {}, loaded: false,
     stats: null, statsSource: 'local',
     period: 'today', statsType: 'all', statsQ: '', statsZero: false,
     editType: 'all', editOnly: false, editQ: '',
     selectedId: null, imgMode: 'keep', newImage: '',
     demo: /[?&]demo=1(&|$)/.test(window.location.search),
-    view: 'stats'
+    view: 'stats', session: null,
+    ranking: {}, rankSettings: null, rankingRows: []
   };
 
-  /* ── SHA-256 (Web Crypto) ── */
-  function sha256Hex(text) {
-    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) {
-      return Promise.reject(new Error('이 브라우저에서는 https 주소로 열어야 비밀번호를 확인할 수 있어요.'));
-    }
-    var bytes = new TextEncoder().encode(text);
-    return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
-      var a = new Uint8Array(buf), s = '';
-      for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
-      return s;
-    });
+  /* ── 인증(Supabase Auth) ───────────────────────────────────────────── */
+  function sbCfg() {
+    var CFG = window.ONFIT_CONFIG || {};
+    return {
+      url: String(CFG.supabaseUrl || '').replace(/\/+$/, ''),
+      key: String(CFG.supabaseAnonKey || '')
+    };
   }
-  function randomSalt() {
-    var b = new Uint8Array(16);
-    window.crypto.getRandomValues(b);
-    var s = '';
-    for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
-    return s;
-  }
-  function localAuth() {
+  function loadSession() {
     try {
-      var o = JSON.parse(window.localStorage.getItem(PWL) || 'null');
-      return (o && o.salt && o.hash) ? o : null;
+      var raw = window.sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.access_token) ? s : null;
     } catch (e) { return null; }
   }
-  function currentAuth() { return localAuth() || AUTH; }
-  function checkWith(auth, pw) {
-    return sha256Hex(auth.salt + ':' + pw).then(function (h) { return h === auth.hash; });
+  function saveSession(s) {
+    try { window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
   }
-  function unlocked() { try { return window.sessionStorage.getItem(SESS) === '1'; } catch (e) { return false; } }
-  function setUnlocked(on) {
-    try { if (on) window.sessionStorage.setItem(SESS, '1'); else window.sessionStorage.removeItem(SESS); } catch (e) {}
+  function clearSession() {
+    try { window.sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+  function authMsg(d, status) {
+    if (d) {
+      if (d.error === 'invalid_credentials' || d.error_code === 'invalid_credentials') return '이메일 또는 비밀번호가 맞지 않아요.';
+      if (d.error === 'email_not_confirmed' || d.error_code === 'email_not_confirmed') return '이메일 인증이 필요해요.';
+      if (d.error_description) return String(d.error_description);
+      if (d.msg) return String(d.msg);
+      if (d.message) return String(d.message);
+      if (d.error && typeof d.error === 'string') return d.error;
+    }
+    return '로그인에 실패했어요. (HTTP ' + status + ')';
+  }
+  function authPost(path, body) {
+    var c = sbCfg();
+    return fetch(c.url + path, {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'apikey': c.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (d) {
+        if (!r.ok) throw new Error(authMsg(d, r.status));
+        return d;
+      });
+    });
+  }
+  function authLogin(email, password) {
+    return authPost('/auth/v1/token?grant_type=password', { email: email, password: password });
+  }
+  function authRefresh(refreshToken) {
+    return authPost('/auth/v1/token?grant_type=refresh_token', { refresh_token: refreshToken });
+  }
+  function authLogout(token) {
+    var c = sbCfg();
+    try {
+      fetch(c.url + '/auth/v1/logout', {
+        method: 'POST',
+        headers: { 'apikey': c.key, 'Authorization': 'Bearer ' + token }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function ensureSession() {
+    var s = state.session || loadSession();
+    if (!s) return Promise.resolve(null);
+    var now = Math.floor(Date.now() / 1000);
+    if (s.expires_at && s.expires_at > now + 60) { state.session = s; return Promise.resolve(s); }
+    if (!s.refresh_token) { clearSession(); state.session = null; return Promise.resolve(null); }
+    return authRefresh(s.refresh_token).then(function (ns) {
+      if (!ns || !ns.access_token) throw new Error('세션 갱신 실패');
+      var merged = {};
+      Object.keys(s).forEach(function (k) { merged[k] = s[k]; });
+      Object.keys(ns).forEach(function (k) { merged[k] = ns[k]; });
+      saveSession(merged); state.session = merged;
+      return merged;
+    }).catch(function () {
+      clearSession(); state.session = null; return null;
+    });
+  }
+  function activeToken() {
+    return ensureSession().then(function (s) {
+      if (!s) { showGate(); throw new Error('관리자 로그인이 필요해요.'); }
+      return s.access_token;
+    });
   }
 
   /* ── 작은 도우미 ── */
@@ -113,8 +165,8 @@
     };
   }
 
-  /* ══ 로그인 게이트 ═════════════════════════════════════════════════════ */
-  var gateBusy = false, gateFails = 0;
+  /* ══ 로그인 게이트 (Supabase Auth) ══════════════════════════════════════ */
+  var gateBusy = false;
   function showGate() {
     $('app').hidden = true;
     $('gate').hidden = false;
@@ -124,60 +176,45 @@
     $('gate').hidden = true;
     $('app').hidden = false;
     renderConn();
-    renderPassState();
-    if (!state.loaded) loadAll();
+    loadAll();
+    loadRankingData();
   }
   function initGate() {
-    var form = $('gate-form'), pw = $('gate-pw'), err = $('gate-err'), btn = $('gate-btn');
+    var form = $('gate-form'), email = $('gate-email'), pw = $('gate-pw'), err = $('gate-err'), btn = $('gate-btn');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (gateBusy) return;
-      if (!AUTH && !localAuth()) {
-        err.hidden = false; err.textContent = '비밀번호 설정값(assets/admin-auth.js)을 읽지 못했어요. 두환님께 알려 주세요.';
-        return;
-      }
-      var val = pw.value;
-      if (!val) { err.hidden = false; err.textContent = '비밀번호를 넣어 주세요.'; return; }
-      gateBusy = true; btn.disabled = true;
-      checkWith(currentAuth(), val).then(function (ok) {
-        gateBusy = false; btn.disabled = false;
-        if (ok) {
-          gateFails = 0; pw.value = ''; err.hidden = true;
-          setUnlocked(true);
-          showApp();
-          return;
-        }
-        gateFails++;
-        err.hidden = false;
-        pw.value = '';
-        if (gateFails >= 3) {
-          /* 3회부터는 잠깐 지연 */
-          var wait = 3000;
-          err.textContent = '비밀번호가 맞지 않아요. ' + (wait / 1000) + '초 뒤에 다시 시도해 주세요. (' + gateFails + '회 실패)';
-          gateBusy = true; btn.disabled = true;
-          setTimeout(function () { gateBusy = false; btn.disabled = false; }, wait);
-        } else {
-          err.textContent = '비밀번호가 맞지 않아요. 다시 한번 확인해 주세요. (' + gateFails + '회 실패)';
-        }
-        try { pw.focus(); } catch (e) {}
+      var em = email.value.trim(), val = pw.value;
+      if (!em || !val) { err.hidden = false; err.textContent = '이메일과 비밀번호를 모두 넣어 주세요.'; return; }
+      gateBusy = true; btn.disabled = true; err.hidden = true;
+      authLogin(em, val).then(function (session) {
+        gateBusy = false; btn.disabled = false; pw.value = '';
+        if (!session || !session.access_token) throw new Error('로그인 응답에 세션이 없어요.');
+        saveSession(session);
+        state.session = session; state.loaded = false;
+        showApp();
       }).catch(function (e) {
-        gateBusy = false; btn.disabled = false;
+        gateBusy = false; btn.disabled = false; pw.value = '';
         err.hidden = false; err.textContent = String(e && e.message || e);
+        try { pw.focus(); } catch (e2) {}
       });
     });
-    $('lock-btn').addEventListener('click', function () {
-      setUnlocked(false);
+    $('logout-btn').addEventListener('click', function () {
+      var s = state.session || loadSession();
+      if (s && s.access_token) authLogout(s.access_token);
+      clearSession(); state.session = null; state.loaded = false;
       showGate();
     });
   }
 
   /* ══ 상단 상태·탭 ══════════════════════════════════════════════════════ */
   function renderConn() {
-    var pill = $('conn-pill'), note = $('conn-note'), sm = $('save-mode-note');
+    var pill = $('conn-pill'), note = $('conn-note'), sm = $('save-mode-note'), who = $('admin-who');
+    if (who) who.textContent = (state.session && state.session.user && state.session.user.email) ? (state.session.user.email + ' · 관리자') : '김은정 님 전용';
     if (SB_ON) {
       pill.textContent = 'Supabase 연결됨'; pill.className = 'conn conn--sb';
       note.hidden = false;
-      note.textContent = 'Supabase가 연결되어 방문·클릭 기록과 세트 편집 내용이 모든 기기에 저장·반영돼요.';
+      note.textContent = '관리자 로그인 세션으로 동작해요. 통계와 세트 편집은 Supabase에 저장되고, 공개 사이트에는 관리자 편집값이 바로 반영돼요.';
       sm.textContent = '저장을 누르면 Supabase에 바로 저장되고 사이트에 반영돼요.';
     } else {
       pill.textContent = '로컬 저장 모드'; pill.className = 'conn conn--local';
@@ -191,8 +228,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.admtab'), function (t) {
       t.setAttribute('aria-selected', t.getAttribute('data-view') === view ? 'true' : 'false');
     });
-    ['stats', 'edit', 'pass'].forEach(function (v) { $('view-' + v).hidden = (v !== view); });
-    if (view === 'pass') renderPassState();
+    ['stats', 'edit', 'ranking'].forEach(function (v) { $('view-' + v).hidden = (v !== view); });
+    if (view === 'ranking' && state.rankSettings) fillRankSettingsForm(state.rankSettings);
   }
   function setPressed(groupId, attr, value) {
     Array.prototype.forEach.call($(groupId).querySelectorAll('[' + attr + ']'), function (b) {
@@ -202,30 +239,43 @@
 
   /* ══ 데이터 불러오기 ═══════════════════════════════════════════════════ */
   function loadAll() {
+    if (state.loaded) return;
     state.loaded = true;
-    var pData = fetch('data/looks.json', { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
-    var pEdits = (EDITS.ready && EDITS.ready.then) ? EDITS.ready.catch(function () { return {}; }) : Promise.resolve({});
-    Promise.all([pData, pEdits]).then(function (res) {
+    activeToken().then(function (tok) {
+      var pData = fetch('data/looks.json', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+      var pLiving = fetch('data/living.json', { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : { items: [] };
+      }).catch(function () { return { items: [] }; });
+      var pEdits = SB_ON
+        ? EDITS.fetchRemoteMap(tok)
+        : Promise.resolve(EDITS.localEdits ? EDITS.localEdits() : {});
+      return Promise.all([pData, pLiving, pEdits]);
+    }).then(function (res) {
       state.data = res[0];
       state.looks = state.data.looks || [];
       state.items = {};
       (state.data.items || []).forEach(function (it) { state.items[it.id] = it; });
+      state.livingItems = (res[1] && res[1].items) || [];
       var merged = {};
-      var remote = res[1] || {};
+      var remote = res[2] || {};
       Object.keys(remote).forEach(function (k) { merged[k] = remote[k]; });
-      var local = (EDITS.localEdits ? EDITS.localEdits() : {});
-      Object.keys(local).forEach(function (k) {
-        var r = merged[k], l = local[k];
-        if (!r || String(l.updatedAt || '') >= String(r.updatedAt || '')) merged[k] = l;
-      });
+      if (!SB_ON) {
+        var local = (EDITS.localEdits ? EDITS.localEdits() : {});
+        Object.keys(local).forEach(function (k) {
+          var r = merged[k], l = local[k];
+          if (!r || String(l.updatedAt || '') >= String(r.updatedAt || '')) merged[k] = l;
+        });
+      }
       state.edits = merged;
       $('demo-note').hidden = !state.demo;
       renderSetList();
       loadStats();
+      renderRankTable();
     }).catch(function (err) {
+      state.loaded = false;
       var host = $('set-list'); host.innerHTML = '';
       var li = el('li', 'hint', '세트 목록을 불러오지 못했어요: ' + (err && err.message || err));
       host.appendChild(li);
@@ -243,7 +293,9 @@
       return;
     }
     if (A.sbOn) {
-      A.fetchRemoteEvents().then(function (ev) {
+      activeToken().then(function (tok) {
+        return A.fetchRemoteEvents(30000, tok);
+      }).then(function (ev) {
         state.stats = A.summarize(ev);
         state.statsSource = 'supabase';
         renderStats();
@@ -257,6 +309,144 @@
       state.statsSource = 'local';
       renderStats();
     }
+  }
+
+  /* ══ 인기 순위·로테이션 설정 ══════════════════════════════════════════ */
+  function rankItemsList() {
+    var list = [];
+    (state.looks || []).forEach(function (l) {
+      list.push({ id: l.id, title: l.keyMain || l.name || l.id, type: l.type === 'beauty' ? '뷰티' : '코디' });
+    });
+    (state.livingItems || []).forEach(function (it) {
+      list.push({ id: it.id, title: it.short || it.name || it.id, type: '생활·핫딜' });
+    });
+    return list;
+  }
+  function loadRankingData() {
+    var R = window.ONFIT_RANKING, A = window.ONFIT_ANALYTICS;
+    if (!R) return;
+    var pSettings = R.loadSettings();
+    var pRows = (A && A.fetchRanking) ? A.fetchRanking(30).catch(function () { return {}; }) : Promise.resolve({});
+    Promise.all([pSettings, pRows]).then(function (res) {
+      state.rankSettings = res[0] || R.normalize({});
+      state.ranking = res[1] || {};
+      fillRankSettingsForm(state.rankSettings);
+      renderRankTable();
+    });
+  }
+  function fillRankSettingsForm(s) {
+    var R = window.ONFIT_RANKING; if (!R) return;
+    var cfg = R.normalize(s || {});
+    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes'].forEach(function (k) {
+      var elm = $('set-' + k); if (elm) elm.value = cfg[k];
+    });
+    var cb = $('set-rotationOn'); if (cb) cb.checked = !!cfg.rotationOn;
+    var errs = $('rank-errors'); if (errs) { errs.hidden = true; errs.textContent = ''; }
+  }
+  function readRankSettingsForm() {
+    var out = {};
+    ['popularThreshold', 'rotationHours', 'topPoolSize', 'wCardClick7d', 'wSetView7d', 'wCardClick30d', 'wBuyClick30d', 'shuffleMinutes'].forEach(function (k) {
+      var elm = $('set-' + k); out[k] = elm ? elm.value.trim() : '';
+    });
+    var cb = $('set-rotationOn'); out.rotationOn = !!(cb && cb.checked);
+    return out;
+  }
+  function showRankStatus(kind, msg) {
+    var st = $('rank-status'); if (!st) return;
+    st.hidden = false;
+    st.className = 'ed-status' + (kind === 'warn' ? ' ed-status--warn' : kind === 'bad' ? ' ed-status--bad' : '');
+    st.textContent = msg;
+  }
+  function showRankErrors(errors) {
+    var box = $('rank-errors'); if (!box) return;
+    box.hidden = !errors || !errors.length;
+    box.textContent = (errors && errors.length) ? ('저장하지 않았어요 · ' + errors.join(' / ')) : '';
+  }
+  function saveRankSettings() {
+    var R = window.ONFIT_RANKING; if (!R) return;
+    var v = R.validate(readRankSettingsForm());
+    if (!v.ok) { showRankErrors(v.errors); var st = $('rank-status'); if (st) st.hidden = true; return; }
+    showRankErrors([]);
+    showRankStatus('ok', '저장하는 중…');
+    activeToken().then(function (tok) {
+      var c = sbCfg();
+      return fetch(c.url + '/rest/v1/site_settings?on_conflict=site,key', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json', 'apikey': c.key,
+          'Authorization': 'Bearer ' + tok,
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify([{ site: 'onfit', key: 'ranking', value: v.value }])
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 240)); });
+      });
+    }).then(function () {
+      state.rankSettings = v.value;
+      showRankStatus('ok', '저장됨 · 사이트를 새로고침하면 바로 반영돼요. (브라우저 캐시로 늦어도 최대 5분)');
+      loadRankingData();
+    }).catch(function (e) {
+      showRankStatus('bad', '저장하지 못했어요: ' + String(e && e.message || e));
+    });
+  }
+  function resetRankSettings() {
+    if (!confirm('순위·로테이션 설정을 코드 기본값으로 되돌릴까요?')) return;
+    activeToken().then(function (tok) {
+      var c = sbCfg();
+      return fetch(c.url + '/rest/v1/site_settings?site=eq.onfit&key=eq.ranking', {
+        method: 'DELETE',
+        headers: { 'apikey': c.key, 'Authorization': 'Bearer ' + tok, 'Prefer': 'return=minimal' }
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
+    }).then(function () {
+      var R = window.ONFIT_RANKING;
+      state.rankSettings = R.normalize({});
+      fillRankSettingsForm(state.rankSettings);
+      showRankStatus('ok', '기본값으로 되돌렸어요. (사이트 새로고침 시 바로 반영 · 늦어도 최대 5분)');
+      loadRankingData();
+    }).catch(function (e) {
+      showRankStatus('bad', '되돌리지 못했어요: ' + String(e && e.message || e));
+    });
+  }
+  function renderRankTable() {
+    var R = window.ONFIT_RANKING, body = $('stats-body-rank'), sum = $('rank-summary');
+    if (!R || !body) return;
+    var rows = R.analyze(rankItemsList(), function (x) { return x.id; }, state.ranking, state.rankSettings || R.normalize({}), Date.now());
+    state.rankingRows = rows;
+    var counts = { A: 0, B: 0, C: 0 };
+    rows.forEach(function (r) { counts[r.segment]++; });
+    var info = R.slotInfo(state.rankSettings || {}, Date.now());
+    var top = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].isCurrentTop) { top = rows[i]; break; }
+    if (sum) {
+      sum.textContent = '지금 1등: ' + (top ? top.item.title : '—') +
+        ' · 다음 1등 교대 ' + fmtTime(info.nextRotationAt) +
+        ' · C 섞임 다음 변경 ' + fmtTime(info.nextShuffleAt) +
+        ' · A 인기 ' + counts.A + ' / B 성장 ' + counts.B + ' / C 무데이터 ' + counts.C;
+    }
+    body.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r, idx) {
+      var tr = document.createElement('tr');
+      tr.appendChild(el('td', 'rank', String(idx + 1)));
+      var tdSet = el('td');
+      tdSet.appendChild(el('span', 'set-name', r.item.title));
+      tdSet.appendChild(el('span', 'set-id', r.item.id + ' · ' + r.item.type));
+      tr.appendChild(tdSet);
+      var tdSeg = el('td');
+      tdSeg.appendChild(el('span', 'seg seg--' + r.segment.toLowerCase(), r.segment));
+      tr.appendChild(tdSeg);
+      tr.appendChild(el('td', 'num', String(r.card7)));
+      tr.appendChild(el('td', 'num', String(r.card30)));
+      tr.appendChild(el('td', 'num', String(r.buy30)));
+      tr.appendChild(el('td', 'num', String(Math.round(r.score * 100) / 100)));
+      var tdSlot = el('td');
+      if (r.isCurrentTop) tdSlot.appendChild(el('span', 'seg seg--top', '지금 1등'));
+      else if (r.isTopPool) tdSlot.appendChild(el('span', 'seg seg--pool', '상위 풀'));
+      else tdSlot.appendChild(el('span', 'muted', '—'));
+      tr.appendChild(tdSlot);
+      frag.appendChild(tr);
+    });
+    body.appendChild(frag);
   }
 
   function renderStats() {
@@ -519,10 +709,13 @@
       return;
     }
     setStatus('ok', '저장하는 중…');
-    var p = edit ? EDITS.putRemote(edit) : EDITS.deleteRemote(id);
-    p.then(function (res) {
+    activeToken().then(function (tok) {
+      return edit ? EDITS.putRemote(edit, tok) : EDITS.deleteRemote(id, tok);
+    }).then(function (res) {
       if (res && res.ok) setStatus('ok', edit ? 'Supabase에 저장했어요. 사이트에 바로 반영돼요.' : 'Supabase에서 이 세트의 수정을 지웠어요. 사이트는 원래 내용으로 돌아갑니다.');
       else setStatus('warn', 'Supabase 저장에 실패해 이 브라우저에만 임시 저장했어요' + (res && res.error ? ' (' + res.error + ')' : '') + '. 잠시 뒤 [저장]을 다시 눌러 주세요. 변경분 JSON은 지금도 내려받을 수 있어요.');
+    }).catch(function (err) {
+      setStatus('bad', '저장하지 못했어요: ' + String(err && err.message || err));
     });
   }
 
@@ -570,14 +763,6 @@
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('이미지를 읽지 못했어요.')); };
       img.src = url;
     });
-  }
-
-  /* ══ 비밀번호 탭 ═══════════════════════════════════════════════════════ */
-  function renderPassState() {
-    var custom = localAuth();
-    $('pass-state').textContent = custom
-      ? '지금 상태: 이 브라우저에서 바꾼 비밀번호를 쓰고 있어요. (바꾼 시각 ' + fmtTime(custom.updatedAt) + ')'
-      : '지금 상태: 기본 비밀번호(두환님 vault 보관)를 쓰고 있어요.';
   }
 
   /* ══ 미리보기 샘플 데이터 (admin.html?demo=1) ═══════════════════════════ */
@@ -674,10 +859,17 @@
       if (!confirm('이 세트의 관리자 수정을 모두 되돌릴까요? 원래 내용으로 돌아갑니다.')) return;
       if (EDITS.removeLocal) EDITS.removeLocal(id);
       delete state.edits[id];
-      if (SB_ON && EDITS.deleteRemote) EDITS.deleteRemote(id);
       renderSetList();
       openEditor(id);
-      setStatus('ok', '이 세트의 수정을 되돌렸어요. 원래 내용으로 돌아갔어요.');
+      if (SB_ON && EDITS.deleteRemote) {
+        setStatus('ok', '이 세트의 수정을 되돌리는 중…');
+        activeToken().then(function (tok) { return EDITS.deleteRemote(id, tok); }).then(function (res) {
+          if (res && res.ok) setStatus('ok', '이 세트의 수정을 되돌렸어요. 원래 내용으로 돌아갔어요.');
+          else setStatus('warn', 'Supabase 되돌리기 실패' + (res && res.error ? ' (' + res.error + ')' : '') + '. 잠시 뒤 다시 시도해 주세요.');
+        }).catch(function (err) { setStatus('bad', '되돌리지 못했어요: ' + String(err && err.message || err)); });
+      } else {
+        setStatus('ok', '이 세트의 수정을 되돌렸어요. 원래 내용으로 돌아갔어요.');
+      }
     });
 
     /* 모델 이미지 */
@@ -719,46 +911,21 @@
       $('ed-img-hint').textContent = '[저장]을 누르면 원래 모델 컷으로 돌아가요.';
     });
 
-    /* 비밀번호 */
-    $('pass-form').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var st = $('pass-status');
-      function msg(ok, t) { st.hidden = false; st.className = 'pass-status ' + (ok ? 'pass-status--ok' : 'pass-status--bad'); st.textContent = t; }
-      var cur = $('pass-cur').value, nw = $('pass-new').value, nw2 = $('pass-new2').value;
-      if (!cur || !nw) { msg(false, '지금 비밀번호와 새 비밀번호를 모두 넣어 주세요.'); return; }
-      if (nw.length < 6) { msg(false, '새 비밀번호는 6자 이상으로 정해 주세요.'); return; }
-      if (nw !== nw2) { msg(false, '새 비밀번호와 확인 입력이 서로 달라요.'); return; }
-      var auth = currentAuth();
-      if (!auth) { msg(false, '비밀번호 설정값을 읽지 못했어요.'); return; }
-      checkWith(auth, cur).then(function (ok) {
-        if (!ok) { msg(false, '지금 비밀번호가 맞지 않아요.'); return; }
-        var salt = randomSalt();
-        return sha256Hex(salt + ':' + nw).then(function (hash) {
-          try {
-            window.localStorage.setItem(PWL, JSON.stringify({ salt: salt, hash: hash, updatedAt: new Date().toISOString() }));
-          } catch (e) { msg(false, '브라우저 저장 공간에 저장하지 못했어요.'); return; }
-          $('pass-cur').value = ''; $('pass-new').value = ''; $('pass-new2').value = '';
-          msg(true, '비밀번호를 바꿨어요. 다음부터 새 비밀번호로 들어와요. (이 브라우저에만 적용 — Supabase 연결 시 계정 비밀번호로 바뀝니다)');
-          renderPassState();
-        });
-      }).catch(function (e) { msg(false, String(e && e.message || e)); });
-    });
-    $('pass-reset-btn').addEventListener('click', function () {
-      if (!confirm('이 브라우저에 저장된 바꾼 비밀번호를 지우고 기본 비밀번호로 돌아갈까요?')) return;
-      try { window.localStorage.removeItem(PWL); } catch (e) {}
-      var st = $('pass-status');
-      st.hidden = false; st.className = 'pass-status pass-status--ok';
-      st.textContent = '저장값을 지웠어요. 이제 기본 비밀번호(두환님 vault 보관)로 들어옵니다.';
-      renderPassState();
-    });
+    /* 순위·로테이션 설정 */
+    $('rank-form').addEventListener('submit', function (ev) { ev.preventDefault(); saveRankSettings(); });
+    $('rank-reset').addEventListener('click', resetRankSettings);
+    $('rank-reload').addEventListener('click', function () { loadRankingData(); showRankStatus('ok', '서버 값을 다시 읽었어요.'); });
+    $('refresh-ranking').addEventListener('click', function () { loadRankingData(); });
   }
 
   /* ══ 시작 ═════════════════════════════════════════════════════════════ */
   function init() {
     initGate();
     bindUI();
-    if (unlocked()) showApp();
-    else showGate();
+    ensureSession().then(function (s) {
+      if (s) { state.session = s; showApp(); }
+      else showGate();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
