@@ -272,6 +272,8 @@ a{color:var(--accent-ink)}
   font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
 .index-chip[aria-pressed="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink);font-weight:800}
+/* 탭별 통합 카테고리 칩 한 줄(코디 5 · 뷰티 6, 6개 이하) — 탭을 누르면 칩 구성이 바뀐다 */
+.index-chip--cat{padding:0 14px;min-height:36px;line-height:34px;font-size:12.5px}
 /* 세트 구성 본문의 원리 설명(why) — 상품 목록 바로 위 */
 .look-why{margin:12px 0 0;font-size:14px;line-height:1.68;color:#4a413b}
 

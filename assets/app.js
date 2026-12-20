@@ -7,13 +7,19 @@
 
   var GENDER_LABEL = { all: '전체', women: '여성', men: '남성', unisex: '공용' };
   var SEASON_LABEL = { winter: '겨울', spring: '봄', summer: '여름', autumn: '가을' };
-  var BEAUTY_LABEL = { all: '전체', lip: '립', base: '베이스', skin: '스킨케어·클렌징', 'hair-body': '헤어·바디' };
+  var BEAUTY_LABEL = { all: '전체', skincare: '스킨케어', cleansing: '클렌징·팩', base: '베이스', eye_lip: '아이·립', hair: '헤어', body_scent: '바디·향' };
   var SITUATION_LABEL = { all: '전체', work: '데일리', date: '데이트', gather: '모임', home: '집' };
+  var AXIS_LABEL = { style: '코디', beauty: '뷰티' };
+  /* 통합 카테고리(2026-12-19 양이 구조안 · 2026-12-20 사이트 반영)
+     코디 5개 · 뷰티 6개. data/index.json categories[axis][] 가 화면 칩의 원본이고,
+     각 세트의 looks[].category 가 같은 key다. 관리자 편집(edits.js)도 look.category 를 쓴다.
+     세트에 category 가 없을 때만 쓰는 예전 태그 → 카테고리 폴백 매핑. */
+  var STYLE_CAT_BY_SIT = { work: 'daily', daily: 'daily', outing: 'outing', travel: 'outing', workout: 'outing', date: 'date', blinddate: 'date', gather: 'date', ceremony: 'formal', inlaws: 'formal', interview: 'formal', home: 'home' };
+  var BEAUTY_CAT_BY_LEGACY = { base: 'base', skin: 'skincare', 'hair-body': 'hair' };
 
   var state = {
-    styleSituation: 'all', styleGender: 'all',
-    beautyCat: 'all',
-    indexSituation: null, indexMood: null, indexQuery: '', index: null,
+    cats: { style: null, beauty: null }, styleGender: 'all',
+    indexQuery: '', index: null,
     axis: 'style', data: null, failed: false,
     focusId: null, focusMissing: ''
   };
@@ -49,7 +55,7 @@
   function shortMeta(look) {
     var parts = [];
     if (look.type === 'beauty') {
-      parts.push(BEAUTY_LABEL[look.beautyCategory] || '뷰티');
+      parts.push(categoryLabel('beauty', lookCategory(look)) || '뷰티');
       return parts.filter(Boolean).join(' · ');
     }
     (look.situation || []).forEach(function (s) { parts.push(situationLabel(s)); });
@@ -72,7 +78,8 @@
   }
 
   function tagMatch(look, key) {
-    return (look.situation || []).indexOf(key) !== -1 || (look.mood || []).indexOf(key) !== -1;
+    return (look.situation || []).indexOf(key) !== -1 || (look.mood || []).indexOf(key) !== -1 ||
+      lookCategory(look) === key;
   }
 
   /* 단어 라벨·key·별칭을 모두 '검색 문자열'로 펌침(긴 것부터 매칭하려고 길이순 정렬) */
@@ -84,6 +91,15 @@
       [t.label, t.key].concat(t.aliases || []).forEach(function (s) {
         s = norm(s);
         if (s) pairs.push({ s: s, key: t.key });
+      });
+    });
+    /* 통합 카테고리 이름·key 도 검색어로 알아듣는다(예: 스킨케어·헤어·격식·행사). 별칭은 두지 않아 기존 단어 검색을 해치지 않는다 */
+    Object.keys((state.index && state.index.categories) || {}).forEach(function (axis) {
+      categoryList(axis).forEach(function (c) {
+        [c.label, c.key].forEach(function (s) {
+          s = norm(s);
+          if (s) pairs.push({ s: s, key: c.key });
+        });
       });
     });
     pairs.sort(function (a, b) { return b.s.length - a.s.length; });
@@ -149,6 +165,8 @@
       var toks = String(state.indexQuery).split(/\s+/).map(norm).filter(Boolean);
       if (!toks.length) return true;
       var tags = (look.situation || []).concat(look.mood || []);
+      var catKey = lookCategory(look);
+      if (catKey) tags.push(catKey);
       for (var i = 0; i < toks.length; i++) {
         var ok = tokenMatch(toks[i], tags);
         if (ok === null) { if (!textMatch(look, toks[i])) return false; }
@@ -156,29 +174,33 @@
       }
       return true;
     }
-    /* 상황 줄과 감정 줄은 서로 다른 두 축 — 둘 다 고르면 둘 다 맞는 세트만(검색의 ‘출근 단정’과 같은 AND) */
-    if (state.indexSituation && !tagMatch(look, state.indexSituation)) return false;
-    if (state.indexMood && !tagMatch(look, state.indexMood)) return false;
+    /* 통합 카테고리는 탭마다 따로 고른다 — 코디 칩은 코디에만, 뷰티 칩은 뷰티에만 적용된다 */
+    var sel = state.cats[look.type];
+    if (sel && lookCategory(look) !== sel) return false;
     return true;
   }
 
-  /* 인덱스 한 줄(상황/감정)의 선택 키 */
-  function indexSelKey(field) { return field === 'mood' ? state.indexMood : state.indexSituation; }
-  function setIndexSelKey(field, key) {
-    if (field === 'mood') state.indexMood = key; else state.indexSituation = key;
+  /* ── 통합 카테고리(탭별 6개 이하) ──
+     data/index.json categories[axis][] 가 그 탭의 카테고리 칩 원본이고, 세트는 looks[].category 를 갖는다.
+     예전 상황(situation)·감정(mood) 태그는 검색어·별칭과 카드 윗줄 표시에만 쓰인다.
+     새 탭(예: 생활)을 붙일 때는 categories.living 배열과 looks[].type='living' 만 추가하면 이 코드가 그대로 쓴다. */
+  function categoryList(axis) {
+    var idx = state.index;
+    var cats = idx && idx.categories && idx.categories[axis];
+    return cats || [];
   }
-  /* 고른 인덱스 단어의 화면 라벨(상황 → 감정 순) */
-  function indexSelectedLabels() {
-    var out = [];
-    [state.indexSituation, state.indexMood].forEach(function (k) {
-      if (!k) return;
-      var t = termByKey(k);
-      out.push(t ? (t.label || t.key) : k);
-    });
-    return out;
+  function categoryLabel(axis, key) {
+    var list = categoryList(axis);
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i].label || key;
+    return BEAUTY_LABEL[key] || SITUATION_LABEL[key] || key;
   }
-  /* 한 줄의 `전체`(로즈 채움) 상태 — 검색어가 없고 그 줄에 고른 단어가 없을 때 */
-  function rowAllOn(field) { return !state.indexQuery && !indexSelKey(field); }
+  function lookCategory(look) {
+    if (!look) return '';
+    if (look.category) return look.category;
+    if (look.type === 'beauty') return BEAUTY_CAT_BY_LEGACY[look.beautyCategory] || '';
+    var sit = (look.situation || [])[0];
+    return STYLE_CAT_BY_SIT[sit] || '';
+  }
 
   function refreshIndexViews() {
     /* 인덱스·검색을 건드리면 세트 코드 포커스는 빠진다(직접 골라 보는 중) */
@@ -190,139 +212,102 @@
     setHero(state.axis);
   }
 
-  /* 인덱스 한 줄 `전체` — 그 줄의 선택을 풀고(검색어가 있으면 함께 비운다). 다른 줄·성별·카테고리 필터는 그대로 둔다 */
-  function clearIndexRow(field) {
-    setIndexSelKey(field, null);
-    if (state.indexQuery) {
-      state.indexQuery = '';
-      var q = document.getElementById('index-q');
-      if (q) q.value = '';
-    }
-    refreshIndexViews();
-  }
-
-  function indexAllChip(field) {
-    var chip = el('button', 'index-chip index-chip--all', '전체');
-    chip.type = 'button';
-    chip.setAttribute('data-term', 'all');
-    chip.setAttribute('data-field', field);
-    chip.setAttribute('aria-label', (field === 'mood' ? '감정' : '상황') + ' 전체');
-    chip.setAttribute('aria-pressed', rowAllOn(field) ? 'true' : 'false');
-    chip.addEventListener('click', function () {
-      if (rowAllOn(field)) return;
-      clearIndexRow(field);
-    });
-    return chip;
-  }
-
   function clearIndexFilter() {
     state.indexQuery = '';
-    state.indexSituation = null;
-    state.indexMood = null;
+    state.cats.style = null;
+    state.cats.beauty = null;
     var q = document.getElementById('index-q');
     if (q) q.value = '';
     refreshIndexViews();
   }
 
-  function indexChip(t) {
-    var chip = el('button', 'index-chip', t.label || t.key);
-    chip.type = 'button';
-    chip.setAttribute('data-term', t.key);
-    chip.setAttribute('data-field', t.field || 'situation');
-    chip.setAttribute('aria-pressed', (!state.indexQuery && indexSelKey(t.field) === t.key) ? 'true' : 'false');
-    chip.addEventListener('click', function () {
-      if (!state.indexQuery && indexSelKey(t.field) === t.key) {
-        setIndexSelKey(t.field, null);
-      } else {
-        if (state.indexQuery) {
-          /* 검색어를 쓰는 순간 두 줄 선택은 비었으므로 검색어만 지운다 */
-          state.indexQuery = '';
-          var q = document.getElementById('index-q');
-          if (q) q.value = '';
-        }
-        setIndexSelKey(t.field, t.key);
-      }
-      refreshIndexViews();
-    });
-    return chip;
+  function toggleCategory(key) {
+    var axis = state.axis;
+    if (state.indexQuery) {
+      state.indexQuery = '';
+      var q = document.getElementById('index-q');
+      if (q) q.value = '';
+    }
+    state.cats[axis] = (state.cats[axis] === key) ? null : key;
+    refreshIndexViews();
   }
 
   /* 칩을 누를 때마다 DOM을 다시 만들면 .index-chiprow 가로 스크롤(scrollLeft)이 0으로 튕기고
-     눌렀던 버튼의 포커스가 날아간다. 버튼은 최초 한 번만 만들고 aria-pressed 속성만 갱신한다. */
-  var indexTermsBuilt = false;
-
+     눌렀던 버튼의 포커스가 날아간다. 버튼은 탭이 바뀔 때만 다시 만들고(칩 구성이 탭마다 다르다)
+     같은 탭 안에서는 aria-pressed 속성만 갱신한다. */
   function updateIndexPressed() {
     var host = document.getElementById('index-terms');
     if (!host) return;
     Array.prototype.forEach.call(host.querySelectorAll('.index-chip'), function (btn) {
-      var field = btn.getAttribute('data-field') || 'situation';
+      var axis = btn.getAttribute('data-axis') || state.axis;
       var term = btn.getAttribute('data-term');
-      var on = term === 'all'
-        ? rowAllOn(field)
-        : (!state.indexQuery && indexSelKey(field) === term);
+      var on = !state.indexQuery && state.cats[axis] === term;
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
-  /* 칩은 상황 / 감정 두 줄로 나누고 줄마다 가로 스크롤 — 390px에서도 두 줄을 넘지 않는다.
-     두 줄 맨 앞에 각각 그 줄을 푸는 `전체` 칩을 둔다.
-     DOM은 최초 1회만 생성하고, 이후에는 updateIndexPressed() 로 상태만 갱신한다. */
+  /* 상단 칩 = 지금 탭의 통합 카테고리 한 줄(코디 5개 · 뷰티 6개). 탭을 누르면 그 탭 카테고리로 바뀐다.
+     칩을 다시 누르면 해제되고, 검색 중이면 검색어를 비운 뒤 그 카테고리를 고른다. */
   function renderIndexTerms() {
     var host = document.getElementById('index-terms');
     if (!host) return;
-    var terms = indexTerms();
     var bar = document.getElementById('index-bar');
-    if (bar) bar.hidden = terms.length === 0;
-    if (indexTermsBuilt) { updateIndexPressed(); return; }
-    if (!terms.length) return;
-    host.innerHTML = '';
-    [{ field: 'situation', label: '상황' }, { field: 'mood', label: '감정' }].forEach(function (g) {
-      var items = terms.filter(function (t) { return t.field === g.field; });
-      if (!items.length) return;
-      var row = el('div', 'index-group');
-      row.appendChild(el('span', 'index-group-label', g.label));
-      var chips = el('div', 'index-chiprow');
-      chips.appendChild(indexAllChip(g.field));
-      items.forEach(function (t) { chips.appendChild(indexChip(t)); });
-      row.appendChild(chips);
-      host.appendChild(row);
+    var cats = categoryList(state.axis);
+    var hasAnything = indexTerms().length > 0 || Object.keys((state.index && state.index.categories) || {}).some(function (k) {
+      return categoryList(k).length > 0;
     });
-    indexTermsBuilt = true;
+    if (bar) bar.hidden = !hasAnything;
+    if (!cats.length) { host.innerHTML = ''; host.hidden = true; return; }
+    host.hidden = false;
+    host.setAttribute('aria-label', (AXIS_LABEL[state.axis] || state.axis) + ' 카테고리');
+    host.innerHTML = '';
+    var row = el('div', 'index-group');
+    var chips = el('div', 'index-chiprow');
+    cats.forEach(function (c) {
+      var chip = el('button', 'index-chip index-chip--cat', c.label || c.key);
+      chip.type = 'button';
+      chip.setAttribute('data-term', c.key);
+      chip.setAttribute('data-field', 'category');
+      chip.setAttribute('data-axis', state.axis);
+      if (c.desc) chip.title = c.desc;
+      chip.setAttribute('aria-pressed', (!state.indexQuery && state.cats[state.axis] === c.key) ? 'true' : 'false');
+      chip.addEventListener('click', function () { toggleCategory(c.key); });
+      chips.appendChild(chip);
+    });
+    row.appendChild(chips);
+    host.appendChild(row);
     updateIndexPressed();
   }
 
-  /* 검색·칩이 걸려 있을 때만: ‘출근 단정’ — 코디 2세트 · 뷰티 1세트 + 지우기 */
+  /* 검색·카테고리가 걸려 있을 때만: ‘격식·행사’ — 코디 6세트 + 지우기 */
   function updateIndexStatus() {
     var host = document.getElementById('index-status');
     if (!host) return;
-    var labels = indexSelectedLabels();
-    if (!state.indexQuery && !labels.length) {
+    var axis = state.axis;
+    var sel = state.cats[axis];
+    var label = state.indexQuery || (sel ? categoryLabel(axis, sel) : '');
+    if (!label) {
       host.hidden = true;
       host.innerHTML = '';
       return;
     }
     var s = state.data ? countLooks('style') : 0;
     var b = state.data ? countLooks('beauty') : 0;
-    var label = state.indexQuery || labels.join(' · ');
     host.innerHTML = '';
     host.hidden = false;
-    host.appendChild(el('span', 'index-status-text', '‘' + label + '’ — 코디 ' + s + '세트 · 뷰티 ' + b + '세트'));
+    var text = state.indexQuery
+      ? '‘' + label + '’ — 코디 ' + s + '세트 · 뷰티 ' + b + '세트'
+      : '‘' + label + '’ — ' + (AXIS_LABEL[axis] || axis) + ' ' + (axis === 'style' ? s : b) + '세트';
+    host.appendChild(el('span', 'index-status-text', text));
     var clear = el('button', 'index-clear', '지우기');
     clear.type = 'button';
     clear.addEventListener('click', clearIndexFilter);
     host.appendChild(clear);
-    if (!s && !b) {
-      var keys = [state.indexSituation, state.indexMood];
-      for (var i = 0; i < keys.length; i++) {
-        var term = keys[i] ? termByKey(keys[i]) : null;
-        if (term && term.emptyHint) { host.appendChild(el('span', 'index-hint', term.emptyHint)); break; }
-      }
-    }
   }
 
   function applyQuery(value) {
     state.indexQuery = String(value || '').trim();
-    if (state.indexQuery) { state.indexSituation = null; state.indexMood = null; }
+    if (state.indexQuery) { state.cats.style = null; state.cats.beauty = null; }
     refreshIndexViews();
   }
 
@@ -364,8 +349,8 @@
     /* 세트 코드로 들어왔으면 그 세트가 히어로 대표 컷이 된다 */
     var focused = state.focusId ? findLookById(state.focusId) : null;
     if (focused && focused.type === axis) return focused;
-    var filtering = state.indexQuery || state.indexSituation || state.indexMood ||
-      (axis === 'style' ? state.styleGender !== 'all' : state.beautyCat !== 'all');
+    var filtering = state.indexQuery || state.cats[axis] ||
+      (axis === 'style' && state.styleGender !== 'all');
     if (filtering) {
       var hit = looksFor(axis);
       /* 필터 결과의 첫 세트를 히어로로 — 사진 있는 세트를 먼저 고른다 */
@@ -730,29 +715,18 @@
   function emptyMessage(axis) {
     var kind = axis === 'style' ? '코디' : '뷰티';
     if (state.failed) return '세트 목록을 불러오지 못했습니다. 위의 “다시 시도”를 눌러 주세요.';
-    var indexLabel = state.indexQuery || indexSelectedLabels().join(' · ');
-    if (indexLabel) {
-      var extra = '';
-      if (axis === 'style') {
-        var sit = state.styleSituation !== 'all' ? situationLabel(state.styleSituation) : '';
-        var gen = state.styleGender !== 'all' ? GENDER_LABEL[state.styleGender] : '';
-        extra = [sit, gen].filter(Boolean).join(' · ');
-      } else if (state.beautyCat !== 'all') {
-        extra = BEAUTY_LABEL[state.beautyCat] || '';
-      }
-      return '“' + indexLabel + (extra ? ' + ' + extra : '') + '” ' + kind + ' 세트는 아직 없습니다. 다른 단어로 찾아보세요.';
+    if (state.indexQuery) {
+      return '“' + state.indexQuery + '” ' + kind + ' 세트는 아직 없습니다. 다른 단어로 찾아보세요.';
     }
-    if (axis === 'style') {
-      var sit2 = state.styleSituation !== 'all' ? situationLabel(state.styleSituation) : '';
-      var gen2 = state.styleGender !== 'all' ? GENDER_LABEL[state.styleGender] : '';
-      if (sit2 && gen2) return '“' + sit2 + ' · ' + gen2 + '” 코디 세트는 아직 없습니다. 다른 상황이나 성별을 눌러 보세요.';
-      if (sit2) return '“' + sit2 + '” 코디 세트는 아직 없습니다. 다른 상황을 눌러 보세요.';
-      if (gen2) return '“' + gen2 + '” 코디 세트는 아직 없습니다. 다른 성별을 눌러 보세요.';
-      return '코디 세트는 아직 없습니다.';
+    var sel = state.cats[axis];
+    if (sel) {
+      var gen = (axis === 'style' && state.styleGender !== 'all') ? GENDER_LABEL[state.styleGender] : '';
+      return '“' + categoryLabel(axis, sel) + (gen ? ' · ' + gen : '') + '” ' + kind + ' 세트는 아직 없습니다. 다른 카테고리를 눌러 보세요.';
     }
-    var cat = state.beautyCat !== 'all' ? (BEAUTY_LABEL[state.beautyCat] || '') : '';
-    if (cat) return '“' + cat + '” 뷰티 세트는 아직 없습니다. 다른 카테고리를 눌러 보세요.';
-    return '뷰티 세트는 아직 없습니다.';
+    if (axis === 'style' && state.styleGender !== 'all') {
+      return '“' + (GENDER_LABEL[state.styleGender] || '') + '” 코디 세트는 아직 없습니다. 다른 성별을 눌러 보세요.';
+    }
+    return kind + ' 세트는 아직 없습니다.';
   }
 
   function looksFor(axis) {
@@ -762,10 +736,9 @@
       if (l.type !== axis) return false;
       if (!matchesIndex(l)) return false;
       if (axis === 'style') {
-        return (state.styleSituation === 'all' || (l.situation || []).indexOf(state.styleSituation) !== -1) &&
-          (state.styleGender === 'all' || l.gender === state.styleGender);
+        return state.styleGender === 'all' || l.gender === state.styleGender;
       }
-      return state.beautyCat === 'all' || l.beautyCategory === state.beautyCat;
+      return true;
     });
   }
 
@@ -986,6 +959,9 @@
     /* 성별 칩은 코디 탭에서만 — 뷰티 세트에는 성별 구분이 없다 */
     var genderChips = document.getElementById('gender-chips');
     if (genderChips) genderChips.hidden = axis !== 'style';
+    /* 상단 칩은 지금 탭의 통합 카테고리로 바뀐다(코디 5개 ↔ 뷰티 6개) */
+    renderIndexTerms();
+    updateIndexStatus();
     setHero(axis);
     renderLooks(axis);
     /* 탭은 카테고리 영역 맨 위(히어로 아래)에 있다 — 스크롤 중 탭이 바뀌어도 화면을 위로 튕겨 올리지 않고,
@@ -1049,12 +1025,8 @@
           c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
         });
         clearFocus();
-        if (chip.hasAttribute('data-situation')) {
-          state.styleSituation = chip.getAttribute('data-situation'); updateIndexPressed(); renderLooks('style');
-        } else if (chip.hasAttribute('data-gender')) {
+        if (chip.hasAttribute('data-gender')) {
           state.styleGender = chip.getAttribute('data-gender'); updateIndexPressed(); setHero(state.axis); renderLooks('style');
-        } else if (chip.hasAttribute('data-filter')) {
-          state.beautyCat = chip.getAttribute('data-filter'); updateIndexPressed(); setHero(state.axis); renderLooks('beauty');
         }
       });
     });

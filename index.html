@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hohilee-cmyk.github.io/nyangbaksa-style/">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261220v3">
+<link rel="stylesheet" href="assets/style.css?v=20261220v4">
 <link rel="stylesheet" href="assets/member.css?v=20261218m1">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -53,12 +53,12 @@
   </div>
 </nav>
 
-<!-- 상황·감정 인덱스: data/index.json 의 단어로 칩과 검색이 자동으로 만들진다(단어가 없으면 영역 숨김) -->
+<!-- 상황·감정 인덱스: data/index.json 의 categories[탭] 으로 탭별 통합 카테고리 칩(코디 5·뷰티 6, 6개 이하)이 탭을 누를 때마다 바뀐다. 검색은 terms(상황·감정 단어)와 별칭으로 걸린다. -->
 <section class="index-bar" id="index-bar" aria-label="상황·감정 인덱스" hidden>
   <div class="wrap index-bar-in">
     <label class="index-label" for="index-q">상황·감정 인덱스</label>
     <input class="index-search" id="index-q" type="search" autocomplete="off" placeholder="상황·감정으로 찾기 (예: 출근 단정)">
-    <div class="index-terms" id="index-terms" role="group" aria-label="상황과 감정 단어"></div>
+    <div class="index-terms" id="index-terms" role="group" aria-label="카테고리"></div>
     <p class="index-status" id="index-status" hidden></p>
   </div>
 </section>
@@ -107,12 +107,7 @@
         <span class="count" id="beauty-count">불러오는 중</span>
       </div>
       <div class="focus-bar" id="focus-beauty" hidden></div>
-      <div class="filters" data-axis="beauty" role="group" aria-label="카테고리 필터">
-        <button class="chip" data-filter="all" aria-pressed="true">전체</button>
-        <button class="chip" data-filter="base" aria-pressed="false">베이스·눈매</button>
-        <button class="chip" data-filter="hair-body" aria-pressed="false">헤어·바디</button>
-        <button class="chip" data-filter="skin" aria-pressed="false">스킨케어·클렌징</button>
-      </div>
+      <!-- 뷰티 카테고리 필터는 상단 상황·감정 인덱스 칩 하나로 통일(뷰티 탭을 누르면 스킨케어·클렌징·팩·베이스·아이·립·헤어·바디·향 6개로 바뀐다) -->
       <div class="look-grid" id="beauty-looks"></div>
     </div>
   </section>
@@ -162,7 +157,7 @@
 <script src="assets/edits.js?v=20261219a1"></script>
 <script src="assets/analytics.js?v=20261219a1" data-page="home"></script>
 <script src="assets/share.js?v=20261218sh1"></script>
-<script src="assets/app.js?v=20261220v3"></script>
+<script src="assets/app.js?v=20261220v4"></script>
 <script src="assets/member.js?v=20261218m1"></script>
 </body>
 </html>
