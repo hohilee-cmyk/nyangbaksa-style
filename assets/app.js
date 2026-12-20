@@ -23,7 +23,7 @@
 
   var state = {
     cats: { style: null, beauty: null, living: null, hotdeal: null }, styleGender: 'all',
-    indexQuery: '', index: null,
+    indexQuery: '', index: null, syn: null,
     axis: 'style', data: null, failed: false,
     focusId: null, focusMissing: '',
     /* ?p=<상품ID> 로 상품 직링크를 열었을 때: 그 상품을 강조할 세트 id와 상품 id */
@@ -83,6 +83,66 @@
 
   function indexTerms() { return (state.index && state.index.terms) ? state.index.terms : []; }
 
+  /* ── 감성 카테고리 유사어 사전(data/0-emotion-synonyms.json · 2026-12-21) ──
+     상황 12 · 감정 8(1,354단어)을 검색에 연동한다. 단어 하나가 여러 키에 걸치면 priority 를 따르고,
+     계절·행사(eventsToKeys·seasonWeatherToKeys)는 그중 한 키만 맞아도 통과시킨다.
+     '옷·코디·룩' 같은 범용어(stopwords)는 단독으로 키를 정하지 않고 글 본문 검색으로 넘긴다. */
+  function buildSynonyms(syn) {
+    if (!syn || typeof syn !== 'object') return null;
+    var map = {}, multi = {}, stop = {};
+    var extra = syn.extra || {};
+    var priority = syn.priority || extra.priority || {};
+    ['mood', 'situation'].forEach(function (sec) {
+      var obj = syn[sec] || {};
+      Object.keys(obj).forEach(function (key) {
+        (obj[key] || []).forEach(function (w) {
+          var n = norm(w);
+          if (n && !map[n]) map[n] = key;
+        });
+      });
+    });
+    [extra.styleKeywordsToKeys || {}, extra.confusionRouting || {}].forEach(function (obj) {
+      Object.keys(obj).forEach(function (w) {
+        var n = norm(w);
+        if (n && obj[w] && !map[n]) map[n] = obj[w];
+      });
+    });
+    var prioNorm = {};
+    Object.keys(priority).forEach(function (w) {
+      var n = norm(w);
+      if (n && priority[w]) { map[n] = priority[w]; prioNorm[n] = true; }
+    });
+    [extra.eventsToKeys || {}, extra.seasonWeatherToKeys || {}].forEach(function (obj) {
+      Object.keys(obj).forEach(function (w) {
+        var n = norm(w);
+        if (!n || !Array.isArray(obj[w]) || !obj[w].length) return;
+        if (prioNorm[n]) return; /* priority 에 있는 단어는 그 우선 키만 따른다 */
+        multi[n] = obj[w];
+        delete map[n];
+      });
+    });
+    (extra.stopwords || []).forEach(function (w) { var n = norm(w); if (n) stop[n] = true; });
+    var suffixList = (extra.genericSuffixes || []).map(norm).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+    return { map: map, multi: multi, stop: stop, suffixList: suffixList };
+  }
+
+  /* 검색 토큰 하나를 유사어 사전에서 찾는다 — 범용어/여러 키/단일 키/접미사 뗀 단어 */
+  function synLookup(tok) {
+    var s = state.syn;
+    if (!s) return null;
+    if (s.stop[tok]) return { stop: true };
+    if (s.multi[tok]) return { keys: s.multi[tok] };
+    if (s.map[tok]) return { key: s.map[tok] };
+    for (var i = 0; i < s.suffixList.length; i++) {
+      var suf = s.suffixList[i];
+      if (tok.length > suf.length && tok.slice(-suf.length) === suf) {
+        var stem = tok.slice(0, -suf.length);
+        if (stem && s.map[stem]) return { key: s.map[stem] };
+      }
+    }
+    return null;
+  }
+
   function termByKey(key) {
     var list = indexTerms();
     for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
@@ -114,6 +174,11 @@
         });
       });
     });
+    /* 감성 카테고리 유사어 사전의 단어도 쪼개기 후보에 넣는다(예: 직장인 → work, 맞선 → blinddate) */
+    var syn = state.syn;
+    if (syn) {
+      Object.keys(syn.map).forEach(function (w) { pairs.push({ s: w, key: syn.map[w] }); });
+    }
     pairs.sort(function (a, b) { return b.s.length - a.s.length; });
     termPairsCache = pairs;
     return pairs;
@@ -148,12 +213,32 @@
         if (s.indexOf(tok) === 0 || (tok.length >= 2 && tok.indexOf(s) !== -1)) { keys.push(t.key); return; }
       }
     });
+    /* 유사어 사전 단어의 부분일치 후보도 같은 방식으로 찾는다 */
+    var syn = state.syn;
+    if (syn) {
+      Object.keys(syn.map).forEach(function (s) {
+        if (!s) return;
+        if (s.indexOf(tok) === 0 || (tok.length >= 2 && tok.indexOf(s) !== -1)) {
+          var k = syn.map[s];
+          if (keys.indexOf(k) === -1) keys.push(k);
+        }
+      });
+    }
     return keys;
   }
 
   /* 토큰 하나가 세트를 통과시키는지: true/false, 단어로 몰라보면 null(글 검색으로 넘김).
      쪼갠 토큰('출근단정'=[출근, 단정])은 그 단어를 모두 가진 세트만, 부분일치 후보는 하나만 맞으면 된다. */
   function tokenMatch(tok, tags) {
+    var sy = synLookup(tok);
+    if (sy) {
+      if (sy.stop) return null;
+      if (sy.keys) {
+        for (var m = 0; m < sy.keys.length; m++) if (tags.indexOf(sy.keys[m]) !== -1) return true;
+        return null; /* 계절·행사어는 맞는 키가 없으면 글 본문 검색으로 넘긴다 */
+      }
+      return tags.indexOf(sy.key) !== -1;
+    }
     var seg = segmentToken(tok);
     if (seg) {
       for (var i = 0; i < seg.length; i++) if (tags.indexOf(seg[i]) === -1) return false;
@@ -354,10 +439,17 @@
   function loadIndex() {
     var bar = document.getElementById('index-bar');
     if (!bar) return;
-    fetch('data/index.json', { cache: 'no-store' })
+    var pIndex = fetch('data/index.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    /* 유사어 사전은 검색을 넓혀 주는 보조 데이터 — 못 불러와도 기본 검색(index.json)은 그대로 동작한다 */
+    var pSyn = fetch('data/0-emotion-synonyms.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (index) {
+      .catch(function () { return null; });
+    Promise.all([pIndex, pSyn])
+      .then(function (res) {
+        var index = res[0];
         state.index = index;
+        state.syn = buildSynonyms(res[1]);
         termPairsCache = null;
         var q = document.getElementById('index-q');
         if (q && index.searchPlaceholder) q.placeholder = index.searchPlaceholder;
@@ -375,6 +467,8 @@
         renderLooks('style');
         renderLooks('beauty');
         setHero(state.axis);
+        renderLiving('living');
+        renderLiving('hotdeal');
       })
       .catch(function () { if (bar) bar.hidden = true; });
   }

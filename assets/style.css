@@ -346,6 +346,7 @@ a{color:var(--accent-ink)}
 .p-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px}
 .p-tag.style{background:var(--accent-soft);color:var(--accent-ink)}
 .p-tag.beauty{background:var(--lavender-soft);color:var(--lavender-ink)}
+.p-tag.living{background:#e6f1ea;color:#3d6b52}
 
 /* ── 고지 ── */
 .disclosure{margin:28px 0 0;border-top:1px solid var(--line);padding:16px 0 0}
@@ -400,6 +401,10 @@ a{color:var(--accent-ink)}
 }
 .shop-item .s-seller{font-size:11px;color:var(--muted);margin:3px 0 0}
 .aff-note{font-size:11.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:22px 0 0}
+.aff-note--top{margin:0 0 18px;padding:0 0 10px;border-top:0;border-bottom:1px solid var(--line)}
+hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
+.post-links{border-top:1px solid var(--line);margin:18px 0 0;padding-top:12px;font-size:13px;line-height:1.7;word-break:break-all}
+.post-links p{margin:0 0 4px;font-size:13px}
 .shop-item .s-body{min-width:0;flex:1 1 auto}
 .shop-item .s-name{font-size:13.5px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .shop-item .s-price{font-size:14px;font-weight:800;margin:4px 0 0}
