@@ -1,5 +1,7 @@
 # 운영 메모 — 링크·가격 확인 기록 (2026-12-17)
 
+> 📋 **온핏 이미지·콘텐츠 업로드 검수지침(2026-12-22 확정)**: [docs/onfit-upload-audit-guide.md](docs/onfit-upload-audit-guide.md) — 상황·의상 일치(홈웨어/로브·정장·레이스 캐미솔·2줄 이상 목걸이 금지), 고정 모델 얼굴, dHash-16 ≤ 10 복제 컷 자동 반려, 900×1200 WebP·무채색 배경.
+
 ## 확인한 경로와 한계
 
 - 쿠팡 파트너스 로그인 정상(`AF9747118`). `간편 링크 만들기` / 상품 링크 → `링크 생성` 모두 동작.
@@ -397,3 +399,13 @@
 - **카카오톡 공유 복구(`assets/share.js`, `assets/style.css`)**: 공유 모달 `share-opts` 맨 위에 `.share-opt--kakao`(카카오 옐로 `#FEE500`) 버튼을 상시 노출. `window.ONFIT_CONFIG.kakaoJsKey` 또는 `<meta name="kakao-app-key">` 가 있으면 카카오 JS SDK 를 불러와 초기화하고 `window.Kakao.Share.sendDefault`(feed)로 공유하며, 앱키/SDK 가 없거나 미초기화면 제목·URL 을 클립보드에 복사하고 `카카오톡에 붙여넣기 해 주세요` 토스트+힌트를 표시. 모바일 `navigator.share` 공유 시트는 기존처럼 우선 동작. (repo 에 카카오 앱키·기존 카카오 공유 코드는 없었음 — git 이력 확인)
 - **상품 직링크 `.html` 보완(`assets/app.js`)**: `productLinkUrl(id)` → `SHARE_BASE + 'p/' + encodeURIComponent(id) + '.html'` (기존 `p/<id>` 는 확장자 누락). `p/` 참조 곳 전수 확인 결과 다른 누락 없음(`build-product-pages.py`·sitemap 은 이미 `.html`).
 - **검증(로컬 Chromium headless 1280·390)**: 데스크톱/모바일 순서(hero→검색→탭바→최근본→세트), 최초 최근본 `hidden`, 20개+더보기(96→76…), 카드 클릭·딥링크·히어로 버튼 기록, 최대 6개·중복 제거·지우기, 검색/카테고리/탭 전환 리셋, 생활 20+17·핫딜 12(버튼 없음), 히어로 3초 전환·후보 212(116+96), 카카오 버튼(#FEE500)·폴백 토스트·복사·mailto, `navigator.share` 유지, `p/<id>.html` 200 — 40/40 통과, 콘솔·JS 오류 0·가로 넘침 0. 스크린샷/리포트 `work/onfit-ui-1222-verify/`.
+
+
+## 2026-12-22 추가 — 유사어 사전 병합본 · 즉시 이미지 4건 연결 · P0 납품 19컷 검수 교체 · 업로드 검수지침 문서화
+
+김은정 님 태블릿(@kimeunjeong560) 측 우선 요청 4건과 이채원 님(@leechaewon145) 측 P0 납품 19컷을 검수해 반영했습니다.
+
+- **유사어 사전(`data/0-emotion-synonyms.json`)**: 2026-12-22 병합본(45,249B)으로 교체 — 신규 201건(`mood` +59단어: confidence +17 · flutter +6 · calm +8 · refresh +5 · comfort +13 · reassure +10, `situation` +70단어: work +10 · workout +1 · date +27 · inlaws +12 · gather +14 · home +6, `extra.seasonWeatherToKeys` +22키, `extra.eventsToKeys` +50키). 기존 단어 삭제 0, 20키(mood 8 · situation 12) 유지, `priority` 15개·`extra.meta` 동일, `_meta` 없음.
+- **즉시 이미지 4건 연결(`data/looks.json` top-level `items[]`)**: `search-022`←`assets/img/models/beauty-eye-wrinkle-care-d1.webp` · `search-025`←`beauty-semi-matte-base-d1.webp` · `search-026`←`beauty-concealer-base-d1.webp` · `search-104`←`beauty-toneup-sunbase-d1.webp`. 4건 모두 기존 `image` 없음 → 상세 컷 연결, `p/search-0xx.html` 직링크 페이지·OG(`assets/img/og/p-search-0xx.jpg`) 재생성.
+- **P0 납품 19컷 검수·교체**: 이채원 님 납품 19컷(전량 900×1200 WebP)을 `assets/img/models/`에 반영. dHash-16(16×16) 최근접 거리 50~97로 자동 반려 기준(≤10) 여유 통과, 19컷 상호 거리 최소 20 초과, 육안 검수 위반(정장·레이스 캐미솔·2줄 이상 목걸이·손·입·얼굴 붕괴·비율) 0. `beauty-cleansing`·`beauty-daily-moisture`는 `modelImage`를 새 모델 컷(`assets/img/models/beauty-cleansing.webp`·`beauty-daily-moisture.webp`)으로 교체(이전: 제품 단독 사진 `assets/img/beauty-cleansing.jpg`·`assets/img/madeca-cream.jpg`, `imageNote` 제거), 19세트 `modelAlt`를 새 컷에 맞게 갱신, 변경 세트 `s/*.html`·OG 이미지(`assets/img/og/{세트ID}.jpg`) 재생성.
+- **업로드 검수지침 문서화**: `docs/onfit-upload-audit-guide.md` 추가(2026-12-22 확정본, 2,439B).

@@ -25,6 +25,7 @@ data/living.json           생활·핫딜 상품 37종 + 탭별 카테고리 정
 robots.txt / sitemap.xml
 .nojekyll                  GitHub Pages 에서 Jekyll 처리 생략
 notes.md                   확인한 링크 표·가격·추가 예정 목록(운영 메모)
+docs/onfit-upload-audit-guide.md  온핏 이미지·콘텐츠 업로드 검수지침 (2026-12-22 확정 — 의상·모델·dHash-16·규격 기준)
 ```
 
 ## data/looks.json 스키마
