@@ -383,3 +383,17 @@
   - 고지: 가격 확인일 문구에 생활·핫딜(2026-12-16~19)·`원본 목록 기준`·용도 아이콘 안내 추가. about.html 에 생활·핫딜 항목과 냥박사 특가 링크 추가. README 에 `data/living.json` 스키마·딥링크 정리.
 - **검증(로컬, Chromium headless 390·320·360·375·414·480·760·1024·1280 — `shots/tmp-*.png`)**: 탭 4개 전환·힌어 탭 숨김, 생활 카드 37종(placeholder 1 = 라빌리 5G)·핫딜 12종, 생활 6칩/핫딜 4칩 각 카테고리 수 6/8/6/9/3/5 · 4/3/3/2, 용품 시트 37행·칩 선택 6행·검색 `가습기` 1종, 딥링크 `#living-scrubber`·`#hotdeal-margaret`·`?item=living-humidifier`·`#living-nope`·`?set=`·`#look-` 정상, 뒤로/앞으로·칩/검색/탭 클릭 시 포커스 해제 정상, 전 너비 가로 넘침 0, 콘솔·JS 오류 0, 기존 코디 116·뷰티 96세트 및 칩 필터(격식·행사 6·스킨케어 22·남성 55) 회귀 없음, `data/looks.json` 변경 0(git diff 없음).
 - **커밋**: `386f231` feat: 온핏 생활·핫딜 4탭 확장.
+
+## 2026-12-22 추가 — 카테고리 감점 전수 확인 · 메인 순서 개편(히어로→검색→최근본→20개 더보기) · 카카오톡 공유 복구 · 상품 링크 .html
+
+이두환 님(`@leeduhwan15`) 쪽 새 지침 2건과 07:16 추가 지시 2건을 함께 반영했습니다.
+
+- **카테고리 감점 전수 확인**: `assets/ranking.js`·`assets/app.js`·`assets/admin.js`·`assets/hero-rotate.js`·`assets/analytics.js` 및 `scripts/`·`data/` 전체를 검색한 결과, 카테고리별 감점·페널티·할인 계수·같은 카테고리 연속 감점 로직은 **없습니다**(제거할 코드 없음). 랭킹은 `ranking.js` 의 `scoreOf` = `7일 card_click×wCardClick7d + 7일 set_view×wSetView7d + 기간 card_click×wCardClick30d + 기간 buy_click×wBuyClick30d` 순수 집계 점수만 쓰고, A 인기(점수 내림차순)·B 성장(점수 가중 셔플)·C 무데이터(60분 슬롯 결정적 셔플)로 나눕니다. 히어로 가중치는 `hero-rotate.js` 의 기본 weight × 클릭 성과 배수(반감기·평활) × Supabase `public_set_ranking` 집계 배수뿐이고 카테고리 항목은 후보 필터·가중치 어디에도 없습니다. 카테고리는 사용자가 칩을 눌렀을 때의 필터(`matchesIndex`)에만 쓰입니다.
+- **메인 화면 순서 개편(`index.html`, `assets/app.js`, `assets/style.css`)**:
+  - `<main>` 순서: `hero`(히어로 미리보기) → `ai-note` → `index-bar`(검색) → `tabbar`(코디·뷰티·생활·핫딜, 스크롤 중 상단 고정) → `recent-sec`(최근 본 세트) → 세트 목록(`sec-style`…). 기존 탭바·`hero-rotate.js`(3초 자동 넘김·212세트 가중 순환·`setRanking`)는 그대로 유지.
+  - **최근 본 세트**: localStorage **`onfit_recent_looks_v1`** 에 세트 ID를 최신순·중복 제거·최대 6개 저장. 딥링크(`?set=`·`#look-`)·히어로 `이 세트 보기`·세트 카드 클릭·최근 본 카드 클릭 시 기록하고, 메인 화면에 카드(모델 컷·키커·제목)로 보여 줍니다. 기록이 없으면 `#recent-sec` 는 `hidden`, `기록 지우기` 버튼도 있음.
+  - **더보기**: `PAGE_SIZE = 20` — 코디·뷰티·생활·핫딜 카드 목록을 20개씩 먼저 그리고 `더보기 (N개 남음)` 버튼으로 20개씩 추가. 검색·필터·성별·탭 전환·순위(정렬) 갱신 시 노출 개수를 20으로 리셋하고, 남은 수가 0이거나 포커스/용품 시트 보기면 버튼 숨김. `더보기` 클릭으로 안 열린 세트가 히어로에 뜨면 `이 세트 보기` 가 목록을 그 세트까지 펼쳐 스크롤합니다.
+  - 캐시 버전: `style.css?v=20261222s3` · `app.js?v=20261222r8` · `share.js?v=20261222sh2` (style.css/share.js 를 참조하는 전체 HTML 32개 갱신).
+- **카카오톡 공유 복구(`assets/share.js`, `assets/style.css`)**: 공유 모달 `share-opts` 맨 위에 `.share-opt--kakao`(카카오 옐로 `#FEE500`) 버튼을 상시 노출. `window.ONFIT_CONFIG.kakaoJsKey` 또는 `<meta name="kakao-app-key">` 가 있으면 카카오 JS SDK 를 불러와 초기화하고 `window.Kakao.Share.sendDefault`(feed)로 공유하며, 앱키/SDK 가 없거나 미초기화면 제목·URL 을 클립보드에 복사하고 `카카오톡에 붙여넣기 해 주세요` 토스트+힌트를 표시. 모바일 `navigator.share` 공유 시트는 기존처럼 우선 동작. (repo 에 카카오 앱키·기존 카카오 공유 코드는 없었음 — git 이력 확인)
+- **상품 직링크 `.html` 보완(`assets/app.js`)**: `productLinkUrl(id)` → `SHARE_BASE + 'p/' + encodeURIComponent(id) + '.html'` (기존 `p/<id>` 는 확장자 누락). `p/` 참조 곳 전수 확인 결과 다른 누락 없음(`build-product-pages.py`·sitemap 은 이미 `.html`).
+- **검증(로컬 Chromium headless 1280·390)**: 데스크톱/모바일 순서(hero→검색→탭바→최근본→세트), 최초 최근본 `hidden`, 20개+더보기(96→76…), 카드 클릭·딥링크·히어로 버튼 기록, 최대 6개·중복 제거·지우기, 검색/카테고리/탭 전환 리셋, 생활 20+17·핫딜 12(버튼 없음), 히어로 3초 전환·후보 212(116+96), 카카오 버튼(#FEE500)·폴백 토스트·복사·mailto, `navigator.share` 유지, `p/<id>.html` 200 — 40/40 통과, 콘솔·JS 오류 0·가로 넘침 0. 스크린샷/리포트 `work/onfit-ui-1222-verify/`.

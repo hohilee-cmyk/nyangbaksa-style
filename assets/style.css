@@ -191,6 +191,52 @@ a{color:var(--accent-ink)}
 /* 링크으로 연 세트 카드: 테두리만 한 번 갈조한다 */
 .look--focus{border-color:var(--line-strong);box-shadow:0 0 0 2px var(--rose-soft)}
 
+/* ── 최근 본 세트(2026-12-22): 히어로 → 검색 → 탭바 ↓ 최근 본 → 세트 20개+'더보기' ── */
+.recent-sec{padding:18px 0 0}
+.recent-sec[hidden]{display:none}
+.recent-clear{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  border-radius:999px;min-height:28px;padding:0 11px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.recent-clear:active{background:var(--rose-soft)}
+.recent-list{
+  list-style:none;margin:0;padding:0 0 6px;display:flex;gap:10px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.recent-list::-webkit-scrollbar{display:none}
+.recent-item{flex:0 0 auto;width:136px}
+.recent-card{
+  display:flex;flex-direction:column;height:100%;overflow:hidden;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
+  text-decoration:none;color:var(--ink);
+}
+.recent-card:active{background:var(--rose-soft)}
+.recent-thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:#f7ede7;overflow:hidden}
+.recent-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.recent-thumb--empty{color:#b6a396;background:linear-gradient(180deg,#f8f1ea,#efe4da)}
+.recent-thumb--empty svg{width:26px;height:26px}
+.recent-body{display:flex;flex-direction:column;gap:3px;padding:8px 9px 10px}
+.recent-kicker{font-size:10px;line-height:1.4;letter-spacing:.04em;font-weight:800;color:var(--accent-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-title{
+  font-size:12.5px;line-height:1.4;font-weight:800;letter-spacing:-.02em;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+@media (min-width:760px){
+  .recent-item{width:172px}
+  .recent-title{font-size:13.5px}
+}
+
+/* ── 목록 '더보기' 버튼(한 번에 20개씩) ── */
+.more-wrap{display:flex;justify-content:center;margin:18px 0 0}
+.more-wrap[hidden]{display:none}
+.more-btn{
+  min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--paper-2);color:var(--accent-ink);font-family:inherit;
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+}
+.more-btn:active{background:var(--rose-soft)}
+.more-btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
 /* ── 세트 카드 ── */
 .look-grid{display:grid;gap:22px;overflow-anchor:none}
 .look{
@@ -526,10 +572,14 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
   text-decoration:none;cursor:pointer;white-space:nowrap;
 }
 .share-opt svg{flex:0 0 auto;display:block}
+.share-opt--kakao{grid-column:1 / -1;border:0;background:#FEE500;color:#191600}
+.share-opt--kakao:active{filter:brightness(.94)}
 .share-opt--copy{border:0;background:var(--rose,var(--brand));color:#fff}
 .share-opt--copy:active{filter:brightness(.94)}
 .share-opt--mail{border:1px solid var(--line-strong,var(--line));background:transparent;color:var(--ink)}
 .share-opt--mail:active{background:var(--rose-soft,var(--brand-soft))}
+.share-hint{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:var(--rose-soft,var(--brand-soft));color:var(--rose-ink,var(--brand-dark));font-size:11.5px;line-height:1.55;word-break:keep-all}
+.share-hint[hidden]{display:none}
 .share-opt:focus-visible{outline:2px solid var(--rose,var(--brand));outline-offset:2px}
 .share-close{
   display:block;width:100%;margin:10px 0 0;min-height:40px;border:0;border-radius:10px;

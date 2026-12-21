@@ -1,8 +1,12 @@
 /* 공유하기 — 모바일은 navigator.share(공유 시트), PC 등 미지원·실패·취소 시
-   링크 복사 + 이메일 보내기 모달을 띄운다.
+   카카오톡 공유 + 링크 복사 + 이메일 보내기 모달을 띄운다.
    [data-share] 버튼 하나로 동작한다(이벤트 위임 — 나중에 그려지는 카드도 자동 연결).
    버튼에 data-share-url / data-share-title / data-share-text / data-share-heading 이 없으면
-   페이지의 canonical · og:title · meta description 에서 읽는다. */
+   페이지의 canonical · og:title · meta description 에서 읽는다.
+   카카오톡 공유(2026-12-22 복구): 모달의 .share-opt--kakao 버튼은 항상 보인다.
+     · window.Kakao.Share.sendDefault 가 초기화돼 있으면 카카오 SDK 공유 창을 연다
+       (앱키는 window.ONFIT_CONFIG.kakaoJsKey 또는 <meta name="kakao-app-key"> 에 두면 자동 초기화).
+     · 앱키·SDK 가 없으면 제목·URL 을 클립보드에 복사하고 "카카오톡에 붙여넣기 해 주세요" 로 안내한다. */
 (function () {
   'use strict';
 
@@ -15,9 +19,14 @@
     '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
     '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>';
+  var ICON_KAKAO =
+    '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M12 4.2c-4.6 0-8.3 2.9-8.3 6.5 0 2.3 1.5 4.3 3.8 5.5-.2.8-.7 2.5-.8 2.9-.1.5.2.5.5.3.3-.2 2.4-1.6 3.3-2.2.5.1 1 .1 1.5.1 4.6 0 8.3-2.9 8.3-6.5s-3.7-6.6-8.3-6.6z"/></svg>';
 
   var modalEl = null, urlInput = null, headingEl = null, mailLink = null, copyBtn = null, closeBtn = null;
+  var kakaoBtn = null, hintEl = null, modalData = null;
   var toastEl = null, toastTimer = null, lastFocus = null;
+  var kakaoTried = false; /* 앱키가 있을 때만 카카오 JS SDK 를 한 번 불러온다 */
 
   function metaContent(selector) {
     var m = document.querySelector(selector);
@@ -51,9 +60,11 @@
         '<label class="share-url-label" for="share-url">공유 주소</label>' +
         '<textarea class="share-url" id="share-url" rows="2" readonly inputmode="url" autocomplete="off" spellcheck="false"></textarea>' +
         '<div class="share-opts">' +
+          '<button type="button" class="share-opt share-opt--kakao">' + ICON_KAKAO + '<span>카카오톡 공유</span></button>' +
           '<button type="button" class="share-opt share-opt--copy">' + ICON_LINK + '<span>링크 복사</span></button>' +
           '<a class="share-opt share-opt--mail" href="mailto:">' + ICON_MAIL + '<span>이메일로 보내기</span></a>' +
         '</div>' +
+        '<p class="share-hint" id="share-hint" hidden></p>' +
         '<button type="button" class="share-close" data-share-close>닫기</button>' +
       '</div>';
     document.body.appendChild(modalEl);
@@ -62,8 +73,11 @@
     urlInput = modalEl.querySelector('.share-url');
     mailLink = modalEl.querySelector('.share-opt--mail');
     copyBtn = modalEl.querySelector('.share-opt--copy');
+    kakaoBtn = modalEl.querySelector('.share-opt--kakao');
+    hintEl = modalEl.querySelector('.share-hint');
     closeBtn = modalEl.querySelector('.share-close');
     copyBtn.addEventListener('click', onCopy);
+    kakaoBtn.addEventListener('click', onKakao);
   }
 
   function onKey(e) {
@@ -79,6 +93,9 @@
 
   function openModal(data) {
     build();
+    modalData = data;
+    if (hintEl) { hintEl.hidden = true; hintEl.textContent = ''; }
+    initKakaoIfKey();
     headingEl.textContent = data.heading || data.title || '공유하기';
     urlInput.value = data.url;
     var subject = data.title || '';
@@ -146,6 +163,85 @@
       try {
         navigator.clipboard.writeText(text).then(done, fail);
       } catch (e) { fail(); }
+    } else {
+      fail();
+    }
+  }
+
+  /* ── 카카오톡 공유 ──
+     앱키(window.ONFIT_CONFIG.kakaoJsKey 또는 <meta name="kakao-app-key">)가 있으면
+     카카오 JS SDK 를 불러와 초기화하고, 있으면 Kakao.Share.sendDefault 로 공유한다.
+     앱키·SDK 가 없거나 초기화되지 않았으면 제목·URL 을 클립보드에 복사해
+     카카오톡 대화방에 붙여넣기 해 주세요 라고 안내한다(항상 동작하는 폴백). */
+  function kakaoJsKey() {
+    var cfg = window.ONFIT_CONFIG || {};
+    if (typeof cfg.kakaoJsKey === 'string' && cfg.kakaoJsKey.replace(/\s+/g, '')) return cfg.kakaoJsKey.replace(/\s+/g, '');
+    var m = document.querySelector('meta[name="kakao-app-key"]');
+    return (m && m.getAttribute('content')) ? m.getAttribute('content').replace(/\s+/g, '') : '';
+  }
+
+  function initKakaoIfKey() {
+    if (kakaoTried) return;
+    var key = kakaoJsKey();
+    if (!key) return; /* 앱키가 없으면 SDK 를 불러오지 않고 복사 폴백만 쓴다 */
+    kakaoTried = true;
+    function initSdk() {
+      try {
+        if (window.Kakao && typeof window.Kakao.init === 'function' &&
+            !(typeof window.Kakao.isInitialized === 'function' && window.Kakao.isInitialized())) {
+          window.Kakao.init(key);
+        }
+      } catch (e) { /* 초기화 실패 → 복사 폴백 */ }
+    }
+    if (window.Kakao) { initSdk(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+    s.async = true;
+    s.onload = initSdk;
+    s.onerror = function () { /* 불러오기 실패 → 복사 폴백 */ };
+    document.head.appendChild(s);
+  }
+
+  function kakaoReady() {
+    return !!(window.Kakao && window.Kakao.Share && typeof window.Kakao.Share.sendDefault === 'function' &&
+      !(typeof window.Kakao.isInitialized === 'function' && !window.Kakao.isInitialized()));
+  }
+
+  function onKakao() {
+    if (!modalData) return;
+    var data = modalData;
+    if (kakaoReady()) {
+      try {
+        var imageUrl = metaContent('meta[property="og:image"]') || '';
+        window.Kakao.Share.sendDefault({
+          objectType: 'feed',
+          content: {
+            title: data.title || '온핏 ONFIT',
+            description: data.text || '',
+            imageUrl: imageUrl,
+            link: { mobile: data.url, web: data.url }
+          },
+          buttons: [{ title: '세트 보기', link: { mobile: data.url, web: data.url } }]
+        });
+        return;
+      } catch (e) { /* SDK 오류 → 아래 복사 폴백 */ }
+    }
+    var clip = (data.title ? data.title + '\n' : '') + data.url;
+    function done() {
+      showToast('카카오톡에 붙여넣기 해 주세요');
+      if (hintEl) {
+        hintEl.textContent = '제목과 링크를 복사했어요. 카카오톡 대화방에 붙여넣기 해 주세요.';
+        hintEl.hidden = false;
+      }
+    }
+    function fail() {
+      if (legacyCopy(clip)) { done(); return; }
+      try { urlInput.focus(); urlInput.select(); } catch (e) { /* ignore */ }
+      showToast('주소를 복사해 카카오톡에 붙여넣기 해 주세요');
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { navigator.clipboard.writeText(clip).then(done, fail); }
+      catch (e) { fail(); }
     } else {
       fail();
     }
