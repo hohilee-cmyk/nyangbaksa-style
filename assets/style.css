@@ -777,3 +777,70 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
 @media (min-width:1000px){
   .ad-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 }
+
+/* ══ 생활 장단점 페이지 /living/ (2026-12-21) ══════════════════════════════════
+   상위 4탭 GNB는 링크(a.tab)로도 쓰고(현재 탭 = aria-selected), 생활용품 37종을
+   용도 칩 + 검색 + 장단점 카드로 보여 준다. 카드 클래스는 .plcard 로 새로 둔다. */
+a.tab{display:inline-flex;align-items:center;text-decoration:none;line-height:1.2}
+.living-page{padding-top:20px;padding-bottom:8px}
+.living-head{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.living-lead{margin:8px 0 0;font-size:13.5px;line-height:1.65;color:#4a413b;word-break:keep-all}
+.living-lead a,.living-draft a{color:var(--accent-ink);font-weight:700}
+.living-lead code,.living-draft code,.disclosure code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.94em;background:#faf3ee;border:1px solid var(--line);border-radius:4px;padding:0 3px}
+.living-draft{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(135deg,#f9ece3 0%,#f3e6ef 100%);font-size:12px;line-height:1.6;color:#4a413b;word-break:keep-all}
+.living-draft b{color:var(--accent-ink)}
+.living-search-row{display:flex;gap:8px;align-items:center;margin:14px 0 0}
+.living-search{flex:1 1 auto;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper-2);font-family:inherit;font-size:14px;color:var(--ink)}
+.living-search:focus{border-color:var(--rose);outline:2px solid rgba(168,92,116,.16)}
+.living-search::placeholder{color:#a89c91}
+.living-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.living-chip{
+  appearance:none;min-height:38px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--paper-2);color:var(--muted);
+  font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.living-chip[aria-pressed="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink)}
+.living-status{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.pros-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:12px 0 0}
+.pros-grid>.empty-note{margin:0}
+.plcard{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.plcard-top{display:flex;gap:12px;padding:12px 12px 0;align-items:flex-start}
+.plcard-media{flex:0 0 96px;width:96px;height:96px;border-radius:12px;overflow:hidden;background:#faf3ee;display:block}
+.plcard-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.plcard-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;padding:4px;color:#b6a396;background:linear-gradient(180deg,#f8f1ea,#efe4da);font-size:10px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
+.plcard-head{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+.plcard-kicker{margin:0;font-size:10.5px;letter-spacing:.06em;font-weight:800;color:var(--accent-ink)}
+.plcard-title{margin:0;font-size:16.5px;line-height:1.3;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
+.plcard-title a{color:var(--ink);text-decoration:none}
+.plcard-title a:hover{color:var(--accent-ink)}
+.plcard-name{margin:0;font-size:11.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.plcard-price{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;line-height:1.25}
+.plcard-price b{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.plcard-price s{font-size:11px;color:var(--muted)}
+.plcard-disc{font-size:11px;font-weight:800;color:var(--rose-ink)}
+.plcard-meta{margin:0;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.plcard-body{padding:10px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.plcard-block{display:flex;flex-direction:column;gap:3px}
+.plcard-subhead{margin:0;font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.plcard-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.plcard-list li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.55;color:#4a413b;word-break:keep-all}
+.plcard-list li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.plcard-list--pros li::before{background:#5f7360}
+.plcard-for{margin:0;padding:8px 10px;border-radius:10px;background:#faf3ee;font-size:12px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.plcard-for b{color:var(--accent-ink);font-weight:800;margin-right:5px}
+.plcard-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 12px 12px}
+.plcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.plcard-btn--detail{background:var(--accent);color:#fff}
+.plcard-btn--detail:active{background:var(--accent-ink)}
+.plcard-btn--buy{border:1px solid var(--line-strong);color:var(--accent-ink);background:var(--paper-2)}
+.plcard-copy{appearance:none;border:0;border-bottom:1px dashed #e2b9ad;border-radius:0;background:none;padding:4px 0;font-family:inherit;font-size:11px;font-weight:700;color:var(--accent-ink);cursor:pointer;white-space:nowrap}
+.plcard-src{margin:0;padding:0 12px 12px;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.living-guide-link{display:inline-block;margin:0 0 12px;font-size:12.5px;font-weight:800;color:var(--accent-ink);text-decoration:none;border-bottom:1px dashed #e2b9ad}
+@media (min-width:640px){
+  .living-head{font-size:28px}
+  .living-search{max-width:420px}
+  .pros-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media (min-width:1100px){
+  .pros-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}

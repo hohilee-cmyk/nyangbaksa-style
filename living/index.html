@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활용품 37종 장단점 — 온핏 ONFIT</title>
+<meta name="description" content="온핏 생활 탭에 모은 생활용품 37종을 용도별로 정리하고, 상품마다 장점과 주의할 점, 어울리는 집을 짧게 적어 두었습니다. 상품마다 상세 링크로 바로 이어집니다.">
+<meta property="og:title" content="생활용품 37종 장단점 — 온핏 ONFIT">
+<meta property="og:description" content="주방·설거지, 청소·공기, 겨울나기·빨래, 먹거리·간식·건강, 몸·위생, 침구·휴식·반려 — 생활용품 37종의 장단점을 한눈에.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온핏 ONFIT">
+<meta property="og:url" content="http://onfit.kro.kr/living/">
+<meta property="og:image" content="http://onfit.kro.kr/assets/img/og/home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="419">
+<meta property="og:image:alt" content="온핏 ONFIT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="생활용품 37종 장단점 — 온핏 ONFIT">
+<meta name="twitter:description" content="생활용품 37종의 장단점을 용도별로 정리한 온핏 생활 페이지.">
+<meta name="twitter:image" content="http://onfit.kro.kr/assets/img/og/home.jpg">
+<link rel="canonical" href="http://onfit.kro.kr/living/">
+<meta name="theme-color" content="#fdf8f5">
+<link rel="stylesheet" href="../assets/style.css?v=20261221s2">
+<link rel="icon" type="image/svg+xml" href="../assets/img/onfit-mark.svg">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<!-- ADSENSE -->
+</head>
+<body data-member-site="onfit">
+
+<header class="brandbar">
+  <div class="wrap brandbar-in">
+    <div class="brand-block">
+      <h1 class="brand-name"><a class="brand-home" href="../index.html" aria-label="온핏 ONFIT 홈"><img class="brand-logo" src="../assets/img/onfit-logo.svg" alt="온핏 ONFIT" width="207" height="95"></a></h1>
+      <p class="brand-sub">ONFIT · 고민 하나에 세트 하나</p>
+    </div>
+    <p class="brand-date" id="today">2026년 12월 21일</p>
+  </div>
+</header>
+
+<!-- 코디 · 뷰티 · 생활 · 핫딜 탭: 이 페이지에서는 '생활'이 현재 탭이다 -->
+<nav class="tabbar" aria-label="코디·뷰티·생활·핫딜">
+  <div class="wrap tabbar-in">
+    <div class="tabs" role="tablist">
+      <a class="tab" role="tab" href="../index.html" aria-selected="false">코디</a>
+      <a class="tab" role="tab" href="../index.html#beauty" aria-selected="false">뷰티</a>
+      <a class="tab" role="tab" href="./" aria-selected="true" aria-current="page">생활</a>
+      <a class="tab" role="tab" href="../index.html#hotdeal" aria-selected="false">핫딜</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap living-page">
+  <p class="living-head">생활용품 37종 장단점</p>
+  <p class="living-lead">온핏 <a href="../index.html#living">생활 탭</a>에 모은 생활용품 37종을 용도별로 정리한 페이지입니다. 상품마다 장점과 주의할 점, 어울리는 집을 짧게 적었고, 상품 이름을 누르면 그 상품의 상세 링크(<code>p/상품ID</code>)로 이어집니다.</p>
+  <p class="living-draft"><b>1차 초안 안내</b> — 이 장단점 글은 온핏이 <code>data/living.json</code>의 상품명·가격·카테고리·확인일·상품 소개만 근거로 쓴 초안이며, 별도 준비본(<code>data/living-pros-cons.json</code>)으로 교체될 수 있습니다. 스펙에 없는 효능·성능은 적지 않았습니다.</p>
+
+  <div class="living-search-row">
+    <label class="living-label" for="living-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">생활용품 검색</label>
+    <input class="living-search" id="living-q" type="search" autocomplete="off" placeholder="용도·상품명으로 찾기 (예: 식기세척기, 반려, 과자)">
+  </div>
+  <div class="living-chips" id="living-chips" role="group" aria-label="용도"></div>
+  <p class="living-status" id="living-status" role="status" aria-live="polite">불러오는 중…</p>
+  <noscript><p class="empty-note" style="margin:14px 0 0">생활용품 장단점 목록을 보려면 브라우저의 자바스크립트를 켜 주세요. 상품별 상세 페이지는 <a href="../index.html#living">생활 탭</a>에서 볼 수 있습니다.</p></noscript>
+
+  <div class="pros-grid" id="pros-grid"></div>
+
+  <div class="disclosure">
+    <p>이 사이트는 쿠팡 파트너스, 애드픽, 네이버 쇼핑 커넥트(브랜드커넥트), 올리브영 쇼핑 큐레이터 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다. 제휴 링크로 구매해도 구매 가격은 달라지지 않습니다.</p>
+    <p>상품명·가격·이미지·링크는 <code>data/living.json</code>에 기록된 실제 값만 사용하며, 가격은 항목마다 표시된 확인일에 각 판매처에서 확인한 값입니다. 쿠폰·기간 할인·재고에 따라 달라질 수 있으니 구매 전 판매처 페이지에서 최종 가격을 확인하세요.</p>
+    <p>상품 사진은 판매처가 제공한 실제 상품 이미지이며, 사진을 불러오지 못한 상품은 용도 안내 아이콘으로 표시했습니다. 장단점 글은 상품 정보를 정리한 참고용으로, 제품 선택 전 판매 페이지의 표시 사항과 사용 방법을 확인하세요.</p>
+    <p><a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../ad/">광고(제휴) 페이지</a> · 문의 hohilee@naver.com</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <img class="foot-cast" src="../assets/img/brand-cast.png" alt="냥박사, 심토리, 마루, 보리 캐릭터" width="275" height="110" loading="lazy">
+    <p>온핏 ONFIT — 스타일 고민 하나에 세트 하나.</p>
+    <p>© 2026 온핏 ONFIT · 냥박사의 살림정보 노트에서 만듭니다.</p>
+    <p class="foot-links"><a href="../index.html#living">← 온핏 생활 탭으로</a></p>
+  </div>
+</footer>
+
+<script src="../assets/analytics-config.js?v=20261219a1"></script>
+<script src="../assets/analytics.js?v=20261221r1" data-page="living"></script>
+<script src="living.js?v=20261221l1"></script>
+</body>
+</html>
