@@ -581,7 +581,8 @@
       "affiliate": true,
       "network": "adpick",
       "commission": "1.6%",
-      "note": "남성 브이넥 가디건입니다. 색상·사이즈 옵션은 상품 페이지에서 확인하세요."
+      "note": "남성 브이넥 가디건입니다. 색상·사이즈 옵션은 상품 페이지에서 확인하세요.",
+      "image": "assets/img/products/v3-cardigan-men.webp"
     },
     {
       "id": "v3-padding-light",
@@ -596,7 +597,8 @@
       "affiliate": true,
       "network": "adpick",
       "commission": "2.6%",
-      "note": "남성 후드일체형 경량 패딩자켓입니다. 색상·사이즈는 상품 페이지에서 확인하세요."
+      "note": "남성 후드일체형 경량 패딩자켓입니다. 색상·사이즈는 상품 페이지에서 확인하세요.",
+      "image": "assets/img/products/v3-padding-light.webp"
     },
     {
       "id": "v3-sneakers",
@@ -611,7 +613,8 @@
       "affiliate": true,
       "network": "adpick",
       "commission": "2.6%",
-      "note": "남성 화이트 스니커즈(250~270)입니다. 사이즈·색상은 상품 페이지에서 확인하세요."
+      "note": "남성 화이트 스니커즈(250~270)입니다. 사이즈·색상은 상품 페이지에서 확인하세요.",
+      "image": "assets/img/products/v3-sneakers.webp"
     },
     {
       "id": "shampoo",

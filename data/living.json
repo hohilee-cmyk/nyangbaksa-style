@@ -1482,7 +1482,7 @@
    "discount": 49,
    "priceNote": null,
    "url": "https://link.coupang.com/a/jvPAwBGQAC",
-   "image": null,
+   "image": "assets/img/living/ravili-feeder.jpg",
    "category": "침구·휴식·반려",
    "categoryId": "rest",
    "axis": "living",
@@ -1496,7 +1496,6 @@
    "linkCheckedAt": "2026-12-16",
    "reviewCount": 82,
    "rating": 4.5,
-   "imageNote": "원본에 사진 파일 없음(CDN 404) — 카테고리 아이콘으로 표시",
    "situation": [
     "home",
     "daily"
