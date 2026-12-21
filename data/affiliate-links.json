@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-18",
-  "note": "애드픽(adpick.co.kr, hohilee@naver.com)에서 실제 발급하고 목적지를 확인한 제휴 링크만 담았습니다. 각 링크는 bitl.bz → 302 → 제휴몰 트래커 → 해당 상품 페이지까지 확인했습니다. 쿠팡 파트너스 링크는 data/looks.json의 items[].url에 있습니다. 2026-12-18 올리브영 쇼핑 큐레이터로 전환한 뷰티 5종은 아래 oliveyoungCurator 섹션에 발급 링크와 goodsNo를 기록했습니다(oy.run → m.oliveyoung.co.kr 상품 상세로 확인).",
+  "note": "애드픽(adpick.co.kr)에서 실제 발급하고 목적지를 확인한 제휴 링크만 담았습니다. 각 링크는 bitl.bz → 302 → 제휴몰 트래커 → 해당 상품 페이지까지 확인했습니다. 쿠팡 파트너스 링크는 data/looks.json의 items[].url에 있습니다. 2026-12-18 올리브영 쇼핑 큐레이터로 전환한 뷰티 5종은 아래 oliveyoungCurator 섹션에 발급 링크와 goodsNo를 기록했습니다(oy.run → m.oliveyoung.co.kr 상품 상세로 확인).",
   "mediaRegistered": {
     "site": "https://onfit.kro.kr/",
     "title": "냥박사의 스타일 노트",
@@ -142,7 +142,7 @@
   ],
   "oliveyoungCurator": {
     "program": "올리브영 쇼핑 큐레이터 (2026-12-18 14:08 가입 승인)",
-    "account": "hohilee@naver.com (카카오 로그인)",
+    "account": "카카오 로그인 계정",
     "linkIssuedFrom": "https://m.oliveyoung.co.kr/m/mtn/affiliate/product/search (큐레이터 활동 > 링크 생성)",
     "commission": "직접 기여 7% · 간접 기여 3% (기본 수수료, 부스트 기간 추가 수수료 별도)",
     "disclosure": "이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.",

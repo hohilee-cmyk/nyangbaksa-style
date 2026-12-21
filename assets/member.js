@@ -107,7 +107,7 @@
       '<h4>7. 즉시 탈퇴 경로</h4>' +
       '<p>내 정보 → 내 조건·알림 설정 → 회원 탈퇴. 별도 요청 없이 즉시 파기됩니다.</p>' +
       '<h4>8. 보호책임자</h4>' +
-      '<p>이두환 · hohilee@naver.com</p>' +
+      '<p>이두환</p>' +
       '<p>시행일 2026-12-18</p>' +
     '</section>';
 
@@ -765,7 +765,6 @@
         '<div class="member-foot">' +
           '<button type="button" data-member-legal="terms">이용약관</button>' +
           '<button type="button" data-member-legal="privacy">개인정보처리방침</button>' +
-          '<span>문의 hohilee@naver.com</span>' +
         '</div>' +
       '</div>';
     document.body.appendChild(drawerEl);
@@ -1000,7 +999,7 @@
       renderWishPanel(); renderPrefsPanel();
       toast('탈퇴가 완료됐어요. 모든 정보가 파기됐습니다.');
     }).catch(function () {
-      toast('탈퇴 처리에 실패했어요. 문의 hohilee@naver.com');
+      toast('탈퇴 처리에 실패했어요. 잠시 후 다시 시도해 주세요.');
     });
   }
 
