@@ -2486,7 +2486,8 @@
       "network": "coupang",
       "search": true,
       "query": "뮤트 로즈 모브 아이섀도우 팔레트",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-ceremony-rose-d1.webp"
     },
     {
       "id": "beauty-ceremony-lip",
@@ -2517,7 +2518,8 @@
       "network": "coupang",
       "search": true,
       "query": "결 정돈 수분 토너",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-exfoliating-toner-pad-d2.webp"
     },
     {
       "id": "beauty-exfoliating-toner-pad-serum",
@@ -2547,7 +2549,8 @@
       "network": "coupang",
       "search": true,
       "query": "수분 진정 토너",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-heater-hydration-d1.webp"
     },
     {
       "id": "beauty-heater-hydration-serum",
@@ -2578,7 +2581,8 @@
       "network": "coupang",
       "search": true,
       "query": "저자극 클렌징 워터",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-lowph-gel-cleansing-d2.webp"
     },
     {
       "id": "beauty-lowph-gel-cleansing-gauze",
@@ -2593,7 +2597,8 @@
       "network": "coupang",
       "search": true,
       "query": "부드러운 세안 거즈·패드",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-lowph-gel-cleansing-d3.webp"
     },
     {
       "id": "beauty-morning-cooling-mask",
@@ -2640,7 +2645,8 @@
       "network": "coupang",
       "search": true,
       "query": "나이트 리페어 앰플",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
+      "image": "assets/img/models/beauty-night-repair-d1.webp"
     },
     {
       "id": "beauty-night-repair-eye-cream",
