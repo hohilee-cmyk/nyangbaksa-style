@@ -33,7 +33,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261221h4';
+  var VERSION = '20261221h5';
   var CONFIG_URL = 'data/hero-config.json';
   var STATS_URL = 'data/hero-stats.json';
 
@@ -502,6 +502,8 @@
   var siteSettings = null;   /* Supabase site_settings(ranking 행)의 hero* 저장값 (없으면 null) */
   var autoTimer = null;
   var autoOrder = {};        /* axis → 후보 배너 id 순서(설정 banners 순) */
+  var lookByCand = {};       /* axis → { candidateId: look } (다음 배너 이미지 미리 받기용) */
+  var preloaded = {};        /* 이미 미리 받은 modelImage 경로 */
   var pendingAuto = null;    /* 다음 autoTick 에서 choose() 에 요구할 배너 */
 
   function nowMs() { return Date.now(); }
@@ -607,8 +609,28 @@
     });
     /* ② 나머지 전체 세트(looks.json 순서) */
     looks.forEach(pushLook);
+    var lmap = {};
+    out.forEach(function (c) { lmap[c.id] = c.look; });
+    lookByCand[axis] = lmap;
     lastCandidateCount[axis] = out.length;
     return out;
+  }
+
+  /* 3초 간격 전환에서도 사진이 텍스트보다 늦게 뜨지 않도록 다음 후보 모델 컷을 미리 받아 둔다 */
+  function preloadLook(look) {
+    if (!look || !look.modelImage) return;
+    var src = look.modelImage;
+    if (preloaded[src]) return;
+    preloaded[src] = 1;
+    try { var im = new Image(); im.decoding = 'async'; im.src = src; } catch (e) {}
+  }
+  function preloadNext(axis) {
+    var order = autoOrder[axis] || [];
+    var map = lookByCand[axis] || {};
+    if (order.length < 2) return;
+    var pos = current && current.axis === axis ? order.indexOf(current.bannerId) : -1;
+    var nextId = order[(pos + 1) % order.length];
+    if (nextId && map[nextId]) preloadLook(map[nextId]);
   }
 
   /* 사이트 설정(site_settings)이 있으면 weights 값 일부를 덮어쓴다 */
@@ -873,6 +895,7 @@
     bindHeroInteractions(heroEl);
     recordImpression(axis, pick);
     scheduleLiveSwap(axis, heroEl);
+    preloadNext(axis);
     if (!autoTimer) scheduleAuto();
   }
 
@@ -909,6 +932,8 @@
     if (order.length > 1) {
       var pos = order.indexOf(current.bannerId);
       var nextId = order[(pos + 1) % order.length];
+      var nxtLook = (lookByCand[axis] || {})[nextId];
+      if (nxtLook) preloadLook(nxtLook);
       pendingAuto = { axis: axis, bannerId: nextId };
       try { refresh(axis); } catch (e) {}
     }
