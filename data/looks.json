@@ -1948,21 +1948,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "search-088",
-      "name": "쿠팡 검색 — 카키 필드 파카 자켓",
-      "url": "https://link.coupang.com/a/jAJicb0SJM",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "카키 필드 파카 자켓",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "카키 필드 파카 자켓",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
       "id": "search-089",
       "name": "쿠팡 검색 — 컬링 크림",
       "url": "https://link.coupang.com/a/jAJj3bcl9U",
@@ -2791,6 +2776,121 @@
       "search": true,
       "query": "여성 블랙 레더 앵클부츠",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
+    },
+    {
+      "id": "half-coat-zaja",
+      "name": "ZAJA 여성 겨울 모직 코트 세련된 벨트 하이넥 모직 하프코트 아우터 (FREE)",
+      "price": 48210,
+      "url": "https://www.coupang.com/vp/products/9156371463?itemId=26966605009",
+      "image": "assets/img/products/half-coat-zaja.webp",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-20",
+      "short": "카멜 하프 코트",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-20 쿠팡 파트너스 API 집계(바닥가) 확인값 48,210원으로, 쿠팡 실제 판매가·옵션·배송비와 다를 수 있습니다."
+    },
+    {
+      "id": "corduroy-wide-pants",
+      "name": "FITOJIM 여성 골덴바지 와이드 코듀로이 팬츠 밴딩 바지 기모 선택가능",
+      "price": 9900,
+      "url": "https://www.coupang.com/vp/products/9766531096?itemId=29231717283",
+      "image": "assets/img/products/corduroy-wide-pants.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "코듀로이 와이드 팬츠",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 쿠팡 파트너스 API 집계(바닥가) 확인값 9,900원입니다. 색상(카멜 브라운)·기모 옵션은 상품 페이지에서 선택합니다."
+    },
+    {
+      "id": "aldo-betina-ankle-boots",
+      "name": "알도 베티나 앵클부츠 - 다크 브라운 ADF1B004FZ201",
+      "price": 129500,
+      "origPrice": 259000,
+      "discount": 50,
+      "url": "https://smartstore.naver.com/main/products/13771682480",
+      "image": "assets/img/products/aldo-betina-ankle-boots.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "다크브라운 앵클부츠",
+      "seller": "알도 ALDO",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 브랜드스토어 상품 페이지 확인값(정가 259,000원 → 50% 할인 129,500원)입니다. 사이즈는 상품 페이지에서 선택합니다."
+    },
+    {
+      "id": "propper-m65-field-jacket",
+      "name": "프로퍼 M65 야상 필드 자켓 점퍼 (슬림핏 내피탈부착 KHAKI) PROPPER",
+      "price": 143000,
+      "origPrice": 160000,
+      "discount": 10,
+      "url": "https://smartstore.naver.com/main/products/336956168",
+      "image": "assets/img/products/propper-m65-field-jacket.webp",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "카키 M65 야상",
+      "seller": "29클래식빈티지",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 160,000원 → 10% 할인 143,000원)입니다. 내피 탈부착형 M65 필드 자켓으로, 모델 컷의 카키 필드 파카와 같은 계열입니다."
+    },
+    {
+      "id": "eightseconds-crewneck-knit",
+      "name": "[에잇세컨즈] 남성 컴팩트 텐션 크루넥 니트 블랙 (456951MC25)",
+      "price": 39900,
+      "origPrice": 49900,
+      "discount": 20,
+      "url": "https://smartstore.naver.com/main/products/13761773022",
+      "image": "assets/img/products/eightseconds-crewneck-knit.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "블랙 크루넥 니트",
+      "seller": "에잇세컨즈",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 브랜드스토어 상품 페이지 확인값(정가 49,900원 → 20% 할인 39,900원)입니다."
+    },
+    {
+      "id": "giordano-chino-pants",
+      "name": "지오다노 남성 기모 스트레이트 치노 팬츠 116925",
+      "price": 44820,
+      "origPrice": 49800,
+      "discount": 10,
+      "url": "https://smartstore.naver.com/main/products/13931540380",
+      "image": "assets/img/products/giordano-chino-pants.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "다크그레이 기모 치노",
+      "seller": "롯데백화점 청량리점",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 49,800원 → 10% 할인 44,820원)입니다. 색상은 다크그레이 옵션을 선택합니다."
+    },
+    {
+      "id": "timberland-britton-boots",
+      "name": "[팀버랜드] 남성 브리튼 드라이브 레이스업 부츠 다크브라운_TB0A41CGW071",
+      "price": 180700,
+      "origPrice": 278000,
+      "discount": 35,
+      "url": "https://smartstore.naver.com/main/products/13765912799",
+      "image": "assets/img/products/timberland-britton-boots.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "다크브라운 레이스업 부츠",
+      "seller": "TIMBERLAND",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 278,000원 → 35% 할인 180,700원)입니다. 사이즈는 상품 페이지에서 선택합니다."
     }
   ],
   "looks": [
@@ -5773,32 +5873,44 @@
         {
           "label": "아우터",
           "name": "카키 필드 파카 자켓",
-          "meta": "면·나일론 혼방 · 예상 12만~18만 원대"
+          "meta": "나일론·면 혼방 · 143,000원"
         },
         {
           "label": "상의",
           "name": "블랙 크루넥 니트",
-          "meta": "메리노울 혼방 · 예상 5만~8만 원대"
+          "meta": "레이온·폴리·나일론 혼방 · 39,900원"
         },
         {
           "label": "하의",
           "name": "차콜 치노 팬츠",
-          "meta": "기모 면·폴리에스터 혼방 · 예상 5만~8만 원대"
+          "meta": "기모 면·폴리우레탄 혼방 · 44,820원"
         },
         {
           "label": "신발",
           "name": "다크 브라운 레더 레이스업 부츠",
-          "meta": "소가죽 · 예상 11만~17만 원대"
+          "meta": "레더 · 180,700원"
         }
       ],
       "items": [
         {
-          "id": "search-088",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "propper-m65-field-jacket",
+          "match": "모델 컷의 카키 필드 파카와 같은 계열 — 카키 M65 필드 자켓",
+          "key": true
+        },
+        {
+          "id": "eightseconds-crewneck-knit",
+          "match": "모델 컷과 같은 블랙 크루넥 니트"
+        },
+        {
+          "id": "giordano-chino-pants",
+          "match": "모델 컷의 차콜 팬츠와 같은 계열 — 다크그레이 기모 스트레이트 치노"
+        },
+        {
+          "id": "timberland-britton-boots",
+          "match": "모델 컷과 같은 다크 브라운 레더 레이스업 부츠"
         }
       ],
-      "note": "구성은 카키 필드 파카 자켓 · 블랙 크루넥 니트 · 차콜 치노 팬츠 · 다크 브라운 레더 레이스업 부츠입니다. 예상 가격대는 33만~51만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 카키 필드 파카 자켓 · 블랙 크루넥 니트 · 차콜 치노 팬츠 · 다크 브라운 레더 레이스업 부츠입니다. 연결 상품은 카키 M65 필드 자켓(프로퍼 143,000원) · 블랙 크루넥 니트(에잇세컨즈 39,900원) · 다크그레이 기모 치노 팬츠(지오다노 44,820원) · 다크 브라운 레이스업 부츠(팀버랜드 180,700원)이며, 합계 408,420원입니다. 카키 필드 자켓은 모델 컷의 카키 필드 파카와 같은 계열이고, 하의는 모델 컷의 차콜 팬츠와 같은 계열입니다. 가격은 2026-12-22 각 상품 페이지 확인값이며, 색·사이즈 옵션과 배송비는 상품 페이지에서 확인하세요. 네이버 스마트스토어 상품은 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -7676,27 +7788,39 @@
         {
           "label": "아우터",
           "name": "하프 코트",
-          "meta": "가격 미확인 · 상품 링크 전"
+          "meta": "모직 · 48,210원"
         },
         {
           "label": "상의",
           "name": "터틀넥 니트",
-          "meta": "가격 미확인 · 상품 링크 전"
+          "meta": "골지 니트 · 19,800원"
         },
         {
           "label": "하의",
           "name": "코듀로이 와이드 팬츠",
-          "meta": "가격 미확인 · 상품 링크 전"
+          "meta": "와이드 코듀로이 · 9,900원"
         }
       ],
       "items": [
         {
-          "id": "knit",
-          "match": "세트 구성 '터틀넥 니트'에 맞춘 골지 목폴라 — 색·옵션은 상품 페이지에서 확인",
+          "id": "half-coat-zaja",
+          "match": "모델 컷의 카멜 하프 코트와 같은 계열 — 벨트 셔링 모직 하프코트",
           "key": true
+        },
+        {
+          "id": "knit",
+          "match": "모델 컷과 같은 크림 골지 목폴라"
+        },
+        {
+          "id": "corduroy-wide-pants",
+          "match": "모델 컷과 같은 카멜 브라운 와이드 코듀로이 팬츠"
+        },
+        {
+          "id": "aldo-betina-ankle-boots",
+          "match": "모델 컷과 같은 다크 브라운 앵클부츠"
         }
       ],
-      "note": "구성은 하프 코트 · 터틀넥 니트 · 코듀로이 와이드 팬츠입니다. 가격은 상품 확인 전이라 미확인이며, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
+      "note": "구성은 하프 코트 · 터틀넥 니트 · 코듀로이 와이드 팬츠이고, 신발은 다크 브라운 앵클부츠로 마무리했습니다. 연결 상품은 모직 하프코트(ZAJA 48,210원) · 크림 골지 목폴라(라뷰드 19,800원·2026-12-17 확인) · 와이드 코듀로이 팬츠(FITOJIM 9,900원) · 앵클부츠(알도 베티나 129,500원)이며, 합계 207,410원입니다. 하프 코트는 벨트로 여미는 셔링 모직 하프코트로 모델 컷의 테일러드 코트와 같은 카멜 계열입니다. 색·소재·핏·배송비는 상품 페이지에서 확인하세요. 쿠팡 상품은 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
