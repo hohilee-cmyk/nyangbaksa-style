@@ -1,12 +1,14 @@
-/* 공유하기 — 모바일은 navigator.share(공유 시트), PC 등 미지원·실패·취소 시
-   카카오톡 공유 + 링크 복사 + 이메일 보내기 모달을 띄운다.
-   [data-share] 버튼 하나로 동작한다(이벤트 위임 — 나중에 그려지는 카드도 자동 연결).
-   버튼에 data-share-url / data-share-title / data-share-text / data-share-heading 이 없으면
-   페이지의 canonical · og:title · meta description 에서 읽는다.
-   카카오톡 공유(2026-12-22 복구): 모달의 .share-opt--kakao 버튼은 항상 보인다.
-     · window.Kakao.Share.sendDefault 가 초기화돼 있으면 카카오 SDK 공유 창을 연다
+/* 공유하기 — [data-share] 버튼 하나로 동작한다(이벤트 위임 — 나중에 그려지는 카드도 자동 연결).
+   2026-12-22 개편: 공유하기를 누르면 언제나 공유 모달이 먼저 열린다(블로그 공유창처럼).
+   모달의 채널 — 카카오톡 · X(트위터) · 네이버 블로그 · 밴드(BAND) · 페이스북 · 링크 복사 · 이메일로 보내기.
+     · X · 네이버 블로그 · 밴드 · 페이스북 : 각 서비스의 공식 웹 공유 인텐트 URL 을 새 창/새 탭으로 연다.
+     · 카카오톡 : window.Kakao.Share.sendDefault 가 초기화돼 있으면 카카오 SDK 공유 창을 연다
        (앱키는 window.ONFIT_CONFIG.kakaoJsKey 또는 <meta name="kakao-app-key"> 에 두면 자동 초기화).
-     · 앱키·SDK 가 없으면 제목·URL 을 클립보드에 복사하고 "카카오톡에 붙여넣기 해 주세요" 로 안내한다. */
+       앱키·SDK 가 없으면 제목·URL 을 클립보드에 복사하고 "카카오톡에 붙여넣기 해 주세요" 로 안내한다.
+     · 링크 복사 / 이메일(mailto:) 그대로.
+     · navigator.share 를 지원하는 휴대폰에는 모달 아래 「다른 앱으로 공유 (휴대폰 공유 시트)」 버튼을 함께 둔다.
+   버튼에 data-share-url / data-share-title / data-share-text / data-share-heading 이 없으면
+   페이지의 canonical · og:title · meta description 에서 읽는다. */
 (function () {
   'use strict';
 
@@ -22,9 +24,26 @@
   var ICON_KAKAO =
     '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">' +
     '<path fill="currentColor" d="M12 4.2c-4.6 0-8.3 2.9-8.3 6.5 0 2.3 1.5 4.3 3.8 5.5-.2.8-.7 2.5-.8 2.9-.1.5.2.5.5.3.3-.2 2.4-1.6 3.3-2.2.5.1 1 .1 1.5.1 4.6 0 8.3-2.9 8.3-6.5s-3.7-6.6-8.3-6.6z"/></svg>';
+  var ICON_X =
+    '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  var ICON_BLOG =
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M4 5.5h16v11H10l-4.3 3.2v-3.2H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>';
+  var ICON_BAND =
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<circle cx="8" cy="9.5" r="2.3"/><circle cx="16" cy="9.5" r="2.3"/>' +
+    '<path d="M3.8 18.5c.6-2.7 2.3-4 4.2-4s3.6 1.3 4.2 4"/>' +
+    '<path d="M11.8 18.5c.6-2.7 2.3-4 4.2-4s3.6 1.3 4.2 4"/></svg>';
+  var ICON_FB =
+    '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2h-2.4v2.8h2.4V21h3z"/></svg>';
 
   var modalEl = null, urlInput = null, headingEl = null, mailLink = null, copyBtn = null, closeBtn = null;
   var kakaoBtn = null, hintEl = null, modalData = null;
+  var xLink = null, naverLink = null, bandLink = null, fbLink = null, nativeBtn = null;
   var toastEl = null, toastTimer = null, lastFocus = null;
   var kakaoTried = false; /* 앱키가 있을 때만 카카오 JS SDK 를 한 번 불러온다 */
 
@@ -61,10 +80,15 @@
         '<textarea class="share-url" id="share-url" rows="2" readonly inputmode="url" autocomplete="off" spellcheck="false"></textarea>' +
         '<div class="share-opts">' +
           '<button type="button" class="share-opt share-opt--kakao">' + ICON_KAKAO + '<span>카카오톡 공유</span></button>' +
+          '<a class="share-opt share-opt--x" target="_blank" rel="noopener">' + ICON_X + '<span>X (트위터)</span></a>' +
+          '<a class="share-opt share-opt--naver" target="_blank" rel="noopener">' + ICON_BLOG + '<span>네이버 블로그</span></a>' +
+          '<a class="share-opt share-opt--band" target="_blank" rel="noopener">' + ICON_BAND + '<span>밴드</span></a>' +
+          '<a class="share-opt share-opt--facebook" target="_blank" rel="noopener">' + ICON_FB + '<span>페이스북</span></a>' +
           '<button type="button" class="share-opt share-opt--copy">' + ICON_LINK + '<span>링크 복사</span></button>' +
           '<a class="share-opt share-opt--mail" href="mailto:">' + ICON_MAIL + '<span>이메일로 보내기</span></a>' +
         '</div>' +
         '<p class="share-hint" id="share-hint" hidden></p>' +
+        '<button type="button" class="share-native" hidden>다른 앱으로 공유 (휴대폰 공유 시트)</button>' +
         '<button type="button" class="share-close" data-share-close>닫기</button>' +
       '</div>';
     document.body.appendChild(modalEl);
@@ -74,10 +98,16 @@
     mailLink = modalEl.querySelector('.share-opt--mail');
     copyBtn = modalEl.querySelector('.share-opt--copy');
     kakaoBtn = modalEl.querySelector('.share-opt--kakao');
+    xLink = modalEl.querySelector('.share-opt--x');
+    naverLink = modalEl.querySelector('.share-opt--naver');
+    bandLink = modalEl.querySelector('.share-opt--band');
+    fbLink = modalEl.querySelector('.share-opt--facebook');
+    nativeBtn = modalEl.querySelector('.share-native');
     hintEl = modalEl.querySelector('.share-hint');
     closeBtn = modalEl.querySelector('.share-close');
     copyBtn.addEventListener('click', onCopy);
     kakaoBtn.addEventListener('click', onKakao);
+    nativeBtn.addEventListener('click', onNativeShare);
   }
 
   function onKey(e) {
@@ -91,6 +121,22 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
+  /* 각 서비스의 공식 웹 공유 인텐트 주소를 방금 연 공유 대상으로 채운다 */
+  function fillIntentLinks(data) {
+    var enc = encodeURIComponent;
+    var url = data.url || '';
+    var title = data.title || '';
+    var text = data.text || title;
+    var bandBody = (title ? title + '\n' : '') + url;
+    var bandRoute = '';
+    try { bandRoute = new URL(url, location.href).hostname || location.hostname || ''; }
+    catch (e) { bandRoute = location.hostname || ''; }
+    xLink.href = 'https://twitter.com/intent/tweet?text=' + enc(text) + '&url=' + enc(url);
+    naverLink.href = 'https://share.naver.com/web/shareView?url=' + enc(url) + '&title=' + enc(title);
+    bandLink.href = 'https://band.us/plugin/share?body=' + enc(bandBody) + '&route=' + enc(bandRoute);
+    fbLink.href = 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url);
+  }
+
   function openModal(data) {
     build();
     modalData = data;
@@ -101,6 +147,9 @@
     var subject = data.title || '';
     var body = (data.text ? data.text + '\n\n' : '') + data.url;
     mailLink.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    fillIntentLinks(data);
+    /* 휴대폰 공유 시트(navigator.share)를 쓸 수 있으면 모달 아래 보조 버튼을 보여 준다 */
+    if (nativeBtn) nativeBtn.hidden = !(navigator.share && typeof navigator.share === 'function');
     lastFocus = document.activeElement;
     modalEl.hidden = false;
     try { urlInput.style.height = 'auto'; urlInput.style.height = (urlInput.scrollHeight + 2) + 'px'; } catch (e) { /* ignore */ }
@@ -166,6 +215,16 @@
     } else {
       fail();
     }
+  }
+
+  /* ── 휴대폰 공유 시트(navigator.share) — 모달 아래 보조 버튼 ── */
+  function onNativeShare() {
+    if (!modalData || !navigator.share) return;
+    var data = modalData;
+    try {
+      var p = navigator.share({ title: data.title, text: data.text, url: data.url });
+      if (p && typeof p.then === 'function') p.then(function () { closeModal(); }, function () { /* 취소 */ });
+    } catch (e) { /* 무시 — 모달의 다른 채널을 그대로 쓸 수 있다 */ }
   }
 
   /* ── 카카오톡 공유 ──
@@ -247,21 +306,9 @@
     }
   }
 
+  /* 공유하기를 누르면 언제나 공유 모달을 연다 — 모바일에서도 카카오톡·X·네이버 블로그·밴드·페이스북·
+     링크 복사·이메일 채널이 한눈에 보인다. 휴대폰 공유 시트는 모달 안 보조 버튼으로 남겨 둔다. */
   function launch(data) {
-    if (navigator.share) {
-      try {
-        var p = navigator.share({ title: data.title, text: data.text, url: data.url });
-        if (p && typeof p.then === 'function') {
-          p.then(function () { /* 공유 시트에서 전달 완료 */ }, function () {
-            /* 취소·실패·권한 오류 → 링크 복사·이메일 대안을 보여 준다 */
-            openModal(data);
-          });
-        }
-        return;
-      } catch (e) {
-        /* navigator.share 가 동기 오류를 내면 아래 모달로 */
-      }
-    }
     openModal(data);
   }
 

@@ -674,7 +674,9 @@
   }
 
   /* ── 세트 아래 짧은 이야기 3칸 ──
-        탭 이름은 두환님이 정한 `감성 / 상황 / 이야기`. 본문이 빈 칸은 패널을 숨긴다. ── */
+        탭 이름은 두환님이 정한 `감성 / 상황 / 이야기`. 본문이 빈 칸은 패널을 숨긴다.
+        2026-12-22: 긴 글이 한눈에 들어오도록 — 첫 문장이 질문(…?)이면 굵은 리드로 앞세우고,
+        긴 본문은 세 줄로 접어 두었다가 [더 읽기] 버튼으로 펼친다(다시 누르면 접기). ── */
   function buildStory(look) {
     if (!look.story || !look.story.length) return null;
     var wrap = el('div', 'story');
@@ -691,10 +693,37 @@
         b.setAttribute('aria-selected', k === i ? 'true' : 'false');
         b.tabIndex = k === i ? 0 : -1;
       });
-      var body = look.story[i].body || '';
-      panel.textContent = body;
-      panel.classList.toggle('is-empty', !body);
+      var item = look.story[i] || {};
+      var body = String(item.body || '').trim();
+      panel.innerHTML = '';
+      panel.className = 'story-body';
       panel.setAttribute('aria-labelledby', btns[i] ? btns[i].id : '');
+      if (!body) { panel.classList.add('is-empty'); return; }
+
+      /* 첫 문장이 질문이면 굵은 리드로 떼어 맨 앞에 세운다 */
+      var lead = '', rest = body;
+      var q = body.indexOf('?');
+      if (q > 0 && q <= 60) {
+        lead = body.slice(0, q + 1);
+        rest = body.slice(q + 1).replace(/^\s+/, '');
+      }
+      if (lead) panel.appendChild(el('strong', 'story-lead', lead));
+      panel.appendChild(el('span', 'story-text', rest || body));
+
+      /* 긴 글은 세 줄로 접어 두고 [더 읽기]로 펼친다 */
+      if (body.length >= 100) {
+        panel.classList.add('is-clamped');
+        var more = el('button', 'story-more', '더 읽기');
+        more.type = 'button';
+        more.setAttribute('aria-expanded', 'false');
+        more.setAttribute('aria-controls', panel.id);
+        more.addEventListener('click', function () {
+          var clamped = panel.classList.toggle('is-clamped');
+          more.textContent = clamped ? '더 읽기' : '접기';
+          more.setAttribute('aria-expanded', clamped ? 'false' : 'true');
+        });
+        panel.appendChild(more);
+      }
     }
 
     look.story.forEach(function (s, i) {
@@ -870,6 +899,28 @@
     });
   }
 
+  /* 세트 카드의 「이 세트 상품 보기 ↓」 — 같은 카드 안의 .picks 목록으로 부드럽게 내려가 잠깐 강조한다 */
+  function scrollToPicks(card, picks) {
+    if (!card || !picks) return;
+    picks.classList.remove('picks--flash');
+    void picks.offsetWidth; /* 같은 자리를 다시 눌러도 강조가 다시 보이게 */
+    picks.classList.add('picks--flash');
+    /* 키보드·스크린리더 사용자를 위해 목록으로 포커스를 옮긴다(스크롤은 아래에서 부드럽게 처리) */
+    if (picks.getAttribute('tabindex') == null) picks.setAttribute('tabindex', '-1');
+    try { picks.focus({ preventScroll: true }); } catch (e2) { try { picks.focus(); } catch (e3) { /* ignore */ } }
+    if (picks._flashTimer) clearTimeout(picks._flashTimer);
+    picks._flashTimer = setTimeout(function () { picks.classList.remove('picks--flash'); }, 1600);
+    /* 클릭 직후 '최근 본 세트' 영역이 새로 나타나며 위 내용이 밀릴 수 있어, 화면이 자리를 잡은 뒤에
+       위치를 다시 재어 스크롤한다 */
+    setTimeout(function () {
+      var tb = document.querySelector('.tabbar');
+      var offset = (tb ? tb.offsetHeight : 0) + 12;
+      var top = picks.getBoundingClientRect().top + window.scrollY - offset;
+      try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, Math.max(0, top)); }
+    }, 60);
+  }
+
   function buildLook(look, data) {
     var card = el('article', 'look');
     card.id = 'look-' + look.id;
@@ -931,7 +982,18 @@
       }
       fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || '세트 구성 상품 사진 · 모델 착장 컷 아님'));
     }
-    card.appendChild(fig);
+    /* 사진을 누르면 그 세트만 여는 주소(?set=<세트ID>)로 이동한다 — 단품 임시 세트·품절·감춤 세트와
+       이미 그 세트만 보고 있는 화면에서는 링크를 두지 않는다. */
+    var canLinkShot = !look.solo && !look.hidden && !look.soldout && state.focusId !== look.id;
+    if (canLinkShot) {
+      var shotLink = el('a', 'shot-link');
+      shotLink.href = '?set=' + encodeURIComponent(look.id);
+      shotLink.setAttribute('aria-label', (look.name || look.keyMain || '세트') + ' — 이 세트만 보기');
+      shotLink.appendChild(fig);
+      card.appendChild(shotLink);
+    } else {
+      card.appendChild(fig);
+    }
 
     var body = el('div', 'look-body');
     var head = el('div', 'look-head');
@@ -976,11 +1038,12 @@
       }
       foot.appendChild(sum);
 
-      var buy = el('a', 'buy', keyItem.search ? '쿠팡 검색 결과 보기 →' : '이 세트 상품 보기 →');
-      buy.href = keyItem.url;
-      buy.target = '_blank';
-      buy.rel = keyItem.affiliate === false ? 'noopener' : 'sponsored noopener';
-      buy.setAttribute('aria-label', look.name + (keyItem.search ? ' 세트의 핵심 품목 쿠팡 검색 결과로 이동' : ' 세트의 핵심 상품 페이지로 이동'));
+      /* 「이 세트 상품 보기 ↓」는 외부 상품 페이지가 아니라 이 카드 안의 구성 상품 목록(.picks)으로 이동한다.
+         개별 상품 구매 링크(.picks a)는 그대로 외부 상품 페이지로 연결된다. */
+      var buy = el('button', 'buy', '이 세트 상품 보기 ↓');
+      buy.type = 'button';
+      buy.setAttribute('aria-label', look.name + ' 세트의 구성 상품 목록으로 이동');
+      buy.addEventListener('click', function () { scrollToPicks(card, picks); });
       foot.appendChild(buy);
       body.appendChild(foot);
     }
@@ -1317,10 +1380,13 @@
   }
 
   /* 목록 아래 '더보기 (N개 남음)' 버튼 — 남은 항목이 있을 때만 보인다.
-     클릭하면 그 탭의 노출 개수를 20개 늘리고 다시 그린다. */
+     클릭하면 그 탭의 노출 개수를 20개 늘리고, 이미 그려진 카드는 그대로 둔 채
+     새 카드만 아래에 이어 붙인다(appendLooks · appendLiving). */
   function updateMoreButton(hostId, axis, total, shownCount, forceHide) {
     var host = document.getElementById(hostId);
     if (!host) return;
+    /* 키보드로 '더보기'를 눌렀다면 버튼을 다시 만들 뒤에도 포커스를 이어 준다 */
+    var hadFocus = !!(document.activeElement && host.contains(document.activeElement));
     host.innerHTML = '';
     var remaining = total - shownCount;
     if (forceHide || !axis || remaining <= 0) { host.hidden = true; return; }
@@ -1330,10 +1396,12 @@
     btn.setAttribute('data-more-axis', axis);
     btn.addEventListener('click', function () {
       state.shown[axis] = (state.shown[axis] || PAGE_SIZE) + PAGE_SIZE;
-      if (axis === 'style' || axis === 'beauty') renderLooks(axis);
-      else renderLiving(axis);
+      /* 같은 목록 맨 아래에 새 카드만 덧붙인다 — 목록을 지우고 다시 그리지 않아 화면이 흔들리지 않는다 */
+      if (axis === 'style' || axis === 'beauty') appendLooks(axis);
+      else appendLiving(axis);
     });
     host.appendChild(btn);
+    if (hadFocus) { try { btn.focus({ preventScroll: true }); } catch (e) { try { btn.focus(); } catch (e2) { /* ignore */ } } }
   }
 
   function renderLooks(axis) {
@@ -1384,6 +1452,44 @@
     if (holdH > 0) host.style.minHeight = prevMinH;
     if (countEl) countEl.textContent = focused ? (total + '세트 중 1') : (filteredTotal + '세트');
     updateMoreButton(axis + '-more', axis, filteredTotal, visible.length, !!focused);
+    updateIndexStatus();
+    updateFocusBars();
+  }
+
+  /* '더보기' — 이미 그려진 세트 카드 DOM 은 그대로 두고, 새로 열린 카드(최대 20개)만 아래에 이어 붙인다.
+     (renderLooks 처럼 host.innerHTML = '' 로 지우고 다시 그리면 목록이 흔들여 보인다.)
+     필터·검색·탭 전환·포커스 변경 때는 resetShown() 뒤 renderLooks 가 기존대로 전체를 다시 그린다. */
+  function appendLooks(axis) {
+    var host = document.getElementById(axis + '-looks');
+    var countEl = document.getElementById(axis + '-count');
+    var data = state.data;
+    if (!host || !data) { renderLooks(axis); return; }
+    var wanted = state.focusId ? findLookById(state.focusId) : null;
+    if (wanted && wanted.type === axis) { renderLooks(axis); return; } /* 포커스 보기에는 '더보기' 버튼이 없다 */
+    var list = looksFor(axis);
+    if (window.ONFIT_RANKING) {
+      list = window.ONFIT_RANKING.order(list, function (l) { return l.id; }, state.ranking, state.rankingSettings);
+    }
+    var filteredTotal = list.length;
+    var cards = host.querySelectorAll('.look');
+    var oldShown = cards.length;
+    /* 지금 DOM 카드가 현재 목록의 앞부분과 같은 순서인지 확인한다 — 다르면(정렬·로테이션 슬롯 변경 등)
+       전체를 다시 그려 중복·누락을 막는다. */
+    var sameOrder = oldShown > 0 && oldShown <= filteredTotal;
+    for (var i = 0; sameOrder && i < oldShown; i++) {
+      if (cards[i].id !== 'look-' + list[i].id) sameOrder = false;
+    }
+    if (!sameOrder) { renderLooks(axis); return; }
+    var target = Math.min(Math.max(state.shown[axis] || PAGE_SIZE, oldShown), filteredTotal);
+    if (target <= oldShown) {
+      updateMoreButton(axis + '-more', axis, filteredTotal, oldShown, false);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    for (var k = oldShown; k < target; k++) frag.appendChild(buildLook(list[k], data));
+    host.appendChild(frag);
+    if (countEl) countEl.textContent = filteredTotal + '세트';
+    updateMoreButton(axis + '-more', axis, filteredTotal, target, false);
     updateIndexStatus();
     updateFocusBars();
   }
@@ -1757,6 +1863,42 @@
       else countEl.textContent = total + '종 중 ' + cards.length + '종';
     }
     updateMoreButton(axis + '-more', axis, cards.length, visibleCards.length, showSheet || !!focused);
+    updateIndexStatus();
+    updateItemFocusBars();
+  }
+
+  /* '더보기'(생활·핫딜 카드 보기) — 이미 그려진 상품 카드는 그대로 두고 새 카드만 아래에 이어 붙인다.
+     용품 시트(표) 보기·한 상품만 보기에는 '더보기' 버튼이 없으므로 그때는 전체를 다시 그린다. */
+  function appendLiving(axis) {
+    var host = document.getElementById(axis + '-looks');
+    var countEl = document.getElementById(axis + '-count');
+    if (!host) return;
+    if (!state.living) { renderLiving(axis); return; }
+    var focused = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
+    var showSheet = (axis === 'living' && state.livingView === 'sheet' && !focused);
+    if (focused || showSheet) { renderLiving(axis); return; }
+    var total = livingTabTotal(axis);
+    var cards = livingCards(axis);
+    var nodes = host.querySelectorAll('.lcard');
+    var oldShown = nodes.length;
+    var sameOrder = oldShown > 0 && oldShown <= cards.length;
+    for (var i = 0; sameOrder && i < oldShown; i++) {
+      if (nodes[i].getAttribute('data-set-id') !== cards[i].item.id) sameOrder = false;
+    }
+    if (!sameOrder) { renderLiving(axis); return; }
+    var target = Math.min(Math.max(state.shown[axis] || PAGE_SIZE, oldShown), cards.length);
+    if (target <= oldShown) {
+      updateMoreButton(axis + '-more', axis, cards.length, oldShown, false);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    for (var k = oldShown; k < target; k++) frag.appendChild(buildLivingCard(cards[k].item, cards[k].cat, axis));
+    host.appendChild(frag);
+    if (countEl) {
+      if (cards.length === total) countEl.textContent = total + '종';
+      else countEl.textContent = total + '종 중 ' + cards.length + '종';
+    }
+    updateMoreButton(axis + '-more', axis, cards.length, target, false);
     updateIndexStatus();
     updateItemFocusBars();
   }

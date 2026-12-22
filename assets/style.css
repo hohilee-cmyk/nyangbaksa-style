@@ -227,7 +227,9 @@ a{color:var(--accent-ink)}
 }
 
 /* ── 목록 '더보기' 버튼(한 번에 20개씩) ── */
-.more-wrap{display:flex;justify-content:center;margin:18px 0 0}
+/* '더보기' 버튼은 스크롤 앵커에서 뺀다 — 카드를 아래에 덧붙일 때 브라우저가 버튼을 따라
+   페이지를 아래로 끌어내리지 않고, 보던 자리 그대로 새 카드가 아래로 이어진다 */
+.more-wrap{display:flex;justify-content:center;margin:18px 0 0;overflow-anchor:none}
 .more-wrap[hidden]{display:none}
 .more-btn{
   min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-strong);
@@ -243,6 +245,12 @@ a{color:var(--accent-ink)}
   background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;box-shadow:none;
 }
+/* 세트 카드 사진 클릭 → 그 세트만 보기(?set=<세트ID>) */
+.shot-link{display:block;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgba(168,92,116,.12)}
+.shot-link .shot img{transition:opacity .15s ease}
+.shot-link:hover .shot img{opacity:.95}
+.shot-link:active .shot img{opacity:.9}
+.shot-link:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
 .shot{position:relative;margin:0;background:#f7ede7}
 /* 모델 컷 원본(900×1200 = 3:4)과 같은 비율로 둔다 — 4:5 로 잘라 발끝이 잘리던 문제 수정 (2026-12-21) */
 .shot img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 50%}
@@ -282,18 +290,29 @@ a{color:var(--accent-ink)}
 .look-hook{margin:7px 0 0;font-size:15px;line-height:1.45;font-weight:800;color:var(--sage)}
 .look-name{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:.01em}
 
-/* ── 세트 아래 짧은 이야기 3칸(스토리 탭) ── */
-.story{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+/* ── 세트 아래 짧은 이야기 3칸(스토리 탭) — 2026-12-22 가독성 개선 ──
+   첫 문장(질문 훅)은 굵은 리드로 앞세우고, 긴 글은 세 줄로 접어 [더 읽기] 버튼으로 펼친다. */
+.story{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
 .story-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .story-tabs::-webkit-scrollbar{display:none}
 .story-tab{
   flex:0 0 auto;appearance:none;border:1px solid var(--line-strong);background:var(--paper-2);color:var(--muted);
-  border-radius:999px;padding:0 14px;min-height:34px;line-height:32px;
-  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  border-radius:999px;padding:0 14px;min-height:36px;line-height:34px;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
 .story-tab[aria-selected="true"]{background:var(--rose-soft);border-color:#f2cdc0;color:var(--rose-ink);font-weight:800}
-.story-body{margin:10px 0 0;font-size:13.5px;line-height:1.7;color:#4a413b}
+.story-body{margin:12px 0 0;font-size:14.5px;line-height:1.82;letter-spacing:-.01em;color:#3f3630;word-break:keep-all}
 .story-body.is-empty{display:none}
+.story-lead{display:block;margin:0 0 5px;font-size:15px;line-height:1.6;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.story-text{display:block}
+.story-body.is-clamped .story-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story-more{
+  display:inline-flex;align-items:center;justify-content:center;margin:9px 0 0;min-height:32px;padding:0 13px;
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--paper-2);color:var(--accent-ink);
+  font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+}
+.story-more:active{background:var(--rose-soft)}
+.story-more:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 
 /* ── 상황·감성 인덱스(단어가 data/index.json 에 들어오면 나타난다) ── */
 .index-bar{border-bottom:1px solid var(--line);background:var(--paper);padding:10px 0 0}
@@ -327,7 +346,16 @@ a{color:var(--accent-ink)}
 .look-why{margin:12px 0 0;font-size:14px;line-height:1.68;color:#4a413b}
 
 /* 상품 줄 */
-.picks{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.picks{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line);border-radius:10px;scroll-margin-top:84px}
+.picks:focus{outline:none}
+/* 「이 세트 상품 보기 ↓」로 내려왔을 때 목록을 잠깐 강조 */
+.picks--flash{animation:picks-flash 1.6s ease-out 1}
+@keyframes picks-flash{
+  0%{background:var(--rose-soft);box-shadow:0 0 0 2px var(--rose)}
+  60%{background:var(--rose-soft);box-shadow:0 0 0 2px rgba(168,92,116,.35)}
+  100%{background:transparent;box-shadow:0 0 0 2px transparent}
+}
+@media (prefers-reduced-motion:reduce){.picks--flash{animation:none;background:var(--rose-soft)}}
 .pick{
   display:flex;align-items:center;gap:10px;
   padding:10px 0;border-bottom:1px solid var(--line);
@@ -372,13 +400,16 @@ a{color:var(--accent-ink)}
 .sum{margin:0;display:flex;flex-direction:column;line-height:1.25}
 .sum small{font-size:11.5px;font-weight:700;color:var(--muted)}
 .sum b{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-top:2px}
+/* 「이 세트 상품 보기 ↓」 — 카드 안 .picks 목록으로 스크롤하는 버튼 */
 .buy{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  min-height:48px;padding:0 18px;border-radius:12px;
+  min-height:48px;padding:0 18px;border-radius:12px;border:0;
   background:var(--accent);color:#fff;text-decoration:none;
-  font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+  font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
 }
+.buy:hover{background:var(--accent-ink)}
 .buy:active{background:var(--accent-ink)}
+.buy:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .look-post{display:inline-block;margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .aff-line{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
 .look-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
@@ -564,20 +595,37 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
   outline:none;
 }
 .share-url:focus{border-color:var(--rose,var(--brand))}
-.share-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+/* 7개 채널 — 카카오톡 1줄 전체 + X·네이버 블로그·밴드·페이스북·링크 복사·이메일(2열 3줄).
+   좁은 화면에서도 넘치지 않게 minmax(0,1fr) · 라벨은 말줄임 허용 */
+.share-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .share-opt{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  min-height:46px;padding:0 10px;border-radius:12px;box-sizing:border-box;
-  font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;
+  min-height:46px;padding:0 10px;border-radius:12px;box-sizing:border-box;border:0;
+  font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
   text-decoration:none;cursor:pointer;white-space:nowrap;
 }
+.share-opt span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .share-opt svg{flex:0 0 auto;display:block}
 .share-opt--kakao{grid-column:1 / -1;border:0;background:#FEE500;color:#191600}
 .share-opt--kakao:active{filter:brightness(.94)}
+.share-opt--x{background:#111;color:#fff}
+.share-opt--naver{background:#03C75A;color:#fff}
+.share-opt--band{background:#43C232;color:#fff}
+.share-opt--facebook{background:#1877F2;color:#fff}
+.share-opt--x:active,.share-opt--naver:active,.share-opt--band:active,.share-opt--facebook:active{filter:brightness(.94)}
 .share-opt--copy{border:0;background:var(--rose,var(--brand));color:#fff}
 .share-opt--copy:active{filter:brightness(.94)}
 .share-opt--mail{border:1px solid var(--line-strong,var(--line));background:transparent;color:var(--ink)}
 .share-opt--mail:active{background:var(--rose-soft,var(--brand-soft))}
+@media (max-width:359px){.share-opt{font-size:12.5px;gap:4px;padding:0 8px}}
+/* 휴대폰 공유 시트(navigator.share) 보조 버튼 — 지원 기기에서만 보인다 */
+.share-native{
+  display:block;width:100%;margin:10px 0 0;min-height:40px;border:1px dashed var(--line-strong,var(--line));border-radius:10px;
+  background:transparent;color:var(--accent-ink);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+}
+.share-native[hidden]{display:none}
+.share-native:active{background:var(--rose-soft,var(--brand-soft))}
+.share-native:focus-visible{outline:2px solid var(--rose,var(--brand));outline-offset:2px}
 .share-hint{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:var(--rose-soft,var(--brand-soft));color:var(--rose-ink,var(--brand-dark));font-size:11.5px;line-height:1.55;word-break:keep-all}
 .share-hint[hidden]{display:none}
 .share-opt:focus-visible{outline:2px solid var(--rose,var(--brand));outline-offset:2px}
@@ -602,6 +650,12 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
 .dlg .who--nam{background:var(--lavender-soft);border-color:#ddd3ea;color:var(--lavender-ink)}
 .figure{margin:16px 0 0}
 .figure img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+/* 글 속 세트 사진 클릭 → 그 세트만 보기(../?set=<세트ID>) */
+.figure-link{display:block;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:rgba(168,92,116,.12)}
+.figure-link img{transition:opacity .15s ease}
+.figure-link:hover img{opacity:.95}
+.figure-link:active img{opacity:.9}
+.figure-link:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .figure figcaption{margin:7px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
 .look-links{display:grid;gap:10px;margin:12px 0 0}
 .look-link{display:flex;gap:12px;align-items:center;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink)}
