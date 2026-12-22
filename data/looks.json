@@ -681,21 +681,6 @@
       "image": "assets/img/models/beauty-inlaws-glow-d3.webp"
     },
     {
-      "id": "search-004",
-      "name": "쿠팡 검색 — 그레이 헤링본 울 자켓",
-      "url": "https://link.coupang.com/a/jAHFauIu60",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "그레이 헤링본 울 자켓",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "그레이 헤링본 울 자켓",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
       "id": "search-005",
       "name": "쿠팡 검색 — 그린 컬러 코렉터",
       "url": "https://link.coupang.com/a/jAHFCm517Q",
@@ -723,21 +708,6 @@
       "network": "coupang",
       "search": true,
       "query": "글리터 섀도우",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "search-007",
-      "name": "쿠팡 검색 — 네이비 기모 스웻셔츠",
-      "url": "https://link.coupang.com/a/jAHIgnEg0W",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "네이비 기모 스웻셔츠",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "네이비 기모 스웻셔츠",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
@@ -816,21 +786,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "search-013",
-      "name": "쿠팡 검색 — 다크 차콜 그레이 울 싱글 숏 자켓",
-      "url": "https://link.coupang.com/a/jAHOKBxby0",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "다크 차콜 그레이 울 싱글 숏 자켓",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "다크 차콜 그레이 울 싱글 숏 자켓",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
       "id": "search-014",
       "name": "쿠팡 검색 — 데님 셔츠",
       "url": "https://link.coupang.com/a/jAHQlOCKe4",
@@ -903,21 +858,6 @@
       "network": "coupang",
       "search": true,
       "query": "라벤더 아로마 버블 입욕제",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "search-019",
-      "name": "쿠팡 검색 — 라벤더 앙고라 라운드 니트",
-      "url": "https://link.coupang.com/a/jAHSIxCyt2",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "라벤더 앙고라 라운드 니트",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "라벤더 앙고라 라운드 니트",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
@@ -1842,21 +1782,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "search-084",
-      "name": "쿠팡 검색 — 차콜 집업 니트 자켓",
-      "url": "https://link.coupang.com/a/jAJeBQdB9M",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "차콜 집업 니트 자켓",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "차콜 집업 니트 자켓",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
       "id": "search-085",
       "name": "쿠팡 검색 — 차콜 테일러드 울 자켓",
       "url": "https://link.coupang.com/a/jAJe9ufI3U",
@@ -2160,21 +2085,6 @@
       "network": "coupang",
       "search": true,
       "query": "트러커 자켓",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "search-106",
-      "name": "쿠팡 검색 — 민트 울 크루넥 니트",
-      "url": "https://link.coupang.com/a/jAJF1XrDoa",
-      "category": "검색",
-      "axis": "style",
-      "checkedAt": "2026-12-19",
-      "short": "민트 울 크루넥 니트",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "민트 울 크루넥 니트",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
@@ -3305,6 +3215,405 @@
       "affiliate": false,
       "network": "naver",
       "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(70,300원, 재고 50)입니다. 스웨이드 털 뮬, 브라운 색상입니다. 사이즈는 상품 페이지에서 선택합니다."
+    },
+    {
+      "id": "roem-herringbone-tailored-jacket",
+      "name": "[령은 PICK][온라인 단독][N배송] 로엠 헤링본 테일러드자켓 (유럽수입원단) RMJKG4TR11",
+      "price": 104730,
+      "origPrice": 199000,
+      "discount": 47,
+      "url": "https://smartstore.naver.com/main/products/13741263219",
+      "image": "assets/img/products/roem-herringbone-tailored-jacket.webp",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "그레이 헤링본 테일러드 자켓",
+      "seller": "roem 공식스토어",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 브랜드스토어 상품 페이지 확인값(정가 199,000원 → 47% 할인 104,730원, 무료배송, 재고 96, 별점 4.85·리뷰 39)입니다. 유럽 수입 원단의 그레이 헤링본 싱글 테일러드 자켓(로엠 RMJKG4TR11)으로, 감사 JSON의 오클리 포탈 자켓(대표 이미지가 선글라스)을 대체했습니다. 색상은 그레이 옵션을 선택합니다."
+    },
+    {
+      "id": "musinsa-merino-crewneck-ivory",
+      "name": "메리노 울 블렌드 하이게이지 크루 넥 니트 [아이보리]",
+      "price": 43900,
+      "url": "https://smartstore.naver.com/main/products/13894062797",
+      "image": "assets/img/products/musinsa-merino-crewneck-ivory.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "아이보리 파인게이지 크루넥 니트",
+      "seller": "그로우픽마켓",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(43,900원, 무료배송, 재고 303)입니다. 무신사 스탠다드(MUSINSA STANDARD) 메리노 울 블렌드 하이게이지 크루넥 니트 아이보리(MMBWLAZ10-IV)로, 화면 표기가 [아이보리]입니다. 리뷰 0건(별점 미표시)."
+    },
+    {
+      "id": "witeron-black-fleece-slacks",
+      "name": "위터온 데일리 여성 기모 밴딩 출근 바지 블랙",
+      "price": 8800,
+      "url": "https://www.coupang.com/vp/products/9136139420?itemId=26917716650",
+      "image": "assets/img/products/witeron-black-fleece-slacks.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "블랙 기모 밴딩 출근 바지",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-21 18:37 쿠팡 파트너스 API 집계(바닥가) 확인값 8,800원(42일 최저 5,700원)이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 위터온 데일리 여성 기모 밴딩 출근 바지 블랙(일자·세미와이드)으로, 모델 컷의 블랙 테이퍼드 슬랙스와 같은 색 계열입니다."
+    },
+    {
+      "id": "chakhangudu-sanderson-penny-loafer",
+      "name": "착한구두 여성용 샌더슨 페니 레더 로퍼 LFLTR3e851",
+      "price": 36720,
+      "url": "https://www.coupang.com/vp/products/6868009336?itemId=16420793385",
+      "image": "assets/img/products/chakhangudu-sanderson-penny-loafer.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "페니 레더 로퍼",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 05:36 쿠팡 파트너스 API 집계(바닥가) 확인값 36,720원(28일 최저 34,230원)이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 착한구두 여성용 샌더슨 페니 레더 로퍼 LFLTR3e851의 검정·아이보리 옵션으로, 두 세트(그레이 헤링본 오피스 → 검정, 민트 니트 → 아이보리)에 함께 연결했습니다. 대표 이미지는 검정 컷입니다."
+    },
+    {
+      "id": "zerostreet-charcoal-blazer",
+      "name": "[제로스트릿] 베이직 블레이저 자켓 BASIC BLAZER JACKET / CHARCOAL",
+      "price": 95000,
+      "origPrice": 169000,
+      "discount": 43,
+      "url": "https://smartstore.naver.com/main/products/13063575210",
+      "image": "assets/img/products/zerostreet-charcoal-blazer.webp",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "차콜 베이직 블레이저",
+      "seller": "제로스트릿 공식스토어",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 브랜드스토어 상품 페이지 확인값(정가 169,000원 → 43% 할인 95,000원, 무료배송, 재고 24, 별점 4.84·리뷰 19)입니다. 차콜 컬러의 여성 베이직 블레이저로, 감사 JSON의 퍼 카라 무스탕 숏 자켓(브라운 스웨이드·인조퍼)을 대체했습니다."
+    },
+    {
+      "id": "jrm-pink-ribbed-turtleneck",
+      "name": "여성 터틀넥 니트티 골지 폴라티 슬림핏 목폴라 핑크 블랙 화이트",
+      "price": 11200,
+      "origPrice": 13500,
+      "discount": 17,
+      "url": "https://smartstore.naver.com/main/products/8087739394",
+      "image": "assets/img/products/jrm-pink-ribbed-turtleneck.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "핑크 골지 터틀넥 니트",
+      "seller": "제이알엠",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 13,500원 → 17% 할인 11,200원, 배송비 3,000원, 재고 4,984, 별점 5.0·리뷰 1)입니다. 핑크·블랙·화이트 3색 옵션 중 핑크를 선택합니다. 대표 이미지가 머스터드(노란) 색상 컷이라 실제 핑크 옵션과 색이 달라 보일 수 있습니다."
+    },
+    {
+      "id": "podatme-navy-pin-tuck-slacks",
+      "name": "상수룩 촤르르 핀턱 슬림 세미와이드 하이웨스트 슬랙스 크림 크림색 네이비 차콜 블랙 검정",
+      "price": 24000,
+      "origPrice": 39000,
+      "discount": 38,
+      "url": "https://smartstore.naver.com/main/products/5524030027",
+      "image": "assets/img/products/podatme-navy-pin-tuck-slacks.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "네이비 하이웨스트 핀턱 슬랙스",
+      "seller": "포닷미",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 39,000원 → 38% 할인 24,000원, 별점 4.92·리뷰 13)입니다. 확인 시점 재고 3개로 적습니다. 크림·네이비·차콜·블랙 색상 중 네이비를 선택합니다."
+    },
+    {
+      "id": "yujeonres-black-ankle-boots",
+      "name": "요전레스 여성 앵클부츠 가을 겨울 숏부츠 가죽 발편한 워커",
+      "price": 26800,
+      "url": "https://www.coupang.com/vp/products/9769888088?itemId=29243038149",
+      "image": "assets/img/products/yujeonres-black-ankle-boots.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "블랙 레더 앵클부츠",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-21 11:08 쿠팡 파트너스 API 집계(바닥가) 확인값 26,800원이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 요전레스 여성 앵클부츠로 감사 JSON의 색상 표기는 검정입니다. 바닥가 대표 이미지는 브라운(레이스업) 컷이므로 검정 옵션의 실제 모양·굽은 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "milktea-lavender-angora-knit",
+      "name": "라벤더 앙고라 박시 니트 탑 (lavender)",
+      "price": 48000,
+      "url": "https://smartstore.naver.com/main/products/11434779487",
+      "image": "assets/img/products/milktea-lavender-angora-knit.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "라벤더 앙고라 박시 니트",
+      "seller": "밀크티클럽",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(48,000원, 재고 300)입니다. 라벤더 색상의 앙고라 박시 핏 풀오버 니트로, 감사 JSON의 우니크 앙고라 \"가디건\"을 대체했습니다. 리뷰 0건, 배송 조건은 상품 페이지에서 확인하세요."
+    },
+    {
+      "id": "aplus-simple-corduroy-pants",
+      "name": "[기모 코듀로이] 여성 겨울 기모 골덴바지 일자/베기핏/부츠컷 에이플심플 골지팬츠",
+      "price": 8820,
+      "url": "https://www.coupang.com/vp/products/8440581885?itemId=24415132670",
+      "image": "assets/img/products/aplus-simple-corduroy-pants.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "아이보리 기모 코듀로이 팬츠",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-21 18:24 쿠팡 파트너스 API 집계(바닥가) 확인값 8,820원이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 감사 JSON의 색상 표기는 아이보리입니다(바닥가 대표 이미지는 검정 컷). 기모 코듀로이 골덴바지로, 모델 컷의 골지 니트 팬츠와 소재 질감이 다릅니다."
+    },
+    {
+      "id": "andmore-cream-fur-slipper",
+      "name": "크림 아이보리 밍크 퍼 통굽 털슬리퍼 230 240 250 겨울 털샌들 여자 사무실 신발",
+      "price": 10900,
+      "origPrice": 21900,
+      "discount": 50,
+      "url": "https://smartstore.naver.com/main/products/12678559444",
+      "image": "assets/img/products/andmore-cream-fur-slipper.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "크림 밍크 퍼 슬리퍼",
+      "seller": "ANDMORE",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 21,900원 → 50% 할인 10,900원, 재고 1,200)입니다. 배송비 3,000원(10개마다 부과). 크림·베이지(품절)·블랙 옵션 중 크림을 선택합니다. 리뷰 0건."
+    },
+    {
+      "id": "seekonmi-mint-wool-knit",
+      "name": "여성 라운드 파스텔 민트 홀가먼드 베이직 봄 울 니트",
+      "price": 70900,
+      "url": "https://smartstore.naver.com/main/products/13156225710",
+      "image": "assets/img/products/seekonmi-mint-wool-knit.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "파스텔 민트 울 크루넥 니트",
+      "seller": "시크온미",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(70,900원, 재고 500)입니다. 라운드넥 파스텔 민트 홀가먼드 울 니트로, 상품명에 \"봄 울 니트\"로 표기된 얇은 계열입니다. 리뷰 0건."
+    },
+    {
+      "id": "dlroom-white-wide-slacks",
+      "name": "겨울 기모 여자정장바지 하이웨스트 와이드팬츠 밴딩 세미와이드슬랙스 화이트슬랙스 아이보리팬츠",
+      "price": 49900,
+      "origPrice": 72300,
+      "discount": 30,
+      "url": "https://smartstore.naver.com/main/products/7989072396",
+      "image": "assets/img/products/dlroom-white-wide-slacks.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "화이트 하이웨스트 와이드 슬랙스",
+      "seller": "디엘 ROOM",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 72,300원 → 30% 할인 49,900원, 무료배송, 재고 5,099,476, 별점 4.64·리뷰 2,808)입니다. 겨울 기모 하이웨스트 와이드 세미와이드 슬랙스로 화이트(아이보리) 색상을 선택합니다. 대표 이미지가 GIF라 정지 첫 프레임을 썸네일로 썼습니다."
+    },
+    {
+      "id": "musinsa-cable-crewneck-oatmeal",
+      "name": "무신사 스탠다드 MUSINSASTANDARD 케이블 크루 넥 니트 오트밀",
+      "price": 48800,
+      "url": "https://smartstore.naver.com/main/products/13483212499",
+      "image": "assets/img/products/musinsa-cable-crewneck-oatmeal.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "오트밀 케이블 크루넥 니트",
+      "seller": "와이비-컴퍼니",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(48,800원, 무료배송, 재고 50)입니다. 무신사 스탠다드 케이블 크루넥 니트 오트밀 색으로, 감사 JSON의 \"초록원숭이들\" 상품(판매자 사정으로 운영 중지)을 같은 모델의 다른 판매처 상품으로 대체했습니다. 리뷰 0건."
+    },
+    {
+      "id": "fitozim-men-corduroy-navy",
+      "name": "FITOJIM 남자 골덴바지 원턱 코듀로이 밴딩 와이드 팬츠 바지 기모 선택가능",
+      "price": 10900,
+      "url": "https://www.coupang.com/vp/products/9784171988?itemId=29293033341",
+      "image": "assets/img/products/fitozim-men-corduroy-navy.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "네이비 와이드 코듀로이 팬츠",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 07:47 쿠팡 파트너스 API 집계(바닥가) 확인값 10,900원이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 감사 JSON의 색상 표기는 네이비입니다(바닥가 대표 이미지는 브라운 컷). 남성 원턱 코듀로이 와이드 팬츠입니다."
+    },
+    {
+      "id": "losts-boston-suede-mule",
+      "name": "로트스 보스턴 스웨이드 커플 가죽 키높이 뮬 클로그 샌들 슬리퍼 보아털 울 신발 슈즈 브라운 베이지 블랙 사계절 봄 여름 가을 겨울",
+      "price": 29800,
+      "url": "https://smartstore.naver.com/main/products/10504265093",
+      "image": "assets/img/products/losts-boston-suede-mule.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "브라운 스웨이드 보아털 뮬",
+      "seller": "미스터제이슨",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(29,800원, 무료배송, 재고 77,917)입니다. 브라운 스웨이드 보아털 뮬·클로그 형태로, 모델 컷의 뒤축이 닫힌 스웨이드 퍼 슬리퍼와 달리 뒤꿈치가 트인 클로그형입니다. 색상은 브라운 옵션을 선택합니다. 리뷰 0건."
+    },
+    {
+      "id": "bessie-fleece-sweatshirt-navy",
+      "name": "베씨 남성 인조양털 무지 맨투맨 긴팔티셔츠 남자 기모 라운드넥",
+      "price": 6900,
+      "url": "https://www.coupang.com/vp/products/9638867922?itemId=27375251875",
+      "image": "assets/img/products/bessie-fleece-sweatshirt-navy.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-21",
+      "short": "네이비 기모 인조양털 맨투맨",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-21 19:57 쿠팡 파트너스 API 집계(바닥가) 확인값 6,900원이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 감사 JSON의 색상 표기는 네이비입니다(바닥가 대표 이미지는 어두운 색 컷). 안쪽이 인조양털 안감으로, 모델 컷의 무지 기모 맨투맨과 안감 형태가 다릅니다."
+    },
+    {
+      "id": "musinsa-wide-sweatpants-melange",
+      "name": "MUSINSA 무신사 스탠다드 와이드 스웨트 팬츠 멜란지 라이트 그레이",
+      "price": 26880,
+      "origPrice": 38400,
+      "discount": 30,
+      "url": "https://smartstore.naver.com/main/products/13512281710",
+      "image": "assets/img/products/musinsa-wide-sweatpants-melange.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "멜란지 라이트 그레이 와이드 스웻팬츠",
+      "seller": "바이로그01",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 38,400원 → 30% 할인 26,880원, 무료배송, 재고 500)입니다. 무신사 스탠다드 와이드 스웨트 팬츠 멜란지 라이트 그레이로, 모델 컷의 멜란지 그레이보다 한 톤 밝습니다. 리셀 스마트스토어(관심고객 5, 리뷰 0건) 상품입니다."
+    },
+    {
+      "id": "northface-basic-slide-charcoal",
+      "name": "[노스페이스 공식] NS81S04D 베이직 슬라이드 CHARCOAL",
+      "price": 31500,
+      "origPrice": 45000,
+      "discount": 30,
+      "url": "https://smartstore.naver.com/main/products/13342744621",
+      "image": "assets/img/products/northface-basic-slide-charcoal.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "차콜 베이직 슬라이드",
+      "seller": "노스페이스 공식 스토어",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 브랜드스토어 상품 페이지 확인값(정가 45,000원 → 30% 할인 31,500원, 무료배송, 별점 5.0·리뷰 1)입니다. 확인 시점 재고 4개로 적습니다(최대구매 3개). CHARCOAL 색상입니다."
+    },
+    {
+      "id": "yongdoen-knit-zip-cardigan",
+      "name": "가을 남자 오버핏 가디건 남자니트집업 캐시미어 혼방 투웨이",
+      "price": 39800,
+      "origPrice": 65000,
+      "discount": 38,
+      "url": "https://smartstore.naver.com/main/products/7293084016",
+      "image": "assets/img/products/yongdoen-knit-zip-cardigan.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "차콜 오버핏 니트 집업 가디건",
+      "seller": "용된다",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 65,000원 → 38% 할인 39,800원, 배송비 3,000원·70,000원 이상 무료, 재고 4,216, 별점 4.65·리뷰 310)입니다. 차콜 계열의 두꺼운 골지 니트 집업 가디건(투웨이 지퍼·스탠드 칼라·캐시미어 혼방)으로, 감사 JSON의 Sevenmoon 플리스 집업(후리스)을 대체했습니다. 색상 옵션 사진 중 차콜·다크그레이 계열 컷을 썸네일로 썼습니다."
+    },
+    {
+      "id": "oslo-n59-padded-slipper",
+      "name": "오슬로 N59 남여공용 패딩 슬리퍼 방한 겨울 털 샌들 신발 경량 사무실",
+      "price": 19900,
+      "origPrice": 59000,
+      "discount": 66,
+      "url": "https://smartstore.naver.com/main/products/7552249525",
+      "image": "assets/img/products/oslo-n59-padded-slipper.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "다크 차콜 패딩 퍼 슬리퍼",
+      "seller": "오슬로 N59",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 브랜드스토어 상품 페이지 확인값(정가 59,000원 → 66% 할인 19,900원, 무료배송·오늘출발, 재고 11,083, 별점 4.7·리뷰 1,436)입니다. 색상 옵션 중 차콜을 선택합니다."
+    },
+    {
+      "id": "timepure-black-blazer",
+      "name": "TIMEPURE 남성용 정장코트 경량 슬림핏 오피스록 결혼식용 면접용 사계절 두버튼 블레이저 편안한 기본 블랙 양복 자켓",
+      "price": 28800,
+      "url": "https://www.coupang.com/vp/products/8926523274?itemId=26091393822",
+      "image": "assets/img/products/timepure-black-blazer.webp",
+      "category": "아우터",
+      "axis": "style",
+      "checkedAt": "2026-12-20",
+      "short": "블랙 두버튼 슬림 블레이저",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-20 19:05 쿠팡 파트너스 API 집계(바닥가) 확인값 28,800원(20일 기록 최저 26,630원)이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 블랙 두버튼 싱글 블레이저로, 모델 컷의 더블브레스트 블레이저와 여밈 방식이 다릅니다."
+    },
+    {
+      "id": "edition-burgundy-turtleneck",
+      "name": "에디션 버건디 캐시미어 블렌디드 긴목 폴라티 터틀넥 NC2001F4EU1624WN",
+      "price": 39600,
+      "origPrice": 99000,
+      "discount": 60,
+      "url": "https://smartstore.naver.com/main/products/13845442708",
+      "image": "assets/img/products/edition-burgundy-turtleneck.webp",
+      "category": "상의",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "버건디 캐시미어 블렌드 터틀넥",
+      "seller": "2001분당점 에디션",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 99,000원 → 60% 할인 39,600원, 배송비 2,500원·129,000원 이상 무료, 재고 53, 별점 5.0·리뷰 3)입니다. 버건디 색상의 캐시미어 블렌디드 긴목 터틀넥(에디션 NC2001F4EU1624WN, 기본핏)으로, 감사 JSON의 탑텐 메리노 터틀넥(버건디 옵션 미노출)을 대체했습니다. 소재는 아크릴 51%·폴리에스터 40%·모 5%·캐시미어 4%입니다."
+    },
+    {
+      "id": "ziozia-charcoal-suit-slacks",
+      "name": "지오지아 울 블렌디드 데일리 수트 슬랙스(차콜그레이)",
+      "price": 39000,
+      "origPrice": 139000,
+      "discount": 71,
+      "url": "https://smartstore.naver.com/main/products/10864944613",
+      "image": "assets/img/products/ziozia-charcoal-suit-slacks.webp",
+      "category": "팬츠",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "차콜그레이 울 블렌드 수트 슬랙스",
+      "seller": "지오지아 스토어",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 스마트스토어 상품 페이지 확인값(정가 139,000원 → 71% 할인 39,000원, 무료배송, 재고 1,055, 별점 4.78·리뷰 9)입니다. 차콜그레이 울 블렌디드 수트 슬랙스(지오지아 ABF5SP1301, 기본핏)로, 감사 JSON의 모던바이브 벌룬 트레이닝 바지를 대체했습니다. 클리어런스 상품(교환 불가·반품만 가능)이고 일부 사이즈(34·36)는 품절입니다."
+    },
+    {
+      "id": "elcanto-matsu-penny-loafer",
+      "name": "엘칸토 마쯔 남성 페니 로퍼 3.5cm LCMD82I111",
+      "price": 36750,
+      "url": "https://www.coupang.com/vp/products/4799764017?itemId=6160135587",
+      "image": "assets/img/products/elcanto-matsu-penny-loafer.webp",
+      "category": "슈즈",
+      "axis": "style",
+      "checkedAt": "2026-12-22",
+      "short": "블랙 페니 로퍼 (3.5cm)",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 05:48 쿠팡 파트너스 API 집계(바닥가) 확인값 36,750원이며, 쿠팡 상품 페이지는 자동 조회가 막혀(403) 이후 재확인하지 못했습니다. 감사 JSON의 색상 표기는 블랙입니다(바닥가 대표 이미지는 다크 브라운 계열 컷). 엘칸토 마쯔 남성 페니 로퍼 3.5cm, 사이즈는 상품 페이지에서 선택합니다."
     }
   ],
   "looks": [
@@ -5611,32 +5920,44 @@
         {
           "label": "아우터",
           "name": "그레이 헤링본 울 자켓",
-          "meta": "울 70%·폴리에스터 30% · 예상 14만~20만 원대"
+          "meta": "헤링본 테일러드 자켓 · 104,730원"
         },
         {
           "label": "상의",
           "name": "아이보리 파인게이지 크루넥 니트",
-          "meta": "램스울·캐시미어 혼방 · 예상 4만~7만 원대"
+          "meta": "메리노 울 하이게이지 크루넥 · 43,900원"
         },
         {
           "label": "하의",
           "name": "블랙 테이퍼드 슬랙스",
-          "meta": "울·폴리에스터 혼방(기모 안감) · 예상 5만~8만 원대"
+          "meta": "기모 밴딩 슬랙스 (블랙) · 8,800원"
         },
         {
           "label": "신발",
           "name": "블랙 레더 로퍼",
-          "meta": "소가죽 · 예상 10만~16만 원대"
+          "meta": "페니 레더 로퍼 (검정) · 36,720원"
         }
       ],
       "items": [
         {
-          "id": "search-004",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "roem-herringbone-tailored-jacket",
+          "match": "모델 컷의 그레이 헤링본 울 자켓과 같은 계열 — 그레이 헤링본 테일러드 자켓 (로엠 RMJKG4TR11)",
+          "key": true
+        },
+        {
+          "id": "musinsa-merino-crewneck-ivory",
+          "match": "모델 컷과 같은 아이보리 파인게이지 크루넥 니트 — 메리노 울 블렌드 하이게이지 크루 넥 니트 [아이보리]"
+        },
+        {
+          "id": "witeron-black-fleece-slacks",
+          "match": "모델 컷과 같은 블랙 테이퍼드 슬랙스 — 위터온 기모 밴딩 출근 바지 블랙"
+        },
+        {
+          "id": "chakhangudu-sanderson-penny-loafer",
+          "match": "모델 컷과 같은 블랙 레더 페니 로퍼 — 착한구두 샌더슨 페니 레더 로퍼 (검정 옵션)"
         }
       ],
-      "note": "구성은 그레이 헤링본 울 자켓 · 아이보리 파인게이지 크루넥 니트 · 블랙 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 예상 가격대는 33만~51만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 그레이 헤링본 울 자켓 · 아이보리 파인게이지 크루넥 니트 · 블랙 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 연결 상품은 로엠 헤링본 테일러드 자켓(104,730원·정가 199,000원의 47% 할인) · 무신사 스탠다드 메리노 울 블렌드 하이게이지 크루넥 니트 아이보리(43,900원) · 위터온 여성 기모 밴딩 출근 바지 블랙(8,800원) · 착한구두 샌더슨 페니 레더 로퍼 검정(36,720원)이며, 합계 194,150원입니다. 감사 JSON의 오클리 포탈 자켓은 대표 이미지가 선글라스여서 로엠 헤링본 자켓으로 교체했습니다. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-21~22 쿠팡 파트너스 집계(바닥가) 확인값이며, 색·소재·핏·배송비는 상품 페이지에서 확인하세요. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -5679,32 +6000,44 @@
         {
           "label": "아우터",
           "name": "다크 차콜 그레이 울 싱글 숏 자켓",
-          "meta": "울 80% 혼방 · 예상 12만~18만 원대"
+          "meta": "차콜 베이직 블레이저 · 95,000원"
         },
         {
           "label": "상의",
           "name": "더스티 핑크 골지 터틀넥 니트",
-          "meta": "메리노울·나일론 혼방 · 예상 5만~8만 원대"
+          "meta": "골지 터틀넥 (핑크) · 11,200원"
         },
         {
           "label": "하의",
           "name": "네이비 하이웨이스트 와이드 슬랙스",
-          "meta": "울·폴리에스터 혼방 · 예상 6만~9만 원대"
+          "meta": "하이웨스트 슬랙스 (네이비) · 24,000원"
         },
         {
           "label": "신발",
           "name": "블랙 블록힐 레더 앵클 부츠",
-          "meta": "소가죽 · 예상 11만~17만 원대"
+          "meta": "레더 앵클부츠 (검정) · 26,800원"
         }
       ],
       "items": [
         {
-          "id": "search-013",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "zerostreet-charcoal-blazer",
+          "match": "모델 컷의 다크 차콜 그레이 싱글 숏 자켓과 같은 계열 — 차콜 베이직 블레이저 (제로스트릿)",
+          "key": true
+        },
+        {
+          "id": "jrm-pink-ribbed-turtleneck",
+          "match": "모델 컷과 같은 더스티 핑크 골지 터틀넥 니트 — 핑크 옵션"
+        },
+        {
+          "id": "podatme-navy-pin-tuck-slacks",
+          "match": "모델 컷과 같은 네이비 하이웨스트 와이드 슬랙스 — 네이비 옵션"
+        },
+        {
+          "id": "yujeonres-black-ankle-boots",
+          "match": "모델 컷과 같은 블랙 레더 앵클부츠 — 검정 옵션"
         }
       ],
-      "note": "구성은 다크 차콜 그레이 울 싱글 숏 자켓 · 더스티 핑크 골지 터틀넥 니트 · 네이비 하이웨이스트 와이드 슬랙스 · 블랙 블록힐 레더 앵클 부츠입니다. 예상 가격대는 34만~52만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 다크 차콜 그레이 울 싱글 숏 자켓 · 더스티 핑크 골지 터틀넥 니트 · 네이비 하이웨이스트 와이드 슬랙스 · 블랙 블록힐 레더 앵클 부츠입니다. 연결 상품은 제로스트릿 베이직 블레이저 차콜(95,000원·정가 169,000원의 43% 할인) · 제이알엠 골지 터틀넥 핑크(11,200원·정가 13,500원의 17% 할인, 배송비 3,000원) · 포닷미 핀턱 세미와이드 슬랙스 네이비(24,000원·정가 39,000원의 38% 할인) · 요전레스 여성 앵클부츠(26,800원)이며, 합계 157,000원(배송비 별도)입니다. 감사 JSON의 퍼 카라 무스탕 숏 자켓은 브라운 스웨이드·인조퍼로 모델 컷의 차콜 울 블레이저와 달라 제로스트릿 블레이저로 교체했습니다. 제이알엠 터틀넥은 대표 이미지가 머스터드 색상 컷이라 실제 핑크 옵션과 색이 다르게 보일 수 있고, 포닷미 슬랙스는 재고 3개로 적으며, 요전레스 앵클부츠는 바닥가 대표 이미지가 브라운 레이스업 컷이라 검정 옵션의 모양·굽은 상품 페이지에서 확인하세요. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-21 쿠팡 파트너스 집계(바닥가) 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -6180,27 +6513,35 @@
         {
           "label": "상의·아우터",
           "name": "라벤더 앙고라 라운드 니트",
-          "meta": "앙고라·나일론 혼방 · 예상 7만~11만 원대"
+          "meta": "앙고라 박시 니트 (라벤더) · 48,000원"
         },
         {
           "label": "하의",
           "name": "아이보리 골지 니트 와이드 팬츠",
-          "meta": "아크릴·울 혼방 · 예상 4만~7만 원대"
+          "meta": "기모 코듀로이 골덴바지 · 8,820원"
         },
         {
           "label": "신발",
           "name": "크림 아이보리 퍼 슬리퍼",
-          "meta": "플리스·스웨이드 · 예상 3만~5만 원대"
+          "meta": "밍크 퍼 털슬리퍼 · 10,900원"
         }
       ],
       "items": [
         {
-          "id": "search-019",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "milktea-lavender-angora-knit",
+          "match": "모델 컷과 같은 라벤더 앙고라 라운드넥 풀오버 니트 — 라벤더 앙고라 박시 니트 탑",
+          "key": true
+        },
+        {
+          "id": "aplus-simple-corduroy-pants",
+          "match": "모델 컷의 아이보리 와이드 팬츠와 같은 색 계열 — 아이보리 기모 코듀로이 골덴바지 (아이보리 옵션)"
+        },
+        {
+          "id": "andmore-cream-fur-slipper",
+          "match": "모델 컷과 같은 크림 밍크 퍼 슬리퍼 (크림 옵션)"
         }
       ],
-      "note": "구성은 라벤더 앙고라 라운드 니트 · 아이보리 골지 니트 와이드 팬츠 · 크림 아이보리 퍼 슬리퍼입니다. 예상 가격대는 14만~23만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 라벤더 앙고라 라운드 니트 · 아이보리 골지 니트 와이드 팬츠 · 크림 아이보리 퍼 슬리퍼입니다. 연결 상품은 밀크티클럽 라벤더 앙고라 박시 니트 탑(48,000원) · 에이플심플 여성 기모 코듀로이 골덴바지 아이보리(8,820원) · ANDMORE 크림 아이보리 밍크 퍼 통굽 털슬리퍼(10,900원+배송비 3,000원)이며, 합계 67,720원(배송비 별도)입니다. 감사 JSON의 우니크 앙고라 \"가디건\"은 앞버튼 가디건이어서 모델 컷의 풀오버 니트로 교체했고, 하의는 모델 컷의 골지 니트 팬츠와 소재(코듀로이)가 다른 아이보리 골덴바지를 유지했습니다. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-21 쿠팡 파트너스 집계(바닥가) 확인값이며, 색·소재·핏·배송비는 상품 페이지에서 확인하세요. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "home"
       ],
@@ -6676,32 +7017,44 @@
         {
           "label": "아우터",
           "name": "블랙 더블브레스트 울 자켓",
-          "meta": "울 80% 혼방 · 예상 15만~22만 원대"
+          "meta": "블랙 두버튼 슬림 블레이저 · 28,800원"
         },
         {
           "label": "상의",
           "name": "버건디 메리노 터틀넥 니트",
-          "meta": "메리노울 100% · 예상 6만~9만 원대"
+          "meta": "버건디 캐시미어 블렌드 터틀넥 · 39,600원"
         },
         {
           "label": "하의",
           "name": "다크 차콜 울 테이퍼드 슬랙스",
-          "meta": "울 혼방 · 예상 6만~9만 원대"
+          "meta": "울 블렌드 수트 슬랙스 (차콜그레이) · 39,000원"
         },
         {
           "label": "신발",
           "name": "블랙 레더 로퍼",
-          "meta": "소가죽 · 예상 11만~16만 원대"
+          "meta": "페니 로퍼 (블랙) · 36,750원"
         }
       ],
       "items": [
         {
-          "id": "slacks-men",
-          "match": "세트 구성 '다크 차콜 울 테이퍼드 슬랙스'에 맞춘 기모 슬랙스 — 색·옵션은 상품 페이지에서 확인",
+          "id": "timepure-black-blazer",
+          "match": "모델 컷과 같은 블랙 블레이저 — TIMEPURE 남성 두버튼 슬림 블레이저 (여밈 방식은 싱글)",
           "key": true
+        },
+        {
+          "id": "edition-burgundy-turtleneck",
+          "match": "모델 컷과 같은 버건디 긴목 터틀넥 니트 — 에디션 캐시미어 블렌디드 터틀넥"
+        },
+        {
+          "id": "ziozia-charcoal-suit-slacks",
+          "match": "모델 컷과 같은 다크 차콜 울 테이퍼드 슬랙스 — 지오지아 울 블렌디드 수트 슬랙스 차콜그레이"
+        },
+        {
+          "id": "elcanto-matsu-penny-loafer",
+          "match": "모델 컷과 같은 블랙 페니 로퍼 — 엘칸토 마쯔 남성 페니 로퍼 3.5cm (블랙 옵션)"
         }
       ],
-      "note": "구성은 블랙 더블브레스트 울 자켓 · 버건디 메리노 터틀넥 니트 · 다크 차콜 울 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 예상 가격대는 38만~56만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
+      "note": "구성은 블랙 더블브레스트 울 자켓 · 버건디 메리노 터틀넥 니트 · 다크 차콜 울 테이퍼드 슬랙스 · 블랙 레더 로퍼입니다. 연결 상품은 TIMEPURE 남성 정장코트 블랙(28,800원) · 에디션 버건디 캐시미어 블렌디드 긴목 폴라티 터틀넥(39,600원·정가 99,000원의 60% 할인+배송비 2,500원) · 지오지아 울 블렌디드 데일리 수트 슬랙스 차콜그레이(39,000원·정가 139,000원의 71% 할인) · 엘칸토 마쯔 남성 페니 로퍼 3.5cm 블랙(36,750원)이며, 합계 144,150원(배송비 별도)입니다. 감사 JSON의 탑텐 터틀넥(버건디 옵션 미노출)과 모던바이브 벌룬 트레이닝바지(모델 컷의 슬림 슬랙스와 다름)를 에디션 터틀넥·지오지아 슬랙스로 교체했습니다. TIMEPURE 아우터는 두버튼 싱글 블레이저로 모델 컷의 더블브레스트와 여밈 방식이 다르며 유지했습니다. 지오지아 슬랙스는 클리어런스 상품(교환 불가·반품만, 34·36 사이즈 품절)이고, 엘칸토 로퍼는 바닥가 대표 이미지가 다크 브라운 계열 컷이라 실제 블랙 옵션 색은 상품 페이지에서 확인하세요. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-20~22 쿠팡 파트너스 집계(바닥가) 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "date"
       ],
@@ -6812,27 +7165,35 @@
         {
           "label": "상의·아우터",
           "name": "오트밀 케이블 크루넥 니트",
-          "meta": "울·캐시미어 혼방 · 예상 7만~11만 원대"
+          "meta": "오트밀 케이블 크루넥 니트 · 48,800원"
         },
         {
           "label": "하의",
           "name": "네이비 와이드 코듀로이 팬츠",
-          "meta": "코듀로이(면 100%) · 예상 5만~8만 원대"
+          "meta": "와이드 코듀로이 (네이비) · 10,900원"
         },
         {
           "label": "신발",
           "name": "탄 브라운 스웨이드 퍼 뮬",
-          "meta": "스웨이드·양털 안감 · 예상 5만~8만 원대"
+          "meta": "스웨이드 보아털 뮬 · 29,800원"
         }
       ],
       "items": [
         {
-          "id": "search-073",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "musinsa-cable-crewneck-oatmeal",
+          "match": "모델 컷과 같은 오트밀 케이블 크루넥 니트 — 무신사 스탠다드 케이블 크루넥 니트 오트밀",
+          "key": true
+        },
+        {
+          "id": "fitozim-men-corduroy-navy",
+          "match": "모델 컷과 같은 네이비 와이드 코듀로이 팬츠 — FITOJIM 남자 원턱 코듀로이 와이드 팬츠 (네이비 옵션)"
+        },
+        {
+          "id": "losts-boston-suede-mule",
+          "match": "모델 컷의 탄 브라운 스웨이드 퍼 슬리퍼와 같은 색·소재 — 로트스 보스턴 스웨이드 보아털 뮬 (브라운)"
         }
       ],
-      "note": "구성은 오트밀 케이블 크루넥 니트 · 네이비 와이드 코듀로이 팬츠 · 탄 브라운 스웨이드 퍼 뮬입니다. 예상 가격대는 17만~27만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 오트밀 케이블 크루넥 니트 · 네이비 와이드 코듀로이 팬츠 · 탄 브라운 스웨이드 퍼 뮬입니다. 연결 상품은 무신사 스탠다드 케이블 크루넥 니트 오트밀(48,800원) · FITOJIM 남자 골덴바지 원턱 코듀로이 와이드 팬츠 네이비(10,900원) · 로트스 보스턴 스웨이드 보아털 뮬 브라운(29,800원)이며, 합계 89,500원입니다. 감사 JSON의 무신사 스탠다드 케이블 니트 판매처가 \"판매자의 사정에 따라 운영 중지\" 상태여서 같은 모델의 다른 판매처 상품으로 대체했습니다. 뮬은 뒤꿈치가 트인 클로그형이고, 코듀로이 팬츠와 뮬 모두 바닥가 대표 이미지가 다른 색상 컷이라 실제 옵션 색은 상품 페이지에서 확인하세요. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-22 쿠팡 파트너스 집계(바닥가) 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "home"
       ],
@@ -6875,27 +7236,35 @@
         {
           "label": "상의",
           "name": "네이비 기모 스웻셔츠",
-          "meta": "기모 면·폴리에스터 혼방 · 예상 3만~5만 원대"
+          "meta": "인조양털 무지 맨투맨 (네이비) · 6,900원"
         },
         {
           "label": "하의",
           "name": "멜란지 그레이 와이드 스웻팬츠",
-          "meta": "기모 면·폴리에스터 혼방 · 예상 3만~5만 원대"
+          "meta": "와이드 스웨트 팬츠 (멜란지) · 26,880원"
         },
         {
           "label": "신발",
           "name": "차콜 슬라이드 샌들 + 도톰 화이트 삭스",
-          "meta": "폴리에스터·러버 솔 · 예상 2만~4만 원대"
+          "meta": "베이직 슬라이드 (차콜) · 31,500원"
         }
       ],
       "items": [
         {
-          "id": "search-007",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "bessie-fleece-sweatshirt-navy",
+          "match": "모델 컷과 같은 네이비 기모 라운드넥 맨투맨 — 베씨 인조양털 무지 맨투맨 (네이비 옵션)",
+          "key": true
+        },
+        {
+          "id": "musinsa-wide-sweatpants-melange",
+          "match": "모델 컷과 같은 멜란지 그레이 와이드 스웻팬츠 — 무신사 스탠다드 와이드 스웨트 팬츠 (멜란지 라이트 그레이)"
+        },
+        {
+          "id": "northface-basic-slide-charcoal",
+          "match": "모델 컷과 같은 차콜 슬라이드 — 노스페이스 베이직 슬라이드 CHARCOAL"
         }
       ],
-      "note": "구성은 네이비 기모 스웻셔츠 · 멜란지 그레이 와이드 스웻팬츠 · 차콜 슬라이드 샌들 + 도톰 화이트 삭스입니다. 예상 가격대는 8만~14만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 네이비 기모 스웻셔츠 · 멜란지 그레이 와이드 스웻팬츠 · 차콜 슬라이드 샌들 + 도톰 화이트 삭스입니다. 연결 상품은 베씨 남성 인조양털 무지 맨투맨 네이비(6,900원) · 무신사 스탠다드 와이드 스웨트 팬츠 멜란지 라이트 그레이(26,880원·정가 38,400원의 30% 할인) · 노스페이스 베이직 슬라이드 CHARCOAL(31,500원·정가 45,000원의 30% 할인, 재고 4개)이며, 합계 65,280원입니다. 감사 JSON의 소품 슬롯(도톰 화이트 삭스)은 2배치와 같은 관례(소품 슬롯 제외)에 따라 별도 상품으로 연결하지 않았고, 신발 구성 문구의 \"차콜 슬라이드 샌들 + 도톰 화이트 삭스\"에 포함된 것으로 봅니다. 무신사 스웻팬츠는 리셀 스마트스토어(리뷰 0건), 노스페이스 슬라이드는 재고 4개로 적고, 인조양털 맨투맨은 안쪽이 인조양털 안감입니다. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-21 쿠팡 파트너스 집계(바닥가) 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "home"
       ],
@@ -7147,27 +7516,35 @@
         {
           "label": "상의·아우터",
           "name": "파스텔 민트 민트 울 크루넥 니트",
-          "meta": "울·캐시미어 혼방 · 예상 5만~8만 원대"
+          "meta": "파스텔 민트 울 크루넥 니트 · 70,900원"
         },
         {
           "label": "하의",
           "name": "화이트 하이웨이스트 와이드 슬랙스",
-          "meta": "울·폴리에스터 혼방 · 예상 6만~9만 원대"
+          "meta": "기모 와이드 슬랙스 (화이트) · 49,900원"
         },
         {
           "label": "신발",
           "name": "아이보리 레더 로퍼",
-          "meta": "소가죽 · 예상 10만~16만 원대"
+          "meta": "페니 레더 로퍼 (아이보리) · 36,720원"
         }
       ],
       "items": [
         {
-          "id": "search-106",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "seekonmi-mint-wool-knit",
+          "match": "모델 컷과 같은 파스텔 민트 라운드넥 울 니트 — 시크온미 민트 홀가먼드 베이직 울 니트",
+          "key": true
+        },
+        {
+          "id": "dlroom-white-wide-slacks",
+          "match": "모델 컷과 같은 화이트 하이웨스트 와이드 슬랙스 — 디엘 ROOM 겨울 기모 화이트 슬랙스"
+        },
+        {
+          "id": "chakhangudu-sanderson-penny-loafer",
+          "match": "모델 컷과 같은 아이보리 레더 로퍼 — 착한구두 샌더슨 페니 레더 로퍼 (아이보리 옵션)"
         }
       ],
-      "note": "구성은 파스텔 민트 민트 울 크루넥 니트 · 화이트 하이웨이스트 와이드 슬랙스 · 아이보리 레더 로퍼입니다. 예상 가격대는 21만~33만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 파스텔 민트 울 크루넥 니트 · 화이트 하이웨이스트 와이드 슬랙스 · 아이보리 레더 로퍼입니다. 연결 상품은 시크온미 여성 라운드 파스텔 민트 홀가먼드 베이직 울 니트(70,900원) · 디엘 ROOM 겨울 기모 하이웨스트 와이드 세미와이드 슬랙스 화이트(49,900원·정가 72,300원의 30% 할인) · 착한구두 샌더슨 페니 레더 로퍼 아이보리(36,720원)이며, 합계 157,520원입니다. 신발은 그레이 헤링본 오피스 룩과 같은 상품의 아이보리 옵션이며, 대표 이미지는 검정 컷이라 실제 아이보리 색은 상품 페이지에서 확인하세요. 가격은 2026-12-22 네이버 상품 페이지 확인값과 2026-12-22 쿠팡 파트너스 집계(바닥가) 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "daily"
       ],
@@ -8096,27 +8473,35 @@
         {
           "label": "상의·아우터",
           "name": "차콜 집업 니트 자켓",
-          "meta": "울·캐시미어 혼방 · 예상 7만~11만 원대 (스탠드 칼라·앞 지퍼)"
+          "meta": "니트 집업 가디건 (차콜) · 39,800원"
         },
         {
           "label": "하의",
           "name": "헤더 그레이 니트 팬츠",
-          "meta": "울·폴리에스터 혼방 · 예상 5만~8만 원대"
+          "meta": "기모 와이드 팬츠 (헤더 그레이) · 8,900원"
         },
         {
           "label": "신발",
           "name": "다크 차콜 패딩 퍼 슬리퍼",
-          "meta": "나일론·퍼 안감 · 예상 3만~5만 원대"
+          "meta": "패딩 퍼 슬리퍼 (차콜) · 19,900원"
         }
       ],
       "items": [
         {
-          "id": "search-084",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "yongdoen-knit-zip-cardigan",
+          "match": "모델 컷과 같은 차콜 골지 집업 니트 가디건 — 용된다 오버핏 니트 집업 가디건 (차콜 계열·투웨이 지퍼)",
+          "key": true
+        },
+        {
+          "id": "modernvibe-balloon-wide-pants",
+          "match": "모델 컷의 헤더 그레이 니트 팬츠와 같은 계열 — 모던바이브 기모 원턱 벌룬 와이드 팬츠 (헤더 그레이 옵션)"
+        },
+        {
+          "id": "oslo-n59-padded-slipper",
+          "match": "모델 컷과 같은 다크 차콜 패딩 퍼 슬리퍼 — 오슬로 N59 패딩 슬리퍼 (차콜)"
         }
       ],
-      "note": "구성은 차콜 집업 니트 자켓 · 헤더 그레이 니트 팬츠 · 다크 차콜 패딩 퍼 슬리퍼입니다. 예상 가격대는 15만~24만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 차콜 집업 니트 자켓 · 헤더 그레이 니트 팬츠 · 다크 차콜 패딩 퍼 슬리퍼입니다. 연결 상품은 용된다 캐시미어 혼방 투웨이 니트 집업 가디건 차콜 계열(39,800원·정가 65,000원의 38% 할인+배송비 3,000원) · 모던바이브 남자 기모 원턱 벌룬 와이드 팬츠 헤더 그레이(8,900원·2026-12-20 17:48 확인값) · 오슬로 N59 패딩 슬리퍼 차콜(19,900원·정가 59,000원의 66% 할인)이며, 합계 68,600원(배송비 별도)입니다. 감사 JSON의 Sevenmoon 플리스 집업은 후리스 재질로 모델 컷의 두꺼운 골지 니트 집업과 달라 용된다 니트 가디건으로 교체했습니다. 모던바이브 팬츠는 2026-12-20 쿠팡 파트너스 집계(바닥가) 확인값이며 색상 옵션 표기는 감사 JSON을 따랐습니다. 가격은 2026-12-22 네이버 상품 페이지 확인값과 쿠팡 파트너스 집계(바닥가) 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "home"
       ],
