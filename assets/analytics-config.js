@@ -10,5 +10,7 @@
    (analytics_events · set_edits) */
 window.ONFIT_CONFIG = {
   supabaseUrl: 'https://yyutbpzzapfbgtcdmtwi.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5dXRicHp6YXBmYmd0Y2RtdHdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzMxNTMsImV4cCI6MjExMzM0OTE1M30.8xJHLAN-qI-J6ZaN8Yw0oeG5Jork0ZxIALvPTXsU3Es'
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5dXRicHp6YXBmYmd0Y2RtdHdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzMxNTMsImV4cCI6MjExMzM0OTE1M30.8xJHLAN-qI-J6ZaN8Yw0oeG5Jork0ZxIALvPTXsU3Es',
+  // 카카오디벨로퍼스 앱 '온핏 ONFIT'(앱 ID 1706842) JavaScript 키 — 카카오톡 공유 버튼용 공개 키
+  kakaoJsKey: '923319bf9eac7232da7148b56af54870'
 };
