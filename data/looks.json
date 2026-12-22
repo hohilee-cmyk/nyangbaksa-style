@@ -464,22 +464,6 @@
       "note": "가격은 2026-12-16 쿠팡 파트너스 확인값입니다. 실제 판매가와 다를 수 있습니다."
     },
     {
-      "id": "search-001",
-      "name": "쿠팡 검색 — 각질 정돈 토너 패드",
-      "url": "https://link.coupang.com/a/jAHDXFH8kC",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "각질 정돈 토너 패드",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "각질 정돈 토너 패드",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-exfoliating-toner-pad-d1.webp"
-    },
-    {
       "id": "search-002",
       "name": "쿠팡 검색 — 고보습 세라마이드 바디크림",
       "url": "https://link.coupang.com/a/jAHEmaVlhA",
@@ -616,22 +600,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "search-022",
-      "name": "쿠팡 검색 — 리치 탄력 아이크림",
-      "url": "https://link.coupang.com/a/jAHVyhvHNc",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "리치 탄력 아이크림",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "리치 탄력 아이크림",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-eye-wrinkle-care-d1.webp"
-    },
-    {
       "id": "search-023",
       "name": "쿠팡 검색 — 마사지 볼",
       "url": "https://link.coupang.com/a/jAHXI3bRsq",
@@ -645,38 +613,6 @@
       "search": true,
       "query": "마사지 볼",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "search-025",
-      "name": "쿠팡 검색 — 매트 밀착 프라이머",
-      "url": "https://link.coupang.com/a/jAHYuN5J24",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "매트 밀착 프라이머",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "매트 밀착 프라이머",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-semi-matte-base-d1.webp"
-    },
-    {
-      "id": "search-026",
-      "name": "쿠팡 검색 — 멀티 컨실러 팔레트",
-      "url": "https://link.coupang.com/a/jAHY37YZK8",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "멀티 컨실러 팔레트",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "멀티 컨실러 팔레트",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-concealer-base-d1.webp"
     },
     {
       "id": "search-027",
@@ -1207,22 +1143,6 @@
       "image": "assets/img/models/beauty-inlaws-glow-d2.webp"
     },
     {
-      "id": "search-094",
-      "name": "쿠팡 검색 — 쿨링 아이스 세럼",
-      "url": "https://link.coupang.com/a/jAJoJLLkaq",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "쿨링 아이스 세럼",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "쿨링 아이스 세럼",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-morning-cooling-d1.webp"
-    },
-    {
       "id": "search-095",
       "name": "쿠팡 검색 — 큐티클 오일",
       "url": "https://link.coupang.com/a/jAJq7baEAm",
@@ -1268,22 +1188,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "search-101",
-      "name": "쿠팡 검색 — 클렌징 밤",
-      "url": "https://link.coupang.com/a/jAJy3Z1cGq",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "클렌징 밤",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "클렌징 밤",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-oil-balm-cleansing-d1.webp"
-    },
-    {
       "id": "search-102",
       "name": "쿠팡 검색 — 탄력 리프팅 바디 세럼",
       "url": "https://link.coupang.com/a/jAJzDlVG6C",
@@ -1312,22 +1216,6 @@
       "search": true,
       "query": "토너 패드",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "search-104",
-      "name": "쿠팡 검색 — 톤업 선크림",
-      "url": "https://link.coupang.com/a/jAJC8EfXNs",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "톤업 선크림",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "톤업 선크림",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-toneup-sunbase-d1.webp"
     },
     {
       "id": "search-107",
@@ -1448,133 +1336,6 @@
       "search": true,
       "query": "남성 오트밀 울 코트",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "beauty-exfoliating-toner-pad-toner",
-      "name": "결 정돈 수분 토너",
-      "url": "https://www.coupang.com/np/search?q=%EA%B2%B0%20%EC%A0%95%EB%8F%88%20%EC%88%98%EB%B6%84%20%ED%86%A0%EB%84%88",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "결 정돈 수분 토너",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "결 정돈 수분 토너",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-exfoliating-toner-pad-d2.webp"
-    },
-    {
-      "id": "beauty-exfoliating-toner-pad-serum",
-      "name": "보습 세럼",
-      "url": "https://www.coupang.com/np/search?q=%EB%B3%B4%EC%8A%B5%20%EC%84%B8%EB%9F%BC",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "보습 세럼",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "보습 세럼",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "beauty-morning-cooling-mask",
-      "name": "쿨링 수분 마스크",
-      "url": "https://www.coupang.com/np/search?q=%EC%BF%A8%EB%A7%81%20%EC%88%98%EB%B6%84%20%EB%A7%88%EC%8A%A4%ED%81%AC",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "쿨링 수분 마스크",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "쿨링 수분 마스크",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-morning-cooling-d2.webp"
-    },
-    {
-      "id": "beauty-morning-cooling-roller",
-      "name": "페이셜 아이스 롤러",
-      "url": "https://www.coupang.com/np/search?q=%ED%8E%98%EC%9D%B4%EC%85%9C%20%EC%95%84%EC%9D%B4%EC%8A%A4%20%EB%A1%A4%EB%9F%AC",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "페이셜 아이스 롤러",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "페이셜 아이스 롤러",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-morning-cooling-d3.webp"
-    },
-    {
-      "id": "beauty-night-repair-ampoule",
-      "name": "나이트 리페어 앰플",
-      "url": "https://www.coupang.com/np/search?q=%EB%82%98%EC%9D%B4%ED%8A%B8%20%EB%A6%AC%ED%8E%98%EC%96%B4%20%EC%95%B0%ED%94%8C",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "나이트 리페어 앰플",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "나이트 리페어 앰플",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-night-repair-d1.webp"
-    },
-    {
-      "id": "beauty-night-repair-eye-cream",
-      "name": "나이트 아이 크림",
-      "url": "https://www.coupang.com/np/search?q=%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%95%84%EC%9D%B4%20%ED%81%AC%EB%A6%BC",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "나이트 아이 크림",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "나이트 아이 크림",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-night-repair-d2.webp"
-    },
-    {
-      "id": "beauty-oil-balm-cleansing-remover",
-      "name": "립·아이 리무버",
-      "url": "https://www.coupang.com/np/search?q=%EB%A6%BD%C2%B7%EC%95%84%EC%9D%B4%20%EB%A6%AC%EB%AC%B4%EB%B2%84",
-      "category": "cleansing",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "립·아이 리무버",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "립·아이 리무버",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-oil-balm-cleansing-d2.webp"
-    },
-    {
-      "id": "beauty-oil-balm-cleansing-gel",
-      "name": "약산성 젤 클렌저",
-      "url": "https://www.coupang.com/np/search?q=%EC%95%BD%EC%82%B0%EC%84%B1%20%EC%A0%A4%20%ED%81%B4%EB%A0%8C%EC%A0%80",
-      "category": "cleansing",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "약산성 젤 클렌저",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "약산성 젤 클렌저",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-oil-balm-cleansing-d3.webp"
     },
     {
       "id": "half-coat-zaja",
@@ -4733,6 +4494,233 @@
       "affiliate": false,
       "network": "coupang",
       "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜 쿠팡 가격추적 API 조회값 7,980원(로켓배송, 리뷰 17,648개, 100매×2개 옵션)이며 최근 가격 변동 기록은 2026-12-09입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(피부 미용 거즈 200개)은 쿠팡 가격 추적이 없어 확인할 수 없어, 같은 세안 거즈 슬롯의 수성 멸균 거즈 에스 5×5cm 3호 100매×2개(총 200매)로 대체했습니다."
+    },
+    {
+      "id": "banilaco-clean-it-zero-cleansing-balm-original-180ml",
+      "name": "바닐라코 클린 잇 제로 클렌징밤 오리지널, 180ml, 1개",
+      "price": 17200,
+      "origPrice": 28000,
+      "discount": 39,
+      "url": "https://www.coupang.com/vp/products/17982657?itemId=72228519",
+      "image": "assets/img/products/banilaco-clean-it-zero-cleansing-balm-original-180ml.webp",
+      "category": "cleansing",
+      "axis": "beauty",
+      "volume": "180ml",
+      "checkedAt": "2026-12-22",
+      "short": "클린 잇 제로 클렌징밤 180ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 06:03 바닥가(badakga.com) 확인값 17,200원(정가 28,000원, 쿠팡 로켓배송, 68일 추적 최저 16,300원·평균 18,954원)이며, 같은 날 헤이딜(heydeal.kr) 쿠팡 가격추적 조회값은 17,330원(리뷰 53,910개)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "missha-perfect-makeup-waterproof-lip-eye-remover-100ml",
+      "name": "미샤 퍼펙트 메이크업 워터프루프 립 앤 아이 리무버, 100ml, 1개",
+      "price": 4800,
+      "origPrice": 9000,
+      "discount": 47,
+      "url": "https://www.coupang.com/vp/products/81080386?itemId=24484651186",
+      "image": "assets/img/products/missha-perfect-makeup-waterproof-lip-eye-remover-100ml.webp",
+      "category": "cleansing",
+      "axis": "beauty",
+      "volume": "100ml",
+      "checkedAt": "2026-12-22",
+      "short": "립앤아이 리무버 100ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜(heydeal.kr) 쿠팡 가격추적 API 조회값 4,800원(정가 9,000원, 쿠팡 로켓배송, 리뷰 330개; 상태 ACTIVE, 최근 가격 변동 기록 2026-12-21)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "thefaceshop-drbelmer-aminoclear-lowph-gel-foam-190ml",
+      "name": "더페이스샵 닥터벨머 아미노클리어 약산성 젤 폼 클렌저, 190ml, 1개",
+      "price": 9130,
+      "origPrice": 20000,
+      "discount": 54,
+      "url": "https://www.coupang.com/vp/products/6107707246?itemId=11490687005",
+      "image": "assets/img/products/thefaceshop-drbelmer-aminoclear-lowph-gel-foam-190ml.webp",
+      "category": "cleansing",
+      "axis": "beauty",
+      "volume": "190ml",
+      "checkedAt": "2026-12-22",
+      "short": "닥터벨머 약산성 젤 폼 190ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 9,130원(10ml당 481원, 쿠팡 로켓배송, 리뷰 251개, 최근 3주 평균 9,102원; 기록 12월 19일 기준, 마지막 변동 12-07)입니다. 더페이스샵 공식몰 판매가는 20,000원의 20% 할인 16,000원입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "dermafactory-retinal-cica-ampoule-30ml",
+      "name": "더마팩토리 레티날 시카 앰플, 30ml, 1개",
+      "price": 11190,
+      "url": "https://www.coupang.com/vp/products/8166258829?itemId=23303492053",
+      "image": "assets/img/products/dermafactory-retinal-cica-ampoule-30ml.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "30ml",
+      "checkedAt": "2026-12-22",
+      "short": "레티날 시카 앰플 30ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 11,190원(10ml당 3,730원, 쿠팡 로켓배송, 리뷰 63개, 최근 3주 평균 10,860원; 기록 12월 19일 기준, 마지막 변동 12-15)이며, 바닥가에서도 12월 20일 00:04 확인값 11,190원으로 기록되어 있습니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "nard-revitalizing-peptide-eye-cream-180ml",
+      "name": "나드 리바이탈라이징 펩타이드 아이크림, 180ml, 1개",
+      "price": 9900,
+      "origPrice": 18000,
+      "discount": 45,
+      "url": "https://www.coupang.com/vp/products/7216347632?itemId=18275818570",
+      "image": "assets/img/products/nard-revitalizing-peptide-eye-cream-180ml.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "180ml",
+      "checkedAt": "2026-12-22",
+      "short": "펩타이드 아이크림 180ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 07:54 바닥가(badakga.com) 확인값 9,900원(쿠팡 로켓배송, 2일 추적 동안 9,900원 유지)이며, 쿠알(coual.com)에서도 9,900원(기준가 18,000원)으로 추적 중입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "roti-ulleungdo-deepsea-refrumi-toner-pad-70p",
+      "name": "로티 울릉도 해양 심층수 리프루미 저자극 보습 각질제거 아쿠아 토너패드, 70매, 1개",
+      "price": 11900,
+      "origPrice": 22900,
+      "discount": 48,
+      "url": "https://www.coupang.com/vp/products/9236878647?itemId=27309941355",
+      "image": "assets/img/products/roti-ulleungdo-deepsea-refrumi-toner-pad-70p.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "70매",
+      "checkedAt": "2026-12-22",
+      "short": "리프루미 아쿠아 토너패드 70매",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 11,900원(1개당 170원, 쿠팡 로켓배송, 리뷰 247개; 기록 12월 21일 기준, 마지막 변동 12-09)이며, 로티 공식몰(roti.kr) 판매가도 11,900원(정가 22,900원)으로 확인했습니다. 12-19 바닥가 기록도 11,900원입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "cellfusionc-postalpha-cooling-skin-booster-serum-3set",
+      "name": "셀퓨전씨 쿨링 스킨 부스터 세럼 기획 3종세트, 150ml, 1개",
+      "price": 15620,
+      "origPrice": 17360,
+      "discount": 10,
+      "url": "https://www.coupang.com/vp/products/8691181795?itemId=25515634783",
+      "image": "assets/img/products/cellfusionc-postalpha-cooling-skin-booster-serum-3set.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "150ml",
+      "checkedAt": "2026-12-22",
+      "short": "쿨링 스킨 부스터 세럼 3종세트",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 15,620원(정가 17,360원의 10% 할인·역대 최저, 10ml당 1,041원, 쿠팡 로켓배송, 리뷰 286개; 기록 12월 19일 기준, 마지막 변동 12-15)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(셀퓨전씨 쿨링 스킨 부스터 세럼 기획 3종세트, 150ml) 그대로입니다."
+    },
+    {
+      "id": "drmelaxin-cactox-cooling-v-up-mask-4p",
+      "name": "닥터멜락신 칵톡스 쿨링 브이업 진정 수딩 수분 마스크팩 4매입, 1개",
+      "price": 19200,
+      "origPrice": 19800,
+      "discount": 3,
+      "url": "https://www.coupang.com/vp/products/9323713265?itemId=27636386778",
+      "image": "assets/img/products/drmelaxin-cactox-cooling-v-up-mask-4p.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "4매입",
+      "checkedAt": "2026-12-22",
+      "short": "칵톡스 쿨링 마스크 4매입",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 19,200원(정가 19,800원의 3% 할인, 1개당 4,800원, 쿠팡 로켓배송, 리뷰 356개; 기록 12월 20일 기준, 12-20 −600원 하락, 기록 최저 18,900원)입니다. 12-19 바닥가·최저가 기록은 19,800원이었습니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "etnco-304-stainless-ice-face-roller-black",
+      "name": "이티앤코 304 스테인리스 아이스 페이스롤러, 블랙, 1개",
+      "price": 7900,
+      "url": "https://www.coupang.com/vp/products/7504839140?itemId=29043970191",
+      "image": "assets/img/products/etnco-304-stainless-ice-face-roller-black.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "1개",
+      "checkedAt": "2026-12-22",
+      "short": "304 스테인리스 아이스 롤러",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 7,900원(1개당 7,900원, 쿠팡 로켓배송, 리뷰 52개, 역대 최저, 최근 3주 평균 7,990원; 12월 22일 기준, 마지막 변동 12-17 −1,900원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "espoir-makeup-bonding-primer-37g-white",
+      "name": "에스쁘아 메이크업 본딩 프라이머 37g, 화이트, 1개",
+      "price": 18330,
+      "origPrice": 28000,
+      "discount": 35,
+      "url": "https://www.coupang.com/vp/products/9334494404?itemId=27678337202",
+      "image": "assets/img/products/espoir-makeup-bonding-primer-37g-white.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "37g",
+      "checkedAt": "2026-12-22",
+      "short": "메이크업 본딩 프라이머 37g",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 18,330원(10g당 4,954원, 쿠팡 로켓배송, 리뷰 293개, 최근 3주 평균 17,743원; 12월 22일 기준, 12-22 +1,190원 변동, 최저 16,200원)이며, 아모레몰·올리브영 정가는 28,000원입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "numbuzin-no3-porcelain-toneup-beige-suncream-02-glow-50ml",
+      "name": "넘버즈인 3번 도자기결 톤업베이지 선크림 SPF50+ PA++++ 02 글로우, 50ml, 1개",
+      "price": 14080,
+      "url": "https://www.coupang.com/vp/products/9475433237?vendorItemId=95698887836",
+      "image": "assets/img/products/numbuzin-no3-porcelain-toneup-beige-suncream-02-glow-50ml.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "50ml",
+      "checkedAt": "2026-12-22",
+      "short": "3번 도자기결 톤업베이지 02 글로우",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 굿Buy(goodbuy.im) 쿠팡 가격추적값 14,080원(02 글로우 50ml×1개 옵션, 역대 최저, 51일 관측·49회 확인; 굿Buy 표기 정가 29,000원의 51% 할인)이며, 셰어인포·베스트가이드에서도 12-14~22 사이 14,040원으로 추적 중입니다. 로우차트의 itemId 28347087691 기록은 12-04 12,600원에서 멈춰 있어, 12-22 현재가가 확인되는 굿Buy 추적 옵션(vendorItemId 95698887836)으로 연결했습니다. 넘버즈인 공식몰 소비자가 표기는 26,000원입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(02 글로우 50ml) 그대로이며, 대표 이미지는 넘버즈인 공식몰의 01 블러·02 글로우 2종 라인 컷입니다."
+    },
+    {
+      "id": "deara-personal-single-concealer-duo-02-beige",
+      "name": "디어에이 퍼스널 싱글 컨실러 (듀오 SET), 02 베이지, 1개",
+      "price": 7200,
+      "origPrice": 8000,
+      "discount": 10,
+      "url": "https://www.coupang.com/vp/products/8631925519?itemId=25043130309",
+      "image": "assets/img/products/deara-personal-single-concealer-duo-02-beige.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "checkedAt": "2026-12-22",
+      "short": "퍼스널 싱글 컨실러 02 베이지",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 7,200원(10g당 40,000원, 쿠팡 로켓배송, 리뷰 778개, 역대 최저, 최근 3주 평균 7,200원; 기록 12월 20일 기준)이며, 화해 표기 정가는 8,000원(1.8g)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(퍼스널 싱글 컨실러 듀오 SET 02 베이지) 그대로입니다."
+    },
+    {
+      "id": "isoi-intensive-lifting-spot-eye-cream-25ml",
+      "name": "아이소이 인텐시브 리프팅 탄력스팟 아이크림, 25ml, 1개",
+      "price": 20970,
+      "origPrice": 39000,
+      "discount": 46,
+      "url": "https://www.coupang.com/vp/products/1956256347?itemId=18466346900",
+      "image": "assets/img/products/isoi-intensive-lifting-spot-eye-cream-25ml.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "25ml",
+      "checkedAt": "2026-12-22",
+      "short": "인텐시브 리프팅 탄력스팟 25ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 로우차트(lowchart.com) 쿠팡 가격추적 조회값 20,970원(10ml당 8,388원, 쿠팡 로켓배송, 리뷰 184개, 최근 3주 평균 20,970원, 최저 16,880원; 기록 12월 19일 기준)이며, 다나와 12-18 갱신 기준 쿠팡 표시가도 20,970원으로 같습니다. 아이소이 공식몰 정가는 39,000원입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품 그대로입니다."
     }
   ],
   "looks": [
@@ -13588,35 +13576,35 @@
         {
           "label": "클렌징",
           "name": "클렌징 밤",
-          "meta": "멜팅 밤 제형, 워시오프 타입 · 예상 1.8만~2.8만 원대"
+          "meta": "멜팅 밤 제형, 워시오프 타입 · 17,200원"
         },
         {
           "label": "구성",
           "name": "립·아이 리무버",
-          "meta": "바이페이즈 제형, 포인트 메이크업용 · 예상 1만~1.8만 원대"
+          "meta": "바이페이즈 제형, 포인트 메이크업용 · 4,800원"
         },
         {
           "label": "구성",
           "name": "약산성 젤 클렌저",
-          "meta": "2차 세안용, 아미노산 계열 · 예상 1.2만~2만 원대"
+          "meta": "2차 세안용, 아미노산 계열 · 9,130원"
         }
       ],
       "items": [
         {
-          "id": "search-101",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "banilaco-clean-it-zero-cleansing-balm-original-180ml",
+          "match": "세트 구성 '클렌징 밤' — 바닐라코 클린 잇 제로 클렌징밤 오리지널 180ml (17,200원)",
+          "key": true
         },
         {
-          "id": "beauty-oil-balm-cleansing-remover",
-          "match": "세트 구성 '립·아이 리무버' — 쿠팡 검색 결과 보기"
+          "id": "missha-perfect-makeup-waterproof-lip-eye-remover-100ml",
+          "match": "세트 구성 '립·아이 리무버' — 미샤 퍼펙트 메이크업 워터프루프 립 앤 아이 리무버 100ml (4,800원)"
         },
         {
-          "id": "beauty-oil-balm-cleansing-gel",
-          "match": "세트 구성 '약산성 젤 클렌저' — 쿠팡 검색 결과 보기"
+          "id": "thefaceshop-drbelmer-aminoclear-lowph-gel-foam-190ml",
+          "match": "세트 구성 '약산성 젤 클렌저' — 더페이스샵 닥터벨머 아미노클리어 약산성 젤 폼 클렌저 190ml (9,130원)"
         }
       ],
-      "note": "구성은 클렌징 밤 · 립·아이 리무버 · 약산성 젤 클렌저 세 가지입니다. 예상 가격대는 총 4만~6.5만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 클렌징 밤 · 립·아이 리무버 · 약산성 젤 클렌저 세 가지입니다. 연결 상품은 바닐라코 클린 잇 제로 클렌징밤 오리지널 180ml(17,200원·정가 28,000원의 39% 할인, 쿠팡 로켓배송, 2026-12-22 06:03 바닥가 확인값) · 미샤 퍼펙트 메이크업 워터프루프 립 앤 아이 리무버 100ml(4,800원·정가 9,000원, 쿠팡 로켓배송) · 더페이스샵 닥터벨머 아미노클리어 약산성 젤 폼 클렌저 190ml(9,130원·소비자가 20,000원)이며, 합계 31,130원(배송비 별도)입니다. 감사 JSON의 매칭 상품 세 가지를 그대로 연결했습니다. 가격은 2026-12-22 바닥가·헤이딜·로우차트 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "gather"
       ],
@@ -13656,35 +13644,35 @@
         {
           "label": "앰플",
           "name": "나이트 리페어 앰플",
-          "meta": "레티날·펩타이드, 저자극 나이트 앰플 제형 · 예상 3만~4.5만 원대"
+          "meta": "레티날·펩타이드, 저자극 나이트 앰플 제형 · 11,190원"
         },
         {
           "label": "크림",
           "name": "슬리핑 마스크·나이트 크림",
-          "meta": "세라마이드·스쿠알란, 쫀쫀한 크림 제형 · 예상 2.5만~3.5만 원대"
+          "meta": "세라마이드·스쿠알란, 쫀쫀한 크림 제형 · 20,900원"
         },
         {
           "label": "크림",
           "name": "나이트 아이 크림",
-          "meta": "카페인·펩타이드, 부드러운 크림 제형 · 예상 2만~3만 원대"
+          "meta": "카페인·펩타이드, 부드러운 크림 제형 · 9,900원"
         }
       ],
       "items": [
         {
           "id": "centellian24-madeca-cream-time-reverse",
-          "match": "세트 구성 '슬리핑 마스크·나이트 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '슬리핑 마스크·나이트 크림'에 맞춘 마데카크림 — 센텔리안24 마데카 크림 타임 리버스 50ml (20,900원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
-          "id": "beauty-night-repair-ampoule",
-          "match": "세트 구성 '나이트 리페어 앰플' — 쿠팡 검색 결과 보기"
+          "id": "dermafactory-retinal-cica-ampoule-30ml",
+          "match": "세트 구성 '나이트 리페어 앰플' — 더마팩토리 레티날 시카 앰플 30ml (11,190원)"
         },
         {
-          "id": "beauty-night-repair-eye-cream",
-          "match": "세트 구성 '나이트 아이 크림' — 쿠팡 검색 결과 보기"
+          "id": "nard-revitalizing-peptide-eye-cream-180ml",
+          "match": "세트 구성 '나이트 아이 크림' — 나드 리바이탈라이징 펩타이드 아이크림 180ml (9,900원)"
         }
       ],
-      "note": "구성은 나이트 리페어 앰플 · 슬리핑 마스크·나이트 크림 · 나이트 아이 크림 세 가지입니다. 예상 가격대는 총 7.5만~11만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
+      "note": "구성은 나이트 리페어 앰플 · 슬리핑 마스크·나이트 크림 · 나이트 아이 크림 세 가지입니다. 연결 상품은 센텔리안24 마데카 크림 타임 리버스 50ml(20,900원·정가 38,000원의 45% 할인, 2026-12-18 올리브영 확인값) · 더마팩토리 레티날 시카 앰플 30ml(11,190원·쿠팡 로켓배송) · 나드 리바이탈라이징 펩타이드 아이크림 180ml(9,900원·기준가 18,000원, 쿠팡 로켓배송)이며, 합계 41,990원(배송비 별도)입니다. 감사 JSON의 매칭 상품 세 가지를 그대로 연결했습니다. 가격은 2026-12-22 올리브영 확인값과 로우차트·바닥가·쿠알 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "daily"
       ],
@@ -13724,35 +13712,35 @@
         {
           "label": "토너 패드",
           "name": "각질 정돈 토너 패드",
-          "meta": "PHA·LHA 저자극 각질 케어, 패드 제형(약 60매) · 예상 2만~3만 원대"
+          "meta": "저자극 보습 각질제거 아쿠아 패드 제형(70매) · 11,900원"
         },
         {
           "label": "토너",
           "name": "결 정돈 수분 토너",
-          "meta": "워터리 제형 · 예상 1.8만~2.8만 원대"
+          "meta": "워터리 제형 · 17,000원"
         },
         {
           "label": "세럼",
           "name": "보습 세럼",
-          "meta": "히알루론산, 촉촉 세럼 제형 · 예상 2만~3만 원대"
+          "meta": "히알루론산, 촉촉 세럼 제형 · 14,890원"
         }
       ],
       "items": [
         {
-          "id": "search-001",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "roti-ulleungdo-deepsea-refrumi-toner-pad-70p",
+          "match": "세트 구성 '각질 정돈 토너 패드' — 로티 울릉도 해양 심층수 리프루미 아쿠아 토너패드 70매 (11,900원)",
+          "key": true
         },
         {
-          "id": "beauty-exfoliating-toner-pad-toner",
-          "match": "세트 구성 '결 정돈 수분 토너' — 쿠팡 검색 결과 보기"
+          "id": "torriden-dive-in-toner-300ml",
+          "match": "세트 구성 '결 정돈 수분 토너' — NEW 토리든 다이브인 저분자 히알루론산 토너 300ml (17,000원, 네이버 토리든 공식스토어)"
         },
         {
-          "id": "beauty-exfoliating-toner-pad-serum",
-          "match": "세트 구성 '보습 세럼' — 쿠팡 검색 결과 보기"
+          "id": "torriden-dive-in-serum-50ml",
+          "match": "세트 구성 '보습 세럼' — 토리든 다이브인 저분자 히알루론산 세럼 50ml (14,890원)"
         }
       ],
-      "note": "구성은 각질 정돈 토너 패드 · 결 정돈 수분 토너 · 보습 세럼 세 가지입니다. 예상 가격대는 총 5.8만~8.8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 각질 정돈 토너 패드 · 결 정돈 수분 토너 · 보습 세럼 세 가지입니다. 연결 상품은 로티 울릉도 해양 심층수 리프루미 아쿠아 토너패드 70매(11,900원·정가 22,900원, 로티 공식몰·쿠팡 로켓배송) · NEW 토리든 다이브인 저분자 히알루론산 토너 300ml(17,000원·정가 21,000원의 19% 할인, 네이버 토리든 공식스토어) · 토리든 다이브인 저분자 히알루론산 세럼 50ml(14,890원·정가 23,300원, 쿠팡 판매자배송, 리뷰 10,109개)이며, 합계 43,790원(배송비 별도)입니다. 감사 JSON의 매칭 상품 세 가지를 그대로 연결했고, 토리든 토너·세럼은 12배치에서 신상품으로 추가한 풀의 기존 상품을 재사용했습니다. 가격은 2026-12-22 로우차트·헤이딜·네이버 확인값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "daily"
       ],
@@ -13792,35 +13780,35 @@
         {
           "label": "세럼",
           "name": "쿨링 아이스 세럼",
-          "meta": "카페인·펩타이드, 쿨링 겔 세럼 제형 · 예상 1.8만~2.8만 원대"
+          "meta": "카페인·펩타이드, 쿨링 겔 세럼 제형 · 15,620원"
         },
         {
           "label": "마스크",
           "name": "쿨링 수분 마스크",
-          "meta": "1회용(5매입), 시원한 수분 젤 마스크 · 예상 1만~1.5만 원대"
+          "meta": "1회용(4매입), 시원한 수분 마스크팩 · 19,200원"
         },
         {
           "label": "롤러",
           "name": "페이셜 아이스 롤러",
-          "meta": "제이드·스테인리스 롤러 헤드 · 예상 1만~2만 원대"
+          "meta": "304 스테인리스 롤러 헤드 · 7,900원"
         }
       ],
       "items": [
         {
-          "id": "search-094",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "cellfusionc-postalpha-cooling-skin-booster-serum-3set",
+          "match": "세트 구성 '쿨링 아이스 세럼' — 셀퓨전씨 쿨링 스킨 부스터 세럼 기획 3종세트 150ml (15,620원)",
+          "key": true
         },
         {
-          "id": "beauty-morning-cooling-mask",
-          "match": "세트 구성 '쿨링 수분 마스크' — 쿠팡 검색 결과 보기"
+          "id": "drmelaxin-cactox-cooling-v-up-mask-4p",
+          "match": "세트 구성 '쿨링 수분 마스크' — 닥터멜락신 칵톡스 쿨링 브이업 진정 수딩 수분 마스크팩 4매입 (19,200원)"
         },
         {
-          "id": "beauty-morning-cooling-roller",
-          "match": "세트 구성 '페이셜 아이스 롤러' — 쿠팡 검색 결과 보기"
+          "id": "etnco-304-stainless-ice-face-roller-black",
+          "match": "세트 구성 '페이셜 아이스 롤러' — 이티앤코 304 스테인리스 아이스 페이스롤러 블랙 (7,900원)"
         }
       ],
-      "note": "구성은 쿨링 아이스 세럼 · 쿨링 수분 마스크 · 페이셜 아이스 롤러 세 가지입니다. 예상 가격대는 총 3.8만~6.3만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 쿨링 아이스 세럼 · 쿨링 수분 마스크 · 페이셜 아이스 롤러 세 가지입니다. 연결 상품은 셀퓨전씨 쿨링 스킨 부스터 세럼 기획 3종세트 150ml(15,620원·정가 17,360원의 10% 할인, 쿠팡 로켓배송) · 닥터멜락신 칵톡스 쿨링 브이업 진정 수딩 수분 마스크팩 4매입(19,200원·정가 19,800원, 쿠팡 로켓배송) · 이티앤코 304 스테인리스 아이스 페이스롤러 블랙(7,900원·쿠팡 로켓배송)이며, 합계 42,720원(배송비 별도)입니다. 감사 JSON의 매칭 상품 세 가지를 그대로 연결했습니다. 가격은 2026-12-22 로우차트 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -14100,27 +14088,27 @@
         {
           "label": "프라이머",
           "name": "매트 밀착 프라이머",
-          "meta": "투명·무색 · 피부결을 매끈하게 잡아주는 실리콘 젤 제형 · 예상 1만~2만 원대"
+          "meta": "화이트 · 매끈하게 밀착되는 프라이머 제형 · 18,330원"
         },
         {
           "label": "베이스",
           "name": "세미매트 롱웨어 파운데이션",
-          "meta": "뉴트럴 베이지 21호 / 오일 컨트롤 성분이 든 얇게 밀착되는 리퀴드 제형 · 예상 3만~4만 원대"
+          "meta": "뉴트럴 베이지 21호 / 오일 컨트롤 성분이 든 얇게 밀착되는 리퀴드 제형 · 가격 미확인 · 상품 링크 전"
         },
         {
           "label": "픽서",
           "name": "메이크업 세팅 픽서 미스트",
-          "meta": "무색 · 마르면 가볍게 고정되는 미스트 제형 · 예상 1만~2만 원대"
+          "meta": "무색 · 마르면 가볍게 고정되는 미스트 제형 · 가격 미확인 · 상품 링크 전"
         }
       ],
       "items": [
         {
-          "id": "search-025",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "espoir-makeup-bonding-primer-37g-white",
+          "match": "세트 구성 '매트 밀착 프라이머' — 에스쁘아 메이크업 본딩 프라이머 37g 화이트 (18,330원)",
+          "key": true
         }
       ],
-      "note": "구성은 매트 밀착 프라이머 · 세미매트 롱웨어 파운데이션 · 메이크업 세팅 픽서 미스트 세 가지입니다. 예상 가격대는 총 5만~8만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 매트 밀착 프라이머 · 세미매트 롱웨어 파운데이션 · 메이크업 세팅 픽서 미스트 세 가지입니다. 연결 상품은 에스쁘아 메이크업 본딩 프라이머 37g 화이트(18,330원·정가 28,000원의 35% 할인, 쿠팡 로켓배송)이며, 합계 18,330원(배송비 별도)입니다. 세트의 나머지 두 품목(파운데이션·픽서)은 아직 상품 링크가 없어 이번에는 프라이머 한 품목만 연결했습니다. 감사 JSON의 매칭 상품 그대로이며, 가격은 2026-12-22 로우차트 쿠팡 가격추적 조회값(12-22 +1,190원 변동)입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -14160,27 +14148,27 @@
         {
           "label": "선베이스",
           "name": "톤업 선크림",
-          "meta": "로즈 베이지 · 부드럽게 펴발리는 크림 제형 · 예상 1만~2만 원대"
+          "meta": "톤업 베이지 글로우 · 부드럽게 펴발리는 크림 제형 · 14,080원"
         },
         {
           "label": "선세럼",
           "name": "수분 선세럼 (SPF50+)",
-          "meta": "투명·무색 · 촉촉하게 스며드는 에센스 제형 · 예상 2만~3만 원대"
+          "meta": "투명·무색 · 촉촉하게 스며드는 에센스 제형 · 가격 미확인 · 상품 링크 전"
         },
         {
           "label": "커버",
           "name": "내추럴 스팟 컨실러",
-          "meta": "뉴트럴 베이지 · 얇게 밀착되는 스틱 제형 · 예상 1만~2만 원대"
+          "meta": "뉴트럴 베이지 · 얇게 밀착되는 스틱 제형 · 가격 미확인 · 상품 링크 전"
         }
       ],
       "items": [
         {
-          "id": "search-104",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "numbuzin-no3-porcelain-toneup-beige-suncream-02-glow-50ml",
+          "match": "세트 구성 '톤업 선크림' — 넘버즈인 3번 도자기결 톤업베이지 선크림 SPF50+ PA++++ 02 글로우 50ml (14,080원)",
+          "key": true
         }
       ],
-      "note": "구성은 톤업 선크림 · 수분 선세럼 (SPF50+) · 내추럴 스팟 컨실러 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 톤업 선크림 · 수분 선세럼 (SPF50+) · 내추럴 스팟 컨실러 세 가지입니다. 연결 상품은 넘버즈인 3번 도자기결 톤업베이지 선크림 SPF50+ PA++++ 02 글로우 50ml(14,080원·쿠팡 로켓배송, 2026-12-22 굿Buy 확인값)이며, 합계 14,080원(배송비 별도)입니다. 세트의 나머지 두 품목(선세럼·컨실러)은 아직 상품 링크가 없어 이번에는 톤업 선크림 한 품목만 연결했습니다. 감사 JSON의 매칭 상품 그대로이며, 가격은 2026-12-22 굿Buy·셰어인포·베스트가이드 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "daily"
       ],
@@ -14220,27 +14208,27 @@
         {
           "label": "컨실러",
           "name": "멀티 컨실러 팔레트",
-          "meta": "살몬·베이지 2색 · 고밀도 크리미 크림 제형 · 예상 2만~3만 원대"
+          "meta": "02 베이지 · 고밀도 크리미 크림 제형 · 7,200원"
         },
         {
           "label": "컨실러 (다크서클)",
           "name": "언더아이 브라이트닝 컨실러",
-          "meta": "피치 베이지 · 얇게 스며드는 리퀴드 제형 · 예상 1만~2만 원대"
+          "meta": "피치 베이지 · 얇게 스며드는 리퀴드 제형 · 가격 미확인 · 상품 링크 전"
         },
         {
           "label": "파우더",
           "name": "눈밑 세팅 파우더",
-          "meta": "라이트 베이지 · 뭉침 없는 실키 프레스드 파우더 제형 · 예상 1만~2만 원대"
+          "meta": "라이트 베이지 · 뭉침 없는 실키 프레스드 파우더 제형 · 가격 미확인 · 상품 링크 전"
         }
       ],
       "items": [
         {
-          "id": "search-026",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "deara-personal-single-concealer-duo-02-beige",
+          "match": "세트 구성 '멀티 컨실러 팔레트' — 디어에이 퍼스널 싱글 컨실러 듀오 SET 02 베이지 (7,200원)",
+          "key": true
         }
       ],
-      "note": "구성은 멀티 컨실러 팔레트 · 언더아이 브라이트닝 컨실러 · 눈밑 세팅 파우더 세 가지입니다. 예상 가격대는 총 4만~7만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 멀티 컨실러 팔레트 · 언더아이 브라이트닝 컨실러 · 눈밑 세팅 파우더 세 가지입니다. 연결 상품은 디어에이 퍼스널 싱글 컨실러 (듀오 SET) 02 베이지(7,200원·정가 8,000원의 10% 할인, 쿠팡 로켓배송)이며, 합계 7,200원(배송비 별도)입니다. 세트의 나머지 두 품목(언더아이 컨실러·세팅 파우더)은 아직 상품 링크가 없어 이번에는 멀티 컨실러 한 품목만 연결했습니다. 감사 JSON의 매칭 상품 그대로이며, 가격은 2026-12-22 로우차트 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -14460,27 +14448,27 @@
         {
           "label": "아이크림",
           "name": "리치 탄력 아이크림",
-          "meta": "아이보리 · 눈가에 촘촘히 밀착되는 영양 크림 제형 · 예상 2만~4만 원대"
+          "meta": "아이보리 · 눈가에 촘촘히 밀착되는 영양 크림 제형 · 20,970원"
         },
         {
           "label": "앰플",
           "name": "펩타이드 탄력 앰플",
-          "meta": "투명·무색 · 끈적임 없이 스며드는 에센스 제형 · 예상 2만~3만 원대"
+          "meta": "투명·무색 · 끈적임 없이 스며드는 에센스 제형 · 가격 미확인 · 상품 링크 전"
         },
         {
           "label": "패치",
           "name": "하이드로겔 아이 패치",
-          "meta": "투명 젤 · 밀착되는 수분 하이드로겔 제형 · 예상 1만~2만 원대"
+          "meta": "투명 젤 · 밀착되는 수분 하이드로겔 제형 · 가격 미확인 · 상품 링크 전"
         }
       ],
       "items": [
         {
-          "id": "search-022",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "isoi-intensive-lifting-spot-eye-cream-25ml",
+          "match": "세트 구성 '리치 탄력 아이크림' — 아이소이 인텐시브 리프팅 탄력스팟 아이크림 25ml (20,970원)",
+          "key": true
         }
       ],
-      "note": "구성은 리치 탄력 아이크림 · 펩타이드 탄력 앰플 · 하이드로겔 아이 패치 세 가지입니다. 예상 가격대는 총 5만~9만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 리치 탄력 아이크림 · 펩타이드 탄력 앰플 · 하이드로겔 아이 패치 세 가지입니다. 연결 상품은 아이소이 인텐시브 리프팅 탄력스팟 아이크림 25ml(20,970원·정가 39,000원의 46% 할인, 쿠팡 로켓배송)이며, 합계 20,970원(배송비 별도)입니다. 세트의 나머지 두 품목(펩타이드 앰플·하이드로겔 패치)은 아직 상품 링크가 없어 이번에는 아이크림 한 품목만 연결했습니다. 감사 JSON의 매칭 상품 그대로이며, 가격은 2026-12-22 로우차트·다나와 확인값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "daily"
       ],
