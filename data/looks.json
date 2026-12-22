@@ -1025,22 +1025,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "search-067",
-      "name": "쿠팡 검색 — 약산성 아미노산 겔 클렌저",
-      "url": "https://link.coupang.com/a/jAIVpGg3wG",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-19",
-      "short": "약산성 아미노산 겔 클렌저",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "약산성 아미노산 겔 클렌저",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-lowph-gel-cleansing-d1.webp"
-    },
-    {
       "id": "search-068",
       "name": "쿠팡 검색 — 약산성 저자극 바디워시",
       "url": "https://link.coupang.com/a/jAIVQhS3xc",
@@ -1466,38 +1450,6 @@
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
     },
     {
-      "id": "beauty-ceremony-palette",
-      "name": "쿠팡 검색 — 뮤트 로즈 모브 아이섀도우 팔레트",
-      "url": "https://link.coupang.com/a/jCSdO1S3I4",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-20",
-      "short": "뮤트 로즈 아이섀도우 팔레트",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "뮤트 로즈 모브 아이섀도우 팔레트",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-ceremony-rose-d1.webp"
-    },
-    {
-      "id": "beauty-ceremony-lip",
-      "name": "쿠팡 검색 — 벨벳 로즈 립스틱",
-      "url": "https://link.coupang.com/a/jCSePqCGE8",
-      "category": "검색",
-      "axis": "beauty",
-      "checkedAt": "2026-12-20",
-      "short": "벨벳 로즈 립스틱",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "search": true,
-      "query": "벨벳 로즈 립스틱",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-ceremony-rose-d2.webp"
-    },
-    {
       "id": "beauty-exfoliating-toner-pad-toner",
       "name": "결 정돈 수분 토너",
       "url": "https://www.coupang.com/np/search?q=%EA%B2%B0%20%EC%A0%95%EB%8F%88%20%EC%88%98%EB%B6%84%20%ED%86%A0%EB%84%88",
@@ -1527,70 +1479,6 @@
       "search": true,
       "query": "보습 세럼",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요."
-    },
-    {
-      "id": "beauty-heater-hydration-toner",
-      "name": "수분 진정 토너",
-      "url": "https://www.coupang.com/np/search?q=%EC%88%98%EB%B6%84%20%EC%A7%84%EC%A0%95%20%ED%86%A0%EB%84%88",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "수분 진정 토너",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "수분 진정 토너",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-heater-hydration-d1.webp"
-    },
-    {
-      "id": "beauty-heater-hydration-serum",
-      "name": "수분 세럼",
-      "url": "https://www.coupang.com/np/search?q=%EC%88%98%EB%B6%84%20%EC%84%B8%EB%9F%BC",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "수분 세럼",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "수분 세럼",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-heater-hydration-d2.webp"
-    },
-    {
-      "id": "beauty-lowph-gel-cleansing-water",
-      "name": "저자극 클렌징 워터",
-      "url": "https://www.coupang.com/np/search?q=%EC%A0%80%EC%9E%90%EA%B7%B9%20%ED%81%B4%EB%A0%8C%EC%A7%95%20%EC%9B%8C%ED%84%B0",
-      "category": "cleansing",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "저자극 클렌징 워터",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "저자극 클렌징 워터",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-lowph-gel-cleansing-d2.webp"
-    },
-    {
-      "id": "beauty-lowph-gel-cleansing-gauze",
-      "name": "부드러운 세안 거즈·패드",
-      "url": "https://www.coupang.com/np/search?q=%EB%B6%80%EB%93%9C%EB%9F%AC%EC%9A%B4%20%EC%84%B8%EC%95%88%20%EA%B1%B0%EC%A6%88%C2%B7%ED%8C%A8%EB%93%9C",
-      "category": "cleansing",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "부드러운 세안 거즈·패드",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "부드러운 세안 거즈·패드",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-lowph-gel-cleansing-d3.webp"
     },
     {
       "id": "beauty-morning-cooling-mask",
@@ -1687,38 +1575,6 @@
       "query": "약산성 젤 클렌저",
       "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
       "image": "assets/img/models/beauty-oil-balm-cleansing-d3.webp"
-    },
-    {
-      "id": "beauty-winter-barrier-care-serum",
-      "name": "저자극 장벽 세럼",
-      "url": "https://www.coupang.com/np/search?q=%EC%A0%80%EC%9E%90%EA%B7%B9%20%EC%9E%A5%EB%B2%BD%20%EC%84%B8%EB%9F%BC",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "저자극 장벽 세럼",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "저자극 장벽 세럼",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-winter-barrier-care-d1.webp"
-    },
-    {
-      "id": "beauty-winter-barrier-care-balm",
-      "name": "보호 멀티밤",
-      "url": "https://www.coupang.com/np/search?q=%EB%B3%B4%ED%98%B8%20%EB%A9%80%ED%8B%B0%EB%B0%A4",
-      "category": "skincare",
-      "axis": "beauty",
-      "checkedAt": "2026-12-21",
-      "short": "보호 멀티밤",
-      "seller": "쿠팡",
-      "affiliate": false,
-      "network": "coupang",
-      "search": true,
-      "query": "보호 멀티밤",
-      "note": "상품 확정 전 검색 링크 — 쿠팡 검색 결과로 연결됩니다. 가격은 검색 결과에서 확인하세요.",
-      "image": "assets/img/models/beauty-winter-barrier-care-d2.webp"
     },
     {
       "id": "half-coat-zaja",
@@ -4613,6 +4469,270 @@
       "affiliate": false,
       "network": "musinsa",
       "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 무신사 상품 검색 목록 확인값(정가 119,000원 → 25% 할인 89,000원, 브라운, 후기 2건, 품절 아님)입니다. 지쿤 헤비 덤블 플리스 스티치 오버핏 후드 자켓 GEE267-224 브라운으로, 모델 컷의 브라운 뽀글이(보아 플리스) 집업 자켓과 색·소재가 맞습니다. 다만 모델 컷은 칼라형이고 이 상품은 후드형이며, 사이즈·옵션·배송비 상세는 상품 페이지에서 확인하세요. 감사 JSON의 쿠팡 상품(남녀공용 부들양털 뽀글이 후드자켓 MDJK124PP, 34,800원)은 바닥가 마지막 확인이 11월 25일이라 오늘 가격을 확인할 수 없어 교체했습니다."
+    },
+    {
+      "id": "romand-juicy-lasting-tint-14-almond-rose",
+      "name": "롬앤 더 쥬시 래스팅 틴트 14 아몬드 로즈, 3.5g, 1개",
+      "price": 5730,
+      "origPrice": 13000,
+      "discount": 56,
+      "url": "https://www.coupang.com/vp/products/7615592402?itemId=24624162857",
+      "image": "assets/img/products/romand-juicy-lasting-tint-14-almond-rose.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "3.5g",
+      "checkedAt": "2026-12-22",
+      "short": "14 아몬드 로즈 틴트",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜(heydeal.kr) 쿠팡 가격추적 API 조회값 5,730원(정가 13,000원, 로켓배송, 리뷰 47,780개, 최근 3개월 최저가)이며 최근 가격 변동 기록은 2026-12-14입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 롬앤 더 쥬시 래스팅 틴트 14 아몬드 로즈(3.5g, 1개)로, 모델 컷의 로즈 브라운 립 톤과 색 계열이 맞습니다. 다만 기존 슬롯의 고보습 틴티드 립밤과 달리 글로시 틴트 제형입니다."
+    },
+    {
+      "id": "banilaco-mood-on-eye-palette-08-rose-mind",
+      "name": "바닐라코 무드 온 아이 팔레트 08 로지 마인드, 1개",
+      "price": 9400,
+      "origPrice": 16000,
+      "discount": 41,
+      "url": "https://www.coupang.com/vp/products/6745719850?itemId=26442992534",
+      "image": "assets/img/products/banilaco-mood-on-eye-palette-08-rose-mind.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "checkedAt": "2026-12-22",
+      "short": "08 로지 마인드 팔레트",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜 쿠팡 가격추적 API 조회값 9,400원(정가 16,000원, 로켓배송, 리뷰 5,361개)이며 최근 가격 변동 기록은 2026-12-18입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(16브랜드 마이매거진 메이크업 팔레트 Vol 01 로지 브라운 무드)은 2026-12-22 쿠팡 가격 추적이 없고 단종 표시가 있어 가격을 확인할 수 없어, 같은 로지 브라운 계열의 바닐라코 무드 온 아이 팔레트 08 로지 마인드로 대체했습니다."
+    },
+    {
+      "id": "vaseline-lip-therapy-rosy-lips-7g-2pack",
+      "name": "바세린 립 테라피 립밤 로지립스, 7g, 2개",
+      "price": 5600,
+      "origPrice": 13000,
+      "discount": 57,
+      "url": "https://www.coupang.com/vp/products/7673486?itemId=11716160301",
+      "image": "assets/img/products/vaseline-lip-therapy-rosy-lips-7g-2pack.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "7g × 2개",
+      "checkedAt": "2026-12-22",
+      "short": "로지립스 립밤 7g×2",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 10:01 바닥가(badakga.com) 확인값 5,600원(22일 추적 최저 4,670원·12월 15일, 평균 5,170원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 바닥가가 추적하는 옵션은 로지립스 7g × 2개이며, 감사 JSON의 1개(7g) 옵션은 단독 가격 추적이 없어 가격이 확인되는 2개 옵션으로 연결했습니다. 모델 컷의 소프트 로즈 립밤과 색·제품이 맞습니다."
+    },
+    {
+      "id": "clio-killcover-highglow-foundation-2-lingerie",
+      "name": "클리오 킬커버 하이글로우 파운데이션 2 란제리, 38g, 1개",
+      "price": 22000,
+      "origPrice": 34000,
+      "discount": 35,
+      "url": "https://www.coupang.com/vp/products/7799637364?itemId=28195521083",
+      "image": "assets/img/products/clio-killcover-highglow-foundation-2-lingerie.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "38g",
+      "checkedAt": "2026-12-22",
+      "short": "하이글로우 파운데이션",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜 쿠팡 가격추적 API 조회값 22,000원(정가 34,000원, 판매자배송, 리뷰 211개; 최근 3개월 최저 17,510원·평균 18,412원)이며 최근 가격 변동 기록은 2026-12-21입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 클리오 킬커버 하이글로우 파운데이션 2 란제리(38g, 1개)로, 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "dinto-cheek-eye-multiuse-palette-764-peach-sha",
+      "name": "딘토 치크 & 아이 멀티유즈 팔레트 764 피치 샤, 1개",
+      "price": 14080,
+      "origPrice": 28000,
+      "discount": 49,
+      "url": "https://www.wconcept.co.kr/Product/306138878",
+      "image": "assets/img/products/dinto-cheek-eye-multiuse-palette-764-peach-sha.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "6.5g",
+      "checkedAt": "2026-12-22",
+      "short": "764 피치 샤 멀티 팔레트",
+      "seller": "W컨셉",
+      "affiliate": false,
+      "network": "wconcept",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 W컨셉 상품 페이지 확인값으로, 정가 28,000원 → 49% 할인 14,080원(무료배송, 제주·도서산간 1,000원 추가)입니다. 764 피치 샤 옵션 재고 998개를 확인했습니다. 딘토 치크 & 아이 멀티유즈 팔레트(6.5g)로 감사 JSON의 매칭 상품 그대로이며, 대표 이미지는 모델 착용 컷입니다."
+    },
+    {
+      "id": "isoi-lip-treatment-balm-rosy-coral",
+      "name": "아이소이 립 트리트먼트 밤 로지코랄, 5g, 1개",
+      "price": 12480,
+      "origPrice": 19800,
+      "discount": 37,
+      "url": "https://www.coupang.com/vp/products/29013418?itemId=24702854385",
+      "image": "assets/img/products/isoi-lip-treatment-balm-rosy-coral.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "5g",
+      "checkedAt": "2026-12-22",
+      "short": "로지코랄 립 트리트먼트 밤",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 09:10 쿠알(coual.com) 확인값 12,480원(기준가 19,800원, 로켓배송, 30일 최저 8,600원; 12-18 11,680원 → 12-20 11,880원 → 12-22 12,480원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 아이소이 립 트리트먼트 밤 로지코랄(5g, 1개)로 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "merge-moodfit-shadow-palette-s1-amusing-rose",
+      "name": "머지 무드핏 섀도우 팔레트 S1 어뮤징로즈, 1개",
+      "price": 8820,
+      "origPrice": 15900,
+      "discount": 45,
+      "url": "https://www.coupang.com/vp/products/5306380483?itemId=7675218110",
+      "image": "assets/img/products/merge-moodfit-shadow-palette-s1-amusing-rose.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "checkedAt": "2026-12-22",
+      "short": "S1 어뮤징로즈 팔레트",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜 쿠팡 가격추적 API 조회값 8,820원(정가 15,900원, 로켓배송, 리뷰 5,002개, 최근 90일 최저가)이며 최근 가격 변동 기록은 2026-12-21입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 머지 무드핏 섀도우 팔레트 S1 어뮤징로즈(1개)로 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "romand-zero-matte-lipstick-all-that-jazz",
+      "name": "롬앤 제로 매트 립스틱 올 댓 재즈, 3.5g, 1개",
+      "price": 7440,
+      "origPrice": 12000,
+      "discount": 38,
+      "url": "https://www.coupang.com/vp/products/1814412512?itemId=3088030341",
+      "image": "assets/img/products/romand-zero-matte-lipstick-all-that-jazz.webp",
+      "category": "베이스",
+      "axis": "beauty",
+      "volume": "3.5g",
+      "checkedAt": "2026-12-22",
+      "short": "올 댓 재즈 매트 립스틱",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 09:04 쿠알(coual.com) 확인값 7,440원(기준가 12,000원, 로켓배송, 30일 최저 7,440원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(비바이바닐라 벨벳 블러드 베일 립스틱 RD02 더스티 로즈)은 공식 단종·가격 추적 없음으로 2026-12-22 가격 확인이 불가해, 같은 뮤트 로즈 계열의 롬앤 제로 매트 립스틱 올 댓 재즈(매트 벨벳 제형)로 대체했습니다."
+    },
+    {
+      "id": "aestura-atobarrier365-cerahyal-ampoule-30ml",
+      "name": "에스트라 아토베리어365 세라히알 수분 앰플, 30ml, 1개",
+      "price": 19800,
+      "origPrice": 33000,
+      "discount": 40,
+      "url": "https://www.coupang.com/vp/products/8356372236?itemId=24145711258",
+      "image": "assets/img/products/aestura-atobarrier365-cerahyal-ampoule-30ml.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "30ml",
+      "checkedAt": "2026-12-22",
+      "short": "세라히알 수분 앰플 30ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 08:51 쿠알(coual.com) 확인값 19,800원(기준가 33,000원, 로켓배송, 30일 최저·현재가 19,800원; 12-18~12-22 19,800원 유지)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 에스트라 아토베리어365 세라히알 수분 앰플(30ml, 1개)로 감사 JSON의 매칭 상품 그대로입니다."
+    },
+    {
+      "id": "dalba-double-serum-allinone-multibalm-10g",
+      "name": "[비건뷰티] 달바 더블 세럼 올인원 멀티밤, 10g, 1개",
+      "price": 19900,
+      "origPrice": 42000,
+      "discount": 53,
+      "url": "https://www.coupang.com/vp/products/6339991617?itemId=13296439279",
+      "image": "assets/img/products/dalba-double-serum-allinone-multibalm-10g.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "10g",
+      "checkedAt": "2026-12-22",
+      "short": "더블 세럼 멀티밤 10g",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 08:52 쿠알(coual.com) 확인값 19,900원(기준가 42,000원, 30일 최저 13,930원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(그린핑거 판테딘 판테놀 멀티밤 14g)은 2026-12-22 쿠팡 가격 추적이 없어 확인할 수 없어, 같은 보호·보습 멀티밤 슬롯의 달바 더블 세럼 올인원 멀티밤으로 대체했습니다."
+    },
+    {
+      "id": "torriden-dive-in-toner-300ml",
+      "name": "NEW 토리든 다이브인 저분자 히알루론산 토너 300ml, 1개",
+      "price": 17000,
+      "origPrice": 21000,
+      "discount": 19,
+      "url": "https://brand.naver.com/torriden/products/13498857091",
+      "image": "assets/img/products/torriden-dive-in-toner-300ml.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "300ml",
+      "checkedAt": "2026-12-22",
+      "short": "다이브인 토너 300ml",
+      "seller": "토리든 공식스토어",
+      "affiliate": false,
+      "network": "naver",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 네이버 토리든 브랜드스토어 상품 목록 확인값으로, 정가 21,000원 → 19% 할인 17,000원(10ml당 567원), 리뷰 평점 4.88·3,096개, 무료배송, 무료교환반품, 내일배송(12.23 도착)입니다. 감사 JSON의 매칭 상품(토리든 다이브인 저분자 히알루론산 토너 300ml)의 리뉴얼 표기(NEW) 상품입니다."
+    },
+    {
+      "id": "torriden-dive-in-serum-50ml",
+      "name": "토리든 다이브인 저분자 히알루론산 세럼 50ml, 1개",
+      "price": 14890,
+      "origPrice": 23300,
+      "discount": 36,
+      "url": "https://www.coupang.com/vp/products/6685577070?itemId=22419652098",
+      "image": "assets/img/products/torriden-dive-in-serum-50ml.webp",
+      "category": "skincare",
+      "axis": "beauty",
+      "volume": "50ml",
+      "checkedAt": "2026-12-22",
+      "short": "다이브인 세럼 50ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜 쿠팡 가격추적 API 조회값 14,890원(정가 23,300원, 판매자배송, 리뷰 10,109개)이며 최근 가격 변동 기록은 2026-12-08입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 바닥가가 2026-12-22 추적 중인 14,100원은 40ml 옵션 값이어서, 용량이 일치하는 50ml 1개 옵션(헤이딜)으로 연결했습니다. 감사 JSON의 매칭 상품(토리든 다이브인 저분자 히알루론산 세럼 50ml)과 용량이 맞습니다."
+    },
+    {
+      "id": "drg-low-ph-cleansing-gel-foam-200ml",
+      "name": "닥터지 약산성 클렌징 젤 폼, 200ml, 1개",
+      "price": 11450,
+      "origPrice": 25000,
+      "discount": 54,
+      "url": "https://www.coupang.com/vp/products/6633183483?itemId=16261723158",
+      "image": "assets/img/products/drg-low-ph-cleansing-gel-foam-200ml.webp",
+      "category": "cleansing",
+      "axis": "beauty",
+      "volume": "200ml",
+      "checkedAt": "2026-12-22",
+      "short": "약산성 클렌징 젤 폼",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 05:59 쿠알(coual.com) 확인값 11,450원(기준가 25,000원, 로켓배송, 30일 최저 9,730원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(더페이스샵 닥터벨머 아미노클리어 약산성 젤 폼 클렌저 190ml)은 2026-12-22 쿠팡 가격 추적이 없어 확인할 수 없어, 같은 약산성 젤 폼 클렌저 슬롯의 닥터지 약산성 클렌징 젤 폼으로 대체했습니다."
+    },
+    {
+      "id": "bioderma-sensibio-h2o-cleansing-water",
+      "name": "바이오더마 센시비오 H2O 클렌징 워터, 500ml, 1개",
+      "price": 18990,
+      "url": "https://www.coupang.com/vp/products/8209841918?itemId=28744867355",
+      "image": "assets/img/products/bioderma-sensibio-h2o-cleansing-water.webp",
+      "category": "cleansing",
+      "axis": "beauty",
+      "volume": "500ml",
+      "checkedAt": "2026-12-22",
+      "short": "센시비오 H2O 500ml",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 10:00 바닥가(badakga.com) 확인값 18,990원(무료배송, 27일 추적 최저 14,400원·12월 13일, 평균 16,323원)입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 쿠알의 500ml 1개 상품 페이지가 같은 itemId(28744867355)로 500ml 표기를 확인해 주어 500ml 기준으로 연결했습니다. 감사 JSON의 매칭 상품(바이오더마 센시비오 H2O 클렌징 워터) 그대로입니다."
+    },
+    {
+      "id": "soosung-sterile-gauze-5x5-100p-2pack",
+      "name": "수성 멸균 거즈 에스 5 x 5 cm 3호, 100매, 2개",
+      "price": 7980,
+      "url": "https://www.coupang.com/vp/products/8083042610?itemId=20141639345",
+      "image": "assets/img/products/soosung-sterile-gauze-5x5-100p-2pack.webp",
+      "category": "cleansing",
+      "axis": "beauty",
+      "volume": "100매 × 2개",
+      "checkedAt": "2026-12-22",
+      "short": "멸균 거즈 5×5 100매×2",
+      "seller": "쿠팡",
+      "affiliate": false,
+      "network": "coupang",
+      "note": "제휴 링크 발급 전 원본 상품 URL입니다. 가격은 2026-12-22 헤이딜 쿠팡 가격추적 API 조회값 7,980원(로켓배송, 리뷰 17,648개, 100매×2개 옵션)이며 최근 가격 변동 기록은 2026-12-09입니다. 쿠팡 상품 페이지는 자동 조회가 막혀(403) 직접 확인하지 못했습니다. 감사 JSON의 매칭 상품(피부 미용 거즈 200개)은 쿠팡 가격 추적이 없어 확인할 수 없어, 같은 세안 거즈 슬롯의 수성 멸균 거즈 에스 5×5cm 3호 100매×2개(총 200매)로 대체했습니다."
     }
   ],
   "looks": [
@@ -5965,15 +6085,15 @@
       "items": [
         {
           "id": "cushion",
-          "match": "세트 구성 '수분 장벽 세미글로우 베이스'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '수분 장벽 세미글로우 베이스'에 맞춘 쿠션 팩트 — 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필) (30,400원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
-          "id": "search-003",
-          "match": "로즈 브라운 립 톤 근접 대체 — 고보습 틴티드 립밤 검색 링크"
+          "id": "romand-juicy-lasting-tint-14-almond-rose",
+          "match": "모델 컷의 로즈 브라운 립 — 롬앤 더 쥬시 래스팅 틴트 14 아몬드 로즈 3.5g (5,730원)"
         }
       ],
-      "note": "쿠션은 2026-12-18 올리브영에서 확인한 값(에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 본품+리필, 30,400원)입니다. 립은 상품 확정 전 쿠팡 검색 링크(고보습 틴티드 립밤)로 연결했습니다 — 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 수분 장벽 세미글로우 베이스 · 로즈 브라운 립입니다. 연결 상품은 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필)(30,400원·2026-12-18 올리브영 확인값, 정가 38,000원의 20% 할인) · 롬앤 더 쥬시 래스팅 틴트 14 아몬드 로즈 3.5g(5,730원·정가 13,000원, 쿠팡 로켓배송, 리뷰 47,780개)이며, 합계 36,130원(배송비 별도)입니다. 기존의 쿠팡 링크(고보습 틴티드 립밤)는 2026-12-22 헤이딜 쿠팡 가격추적 조회값이 있는 롬앤 틴트로 교체했습니다. 다만 틴티드 립밤이 아닌 글로시 틴트 제형입니다. 가격은 2026-12-22 올리브영 확인값과 헤이딜 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -6011,19 +6131,19 @@
       "items": [
         {
           "id": "cushion",
-          "match": "세트 구성 '세미글로우 베이스'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '세미글로우 베이스'에 맞춘 쿠션 팩트 — 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필) (30,400원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
           "id": "liner",
-          "match": "세트 구성 '로지 브라운 아이섀도'에 맞춘 브라운 젤 라이너 — 색·옵션은 상품 페이지에서 확인"
+          "match": "세트 구성 '로지 브라운 아이섀도'에 맞춘 브라운 젤 라이너 — 미샤 롱웨어 젤 펜슬 라이너 피칸브라운 (3,910원, 풀의 기존 상품 재사용)"
         },
         {
-          "id": "search-059",
-          "match": "로지 브라운 눈매 톤 근접 대체 — 쉬머 섀도우 검색 링크"
+          "id": "banilaco-mood-on-eye-palette-08-rose-mind",
+          "match": "모델 컷의 로지 브라운 눈매 — 바닐라코 무드 온 아이 팔레트 08 로지 마인드 (9,400원)"
         }
       ],
-      "note": "쿠션은 2026-12-18 올리브영에서 확인한 값(에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 본품+리필, 30,400원), 라이너는 2026-12-17 쿠팡에서 확인한 값(미샤 롱웨어 젤 펜슬 라이너, 3,910원)입니다. 아이섀도는 상품 확정 전 쿠팡 검색 링크(쉬머 섀도우)로 연결했습니다 — 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 세미글로우 베이스 · 로지 브라운 아이섀도 · 브라운 젤 라이너입니다. 연결 상품은 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필)(30,400원·2026-12-18 올리브영 확인값) · 미샤 롱웨어 젤 펜슬 라이너 피칸브라운(3,910원·2026-12-17 쿠팡 확인값, 풀의 기존 상품 재사용) · 바닐라코 무드 온 아이 팔레트 08 로지 마인드(9,400원·정가 16,000원, 쿠팡 로켓배송, 리뷰 5,361개)이며, 합계 43,710원(배송비 별도)입니다. 감사 JSON의 매칭 상품(16브랜드 마이매거진 메이크업 팔레트 Vol 01 로지 브라운 무드)은 2026-12-22 쿠팡 가격 추적이 없고 단종 표시가 있어 가격을 확인할 수 없어, 같은 로지 브라운 계열의 바닐라코 무드 온 아이 팔레트 08 로지 마인드로 대체했습니다. 가격은 2026-12-22 올리브영 확인값과 헤이딜 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "gather"
       ],
@@ -6061,15 +6181,15 @@
       "items": [
         {
           "id": "cushion",
-          "match": "세트 구성 '수분 글로우 베이스'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '수분 글로우 베이스'에 맞춘 쿠션 팩트 — 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필) (30,400원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
-          "id": "search-003",
-          "match": "소프트 로즈 립밤 톤 근접 대체 — 고보습 틴티드 립밤 검색 링크"
+          "id": "vaseline-lip-therapy-rosy-lips-7g-2pack",
+          "match": "모델 컷의 소프트 로즈 립밤 — 바세린 립 테라피 립밤 로지립스 7g 2개 옵션 (5,600원)"
         }
       ],
-      "note": "쿠션은 2026-12-18 올리브영에서 확인한 값(에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 본품+리필, 30,400원)입니다. 립밤은 상품 확정 전 쿠팡 검색 링크(고보습 틴티드 립밤)로 연결했습니다 — 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 수분 글로우 베이스 · 소프트 로즈 립밤입니다. 연결 상품은 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필)(30,400원·2026-12-18 올리브영 확인값) · 바세린 립 테라피 립밤 로지립스 7g 2개 옵션(5,600원·2026-12-22 10:01 바닥가 확인값, 22일 추적 최저 4,670원, 평균 5,170원)이며, 합계 36,000원(배송비 별도)입니다. 기존의 쿠팡 링크(고보습 틴티드 립밤)는 2026-12-22 가격이 확인되는 로지립스 립밤으로 교체했습니다. 감사 JSON의 로지립스 7g 1개 옵션은 단독 가격 추적이 없어 2개 옵션으로 연결했습니다. 가격은 2026-12-22 올리브영·바닥가 확인값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "outing"
       ],
@@ -6109,35 +6229,35 @@
         {
           "label": "베이스",
           "name": "내추럴 글로우 리퀴드 파운데이션 (뉴트럴 톤)",
-          "meta": "수분 밀착 리퀴드 제형 · 예상 3만~5만 원대"
+          "meta": "수분 밀착 리퀴드 제형 · 22,000원"
         },
         {
           "label": "아이·치크",
           "name": "소프트 피치 브라운 멀티 아이&치크 팔레트",
-          "meta": "실키 매트·미세 쉬머 파우더 · 예상 2만~4만 원대"
+          "meta": "실키 매트·미세 쉬머 파우더 · 14,080원"
         },
         {
           "label": "립",
           "name": "로지 코랄 MLBB 모이스처 틴트 밤",
-          "meta": "부드럽게 녹는 글로우 밤 제형 · 예상 1만~3만 원대"
+          "meta": "부드럽게 녹는 글로우 밤 제형 · 12,480원"
         }
       ],
       "items": [
         {
-          "id": "search-078",
-          "match": "세트 구성 '내추럴 글로우 리퀴드 파운데이션'에 맞춘 웜톤 파운데이션 검색 링크",
+          "id": "clio-killcover-highglow-foundation-2-lingerie",
+          "match": "모델 컷의 내추럴 글로우 베이스 — 클리오 킬커버 하이글로우 파운데이션 2 란제리 38g (22,000원)",
           "key": true
         },
         {
-          "id": "search-093",
-          "match": "세트 구성 '소프트 피치 브라운 멀티 아이&치크 팔레트'에 맞춘 코랄 피치 아이섀도 팔레트 검색 링크"
+          "id": "dinto-cheek-eye-multiuse-palette-764-peach-sha",
+          "match": "모델 컷의 소프트 피치 브라운 아이&치크 — 딘토 치크 & 아이 멀티유즈 팔레트 764 피치 샤 (14,080원, W컨셉)"
         },
         {
-          "id": "search-003",
-          "match": "세트 구성 '로지 코랄 MLBB 모이스처 틴트 밤'에 맞춘 고보습 틴티드 립밤 검색 링크"
+          "id": "isoi-lip-treatment-balm-rosy-coral",
+          "match": "모델 컷의 로지 코랄 MLBB 립 — 아이소이 립 트리트먼트 밤 로지코랄 5g (12,480원)"
         }
       ],
-      "note": "구성은 내추럴 글로우 리퀴드 파운데이션 (뉴트럴 톤) · 소프트 피치 브라운 멀티 아이&치크 팔레트 · 로지 코랄 MLBB 모이스처 틴트 밤입니다. 예상 가격대는 파운데이션 3만~5만 원대 · 아이&치크 2만~4만 원대 · 립밤 1만~3만 원대입니다. 세 품목 모두 상품 확정 전 쿠팡 검색 링크(웜톤 파운데이션 · 코랄 피치 아이섀도 팔레트 · 고보습 틴티드 립밤)로 연결했습니다 — 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 내추럴 글로우 리퀴드 파운데이션 (뉴트럴 톤) · 소프트 피치 브라운 멀티 아이&치크 팔레트 · 로지 코랄 MLBB 모이스처 틴트 밤입니다. 연결 상품은 클리오 킬커버 하이글로우 파운데이션 2 란제리(22,000원·정가 34,000원, 쿠팡 판매자배송·리뷰 211개) · 딘토 치크 & 아이 멀티유즈 팔레트 764 피치 샤(14,080원·정가 28,000원의 49% 할인, W컨셉 무료배송·옵션 재고 998) · 아이소이 립 트리트먼트 밤 로지코랄 5g(12,480원·기준가 19,800원, 쿠팡 로켓배송)이며, 합계 48,560원(배송비 별도)입니다. 감사 JSON의 매칭 상품 세 가지를 그대로 연결했습니다. 가격은 2026-12-22 헤이딜·쿠알 쿠팡 가격추적 조회값과 W컨셉 상품 페이지 확인값입니다. 제휴 링크 발급 전이라 원본 상품 URL로 연결했습니다.",
       "situation": [
         "inlaws"
       ],
@@ -6193,19 +6313,19 @@
       "items": [
         {
           "id": "cushion",
-          "match": "세트 구성 '세미매트 롱웨어 쿠션 파운데이션'에 맞춘 쿠션 팩트 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '세미매트 롱웨어 쿠션 파운데이션'에 맞춘 쿠션 팩트 — 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필) (30,400원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
-          "id": "beauty-ceremony-palette",
-          "match": "세트 구성 '뮤트 로즈·모브 브라운 멀티 팔레트 (아이&치크 겸용)'에 맞춘 아이섀도우 팔레트 — 쿠팡 검색 링크"
+          "id": "merge-moodfit-shadow-palette-s1-amusing-rose",
+          "match": "세트 구성 '뮤트 로즈·모브 브라운 멀티 팔레트'에 맞춘 섀도 팔레트 — 머지 무드핏 섀도우 팔레트 S1 어뮤징로즈 (8,820원)"
         },
         {
-          "id": "beauty-ceremony-lip",
-          "match": "세트 구성 '벨벳 새틴 로즈·더스티 핑크 립스틱'에 맞춘 벨벳 로즈 립스틱 — 쿠팡 검색 링크"
+          "id": "romand-zero-matte-lipstick-all-that-jazz",
+          "match": "세트 구성 '벨벳 새틴 로즈·더스티 핑크 립스틱'에 맞춘 로즈 립스틱 — 롬앤 제로 매트 립스틱 올 댓 재즈 (7,440원)"
         }
       ],
-      "note": "구성은 세미매트 롱웨어 쿠션 파운데이션 · 뮤트 로즈·모브 브라운 멀티 팔레트 (아이&치크 겸용) · 벨벳 새틴 로즈·더스티 핑크 립스틱입니다. 쿠션 베이스는 확인된 상품 링크(에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 본품+리필, 30,400원)로 연결했고, 아이·치크 팔레트와 립스틱은 상품 확정 전 쿠팡 검색 링크(뮤트 로즈 모브 아이섀도우 팔레트 · 벨벳 로즈 립스틱)로 연결했습니다 — 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 세미매트 롱웨어 쿠션 파운데이션 · 뮤트 로즈·모브 브라운 멀티 팔레트 (아이&치크 겸용) · 벨벳 새틴 로즈·더스티 핑크 립스틱입니다. 연결 상품은 에이지투웨니스 시그니처 에센스 팩트 인텐스 커버(본품+리필)(30,400원·2026-12-18 올리브영 확인값) · 머지 무드핏 섀도우 팔레트 S1 어뮤징로즈(8,820원·정가 15,900원, 쿠팡 로켓배송, 리뷰 5,002개) · 롬앤 제로 매트 립스틱 올 댓 재즈(7,440원·기준가 12,000원, 쿠팡 로켓배송)이며, 합계 46,660원(배송비 별도)입니다. 감사 JSON의 매칭 상품 중 비바이바닐라 벨벳 블러드 베일 립스틱 RD02 더스티 로즈는 공식 단종·가격 추적 없음으로 2026-12-22 가격 확인이 불가해, 같은 뮤트 로즈 계열의 롬앤 제로 매트 립스틱 올 댓 재즈로 대체했습니다. 가격은 2026-12-22 올리브영 확인값과 헤이딜·쿠알 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "ceremony"
       ],
@@ -13265,35 +13385,35 @@
         {
           "label": "세럼",
           "name": "저자극 장벽 세럼",
-          "meta": "세라마이드·판테놀, 밀크리프 세럼 제형 · 예상 2.5만~3.5만 원대"
+          "meta": "세라마이드·판테놀, 밀크리프 세럼 제형 · 19,800원"
         },
         {
           "label": "크림",
           "name": "고보습 장벽 크림",
-          "meta": "시어버터·스쿠알란, 도톰한 플러쉬 크림 제형 · 예상 2.5만~3.5만 원대"
+          "meta": "시어버터·스쿠알란, 도톰한 플러쉬 크림 제형 · 20,900원"
         },
         {
           "label": "밤",
           "name": "보호 멀티밤",
-          "meta": "판테놀 밤 제형, 립·건조 부위 겸용 · 예상 1만~1.5만 원대"
+          "meta": "판테놀 밤 제형, 립·건조 부위 겸용 · 19,900원"
         }
       ],
       "items": [
         {
           "id": "centellian24-madeca-cream-time-reverse",
-          "match": "세트 구성 '고보습 장벽 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '고보습 장벽 크림'에 맞춘 마데카크림 — 센텔리안24 마데카 크림 타임 리버스 50ml (20,900원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
-          "id": "beauty-winter-barrier-care-serum",
-          "match": "세트 구성 '저자극 장벽 세럼' — 쿠팡 검색 결과 보기"
+          "id": "aestura-atobarrier365-cerahyal-ampoule-30ml",
+          "match": "세트 구성 '저자극 장벽 세럼' — 에스트라 아토베리어365 세라히알 수분 앰플 30ml (19,800원)"
         },
         {
-          "id": "beauty-winter-barrier-care-balm",
-          "match": "세트 구성 '보호 멀티밤' — 쿠팡 검색 결과 보기"
+          "id": "dalba-double-serum-allinone-multibalm-10g",
+          "match": "세트 구성 '보호 멀티밤' — 달바 더블 세럼 올인원 멀티밤 10g (19,900원)"
         }
       ],
-      "note": "구성은 저자극 장벽 세럼 · 고보습 장벽 크림 · 보호 멀티밤 세 가지입니다. 예상 가격대는 총 6만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
+      "note": "구성은 저자극 장벽 세럼 · 고보습 장벽 크림 · 보호 멀티밤 세 가지입니다. 연결 상품은 센텔리안24 마데카 크림 타임 리버스 50ml(20,900원·정가 38,000원의 45% 할인, 2026-12-18 올리브영 확인값) · 에스트라 아토베리어365 세라히알 수분 앰플 30ml(19,800원·기준가 33,000원, 쿠팡 로켓배송) · 달바 더블 세럼 올인원 멀티밤 10g(19,900원·기준가 42,000원)이며, 합계 60,600원(배송비 별도)입니다. 감사 JSON의 매칭 상품 중 에스트라 세라히알 앰플은 그대로 연결했고, 그린핑거 판테딘 판테놀 멀티밤 14g은 2026-12-22 쿠팡 가격 추적이 없어 확인할 수 없어 같은 보호·보습 멀티밤 슬롯의 달바 더블 세럼 올인원 멀티밤으로 대체했습니다. 가격은 2026-12-22 올리브영 확인값과 쿠알 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -13333,35 +13453,35 @@
         {
           "label": "토너",
           "name": "수분 진정 토너",
-          "meta": "히알루론산, 워터리 제형 · 예상 1.5만~2.5만 원대"
+          "meta": "히알루론산, 워터리 제형 · 17,000원"
         },
         {
           "label": "세럼",
           "name": "수분 세럼",
-          "meta": "글리세린·베타글루칸, 촉촉 겔 세럼 제형 · 예상 2만~3만 원대"
+          "meta": "글리세린·베타글루칸, 촉촉 겔 세럼 제형 · 14,890원"
         },
         {
           "label": "크림",
           "name": "수분 장벽 크림",
-          "meta": "세라마이드, 산뜻한 수분 젤-크림 제형 · 예상 2만~3만 원대"
+          "meta": "세라마이드, 산뜻한 수분 젤-크림 제형 · 20,900원"
         }
       ],
       "items": [
         {
           "id": "centellian24-madeca-cream-time-reverse",
-          "match": "세트 구성 '수분 장벽 크림'에 맞춘 마데카크림 — 색·옵션은 상품 페이지에서 확인",
+          "match": "세트 구성 '수분 장벽 크림'에 맞춘 마데카크림 — 센텔리안24 마데카 크림 타임 리버스 50ml (20,900원, 풀의 기존 상품 재사용)",
           "key": true
         },
         {
-          "id": "beauty-heater-hydration-toner",
-          "match": "세트 구성 '수분 진정 토너' — 쿠팡 검색 결과 보기"
+          "id": "torriden-dive-in-toner-300ml",
+          "match": "세트 구성 '수분 진정 토너' — NEW 토리든 다이브인 저분자 히알루론산 토너 300ml (17,000원, 네이버 토리든 공식스토어)"
         },
         {
-          "id": "beauty-heater-hydration-serum",
-          "match": "세트 구성 '수분 세럼' — 쿠팡 검색 결과 보기"
+          "id": "torriden-dive-in-serum-50ml",
+          "match": "세트 구성 '수분 세럼' — 토리든 다이브인 저분자 히알루론산 세럼 50ml (14,890원)"
         }
       ],
-      "note": "구성은 수분 진정 토너 · 수분 세럼 · 수분 장벽 크림 세 가지입니다. 예상 가격대는 총 5.5만~8.5만 원대(예상)이고, 세트 구성 품목에 맞는 확인된 제휴 상품을 연결했습니다(합계는 연결된 상품 기준). 색·소재·핏·가격은 상품 페이지에서 확인하세요.",
+      "note": "구성은 수분 진정 토너 · 수분 세럼 · 수분 장벽 크림 세 가지입니다. 연결 상품은 센텔리안24 마데카 크림 타임 리버스 50ml(20,900원·2026-12-18 올리브영 확인값) · NEW 토리든 다이브인 저분자 히알루론산 토너 300ml(17,000원·정가 21,000원의 19% 할인, 네이버 토리든 공식스토어, 리뷰 평점 4.88·3,096개, 무료배송) · 토리든 다이브인 저분자 히알루론산 세럼 50ml(14,890원·정가 23,300원, 쿠팡 판매자배송, 리뷰 10,109개)이며, 합계 52,790원(배송비 별도)입니다. 감사 JSON의 매칭 상품 두 가지를 그대로 연결했고, 토너는 네이버 브랜드스토어 확인값, 세럼은 2026-12-22 헤이딜 조회값(50ml 1개 옵션)입니다. 가격은 2026-12-22 올리브영·네이버·헤이딜 확인값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "work"
       ],
@@ -13400,35 +13520,35 @@
         {
           "label": "구성",
           "name": "약산성 아미노산 겔 클렌저",
-          "meta": "pH 5.5, 투명 젤 제형 · 예상 1.2만~2만 원대"
+          "meta": "pH 5.5, 투명 젤 제형 · 11,450원"
         },
         {
           "label": "클렌징",
           "name": "저자극 클렌징 워터",
-          "meta": "미셀라 워터 제형, 1차 클렌징 · 예상 1.5만~2.5만 원대"
+          "meta": "미셀라 워터 제형, 1차 클렌징 · 18,990원"
         },
         {
           "label": "패드",
           "name": "부드러운 세안 거즈·패드",
-          "meta": "일회용(약 60매), 저자극 · 예상 0.5만~1만 원대"
+          "meta": "일회용 멸균 거즈 5×5cm 100매×2개 · 7,980원"
         }
       ],
       "items": [
         {
-          "id": "search-067",
-          "key": true,
-          "match": "상품 확정 전 검색 링크 — 쿠팡 검색 결과 보기"
+          "id": "drg-low-ph-cleansing-gel-foam-200ml",
+          "match": "세트 구성 '약산성 아미노산 겔 클렌저' — 닥터지 약산성 클렌징 젤 폼 200ml (11,450원)",
+          "key": true
         },
         {
-          "id": "beauty-lowph-gel-cleansing-water",
-          "match": "세트 구성 '저자극 클렌징 워터' — 쿠팡 검색 결과 보기"
+          "id": "bioderma-sensibio-h2o-cleansing-water",
+          "match": "세트 구성 '저자극 클렌징 워터' — 바이오더마 센시비오 H2O 클렌징 워터 500ml (18,990원)"
         },
         {
-          "id": "beauty-lowph-gel-cleansing-gauze",
-          "match": "세트 구성 '부드러운 세안 거즈·패드' — 쿠팡 검색 결과 보기"
+          "id": "soosung-sterile-gauze-5x5-100p-2pack",
+          "match": "세트 구성 '부드러운 세안 거즈·패드' — 수성 멸균 거즈 에스 5×5cm 3호 100매×2개 (7,980원)"
         }
       ],
-      "note": "구성은 약산성 아미노산 겔 클렌저 · 저자극 클렌징 워터 · 부드러운 세안 거즈·패드 세 가지입니다. 예상 가격대는 총 3.2만~5.5만 원대(예상)이고, 상품 확정 전 검색 링크입니다 — 세트의 핵심 품목을 쿠팡 검색 결과로 연결했습니다. 가격은 검색 결과에서 확인하세요.",
+      "note": "구성은 약산성 아미노산 겔 클렌저 · 저자극 클렌징 워터 · 부드러운 세안 거즈·패드 세 가지입니다. 연결 상품은 닥터지 약산성 클렌징 젤 폼 200ml(11,450원·기준가 25,000원, 쿠팡 로켓배송) · 바이오더마 센시비오 H2O 클렌징 워터 500ml(18,990원·2026-12-22 10:00 바닥가 확인값, 무료배송) · 수성 멸균 거즈 에스 5×5cm 3호 100매×2개(7,980원·쿠팡 로켓배송, 리뷰 17,648개)이며, 합계 38,420원(배송비 별도)입니다. 감사 JSON의 매칭 상품 중 바이오더마 클렌징 워터는 그대로 연결했고, 더페이스샵 닥터벨머 아미노클리어 약산성 젤 폼 클렌저와 피부 미용 거즈 200개는 2026-12-22 쿠팡 가격 추적이 없어 확인할 수 없어 각각 같은 슬롯의 닥터지 약산성 클렌징 젤 폼·수성 멸균 거즈로 대체했습니다. 가격은 2026-12-22 쿠알·바닥가·헤이딜 쿠팡 가격추적 조회값입니다. 제휴 링크 발급 전이라 새 상품은 원본 상품 URL로 연결했습니다.",
       "situation": [
         "daily"
       ],
