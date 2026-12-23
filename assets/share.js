@@ -278,9 +278,9 @@
             title: data.title || '온핏 ONFIT',
             description: data.text || '',
             imageUrl: imageUrl,
-            link: { mobile: data.url, web: data.url }
+            link: { mobileWebUrl: data.url, webUrl: data.url }
           },
-          buttons: [{ title: '세트 보기', link: { mobile: data.url, web: data.url } }]
+          buttons: [{ title: '세트 보기', link: { mobileWebUrl: data.url, webUrl: data.url } }]
         });
         return;
       } catch (e) { /* SDK 오류 → 아래 복사 폴백 */ }
