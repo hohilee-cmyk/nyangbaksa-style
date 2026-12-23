@@ -7,8 +7,9 @@
        앱키·SDK 가 없으면 제목·URL 을 클립보드에 복사하고 "카카오톡에 붙여넣기 해 주세요" 로 안내한다.
      · 링크 복사 / 이메일(mailto:) 그대로.
      · navigator.share 를 지원하는 휴대폰에는 모달 아래 「다른 앱으로 공유 (휴대폰 공유 시트)」 버튼을 함께 둔다.
-   버튼에 data-share-url / data-share-title / data-share-text / data-share-heading 이 없으면
-   페이지의 canonical · og:title · meta description 에서 읽는다. */
+   버튼에 data-share-url / data-share-title / data-share-text / data-share-heading / data-share-image 가 없으면
+   페이지의 canonical · og:title · meta description · og:image 에서 읽는다.
+   data-share-image(카드별 세트·상품 이미지)가 있으면 카카오톡 공유 미리보기 이미지로 그 이미지를 먼저 쓴다. */
 (function () {
   'use strict';
 
@@ -63,7 +64,9 @@
     var text = btn.getAttribute('data-share-text');
     if (text === null) text = metaContent('meta[name="description"]') || '';
     var heading = btn.getAttribute('data-share-heading') || title;
-    return { url: url, title: title, text: text, heading: heading };
+    /* 카드별 미리보기 이미지(세트·상품별). 없으면 페이지의 og:image 로 대체한다 */
+    var image = btn.getAttribute('data-share-image') || '';
+    return { url: url, title: title, text: text, heading: heading, image: image };
   }
 
   function build() {
@@ -271,7 +274,7 @@
     var data = modalData;
     if (kakaoReady()) {
       try {
-        var imageUrl = metaContent('meta[property="og:image"]') || '';
+        var imageUrl = (data && data.image) || metaContent('meta[property="og:image"]') || '';
         window.Kakao.Share.sendDefault({
           objectType: 'feed',
           content: {

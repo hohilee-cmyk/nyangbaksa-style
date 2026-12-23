@@ -759,6 +759,16 @@
     '<path d="M12 3v11"/><path d="M8.2 6.8 12 3l3.8 3.8"/>' +
     '<path d="M7 10H5.5A1.5 1.5 0 0 0 4 11.5v7A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 18.5 10H17"/></svg>';
 
+  /* 카카오톡 미리보기 이미지는 스크래퍼·SDK 호환을 위해 jpg 를 우선한다.
+     scripts/build-share-pages.py 가 모든 세트에 대해 assets/img/og/<세트ID>.jpg (800×419 jpg)를
+     만들어 두므로 그 주소를 쓰고, 세트 ID 가 없으면 모델 컷을 절대 URL 로 대체한다. */
+  function shareImageUrl(look) {
+    if (look && look.id) return SHARE_BASE + 'assets/img/og/' + encodeURIComponent(look.id) + '.jpg';
+    var mi = (look && look.modelImage) || '';
+    if (!mi) return '';
+    return /^https?:\/\//i.test(mi) ? mi : SHARE_BASE + String(mi).replace(/^\/+/, '');
+  }
+
   function buildShareBtn(look) {
     var name = look.name || look.keyMain || '온핏 세트';
     var main = look.keyMain || look.hook || look.name || '';
@@ -772,6 +782,8 @@
     btn.setAttribute('data-share-title', main + ' · 온핏 ONFIT');
     btn.setAttribute('data-share-text', text);
     btn.setAttribute('data-share-heading', name);
+    var shareImage = shareImageUrl(look);
+    if (shareImage) btn.setAttribute('data-share-image', shareImage);
     btn.setAttribute('aria-label', name + ' 공유하기');
     btn.innerHTML = SHARE_ICON + '<span>공유하기</span>';
     return btn;
