@@ -1050,6 +1050,15 @@
     /* ── 세트 구성 본문: 구성 원리 설명(why)은 상품 목록 바로 위에 그대로 둔다.
           스토리 탭(감성/상황/이야기)은 별개의 짧은 읽을거리이고 why를 옮겨 담지 않는다. ── */
     if (look.why) body.appendChild(el('p', 'look-why', look.why));
+    /* ── 제휴 고지(짧은 한 줄): 다이렉트 유입(?set=·?p=)에서도 상품 링크 바로 위에 보이게.
+          제휴 링크가 하나라도 있는 세트에만 넣는다 — 프로그램별 자세한 고지는 아래 .aff-line 이 맡는다. ── */
+    var hasAff = (look.items || []).some(function (entry) {
+      var it = itemById(data, lookItemId(entry));
+      return it && it.affiliate !== false;
+    });
+    if (rows.length && hasAff) {
+      body.appendChild(el('p', 'aff-line aff-line--brief', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));
+    }
     if (rows.length) body.appendChild(picks);
 
     /* ── 세트 구성 아래 짧은 이야기 3칸(감성 / 상황 / 이야기) ── */
