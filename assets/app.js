@@ -1836,6 +1836,8 @@
       host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
       if (countEl) countEl.textContent = state.livingFailed ? '0종' : '불러오는 중';
       if (sheetEl && axis === 'living') sheetEl.hidden = true;
+      var affLoading = document.getElementById(axis + '-aff');
+      if (affLoading) affLoading.hidden = true;
       updateMoreButton(axis + '-more', null, 0, 0, true);
       updateItemFocusBars();
       return;
@@ -1849,6 +1851,11 @@
     } else {
       cards = livingCards(axis);
     }
+    /* 제휴 고지 한 줄: 지금 보이는 카드 중 제휴 상품(affiliate !== false)이 하나라도 있을 때만 연다.
+       ?item=·?hotdeal= 딥링크로 한 상품만 보는 경우에도 포커스 줄 바로 아래라 첫 화면에 보인다.
+       비제휴 상품만 있으면 숨겨 허위 고지가 붙지 않게 한다. */
+    var affEl = document.getElementById(axis + '-aff');
+    if (affEl) affEl.hidden = !cards.some(function (c) { return c.item && c.item.affiliate !== false; });
     /* 카드 보기도 한 번에 20개씩 — '더보기'로 20개씩 더 보여 준다. 용품 시트(표) 보기는 전체를 그린다 */
     var shownCount = focused ? cards.length : Math.min(state.shown[axis] || PAGE_SIZE, cards.length);
     var visibleCards = focused ? cards : cards.slice(0, shownCount);

@@ -416,6 +416,9 @@ a{color:var(--accent-ink)}
 .aff-line{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
 /* 세트 카드 상품 목록 바로 위 한 줄 제휴 고지(다이렉트 유입 ?set=·?p= 대비) */
 .aff-line--brief{margin:10px 0 2px}
+/* 생활·핫딜 탭 카드 영역·?item= 딥링크의 한 줄 제휴 고지 — 포커스 줄 바로 아래에서 카드 그리드 위 */
+.aff-line--tab{margin:0 0 12px}
+.aff-line--tab[hidden]{display:none}
 .look-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
 
 /* ── 최근 글 (하단, 간결) ── */

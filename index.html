@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="http://onfit.kro.kr/assets/img/og/home.jpg">
 <link rel="canonical" href="http://onfit.kro.kr/">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261223a1">
+<link rel="stylesheet" href="assets/style.css?v=20261224a1">
 <link rel="stylesheet" href="assets/member.css?v=20261218m1">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -145,6 +145,8 @@
         <button type="button" class="view-btn" id="living-view-sheet" data-view="sheet" aria-pressed="false">용품 시트 (표)</button>
       </div>
       <div class="focus-bar" id="focus-living" hidden></div>
+      <!-- 제휴 고지: 생활 탭 카드 영역·?item= 다이렉트 진입(포커스 줄 바로 아래)에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
+      <p class="aff-line aff-line--brief aff-line--tab" id="living-aff" hidden>제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).</p>
       <!-- 용품 시트: 한눈에 보는 표 (용도·상품·가격·확인일·링크). 위 칩·검색과 연동된다 -->
       <div class="living-sheet" id="living-sheet" hidden></div>
       <div class="living-grid" id="living-looks"></div>
@@ -166,6 +168,8 @@
         <span class="deals-banner-t">오늘의 특가 전체 목록 · 지난 특가 모아보기 →</span>
       </a>
       <div class="focus-bar" id="focus-hotdeal" hidden></div>
+      <!-- 제휴 고지: 핫딜 탭 카드 영역·?hotdeal= 다이렉트 진입(포커스 줄 바로 아래)에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
+      <p class="aff-line aff-line--brief aff-line--tab" id="hotdeal-aff" hidden>제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).</p>
       <div class="living-grid" id="hotdeal-looks"></div>
       <div class="more-wrap" id="hotdeal-more" hidden></div>
     </div>
@@ -219,7 +223,7 @@
 <script src="assets/analytics.js?v=20261221r1" data-page="home"></script>
 <script src="assets/share.js?v=20261222r9"></script>
   <script src="assets/hero-rotate.js?v=20261221h5"></script>
-<script src="assets/app.js?v=20261223a1"></script>
+<script src="assets/app.js?v=20261224a1"></script>
 <script src="assets/member.js?v=20261218m1"></script>
 </body>
 </html>
