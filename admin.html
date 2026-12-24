@@ -7,7 +7,7 @@
 <title>온핏 ONFIT 관리자</title>
 <meta name="theme-color" content="#fdf8f5">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
-<link rel="stylesheet" href="assets/admin.css?v=20261221r1">
+<link rel="stylesheet" href="assets/admin.css?v=20261225a1">
 </head>
 <body class="adm">
 
@@ -71,6 +71,34 @@
       <div class="kpi"><span class="kpi-l">오늘 방문자</span><b id="kpi-today">–</b><span class="kpi-s" id="kpi-today-pv"></span></div>
       <div class="kpi"><span class="kpi-l">7일 방문자</span><b id="kpi-week">–</b><span class="kpi-s" id="kpi-week-pv"></span></div>
       <div class="kpi"><span class="kpi-l">전체 방문자</span><b id="kpi-total">–</b><span class="kpi-s" id="kpi-total-pv"></span></div>
+    </div>
+
+    <!-- 날짜별 방문자 추이 (순수 SVG · 외부 라이브러리 없음) -->
+    <div class="panel trend-panel" id="trend-panel">
+      <div class="panel-head">
+        <h2>날짜별 방문자 추이</h2>
+        <div class="chips" id="trend-presets" role="group" aria-label="추이 기간">
+          <button type="button" class="chip" data-range="7d" aria-pressed="true">7일</button>
+          <button type="button" class="chip" data-range="30d" aria-pressed="false">1개월</button>
+          <button type="button" class="chip" data-range="180d" aria-pressed="false">6개월</button>
+          <button type="button" class="chip" data-range="365d" aria-pressed="false">1년</button>
+        </div>
+      </div>
+      <div class="tools trend-dates">
+        <label class="trend-date"><span>시작일</span><input type="date" id="trend-from" class="inp"></label>
+        <span class="trend-sep" aria-hidden="true">~</span>
+        <label class="trend-date"><span>종료일</span><input type="date" id="trend-to" class="inp"></label>
+      </div>
+      <p class="trend-warn" id="trend-warn" role="status" hidden></p>
+      <div class="trend-legend" aria-hidden="true">
+        <span class="trend-key"><i class="trend-key-bar"></i>방문자(UV)</span>
+        <span class="trend-key"><i class="trend-key-line"></i>페이지뷰(PV)</span>
+      </div>
+      <div class="trend-wrap" id="trend-wrap">
+        <svg id="trend-svg" class="trend-svg" viewBox="0 0 720 230" role="img" aria-label="날짜별 방문자 추이 그래프"></svg>
+        <div class="trend-tip" id="trend-tip" hidden></div>
+      </div>
+      <p class="trend-summary" id="trend-summary"></p>
     </div>
 
     <div class="panel">
@@ -257,7 +285,7 @@
 <script src="assets/analytics-config.js?v=20261219a1"></script>
 <script src="assets/ranking.js?v=20261221r3"></script>
 <script src="assets/edits.js?v=20261221r1"></script>
-<script src="assets/analytics.js?v=20261221r1" data-page="admin"></script>
-<script src="assets/admin.js?v=20261221r3"></script>
+<script src="assets/analytics.js?v=20261225a1" data-page="admin"></script>
+<script src="assets/admin.js?v=20261225a1"></script>
 </body>
 </html>

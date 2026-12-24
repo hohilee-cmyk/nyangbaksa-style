@@ -176,13 +176,15 @@
 
   /* ── 집계: 정규화된 이벤트 배열 → 방문자·기간별 세트 클릭 수 ──
         정규화 이벤트 = { kind, date:'YYYY-MM-DD', visitorId, setId }
-        기간: 오늘(diff 0) · 7일(diff < 7) · 30일(diff < 30) — 한국 날짜(KST) 기준 */
+        기간: 오늘(diff 0) · 7일(diff < 7) · 30일(diff < 30) — 한국 날짜(KST) 기준
+        daily: 날짜별 방문자 추이 그래프용 { 'YYYY-MM-DD': { uv, pv } } — 같은 방문 기록(kind='visit')을 한 번 더 세어 만든다 */
   function summarize(events, todayK) {
     var today = todayK || kstDate();
     var t0 = Date.parse(today + 'T00:00:00Z');
     var uv = { today: {}, week: {}, total: {} };
     var pv = { today: 0, week: 0, total: 0 };
     var clicks = { today: {}, '7d': {}, '30d': {} };
+    var daily = {};
     var list = events || [];
     for (var i = 0; i < list.length; i++) {
       var e = list[i];
@@ -194,6 +196,9 @@
         pv.total++; uv.total[vid] = 1;
         if (diff < 7) { pv.week++; uv.week[vid] = 1; }
         if (diff === 0) { pv.today++; uv.today[vid] = 1; }
+        var day = daily[e.date];
+        if (!day) day = daily[e.date] = { uv: {}, pv: 0 };
+        day.pv++; day.uv[vid] = 1;
       } else if (e.setId) {
         var add = function (bucket) {
           var o = clicks[bucket][e.setId];
@@ -209,10 +214,15 @@
         if (diff < 30) add('30d');
       }
     }
+    var dailyOut = {};
+    Object.keys(daily).forEach(function (d) {
+      dailyOut[d] = { uv: Object.keys(daily[d].uv).length, pv: daily[d].pv };
+    });
     return {
       uv: { today: Object.keys(uv.today).length, week: Object.keys(uv.week).length, total: Object.keys(uv.total).length },
       pv: pv,
       clicks: clicks,
+      daily: dailyOut,
       eventCount: list.length
     };
   }

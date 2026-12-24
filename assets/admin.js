@@ -29,7 +29,8 @@
     selectedId: null, imgMode: 'keep', newImage: '',
     demo: /[?&]demo=1(&|$)/.test(window.location.search),
     view: 'stats', session: null,
-    ranking: {}, rankSettings: null, rankingRows: [], heroCfg: null
+    ranking: {}, rankSettings: null, rankingRows: [], heroCfg: null,
+    trend: { preset: '7d', from: '', to: '' }, trendSvgDays: null
   };
 
   /* ── 인증(Supabase Auth) ───────────────────────────────────────────── */
@@ -313,6 +314,227 @@
     }
   }
 
+  /* ══ 날짜별 방문자 추이 그래프 (순수 SVG · 외부 라이브러리 없음) ══════════
+     state.stats.daily({ 'YYYY-MM-DD': { uv, pv } })를 날짜 축에 0으로 채워 그린다.
+     막대 = 방문자(UV) · 선 = 페이지뷰(PV). 기간 버튼(7일/1개월/6개월/1년)과 시작일·종료일 직접 선택. */
+  var TREND_RANGE = { '7d': 7, '30d': 30, '180d': 180, '365d': 365 };
+  var TREND_MAX_DAYS = 1096; /* 직접 고를 때 한 번에 보여 주는 최대 기간(3년) — 축·렌더 폭주 방지 */
+  var TREND_GEOM = { W: 720, H: 230, L: 40, R: 10, T: 14, B: 28 };
+  var trendHoverIndex = -1;
+
+  function trendToday() {
+    if (ANALYTICS && ANALYTICS.kstDate) return ANALYTICS.kstDate();
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  function trendIsKey(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && !isNaN(Date.parse(s + 'T00:00:00Z')); }
+  function trendShift(key, deltaDays) {
+    var t = Date.parse(key + 'T00:00:00Z');
+    if (isNaN(t)) return key;
+    return new Date(t + deltaDays * 86400000).toISOString().slice(0, 10);
+  }
+  function trendDiffDays(from, to) {
+    return Math.round((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 86400000);
+  }
+  function trendDot(key) { return String(key).replace(/-/g, '.'); }
+  function trendFmtShort(key) { var p = key.split('-'); return Number(p[1]) + '/' + Number(p[2]); }
+  function trendFmtAxis(key, longRange) {
+    var p = key.split('-');
+    return longRange ? (p[0].slice(2) + '.' + p[1] + '.' + p[2]) : (Number(p[1]) + '/' + Number(p[2]));
+  }
+  function trendFmtFull(key) {
+    var t = Date.parse(key + 'T00:00:00Z');
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][new Date(t).getUTCDay()];
+    var p = key.split('-');
+    return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + wd + ')';
+  }
+  function trendNiceStep(raw) {
+    if (!(raw > 1)) return 1;
+    var pow = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var f = raw / pow;
+    var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;
+    return nf * pow;
+  }
+  function trendSetInputs(from, to) {
+    var a = $('trend-from'), b = $('trend-to');
+    if (a && a.value !== (from || '')) a.value = from || '';
+    if (b && b.value !== (to || '')) b.value = to || '';
+  }
+  function trendWarn(msg) {
+    var w = $('trend-warn'); if (!w) return;
+    w.hidden = !msg; w.textContent = msg || '';
+  }
+  function trendEnsureRange() {
+    var tr = state.trend;
+    if (!trendIsKey(tr.to)) tr.to = trendToday();
+    if (!trendIsKey(tr.from)) tr.from = trendShift(tr.to, -((TREND_RANGE[tr.preset] || 7) - 1));
+    return { from: tr.from, to: tr.to };
+  }
+  function setTrendPreset(key) {
+    if (!TREND_RANGE[key]) return;
+    var to = trendToday();
+    var from = trendShift(to, -(TREND_RANGE[key] - 1));
+    state.trend = { preset: key, from: from, to: to };
+    trendSetInputs(from, to);
+    trendWarn('');
+    setPressed('trend-presets', 'data-range', key);
+    renderTrend();
+  }
+  function onTrendDateChange() {
+    var today = trendToday();
+    var f = $('trend-from').value, t = $('trend-to').value;
+    if (!trendIsKey(f) || !trendIsKey(t)) {
+      var cur = trendEnsureRange();
+      trendSetInputs(cur.from, cur.to);
+      trendWarn('시작일과 종료일을 모두 골라 주세요. 지금 보고 있던 기간으로 되돌렸어요.');
+      return;
+    }
+    var msg = '';
+    if (f > t) {
+      /* 잘못된 범위(시작일 > 종료일) 방어: 두 날짜를 바꿔서 유효한 기간으로 보여 준다 */
+      var sw = f; f = t; t = sw;
+      msg = '시작일이 종료일보다 늦어서 두 날짜를 바꿔서 보여 드려요.';
+    }
+    if (t > today) {
+      t = today; if (f > t) f = t;
+      msg = '아직 오지 않은 날짜는 오늘(' + trendDot(today) + ')까지만 보여 드려요.';
+    }
+    if (trendDiffDays(f, t) > TREND_MAX_DAYS - 1) {
+      f = trendShift(t, -(TREND_MAX_DAYS - 1));
+      msg = '한 번에 최대 3년(' + TREND_MAX_DAYS.toLocaleString('ko-KR') + '일)까지 볼 수 있어 시작일을 ' + trendDot(f) + '로 맞췄어요.';
+    }
+    state.trend = { preset: null, from: f, to: t };
+    trendSetInputs(f, t);
+    setPressed('trend-presets', 'data-range', '');
+    trendWarn(msg);
+    renderTrend();
+  }
+  function renderTrend() {
+    var svg = $('trend-svg'), sum = $('trend-summary');
+    if (!svg || !sum) return;
+    if (!state.stats || !state.stats.daily) { sum.textContent = '방문 기록을 불러오는 중이에요.'; return; }
+    var r = trendEnsureRange();
+    var from = r.from, to = r.to, today = trendToday();
+    if (to > today) { to = today; if (from > to) from = to; }
+    if (from > to) { var sw = from; from = to; to = sw; }
+    if (trendDiffDays(from, to) > TREND_MAX_DAYS - 1) from = trendShift(to, -(TREND_MAX_DAYS - 1));
+    state.trend.from = from; state.trend.to = to;
+    trendSetInputs(from, to);
+
+    var n = trendDiffDays(from, to) + 1;
+    var daily = state.stats.daily || {};
+    var days = [], sumUv = 0, sumPv = 0, maxV = 0, peak = null;
+    for (var i = 0; i < n; i++) {
+      var k = trendShift(from, i);
+      var d = daily[k] || { uv: 0, pv: 0 };
+      var uv = Number(d.uv) || 0, pv = Number(d.pv) || 0;
+      /* 데이터가 없는 날도 0으로 채워 날짜 축이 끊기지 않게 한다 */
+      days.push({ date: k, uv: uv, pv: pv });
+      sumUv += uv; sumPv += pv;
+      if (uv > maxV) { maxV = uv; peak = days[days.length - 1]; }
+      if (pv > maxV) maxV = pv;
+    }
+
+    var G = TREND_GEOM, x0 = G.L, x1 = G.W - G.R, y0 = G.T, y1 = G.H - G.B;
+    var pw = x1 - x0, ph = y1 - y0;
+    var step = trendNiceStep(Math.max(1, maxV) / 4);
+    var top = Math.max(step, Math.ceil(Math.max(1, maxV) / step) * step);
+    var slot = pw / n;
+    var barW = Math.max(1, Math.min(20, slot * 0.62));
+    var p = [];
+    p.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + pw + '" height="' + ph + '" rx="6" fill="#fbf4ef"/>');
+    for (var t = 0; t <= top + 1e-9; t += step) {
+      var gy = y1 - (t / top) * ph;
+      p.push('<line x1="' + x0 + '" x2="' + x1 + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="' + (t === 0 ? '#e8d2ca' : '#f0e1da') + '" stroke-width="1"/>');
+      p.push('<text x="' + (x0 - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + t + '</text>');
+    }
+    p.push('<rect id="trend-cursor" x="0" y="' + y0 + '" width="0" height="' + ph + '" fill="#a85c74" fill-opacity="0.11" visibility="hidden"/>');
+    var pts = [];
+    for (i = 0; i < n; i++) {
+      var cx = x0 + slot * (i + 0.5);
+      var bh = (days[i].uv / top) * ph;
+      if (bh > 0) {
+        var rx = barW >= 4 ? 1.5 : 0;
+        p.push('<rect x="' + (cx - barW / 2).toFixed(2) + '" y="' + (y1 - bh).toFixed(2) + '" width="' + barW.toFixed(2) + '" height="' + Math.max(0.8, bh).toFixed(2) + '" rx="' + rx + '" fill="#a85c74" fill-opacity="0.78"/>');
+      }
+      pts.push(cx.toFixed(2) + ',' + (y1 - (days[i].pv / top) * ph).toFixed(2));
+    }
+    if (n > 1) p.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="#6f5a7d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.9"/>');
+    else p.push('<circle cx="' + (x0 + pw / 2).toFixed(2) + '" cy="' + (y1 - (days[0].pv / top) * ph).toFixed(2) + '" r="3" fill="#6f5a7d"/>');
+
+    /* x축 라벨: 일수가 길수록 간격을 자동으로 벌려 겹치지 않게 (마지막 날 기준으로 뒤에서부터)
+       좀은 화면에서는 축 글씨가 커진 만큼 라벨 수를 줄인다 */
+    var narrow = !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches);
+    var idxStep = Math.max(1, Math.ceil(n / (narrow ? 5 : 7)));
+    var niceIdx = [1, 2, 3, 5, 7, 10, 14, 15, 30, 45, 60, 90, 120, 180, 365];
+    for (var a = 0; a < niceIdx.length; a++) { if (niceIdx[a] >= idxStep) { idxStep = niceIdx[a]; break; } }
+    var longRange = n > 70;
+    for (var j = n - 1; j >= 0; j -= idxStep) {
+      var lbl = trendFmtAxis(days[j].date, longRange);
+      var lx = x0 + slot * (j + 0.5), half = lbl.length * 4.8;
+      var anchor = 'middle';
+      /* 첫·마지막 라벨이 그림 밖으로 잘리지 않게 가장자리에서는 정렬을 바꿔 준다 */
+      if (lx + half > G.W - 2) { anchor = 'end'; lx = G.W - 2; }
+      else if (lx - half < 2) { anchor = 'start'; lx = 2; }
+      p.push('<text x="' + lx.toFixed(1) + '" y="' + (y1 + 16) + '" text-anchor="' + anchor + '">' + lbl + '</text>');
+    }
+    if (sumUv === 0 && sumPv === 0) {
+      p.push('<text class="trend-empty" x="' + (x0 + pw / 2).toFixed(1) + '" y="' + (y0 + ph / 2 + 4).toFixed(1) + '" text-anchor="middle">이 기간에는 방문 기록이 없어요</text>');
+    }
+    svg.innerHTML = p.join('');
+    svg.setAttribute('aria-label', '날짜별 방문자 추이 그래프 · ' + from + ' ~ ' + to + ' · 일별 방문자 합 ' + sumUv + '명, 페이지뷰 합 ' + sumPv);
+    state.trendSvgDays = { x0: x0, pw: pw, n: n, days: days, narrow: narrow };
+    trendHideTip();
+
+    var rangeTxt = trendDot(from) + ' ~ ' + trendDot(to) + ' (' + n.toLocaleString('ko-KR') + '일)';
+    if (sumUv === 0 && sumPv === 0) {
+      sum.innerHTML = '<b>' + rangeTxt + '</b> · 이 기간에는 방문 기록이 없어요.';
+    } else {
+      var avgTxt = (Math.round((sumUv / n) * 10) / 10).toLocaleString('ko-KR');
+      sum.innerHTML = '<b>' + rangeTxt + '</b> · 일별 방문자 합 <b>' + sumUv.toLocaleString('ko-KR') + '명</b>' +
+        ' · 페이지뷰 합 <b>' + sumPv.toLocaleString('ko-KR') + '</b>' +
+        ' · 일평균 방문자 <b>' + avgTxt + '명</b>' +
+        (peak ? ' · 최고 <b>' + peak.uv + '명</b> (' + trendFmtShort(peak.date) + ')' : '');
+    }
+  }
+  function trendPickIndex(clientX) {
+    var svg = $('trend-svg'), g = state.trendSvgDays;
+    if (!svg || !g) return -1;
+    var rect = svg.getBoundingClientRect();
+    if (!rect.width) return -1;
+    var vx = ((clientX - rect.left) / rect.width) * TREND_GEOM.W;
+    if (vx < g.x0 || vx > g.x0 + g.pw) return -1;
+    var idx = Math.floor((vx - g.x0) / (g.pw / g.n));
+    if (idx < 0) idx = 0;
+    if (idx >= g.n) idx = g.n - 1;
+    return idx;
+  }
+  function trendHideTip() {
+    trendHoverIndex = -1;
+    var tip = $('trend-tip'), cur = $('trend-cursor');
+    if (tip) tip.hidden = true;
+    if (cur) cur.setAttribute('visibility', 'hidden');
+  }
+  function trendShowTip(idx) {
+    var g = state.trendSvgDays, tip = $('trend-tip'), wrap = $('trend-wrap'), cur = $('trend-cursor');
+    if (!g || !tip || !wrap) return;
+    if (idx === trendHoverIndex) return;
+    if (idx < 0 || idx >= g.n) { trendHideTip(); return; }
+    trendHoverIndex = idx;
+    var d = g.days[idx], slot = g.pw / g.n, cx = g.x0 + slot * (idx + 0.5);
+    if (cur) {
+      cur.setAttribute('x', (g.x0 + slot * idx).toFixed(2));
+      cur.setAttribute('width', Math.max(1, slot).toFixed(2));
+      cur.setAttribute('visibility', 'visible');
+    }
+    tip.innerHTML = '<b>' + trendFmtFull(d.date) + '</b><br>방문자 <span class="tt-uv">' + d.uv + '명</span> · 페이지뷰 <span class="tt-pv">' + d.pv + '</span>';
+    tip.hidden = false;
+    var wrapW = wrap.clientWidth || 1, half = (tip.offsetWidth || 0) / 2;
+    var px = (cx / TREND_GEOM.W) * wrapW;
+    if (px < half) px = half;
+    if (px > wrapW - half) px = wrapW - half;
+    tip.style.left = px.toFixed(1) + 'px';
+  }
+
   /* ══ 인기 순위·로테이션 설정 ══════════════════════════════════════════ */
   function rankItemsList() {
     var list = [];
@@ -536,6 +758,7 @@
     else if (state.statsSource === 'local-fallback') srcTxt = 'Supabase를 읽지 못해 이 브라우저(localStorage) 기록으로 집계했어요 · 기록 ' + s.eventCount.toLocaleString('ko-KR') + '건';
     else srcTxt = '데이터: 이 브라우저(localStorage)에 기록된 방문만 집계했어요 · 기록 ' + s.eventCount.toLocaleString('ko-KR') + '건 — Supabase 연결 후 모든 방문자 집계로 바뀝니다.';
     $('stats-src').textContent = srcTxt + (clicked ? ' · 기간 안에 클릭이 있는 세트 ' + clicked + '개' : '') + (state.statsZero || q ? ' · 표시 ' + rows.length + '세트' : '');
+    renderTrend();
   }
 
   /* ══ 세트 목록·편집 ════════════════════════════════════════════════════ */
@@ -809,7 +1032,7 @@
     var rng = mulberry32(20261219);
     var today = (ANALYTICS && ANALYTICS.kstDate) ? ANALYTICS.kstDate() : new Date().toISOString().slice(0, 10);
     var ev = [];
-    var V = 96, visitors = [];
+    var V = 900, visitors = [];
     for (var i = 0; i < V; i++) visitors.push('demo-v' + (i + 1));
     var cursor = 0;
     var ids = looks.slice(0, 24).map(function (l) { return l.id; });
@@ -820,16 +1043,19 @@
       for (var k = 0; k < ids.length; k++) { r -= w[k]; if (r <= 0) return ids[k]; }
       return ids[0];
     }
-    for (var d = 29; d >= 0; d--) {
+    /* 날짜별 방문자 추이의 1년 버튼까지 볼 수 있도록 365일치 샘플을 만든다 */
+    for (var d = 364; d >= 0; d--) {
       var date = dateMinus(today, d);
       var fresh = d === 0 ? 12 : (d < 7 ? 6 : 1 + Math.floor(rng() * 3));
       var dayVisitors = [];
       for (var k = 0; k < fresh && cursor < V; k++) dayVisitors.push(visitors[cursor++]);
-      var ret = (d < 21 && cursor > 0) ? Math.floor(rng() * 3) : 0;
+      var ret = (d < 330 && cursor > 0) ? Math.floor(rng() * 3) : 0;
       for (var r = 0; r < ret; r++) dayVisitors.push(visitors[Math.floor(rng() * cursor)]);
       var pClick = d === 0 ? 0.88 : 0.55;
       dayVisitors.forEach(function (v) {
         ev.push({ kind: 'visit', date: date, visitorId: v, setId: null });
+        /* 같은 날 다시 본 경우(페이지뷰 > 방문자)도 섞어 PV 선이 보이게 한다 */
+        if (rng() < 0.35) ev.push({ kind: 'visit', date: date, visitorId: v, setId: null });
         if (rng() < pClick) {
           var n = 1 + Math.floor(rng() * 2);
           for (var c = 0; c < n; c++) {
@@ -866,6 +1092,27 @@
     $('stats-q').addEventListener('input', function () { state.statsQ = this.value; renderStats(); });
     $('stats-zero').addEventListener('change', function () { state.statsZero = this.checked; renderStats(); });
     $('refresh-stats').addEventListener('click', function () { loadStats(); });
+
+    /* 날짜별 방문자 추이 */
+    $('trend-presets').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-range]'); if (!b) return;
+      setTrendPreset(b.getAttribute('data-range'));
+    });
+    $('trend-from').addEventListener('change', onTrendDateChange);
+    $('trend-to').addEventListener('change', onTrendDateChange);
+    var tsvg = $('trend-svg');
+    if (tsvg) {
+      tsvg.addEventListener('pointermove', function (e) { trendShowTip(trendPickIndex(e.clientX)); });
+      tsvg.addEventListener('pointerdown', function (e) { trendShowTip(trendPickIndex(e.clientX)); });
+      tsvg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') trendHideTip(); });
+      tsvg.addEventListener('pointercancel', trendHideTip);
+      window.addEventListener('resize', function () {
+        var g = state.trendSvgDays;
+        var nw = !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches);
+        if (g && g.narrow !== nw) { renderTrend(); return; }
+        if (trendHoverIndex >= 0) { var keep = trendHoverIndex; trendHoverIndex = -1; trendShowTip(keep); }
+      });
+    }
 
     /* 편집 목록 */
     $('edit-type-chips').addEventListener('click', function (e) {
