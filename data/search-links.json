@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-20",
-  "note": "쿠팡 파트너스 간편 링크 만들기(link-to-any-page)로 생성한 검색 결과 단축 링크 모음. 각 링크는 link.coupang.com 302(HTML 리다이렉트)에서 trac_lptag=AF9747118·trac_ctag=검색어를 확인했습니다. 2026-12-19: 온핏 184세트 중 상품 매칭이 없거나 액세서리만 매칭된 119세트의 핵심 품목에 연결(items[]의 search-### 상품) — 115개. 2026-12-20: 무수익 세트 패치로 일부 링크를 아래 세트에도 함께 연결(sets 배열 반영). 2026-12-20 최종: 남아 있던 비제휴 상품 10종을 쿠팡 검색 링크로 전환하고(같은 id 유지) 신규 검색 링크 9개를 추가해 총 134개 — 212세트 전수 제휴 링크 연결.",
-  "count": 134,
+  "updated": "2026-12-24",
+  "note": "쿠팡 파트너스 간편 링크 만들기(link-to-any-page)로 생성한 검색 결과 단축 링크 모음. 각 링크는 link.coupang.com 302(HTML 리다이렉트)에서 trac_lptag=AF9747118·trac_ctag=검색어를 확인했습니다. 2026-12-19: 온핏 184세트 중 상품 매칭이 없거나 액세서리만 매칭된 119세트의 핵심 품목에 연결(items[]의 search-### 상품) — 115개. 2026-12-20: 무수익 세트 패치로 일부 링크를 아래 세트에도 함께 연결(sets 배열 반영). 2026-12-20 최종: 남아 있던 비제휴 상품 10종을 쿠팡 검색 링크로 전환하고(같은 id 유지) 신규 검색 링크 9개를 추가해 총 134개 — 212세트 전수 제휴 링크 연결. 2026-12-24: 상품으로 확정되지 못한 검색 링크 4개(038 방풍 구스 다운 파카·126 여성 버건디 모크넥 니트·127 여성 차콜 와이드 슬랙스·130 남성 오트밀 울 코트)는 어느 세트에도 연결되지 않은 채 남아 있어 목록과 looks.json items에서 삭제했습니다.",
+  "count": 130,
   "links": [
     {
       "no": "001",
@@ -309,14 +309,6 @@
       "sets": [
         "style-waterproof-parka",
         "style-waterproof-parka-men"
-      ]
-    },
-    {
-      "no": "038",
-      "query": "방풍 구스 다운 파카",
-      "url": "https://link.coupang.com/a/jAIhy2S5Zc",
-      "sets": [
-        "style-newyear-down-parka-couple"
       ]
     },
     {
@@ -1034,22 +1026,6 @@
       ]
     },
     {
-      "no": "126",
-      "query": "여성 버건디 모크넥 니트",
-      "url": "https://link.coupang.com/a/jCR5LLQEsm",
-      "sets": [
-        "style-onsun-party"
-      ]
-    },
-    {
-      "no": "127",
-      "query": "여성 차콜 와이드 슬랙스",
-      "url": "https://link.coupang.com/a/jCR6JEDTOe",
-      "sets": [
-        "style-onsun-party"
-      ]
-    },
-    {
       "no": "128",
       "query": "여성 회색 울 코트",
       "url": "https://link.coupang.com/a/jCR7VDvUWG",
@@ -1063,14 +1039,6 @@
       "url": "https://link.coupang.com/a/jCR83I6cTI",
       "sets": [
         "style-onsun-outing"
-      ]
-    },
-    {
-      "no": "130",
-      "query": "남성 오트밀 울 코트",
-      "url": "https://link.coupang.com/a/jCR94JkVNY",
-      "sets": [
-        "style-onal-outing"
       ]
     },
     {
