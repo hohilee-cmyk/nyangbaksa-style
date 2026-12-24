@@ -15,8 +15,8 @@
        A 인기   : 7일 card_click ≥ popularThreshold (100+) → 점수 내림차순 고정,
                   상위 topPoolSize(5)개가 rotationHours(3시간) 슬롯마다 1등 자리를 돌아간다.
        B 성장   : 7일 card_click 1~99 → 점수 가중 셔플(클릭 많을수록 위로 올 확률↑, 고정 아님)
-       C 무데이터: 7일 card_click 0 → shuffleMinutes(60분) 슬롯마다 결정적 랜덤 셔플
-     같은 슬롯 안에서는 새로고침해도 같은 순서다(시드 = 슬롯 번호 + 항목 ID).
+       C 무데이터: 7일 card_click 0 → 최신순(배열 역순 b.idx - a.idx, 뒤쪽에 최근 추가된 세트가 위)
+     B 의 셔플 시드는 슬롯 번호 + 항목 ID 라 같은 슬롯 안에서는 새로고침해도 같은 순서다.
    · 전체 순서 = A → B → C. A가 없으면 B가 위로 온다.
    ─────────────────────────────────────────────────────────────────────────────
    POPULAR_THRESHOLD 기본값은 이 파일 DEFAULTS.popularThreshold = 100 이다.
@@ -49,7 +49,7 @@
     wSetView7d: { min: 0, max: 1000, int: false, label: '가중치 · 7일 공유 유입' },
     wCardClick30d: { min: 0, max: 1000, int: false, label: '가중치 · 30일 카드 클릭' },
     wBuyClick30d: { min: 0, max: 1000, int: false, label: '가중치 · 30일 구매 클릭' },
-    shuffleMinutes: { min: 1, max: 1440, int: true, label: '무데이터 셔플 주기(분)' },
+    shuffleMinutes: { min: 1, max: 1440, int: true, label: 'B 성장 셔플 주기(분)' },
     heroIntervalSec: { min: 1, max: 600, int: true, label: '히어로 배너 넘김 간격(초)' },
     heroClickInfluence: { min: 0, max: 2, int: false, label: '히어로 클릭 가중치 세기(clickInfluence)' },
     heroMinShare: { min: 0, max: 1, int: false, label: '히어로 최소 노출 비율(minShare)' },
@@ -269,12 +269,9 @@
       return (a.shuffleKey - b.shuffleKey) || (b.score - a.score) || (a.idx - b.idx);
     });
 
-    /* C · 무데이터 구간: 슬롯마다 결정적 랜덤 — 같은 시간대에는 새로고침해도 그대로 */
-    C.forEach(function (x) {
-      x.shuffleKey = rand01('C|' + shSlot + '|' + x.id);
-    });
+    /* C · 무데이터 구간: 최신순 — 배열 뒤쪽(최근 추가) 세트가 위로 온다 (날짜 필드가 없어 idx 역순) */
     C.sort(function (a, b) {
-      return (a.shuffleKey - b.shuffleKey) || (a.idx - b.idx);
+      return (b.idx - a.idx);
     });
 
     return Aordered.concat(B, C);

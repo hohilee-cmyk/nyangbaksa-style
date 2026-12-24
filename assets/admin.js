@@ -669,7 +669,7 @@
     if (sum) {
       sum.textContent = '지금 1등: ' + (top ? top.item.title : '—') +
         ' · 다음 1등 교대 ' + fmtTime(info.nextRotationAt) +
-        ' · C 섞임 다음 변경 ' + fmtTime(info.nextShuffleAt) +
+        ' · B 성장 셔플 다음 변경 ' + fmtTime(info.nextShuffleAt) +
         ' · A 인기 ' + counts.A + ' / B 성장 ' + counts.B + ' / C 무데이터 ' + counts.C;
     }
     body.innerHTML = '';

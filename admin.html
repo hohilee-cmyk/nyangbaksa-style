@@ -233,7 +233,7 @@
             <input type="number" id="set-rotationHours" min="1" max="168" step="1" inputmode="numeric"></label>
           <label class="fld"><span>상위권 풀 크기 <small>1~50 · 기본 5</small></span>
             <input type="number" id="set-topPoolSize" min="1" max="50" step="1" inputmode="numeric"></label>
-          <label class="fld"><span>C 무데이터 셔플 주기 (분) <small>1~1440 · 기본 60</small></span>
+          <label class="fld"><span>B 성장 셔플 주기 (분) <small>1~1440 · 기본 60</small></span>
             <input type="number" id="set-shuffleMinutes" min="1" max="1440" step="1" inputmode="numeric"></label>
           <label class="fld"><span>가중치 · 7일 카드 클릭 <small>0~1000 · 기본 3</small></span>
             <input type="number" id="set-wCardClick7d" min="0" max="1000" step="0.1" inputmode="decimal"></label>
@@ -272,7 +272,7 @@
         <ol>
           <li><b>A 인기</b>: 7일 카드 클릭 ≥ 임계값 → 점수 내림차순 상단 고정. 상위 풀(기본 5개)에서 1등 자리만 로테이션 시간(기본 3시간)마다 교대.</li>
           <li><b>B 성장</b>: 7일 카드 클릭 1~임계값 미만 → 점수 가중 셔플(클릭이 많을수록 위로 올 확률이 높지만 고정은 아님).</li>
-          <li><b>C 무데이터</b>: 7일 카드 클릭 0 또는 데이터 없음 → 셔플 주기(기본 60분)마다 결정적 랜덤. 같은 시간대에는 새로고침해도 같은 순서.</li>
+          <li><b>C 무데이터</b>: 7일 카드 클릭 0 또는 데이터 없음 → 최신순(배열 뒤쪽에 최근 추가된 세트가 위). 날짜 필드가 없어 배열 역순으로 정렬합니다.</li>
         </ol>
         <p class="howto-foot">이 설정은 순위·로테이션 숫자만 바꿔요. 비밀번호·권한·결제 같은 값은 이 표에 넣지 않습니다.</p>
       </div>
@@ -283,9 +283,9 @@
 </div>
 
 <script src="assets/analytics-config.js?v=20261219a1"></script>
-<script src="assets/ranking.js?v=20261221r3"></script>
+<script src="assets/ranking.js?v=20261225a"></script>
 <script src="assets/edits.js?v=20261221r1"></script>
 <script src="assets/analytics.js?v=20261225a1" data-page="admin"></script>
-<script src="assets/admin.js?v=20261225a1"></script>
+<script src="assets/admin.js?v=20261225a2"></script>
 </body>
 </html>

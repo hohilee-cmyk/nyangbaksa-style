@@ -1448,7 +1448,7 @@
     if (focused) {
       list = [focused];
     } else if (window.ONFIT_RANKING) {
-      /* 카테고리·검색·성별로 거른 현재 목록 안에서 A(인기 고정) → B(성장 가중셔플) → C(무데이터 랜덤) 순으로 정렬 */
+      /* 카테고리·검색·성별로 거른 현재 목록 안에서 A(인기 고정) → B(성장 가중셔플) → C(무데이터 최신순) 순으로 정렬 */
       list = window.ONFIT_RANKING.order(list, function (l) { return l.id; }, state.ranking, state.rankingSettings);
     }
     /* 한 번에 20개씩 — '더보기'를 누를 때마다 20개씩 더 보여 준다(포커스 보기 중에는 한 세트만) */
