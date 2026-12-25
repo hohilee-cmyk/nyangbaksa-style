@@ -172,21 +172,19 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 레드미 스마트워치·앤커 사운드코어 슬립 A20 수면 이어폰.",
+          "desc": "오늘의 진짜 핫딜 — 앤커 사운드코어 슬립 A20 수면 이어폰.",
           "keywords": [
             "가전",
             "디지털",
-            "스마트워치",
             "수면이어폰",
             "이어폰"
           ],
           "itemIds": [
-            "hotdeal-redmi-watch",
             "hotdeal-anker-sleep-a20"
           ]
         }
       ],
-      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 스마트워치 수면이어폰)"
+      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 수면이어폰)"
     }
   ],
   "items": [
@@ -1389,43 +1387,6 @@
       ]
     },
     {
-      "id": "hotdeal-redmi-watch",
-      "name": "샤오미 Xiaomi 레드미 스마트워치 6, 옵시디언 블랙, 52.58mm, GPS + 블루투스",
-      "short": "레드미 스마트워치 6",
-      "price": 129800,
-      "origPrice": 269000,
-      "discount": 52,
-      "priceNote": "와우회원가 103,800원 · 12/25 골드박스(오늘 07:00까지)",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9616110980",
-      "image": "assets/img/living/redmi-watch.jpg",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-26",
-      "checkedAt": "2026-12-26",
-      "basis": "쿠팡 골드박스(12/25 회차) · 정가 269,000 → 129,800(52%↓)·와우 103,800 · 골드박스 투데이 04:36 50% 판매·2시간 23분 남음 확인 · FM코리아 추천 19·댓글 105(2026-12-25) · 2026-12-26 04:36 재확인",
-      "keywords": [
-        "스마트워치",
-        "레드미워치",
-        "샤오미"
-      ],
-      "slug": "redmi-watch",
-      "category": "가전·디지털",
-      "hotdealCategoryId": "appliance",
-      "hotdealCategory": "가전·디지털",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "dealDate": "2026-12-26",
-      "situation": [
-        "daily"
-      ],
-      "mood": [
-        "ease"
-      ]
-    },
-    {
       "id": "hotdeal-anker-sleep-a20",
       "name": "앤커 사운드코어 슬립 A20 수면용 무선 블루투스 이어폰 A6611",
       "short": "앤커 사운드코어 슬립 A20 수면 이어폰",
@@ -1467,7 +1428,7 @@
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 2,
+    "hotdealCards": 1,
     "livingCategories": 6,
     "hotdealCategories": 1
   }
