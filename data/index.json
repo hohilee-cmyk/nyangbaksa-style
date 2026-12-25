@@ -1,158 +1,361 @@
 {
-  "updated": "2026-12-21",
-  "note": "상황·감정 인덱스 단어 목록입니다. 2026-12-18 두환님 확정: ① 장례식은 하객·결혼식·돌잔치와 묶어 '경조사' 하나로. ② 데이트 포함. ③ 감정 축은 패션 형용사가 아니라 실제 기분 단어(자신감·설렘·차분함·기분전환·여유·편안함·산뜻함·든든함)로 두고, 단정한·깔끔한·꾸안꾸 같은 느낌 단어는 aliases 로 붙여 검색에 걸리게 함. ④ 한 세트는 상황 1개 + 감정 1개만 갖습니다(1:1). terms[].key 를 looks[].situation / looks[].mood 에 적으면 칩·검색·필터가 자동으로 붙습니다. ⑤ 2026-12-18 두환님: 상황어 '주말'을 '나들이'로 바꿈 — 대표 단어는 나들이, '주말·주말룩·주말코디'는 aliases 로 남겨 기존 검색이 끊기지 않게 함. ⑥ 2026-12-19 양이(김은정 님) 통합 구조안·2026-12-20 김은정 님 요청 반영: 상단 칩은 탭마다 6개 이하 통합 카테고리로 바뀐다 — 코디 5개(daily 데일리·출근 / outing 나들이·여행 / date 데이트·모임 / formal 격식·행사 / home 집콕·산책), 뷰티 6개(skincare 스킨케어 / cleansing 클렌징·팩 / base 베이스 / eye_lip 아이·립 / hair 헤어 / body_scent 바디·향). categories[axis][] 가 그 탭의 칩 목록이며, looks[].category 와 같은 key다. 기존 terms(상황 11·감정 8)는 상단 칩에서는 내리고 검색어·별칭으로만 남긴다. 추후 생활 탭은 categories.living 을 추가하면 된다. ⑦ 2026-12-20 생활·핫딜 탭 추가: categories.living 6개(용도 — kitchen 주방·설거지 / clean 청소·공기 / winter-laundry 겨울나기·빨래 / pantry 먹거리·간식·건강 / body 몸·위생 / rest 침구·휴식·반려), categories.hotdeal 4개(상황·감정 — snack 출출할 때 / meal 한 끼 뚝딱 / home-care 집안·가족 챙길 때 / self-care 나를 챙길 때). 상품 데이터는 data/living.json. ⑧ 2026-12-21: 감성 카테고리 유사어 사전 data/0-emotion-synonyms.json(상황 12·감정 8, 1,354단어)을 assets/app.js 검색에 연동한다. terms 에 있던 situation 'home'(집콕) 이 빠져 있어 추가했다. terms[].aliases 를 늘리지 않아도 app.js 가 유사어 사전(mood·situation·priority·eventsToKeys·seasonWeatherToKeys·stopwords)을 직접 읽어 검색한다.",
-  "searchPlaceholder": "상황·감정으로 찾기 (예: 출근 단정)",
-  "terms": [
-    {
-      "key": "daily",
-      "label": "데일리",
-      "field": "situation",
-      "aliases": ["데일리룩", "데일리코디", "매일입는"]
-    },
-    {
-      "key": "ceremony",
-      "label": "경조사",
-      "field": "situation",
-      "aliases": ["하객", "하객룩", "결혼식", "결혼식하객룩", "돌잔치", "장례식", "장례식복장", "경조사룩"]
-    },
-    {
-      "key": "interview",
-      "label": "면접",
-      "field": "situation",
-      "aliases": ["면접복장", "면접룩"]
-    },
-    {
-      "key": "work",
-      "label": "출근",
-      "field": "situation",
-      "aliases": ["오피스", "회사", "출근룩", "오피스룩", "출근복장"]
-    },
-    {
-      "key": "workout",
-      "label": "운동",
-      "field": "situation",
-      "aliases": ["헬스", "헬스복", "운동복", "운동룩"]
-    },
-    {
-      "key": "travel",
-      "label": "여행",
-      "field": "situation",
-      "aliases": ["휴양지", "공항", "휴가", "여행룩", "휴양지룩", "공항룩", "휴가룩"]
-    },
-    {
-      "key": "blinddate",
-      "label": "소개팅",
-      "field": "situation",
-      "aliases": ["소개팅룩"]
-    },
-    {
-      "key": "date",
-      "label": "데이트",
-      "field": "situation",
-      "aliases": ["데이트룩"]
-    },
-    {
-      "key": "inlaws",
-      "label": "상견례",
-      "field": "situation",
-      "aliases": ["상견례룩", "상견례복장", "상견례코디", "상견례메이크업"]
-    },
-    {
-      "key": "outing",
-      "label": "나들이",
-      "field": "situation",
-      "aliases": ["나들이룩", "나들이코디", "주말", "주말룩", "주말코디"]
-    },
-    {
-      "key": "gather",
-      "label": "파티",
-      "field": "situation",
-      "aliases": ["파티룩", "연말파티", "연말모임", "모임", "모임룩"]
-    },
-    {
-      "key": "home",
-      "label": "집콕",
-      "field": "situation",
-      "aliases": ["집콕룩", "집콕코디", "집에서", "재택", "재택근무", "홈웨어", "파자마", "잠옷", "라운지", "산책", "산책룩", "원마일", "원마일웨어", "장보기", "휴식", "쉬는날", "집안일"]
-    },
-    {
-      "key": "confidence",
-      "label": "자신감",
-      "field": "mood",
-      "aliases": ["시크한", "시크", "고급스러운", "고급", "도회적인"]
-    },
-    {
-      "key": "flutter",
-      "label": "설렘",
-      "field": "mood",
-      "aliases": ["설레는", "러블리", "러블리한", "사랑스러운"]
-    },
-    {
-      "key": "calm",
-      "label": "차분함",
-      "field": "mood",
-      "aliases": ["차분한", "단정한", "단정", "깔끔한", "깔끔", "클래식"]
-    },
-    {
-      "key": "refresh",
-      "label": "기분전환",
-      "field": "mood",
-      "aliases": ["힙한", "힙", "트렌디", "개성있는"]
-    },
-    {
-      "key": "ease",
-      "label": "여유",
-      "field": "mood",
-      "aliases": ["꾸안꾸", "꾸안꾸룩", "꾸안꾸코디", "미니멀", "미니멀룩", "내추럴"]
-    },
-    {
-      "key": "comfort",
-      "label": "편안함",
-      "field": "mood",
-      "aliases": ["편한", "편안한", "포근한"]
-    },
-    {
-      "key": "fresh",
-      "label": "산뜻함",
-      "field": "mood",
-      "aliases": ["화사한", "화사", "청순", "청순한", "밝은"]
-    },
-    {
-      "key": "reassure",
-      "label": "든든함",
-      "field": "mood",
-      "aliases": ["무난한", "무난", "실용적인", "따뜻한"]
-    }
-  ],
-  "categories": {
-    "style": [
-      {"key": "daily", "label": "데일리·출근", "desc": "매일 입는 출근룩과 단정한 기본 차림"},
-      {"key": "outing", "label": "나들이·여행", "desc": "주말 나들이, 여행, 야외 활동과 산책 차림"},
-      {"key": "date", "label": "데이트·모임", "desc": "데이트, 소개팅, 연말 모임과 파티 차림"},
-      {"key": "formal", "label": "격식·행사", "desc": "상견례, 경조사, 면접 등 단정함이 필요한 자리"},
-      {"key": "home", "label": "집콕·산책", "desc": "집 안 휴식과 집 앞 원마일 산책 차림"}
-    ],
-    "beauty": [
-      {"key": "skincare", "label": "스킨케어", "desc": "기초 수분·진정·탄력·아이·넥 케어 루틴"},
-      {"key": "cleansing", "label": "클렌징·팩", "desc": "오일·밀크·미셀라 세안과 시트·워시오프·홈스파 팩"},
-      {"key": "base", "label": "베이스", "desc": "쿠션·파운데이션·프라이머·픽서·쉐딩·치크"},
-      {"key": "eye_lip", "label": "아이·립", "desc": "섀도우·글리터·아이라이너·브로우·립 포인트"},
-      {"key": "hair", "label": "헤어", "desc": "두피·모발 케어, 볼륨·컬링·열보호·스타일링"},
-      {"key": "body_scent", "label": "바디·향", "desc": "바디워시·스크럽·보습·풋·네일·마사지·향수·미스트"}
-    ],
-    "living": [
-      {"key": "kitchen", "label": "주방·설거지", "desc": "설거지, 음식물 처리, 냉장고 정리까지 주방 한 칸."},
-      {"key": "clean", "label": "청소·공기", "desc": "로봇청소기·무선청소기, 그리고 집 안 공기를 맡는 공기청정기."},
-      {"key": "winter-laundry", "label": "겨울나기·빨래", "desc": "온수매트·문풍지·가습기·온습도계로 겨울 집을 챙기고, 건조기로 겨울 빨래를 마칩니다."},
-      {"key": "pantry", "label": "먹거리·간식·건강", "desc": "한 끼와 간식, 그리고 챙겨 먹는 건강 한 통."},
-      {"key": "body", "label": "몸·위생", "desc": "매일 쓰는 면도기와 물티슈."},
-      {"key": "rest", "label": "침구·휴식·반려", "desc": "잠자리와 쉬는 자리, 그리고 반려동물 식사 자리."}
-    ],
-    "hotdeal": [
-      {"key": "snack", "label": "출출할 때", "desc": "밤에 출출하거나 입이 심심할 때 꺼내 먹는 간식."},
-      {"key": "meal", "label": "한 끼 뚝딱", "desc": "끓이거나 말아 한 그릇 뚝딱하는 한 끼."},
-      {"key": "home-care", "label": "집안·가족 챙길 때", "desc": "실내 온습도, 냉장고 정리, 아이 물티슈."},
-      {"key": "self-care", "label": "나를 챙길 때", "desc": "면도기와 오메가3로 매일 나를 챙기는 한 칸."}
-    ]
+ "updated": "2026-12-25",
+ "note": "상황·감정 인덱스 단어 목록입니다. 2026-12-18 두환님 확정: ① 장례식은 하객·결혼식·돌잔치와 묶어 '경조사' 하나로. ② 데이트 포함. ③ 감정 축은 패션 형용사가 아니라 실제 기분 단어(자신감·설렘·차분함·기분전환·여유·편안함·산뜻함·든든함)로 두고, 단정한·깔끔한·꾸안꾸 같은 느낌 단어는 aliases 로 붙여 검색에 걸리게 함. ④ 한 세트는 상황 1개 + 감정 1개만 갖습니다(1:1). terms[].key 를 looks[].situation / looks[].mood 에 적으면 칩·검색·필터가 자동으로 붙습니다. ⑤ 2026-12-18 두환님: 상황어 '주말'을 '나들이'로 바꿈 — 대표 단어는 나들이, '주말·주말룩·주말코디'는 aliases 로 남겨 기존 검색이 끊기지 않게 함. ⑥ 2026-12-19 양이(김은정 님) 통합 구조안·2026-12-20 김은정 님 요청 반영: 상단 칩은 탭마다 6개 이하 통합 카테고리로 바뀐다 — 코디 5개(daily 데일리·출근 / outing 나들이·여행 / date 데이트·모임 / formal 격식·행사 / home 집콕·산책), 뷰티 6개(skincare 스킨케어 / cleansing 클렌징·팩 / base 베이스 / eye_lip 아이·립 / hair 헤어 / body_scent 바디·향). categories[axis][] 가 그 탭의 칩 목록이며, looks[].category 와 같은 key다. 기존 terms(상황 11·감정 8)는 상단 칩에서는 내리고 검색어·별칭으로만 남긴다. 추후 생활 탭은 categories.living 을 추가하면 된다. ⑦ 2026-12-20 생활·핫딜 탭 추가: categories.living 6개(용도 — kitchen 주방·설거지 / clean 청소·공기 / winter-laundry 겨울나기·빨래 / pantry 먹거리·간식·건강 / body 몸·위생 / rest 침구·휴식·반려), categories.hotdeal 4개(상황·감정 — snack 출출할 때 / meal 한 끼 뚝딱 / home-care 집안·가족 챙길 때 / self-care 나를 챙길 때). 상품 데이터는 data/living.json. ⑧ 2026-12-21: 감성 카테고리 유사어 사전 data/0-emotion-synonyms.json(상황 12·감정 8, 1,354단어)을 assets/app.js 검색에 연동한다. terms 에 있던 situation 'home'(집콕) 이 빠져 있어 추가했다. terms[].aliases 를 늘리지 않아도 app.js 가 유사어 사전(mood·situation·priority·eventsToKeys·seasonWeatherToKeys·stopwords)을 직접 읽어 검색한다.",
+ "searchPlaceholder": "상황·감정으로 찾기 (예: 출근 단정)",
+ "terms": [
+  {
+   "key": "daily",
+   "label": "데일리",
+   "field": "situation",
+   "aliases": [
+    "데일리룩",
+    "데일리코디",
+    "매일입는"
+   ]
+  },
+  {
+   "key": "ceremony",
+   "label": "경조사",
+   "field": "situation",
+   "aliases": [
+    "하객",
+    "하객룩",
+    "결혼식",
+    "결혼식하객룩",
+    "돌잔치",
+    "장례식",
+    "장례식복장",
+    "경조사룩"
+   ]
+  },
+  {
+   "key": "interview",
+   "label": "면접",
+   "field": "situation",
+   "aliases": [
+    "면접복장",
+    "면접룩"
+   ]
+  },
+  {
+   "key": "work",
+   "label": "출근",
+   "field": "situation",
+   "aliases": [
+    "오피스",
+    "회사",
+    "출근룩",
+    "오피스룩",
+    "출근복장"
+   ]
+  },
+  {
+   "key": "workout",
+   "label": "운동",
+   "field": "situation",
+   "aliases": [
+    "헬스",
+    "헬스복",
+    "운동복",
+    "운동룩"
+   ]
+  },
+  {
+   "key": "travel",
+   "label": "여행",
+   "field": "situation",
+   "aliases": [
+    "휴양지",
+    "공항",
+    "휴가",
+    "여행룩",
+    "휴양지룩",
+    "공항룩",
+    "휴가룩"
+   ]
+  },
+  {
+   "key": "blinddate",
+   "label": "소개팅",
+   "field": "situation",
+   "aliases": [
+    "소개팅룩"
+   ]
+  },
+  {
+   "key": "date",
+   "label": "데이트",
+   "field": "situation",
+   "aliases": [
+    "데이트룩"
+   ]
+  },
+  {
+   "key": "inlaws",
+   "label": "상견례",
+   "field": "situation",
+   "aliases": [
+    "상견례룩",
+    "상견례복장",
+    "상견례코디",
+    "상견례메이크업"
+   ]
+  },
+  {
+   "key": "outing",
+   "label": "나들이",
+   "field": "situation",
+   "aliases": [
+    "나들이룩",
+    "나들이코디",
+    "주말",
+    "주말룩",
+    "주말코디"
+   ]
+  },
+  {
+   "key": "gather",
+   "label": "파티",
+   "field": "situation",
+   "aliases": [
+    "파티룩",
+    "연말파티",
+    "연말모임",
+    "모임",
+    "모임룩"
+   ]
+  },
+  {
+   "key": "home",
+   "label": "집콕",
+   "field": "situation",
+   "aliases": [
+    "집콕룩",
+    "집콕코디",
+    "집에서",
+    "재택",
+    "재택근무",
+    "홈웨어",
+    "파자마",
+    "잠옷",
+    "라운지",
+    "산책",
+    "산책룩",
+    "원마일",
+    "원마일웨어",
+    "장보기",
+    "휴식",
+    "쉬는날",
+    "집안일"
+   ]
+  },
+  {
+   "key": "confidence",
+   "label": "자신감",
+   "field": "mood",
+   "aliases": [
+    "시크한",
+    "시크",
+    "고급스러운",
+    "고급",
+    "도회적인"
+   ]
+  },
+  {
+   "key": "flutter",
+   "label": "설렘",
+   "field": "mood",
+   "aliases": [
+    "설레는",
+    "러블리",
+    "러블리한",
+    "사랑스러운"
+   ]
+  },
+  {
+   "key": "calm",
+   "label": "차분함",
+   "field": "mood",
+   "aliases": [
+    "차분한",
+    "단정한",
+    "단정",
+    "깔끔한",
+    "깔끔",
+    "클래식"
+   ]
+  },
+  {
+   "key": "refresh",
+   "label": "기분전환",
+   "field": "mood",
+   "aliases": [
+    "힙한",
+    "힙",
+    "트렌디",
+    "개성있는"
+   ]
+  },
+  {
+   "key": "ease",
+   "label": "여유",
+   "field": "mood",
+   "aliases": [
+    "꾸안꾸",
+    "꾸안꾸룩",
+    "꾸안꾸코디",
+    "미니멀",
+    "미니멀룩",
+    "내추럴"
+   ]
+  },
+  {
+   "key": "comfort",
+   "label": "편안함",
+   "field": "mood",
+   "aliases": [
+    "편한",
+    "편안한",
+    "포근한"
+   ]
+  },
+  {
+   "key": "fresh",
+   "label": "산뜻함",
+   "field": "mood",
+   "aliases": [
+    "화사한",
+    "화사",
+    "청순",
+    "청순한",
+    "밝은"
+   ]
+  },
+  {
+   "key": "reassure",
+   "label": "든든함",
+   "field": "mood",
+   "aliases": [
+    "무난한",
+    "무난",
+    "실용적인",
+    "따뜻한"
+   ]
   }
+ ],
+ "categories": {
+  "style": [
+   {
+    "key": "daily",
+    "label": "데일리·출근",
+    "desc": "매일 입는 출근룩과 단정한 기본 차림"
+   },
+   {
+    "key": "outing",
+    "label": "나들이·여행",
+    "desc": "주말 나들이, 여행, 야외 활동과 산책 차림"
+   },
+   {
+    "key": "date",
+    "label": "데이트·모임",
+    "desc": "데이트, 소개팅, 연말 모임과 파티 차림"
+   },
+   {
+    "key": "formal",
+    "label": "격식·행사",
+    "desc": "상견례, 경조사, 면접 등 단정함이 필요한 자리"
+   },
+   {
+    "key": "home",
+    "label": "집콕·산책",
+    "desc": "집 안 휴식과 집 앞 원마일 산책 차림"
+   }
+  ],
+  "beauty": [
+   {
+    "key": "skincare",
+    "label": "스킨케어",
+    "desc": "기초 수분·진정·탄력·아이·넥 케어 루틴"
+   },
+   {
+    "key": "cleansing",
+    "label": "클렌징·팩",
+    "desc": "오일·밀크·미셀라 세안과 시트·워시오프·홈스파 팩"
+   },
+   {
+    "key": "base",
+    "label": "베이스",
+    "desc": "쿠션·파운데이션·프라이머·픽서·쉐딩·치크"
+   },
+   {
+    "key": "eye_lip",
+    "label": "아이·립",
+    "desc": "섀도우·글리터·아이라이너·브로우·립 포인트"
+   },
+   {
+    "key": "hair",
+    "label": "헤어",
+    "desc": "두피·모발 케어, 볼륨·컬링·열보호·스타일링"
+   },
+   {
+    "key": "body_scent",
+    "label": "바디·향",
+    "desc": "바디워시·스크럽·보습·풋·네일·마사지·향수·미스트"
+   }
+  ],
+  "living": [
+   {
+    "key": "kitchen",
+    "label": "주방용품",
+    "desc": "쿠팡 주방용품 베스트 상위 — 종이컵·키친타올·주방저울·장갑·수세미·지퍼백·프라이팬."
+   },
+   {
+    "key": "household",
+    "label": "생활용품",
+    "desc": "쿠팡 생활용품 베스트 상위 — 테이프클리너·막대걸레·매직블럭·문풍지·핫팩·숙면패드."
+   },
+   {
+    "key": "appliances",
+    "label": "생활가전",
+    "desc": "쿠팡 가전디지털 베스트·인기순 상위 — 전기요·가습기·온수매트·보풀제거기·청소기·공기청정기."
+   },
+   {
+    "key": "food",
+    "label": "식품",
+    "desc": "쿠팡 식품 베스트 상위 — 라면·간식·만두·생수·계란·콜라."
+   },
+   {
+    "key": "beauty",
+    "label": "뷰티",
+    "desc": "쿠팡 뷰티 베스트 상위 — 바디로션·면봉·헤어트리트먼트·비누·핸드워시."
+   },
+   {
+    "key": "pet",
+    "label": "반려동물용품",
+    "desc": "쿠팡 반려동물용품 베스트 상위 — 배변패드·고양이 사료·간식·강아지 육포."
+   }
+  ],
+  "hotdeal": [
+   {
+    "key": "food",
+    "label": "식품",
+    "desc": "오늘 골드박스 식품 특가 — 어메이징오트·구운계란."
+   },
+   {
+    "key": "home",
+    "label": "주방·생활용품",
+    "desc": "오늘 골드박스 주방·생활용품 특가 — 스텐 도마·섬유탈취제."
+   },
+   {
+    "key": "beauty-fashion",
+    "label": "뷰티·패션잡화",
+    "desc": "오늘 골드박스 뷰티·패션잡화 특가 — 톤업 선크림·방한 넥워머."
+   },
+   {
+    "key": "appliance",
+    "label": "가전·디지털",
+    "desc": "오늘 골드박스 가전·디지털 특가 — 석영관히터·레드미 스마트워치."
+   }
+  ]
+ }
 }
