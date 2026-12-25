@@ -2098,7 +2098,7 @@
     head.appendChild(headL);
     head.appendChild(el('span', 'lv-date', kstTodayLabel()));
     host.appendChild(head);
-    host.appendChild(el('p', 'lv-sub', '쿠팡 카테고리 기준 생활 여섯 칸(주방용품·생활용품·생활가전·식품·뷰티·반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위는 2026-12-25 쿠팡 베스트·인기순에서 확인한 근거만 그대로 씁니다.'));
+    host.appendChild(el('p', 'lv-sub', '사람들이 사기 전에 검색해 장단점을 비교하는 오래 쓰는 생활 여섯 칸(생활가전, 주방용품, 가구·인테리어, 미용기기, 출산·육아, 반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위와 가격 근거는 2026-12-25 쿠팡·네이버 가격비교(베스트·인기순, 리뷰 많은순·평점)에서 확인한 내용만 그대로 씁니다.'));
 
     var hasAff = picks.some(function (p) { return p.item.affiliate !== false; });
     if (hasAff) host.appendChild(el('p', 'aff-line aff-line--brief aff-line--tab lv-aff', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));
