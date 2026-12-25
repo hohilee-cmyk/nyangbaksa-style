@@ -1812,6 +1812,11 @@
   /* 사진이 없는 상품의 용도 아이콘 — 깔끔한 선(線) 아이콘 + 용도 이름. 다른 상품 사진으로 대신 채우지 않는다 */
   var LIVING_PH_ICONS = {
     kitchen: '<path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6z"/><path d="M2.5 10h19"/><path d="M9 7c0-1 1-1.4 1-2.4"/><path d="M14 7c0-1 1-1.4 1-2.4"/>',
+    household: '<path d="M5 20l4-9h6l4 9z"/><path d="M9 11V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/>',
+    appliances: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.2"/>',
+    food: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8.5c0-1.1.9-1.2.9-2.3"/><path d="M14 8.5c0-1.1.9-1.2.9-2.3"/>',
+    beauty: '<path d="M9 3h6v4l1.5 3.5V20a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-9.5L9 7z"/><path d="M8 14h8"/>',
+    pet: '<circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8.5 15a3.5 3.5 0 0 1 7 0c0 2.2-1.6 3.5-3.5 3.5S8.5 17.2 8.5 15z"/>',
     clean: '<path d="M3 8h9.5a2.3 2.3 0 1 0-2.3-2.3"/><path d="M3 12h13a2.3 2.3 0 1 1-2.3 2.3"/><path d="M3 16h6.5"/>',
     'winter-laundry': '<path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5L4.2 16.5"/><path d="M10 4.5 12 6l2-1.5"/><path d="M10 19.5 12 18l2 1.5"/>',
     pantry: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8.5c0-1.1.9-1.2.9-2.3"/><path d="M14 8.5c0-1.1.9-1.2.9-2.3"/>',
@@ -2157,12 +2162,12 @@
 
     var head = el('div', 'lv-head');
     var headL = el('div', 'lv-head-l');
-    headL.appendChild(el('p', 'lv-kicker', 'ONFIT LIVING · 오늘의 추천'));
-    headL.appendChild(el('h2', 'lv-title', '생활 여섯 칸, 매일 한 칸씩'));
+    headL.appendChild(el('p', 'lv-kicker', 'ONFIT LIVING · 오늘의 1위'));
+    headL.appendChild(el('h2', 'lv-title', '카테고리 1위만, 매일 돌아가며'));
     head.appendChild(headL);
     head.appendChild(el('span', 'lv-date', kstTodayLabel()));
     host.appendChild(head);
-    host.appendChild(el('p', 'lv-sub', '주방·설거지부터 침구·휴식·반려까지 생활 여섯 칸을 하루씩 돌아가며 한 상품씩 소개합니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위 표기는 상품 정보에 기록된 근거가 있는 곳만 그대로 씁니다.'));
+    host.appendChild(el('p', 'lv-sub', '쿠팡 카테고리 기준 생활 여섯 칸(주방용품·생활용품·생활가전·식품·뷰티·반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위는 2026-12-25 쿠팡 베스트·인기순에서 확인한 근거만 그대로 씁니다.'));
 
     var hasAff = picks.some(function (p) { return p.item.affiliate !== false; });
     if (hasAff) host.appendChild(el('p', 'aff-line aff-line--brief aff-line--tab lv-aff', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));

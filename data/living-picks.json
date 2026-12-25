@@ -1,23 +1,53 @@
 {
-  "site": "온핏",
-  "updated": "2026-12-25",
-  "note": "생활 탭 카테고리 순환(하루 한 칸)에 쓰는 카테고리별 추천 상품 지정표입니다. 상품명·가격·이미지·링크·장단점·근거(basis)는 화면에서 data/living.json·data/living-pros-cons.json 값을 그대로 읽어 쓰며, 이 파일은 어느 상품을 그 칸의 추천으로 세울지(itemId)와 화자(speaker)만 정합니다. 판매순위 근거는 living.json의 basis가 기록된 상품만 그대로 표기하고, basis가 없는 상품은 '온핏 추천'으로 표시합니다.",
-  "rotation": {
-    "startDate": "2026-12-25",
-    "hour": 9,
-    "period": "daily",
-    "note": "2026-12-25(주방·설거지)부터 매일 09:00(KST)에 다음 카테고리로 차례가 넘어갑니다. 카테고리 순서는 data/living.json 생활 탭 categories 순서를 따릅니다."
+ "site": "온핏",
+ "updated": "2026-12-25",
+ "note": "생활 탭 카테고리 순환(하루 한 칸)에 쓰는 카테고리별 추천 상품 지정표입니다. 카테고리 순서는 data/living.json 생활 탭 categories(쿠팡 카테고리 기준: 주방용품·생활용품·생활가전·식품·뷰티·반려동물용품) 순서를 따릅니다. 모든 상품에 판매순위 근거(basis)가 기록되어 있습니다.",
+ "rotation": {
+  "startDate": "2026-12-25",
+  "hour": 9,
+  "period": "daily",
+  "note": "2026-12-25(주방용품)부터 매일 09:00(KST)에 다음 카테고리로 차례가 넘어갑니다."
+ },
+ "speakers": {
+  "onsoon": {
+   "name": "온순이",
+   "avatar": "assets/img/living/avatar-onsoon.jpg"
   },
-  "speakers": {
-    "onsoon": { "name": "온순이", "avatar": "assets/img/living/avatar-onsoon.jpg" },
-    "onnam": { "name": "온남이", "avatar": "assets/img/living/avatar-onnam.jpg" }
+  "onnam": {
+   "name": "온남이",
+   "avatar": "assets/img/living/avatar-onnam.jpg"
+  }
+ },
+ "picks": [
+  {
+   "categoryId": "kitchen",
+   "itemId": "living-comet-paper-cup",
+   "speaker": "onsoon"
   },
-  "picks": [
-    { "categoryId": "kitchen", "itemId": "living-scrubber", "speaker": "onsoon" },
-    { "categoryId": "clean", "itemId": "living-winix-tower", "speaker": "onnam" },
-    { "categoryId": "winter-laundry", "itemId": "living-water-mat", "speaker": "onsoon" },
-    { "categoryId": "pantry", "itemId": "living-coke", "speaker": "onnam" },
-    { "categoryId": "body", "itemId": "living-gillette", "speaker": "onnam" },
-    { "categoryId": "rest", "itemId": "living-kurua-mattress", "speaker": "onsoon" }
-  ]
+  {
+   "categoryId": "household",
+   "itemId": "living-comet-hotpack-100",
+   "speaker": "onnam"
+  },
+  {
+   "categoryId": "appliances",
+   "itemId": "living-hanil-electric-blanket",
+   "speaker": "onsoon"
+  },
+  {
+   "categoryId": "food",
+   "itemId": "living-shin-ramen",
+   "speaker": "onnam"
+  },
+  {
+   "categoryId": "beauty",
+   "itemId": "living-cetaphil-lotion",
+   "speaker": "onsoon"
+  },
+  {
+   "categoryId": "pet",
+   "itemId": "living-tempsa-pet-pad",
+   "speaker": "onnam"
+  }
+ ]
 }
