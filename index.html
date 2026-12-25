@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="http://onfit.kro.kr/assets/img/og/home.jpg">
 <link rel="canonical" href="http://onfit.kro.kr/">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261224a1">
+<link rel="stylesheet" href="assets/style.css?v=20261225a1">
 <link rel="stylesheet" href="assets/member.css?v=20261218m1">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -131,18 +131,23 @@
     </div>
   </section>
 
-  <!-- ③ 생활: 용품 시트 (용도 6칩 동적 전환 + 카드 보기 ↔ 용품 시트 표 보기) -->
+  <!-- ③ 생활: 오늘의 추천 순환(여섯 칸을 하루 한 칸씩, 매일 09:00) + 생활용품 37종 전체(카드 ↔ 용품 시트 표) -->
   <section id="sec-living" class="sec" role="tabpanel" aria-labelledby="tab-living" hidden>
     <div class="wrap">
-      <div class="sec-head">
-        <h2>생활 용품 시트</h2>
-        <span class="count" id="living-count">불러오는 중</span>
-      </div>
-      <p class="sec-intro" id="living-intro"></p>
-      <a class="living-guide-link" href="living/">생활용품 37종 장단점 한눈에 보기 →</a>
-      <div class="sheet-tools" role="group" aria-label="생활 탭 보기 방식">
-        <button type="button" class="view-btn" id="living-view-card" data-view="card" aria-pressed="true">카드 보기</button>
-        <button type="button" class="view-btn" id="living-view-sheet" data-view="sheet" aria-pressed="false">용품 시트 (표)</button>
+      <!-- 오늘의 추천: 카테고리 순환 칩의 '오늘 차례 · n/6' 표시·피처 카드·이어서 읽는 추천은 app.js renderLivingPicks 가 채운다 -->
+      <div class="living-rot" id="living-rot" hidden></div>
+
+      <div class="living-all-head" id="living-all-head">
+        <div class="sec-head">
+          <h2>생활용품 37종 전체</h2>
+          <span class="count" id="living-count">불러오는 중</span>
+        </div>
+        <p class="sec-intro" id="living-intro"></p>
+        <a class="living-guide-link" href="living/">생활용품 37종 장단점 한눈에 보기 →</a>
+        <div class="sheet-tools" role="group" aria-label="생활 탭 보기 방식">
+          <button type="button" class="view-btn" id="living-view-card" data-view="card" aria-pressed="true">카드 보기</button>
+          <button type="button" class="view-btn" id="living-view-sheet" data-view="sheet" aria-pressed="false">용품 시트 (표)</button>
+        </div>
       </div>
       <div class="focus-bar" id="focus-living" hidden></div>
       <!-- 제휴 고지: 생활 탭 카드 영역·?item= 다이렉트 진입(포커스 줄 바로 아래)에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
@@ -154,24 +159,57 @@
     </div>
   </section>
 
-  <!-- ④ 핫딜: 오늘의 특가 (상황·감정 4칩 동적 전환 + 냥박사 특가 사이트 병행 안내) -->
+  <!-- ④ 핫딜: 오늘 하루만 — 매일 09:00 새 딜, 자정 자동 종료. 당일 확인(checkedAt = 오늘) 상품만 보여 주고
+       지난 날짜 상품은 목록에 남기지 않는다(빈 날 안내로 전환). app.js renderHotdeal 이 채운다. -->
   <section id="sec-hotdeal" class="sec" role="tabpanel" aria-labelledby="tab-hotdeal" hidden>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="deal-head">
         <h2>오늘의 핫딜</h2>
-        <span class="count" id="hotdeal-count">불러오는 중</span>
+        <span class="deal-datechip" id="hotdeal-datechip">오늘</span>
       </div>
-      <p class="sec-intro" id="hotdeal-intro"></p>
-      <p class="deal-asof" id="hotdeal-asof" hidden></p>
-      <a class="deals-banner" id="deals-banner" href="https://nyangbaksa.kro.kr/" target="_blank" rel="noopener">
-        <span class="deals-banner-k">냥박사 특가에서도 보기</span>
-        <span class="deals-banner-t">오늘의 특가 전체 목록 · 지난 특가 모아보기 →</span>
-      </a>
+      <div class="deal-status" id="deal-status">
+        <div class="deal-status-main">
+          <p class="deal-badge"><span class="deal-dot" aria-hidden="true"></span><span id="deal-refresh-label">매일 09:00 갱신 · 자정 자동 종료</span></p>
+          <p class="deal-counts">남은 시간 <b id="deal-countdown">--:--:--</b> · 오늘 딜 <span id="deal-today-count">0</span>개<span id="deal-count-tail"></span></p>
+        </div>
+        <div class="deal-cal" aria-label="오늘 날짜">
+          <span class="deal-cal-m" id="deal-cal-month"></span>
+          <span class="deal-cal-d" id="deal-cal-day"></span>
+          <span class="deal-cal-w" id="deal-cal-weekday"></span>
+        </div>
+      </div>
+      <p class="count deal-count-line" id="hotdeal-count">불러오는 중</p>
       <div class="focus-bar" id="focus-hotdeal" hidden></div>
       <!-- 제휴 고지: 핫딜 탭 카드 영역·?hotdeal= 다이렉트 진입(포커스 줄 바로 아래)에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
       <p class="aff-line aff-line--brief aff-line--tab" id="hotdeal-aff" hidden>제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).</p>
-      <div class="living-grid" id="hotdeal-looks"></div>
+      <div class="deal-expired" id="deal-expired" hidden></div>
+      <div class="deal-list" id="hotdeal-looks"></div>
       <div class="more-wrap" id="hotdeal-more" hidden></div>
+      <!-- 빈 날 상태: 오늘 확인된 딜이 없으면 지난 목록을 대신 내보내지 않고 이 안내로 바꾼다 -->
+      <div class="deal-empty" id="deal-empty" hidden>
+        <span class="deal-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+        </span>
+        <p class="deal-empty-kicker">오늘의 딜 마감</p>
+        <h3 class="deal-empty-title">오늘의 딜, 모두 마감됐어요</h3>
+        <p class="deal-empty-body" id="deal-empty-body"></p>
+        <div class="deal-empty-next">
+          <span id="deal-next-label">내일 09:00 새 딜 오픈까지</span>
+          <b id="deal-next-count">--:--:--</b>
+        </div>
+        <div class="deal-empty-btns">
+          <a class="deal-btn deal-btn--primary" id="deal-past-link" href="http://nyangbaksa.kro.kr/" target="_blank" rel="noopener">지난 딜 보기 →</a>
+          <a class="deal-btn deal-btn--ghost" href="#living">생활 탭에서 보기</a>
+        </div>
+        <p class="deal-empty-rule">종료된 딜은 목록에서 내려가고, 지난 딜은 냥박사 특가에서만 볼 수 있어요.</p>
+      </div>
+      <div class="deal-note" id="deal-note" hidden>
+        <div class="deal-note-head">
+          <b>어제 딜은 남겨 두지 않아요</b>
+          <a id="deal-past-link2" href="http://nyangbaksa.kro.kr/" target="_blank" rel="noopener">냥박사 특가 →</a>
+        </div>
+        <p id="deal-note-text">목록은 매일 09:00에 새로 열리고 자정에 비워집니다. 지난 딜은 냥박사 특가에서 따로 볼 수 있어요.</p>
+      </div>
     </div>
   </section>
 
@@ -223,7 +261,7 @@
 <script src="assets/analytics.js?v=20261221r1" data-page="home"></script>
 <script src="assets/share.js?v=20261224a2"></script>
   <script src="assets/hero-rotate.js?v=20261221h5"></script>
-<script src="assets/app.js?v=20261224a2"></script>
+<script src="assets/app.js?v=20261225a1"></script>
 <script src="assets/member.js?v=20261218m1"></script>
 </body>
 </html>

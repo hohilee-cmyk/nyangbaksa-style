@@ -14,6 +14,17 @@
      탭별 categories[].itemIds 로 묶어 보여 준다 — 생활 6칩(용도) · 핫딜 4칩(상황·감정). */
   var TAB_ORDER = ['style', 'beauty', 'living', 'hotdeal'];
   var LIVING_AXES = ['living', 'hotdeal'];
+  /* 2026-12-25 생활·핫딜 개편 상수 — 생활은 매일 09:00(KST)에 다음 카테고리로 차례가 넘어가고,
+     핫딜은 오늘(KST 날짜) checkedAt 인 상품만 보여 주며 자정에 목록이 비워진다. */
+  var LIVING_ROT_START = '2026-12-25';
+  var LIVING_ROT_HOUR = 9;
+  var HOTDEAL_OPEN_HOUR = 9;
+  var KST_MS = 9 * 3600 * 1000;
+  var AVATAR_DEFAULT = {
+    onsoon: { name: '온순이', avatar: 'assets/img/living/avatar-onsoon.jpg' },
+    onnam: { name: '온남이', avatar: 'assets/img/living/avatar-onnam.jpg' }
+  };
+  var PICK_SPEAKERS_FALLBACK = ['onsoon', 'onnam', 'onsoon', 'onnam', 'onnam', 'onsoon'];
   /* 2026-12-22 메인 개편: 목록은 한 번에 20개씩 보여 주고 '더보기'로 20개씩 더 연다.
      검색·필터·정렬·탭 전환이 일어나면 탭별 노출 개수를 20개로 되돌린다. */
   var PAGE_SIZE = 20;
@@ -38,6 +49,10 @@
     /* 생활·핫딜: living = data/living.json, livingView = 'card' | 'sheet'(생활 용품 시트 표 보기),
        itemFocus = 딥링크(#living-<상품> / #hotdeal-<상품>)로 한 상품만 볼 때의 상품 id */
     living: null, livingFailed: false, livingView: 'card',
+    /* 2026-12-25 생활·핫딜 개편: livingPros = data/living-pros-cons.json(장단점 글), livingPicks = data/living-picks.json
+       (카테고리 순환 추천표), picksExpanded = '오늘의 추천 6편 모두 보기' 펼침, clockDayKey/clockRotKey = 날짜·순환 경계 감지 */
+    livingPros: null, livingPicks: null, picksExpanded: false,
+    clockDayKey: '', clockRotKey: '',
     itemFocus: null, itemFocusAxis: null, itemFocusMissing: '',
     /* 인기 순위·로테이션: public_set_ranking 집계 map + site_settings 설정 */
     ranking: {}, rankingSettings: {}, rankingReady: false,
@@ -388,6 +403,17 @@
     host.innerHTML = '';
     var row = el('div', 'index-group');
     var chips = el('div', 'index-chiprow');
+    /* 2026-12-25 개편: 생활 탭 칩에는 오늘 차례인 칸 표시('오늘')와 우측 '오늘 차례 · n/6' 카운터를,
+       핫딜 탭 칩에는 오늘 확인된 딜 개수를 붙인다(오늘 딜이 없으면 개수는 붙이지 않는다). */
+    var rot = state.axis === 'living' ? livingRotation() : null;
+    var hotCounts = null, hotTotal = 0;
+    if (state.axis === 'hotdeal') {
+      hotCounts = {};
+      hotdealBaseCards().forEach(function (c) {
+        hotCounts[c.cat.id] = (hotCounts[c.cat.id] || 0) + 1;
+        hotTotal++;
+      });
+    }
     cats.forEach(function (c) {
       var chip = el('button', 'index-chip index-chip--cat', c.label || c.key);
       chip.type = 'button';
@@ -395,11 +421,19 @@
       chip.setAttribute('data-field', 'category');
       chip.setAttribute('data-axis', state.axis);
       if (c.desc) chip.title = c.desc;
+      if (rot && rot.todayCat && c.key === rot.todayCat.id) {
+        chip.appendChild(el('span', 'index-chip-today', '오늘'));
+      }
+      if (hotTotal > 0) chip.appendChild(el('span', 'index-chip-n', String(hotCounts[c.key] || 0)));
       chip.setAttribute('aria-pressed', (!state.indexQuery && state.cats[state.axis] === c.key) ? 'true' : 'false');
       chip.addEventListener('click', function () { toggleCategory(c.key); });
       chips.appendChild(chip);
     });
     row.appendChild(chips);
+    if (rot) {
+      row.className = 'index-group index-group--rot';
+      row.appendChild(el('span', 'index-rot', '오늘 차례 · ' + (rot.index + 1) + '/' + rot.total));
+    }
     host.appendChild(row);
     updateIndexPressed();
   }
@@ -1536,6 +1570,8 @@
   function livingTabTotal(axis) {
     var tab = livingTabDef(axis);
     if (!tab) return 0;
+    /* 핫딜은 오늘 확인된 딜만 이 탭의 목록이다(지난 날짜 상품은 세지 않는다) */
+    if (axis === 'hotdeal') return hotdealBaseCards().length;
     var n = 0;
     tab.categories.forEach(function (c) { n += (c.itemIds || []).length; });
     return n;
@@ -1579,15 +1615,24 @@
     var sel = state.cats[axis];
     var query = state.indexQuery;
     var out = [];
-    tab.categories.forEach(function (c) {
-      if (sel && c.id !== sel) return;
-      (c.itemIds || []).forEach(function (id) {
-        var it = livingItemById(id);
-        if (!it) return;
-        if (query && !livingMatchesQuery(it, c, query)) return;
-        out.push({ item: it, cat: c });
+    if (axis === 'hotdeal') {
+      /* 핫딜 탭은 오늘 확인된 딜만 보여 준다 — 지난 날짜의 목록은 남기지 않는다(누적 금지) */
+      out = hotdealBaseCards().filter(function (c) {
+        if (sel && c.cat.id !== sel) return false;
+        if (query && !livingMatchesQuery(c.item, c.cat, query)) return false;
+        return true;
       });
-    });
+    } else {
+      tab.categories.forEach(function (c) {
+        if (sel && c.id !== sel) return;
+        (c.itemIds || []).forEach(function (id) {
+          var it = livingItemById(id);
+          if (!it) return;
+          if (query && !livingMatchesQuery(it, c, query)) return;
+          out.push({ item: it, cat: c });
+        });
+      });
+    }
     if (window.ONFIT_RANKING) {
       out = window.ONFIT_RANKING.order(out, function (c) { return c.item.id; }, state.ranking, state.rankingSettings);
     }
@@ -1603,6 +1648,165 @@
     var sel = state.cats[axis];
     if (sel) return '“' + categoryLabel(axis, sel) + '” ' + kind + '은 아직 없습니다. 다른 칩을 눌러 보세요.';
     return kind + '은 아직 없습니다.';
+  }
+
+  /* ══ 날짜·시간 (KST 기준) ══════════════════════════════════════════════════
+     브라우저 시간대와 상관없이 한국 시간(UTC+9) 날짜·시각으로 계산한다. */
+  function kstParts(ms) {
+    var t = new Date((ms == null ? Date.now() : ms) + KST_MS);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), dow: t.getUTCDay(), hh: t.getUTCHours(), mm: t.getUTCMinutes(), ss: t.getUTCSeconds() };
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function kstDateKey(ms) { var p = kstParts(ms); return p.y + '-' + pad2(p.m) + '-' + pad2(p.d); }
+  function kstDayStartMs(dateKey) {
+    var a = String(dateKey).split('-');
+    return Date.UTC(Number(a[0]), Number(a[1]) - 1, Number(a[2])) - KST_MS;
+  }
+  function fmtHMS(ms) {
+    var total = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+  function fmtHM(ms) {
+    var total = Math.max(0, Math.floor(ms / 60000));
+    return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
+  }
+  var WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  function kstTodayLabel(ms) {
+    var p = kstParts(ms);
+    return pad2(p.m) + '.' + pad2(p.d) + ' ' + WEEKDAY_KO[p.dow];
+  }
+  function kstTodayLong(ms) {
+    var p = kstParts(ms);
+    return p.y + '. ' + p.m + '. ' + p.d + '.';
+  }
+
+  /* ══ 생활 추천 순환 (2026-12-25 개편) ═══════════════════════════════════════
+     · 생활 탭 categories 6칸을 하루 한 칸씩 09:00(KST)에 돌아가며 소개한다.
+     · 칸마다 추천 상품 1종: data/living-picks.json 의 picks(categoryId·itemId·speaker).
+       파일이 없으면 그 카테고리에서 living.json basis(판매순위 근거)가 기록된 상품 → 첫 상품 순으로 고른다.
+     · 상품명·가격·이미지·링크·장단점·근거는 living.json·living-pros-cons.json 값만 그대로 쓴다.
+       basis가 있으면 그 문구를 그대로, 없으면 '온핏 추천'으로 표시하고 판매순위를 단정하지 않는다. */
+  function kstRotationKey(ms) { return kstDateKey((ms == null ? Date.now() : ms) - LIVING_ROT_HOUR * 3600 * 1000); }
+
+  function livingCategories() {
+    var tab = livingTabDef('living');
+    return (tab && tab.categories) || [];
+  }
+
+  function livingRotation(ms) {
+    var cats = livingCategories();
+    if (!cats.length) return null;
+    var key = kstRotationKey(ms);
+    var start = (state.livingPicks && state.livingPicks.rotation && state.livingPicks.rotation.startDate) || LIVING_ROT_START;
+    var days = Math.round((kstDayStartMs(key) - kstDayStartMs(start)) / 86400000);
+    var n = cats.length;
+    var idx = ((days % n) + n) % n;
+    return { key: key, index: idx, total: n, cats: cats, todayCat: cats[idx] };
+  }
+
+  function livingSpeaker(id) {
+    var sp = (state.livingPicks && state.livingPicks.speakers) || {};
+    var def = AVATAR_DEFAULT[id] || AVATAR_DEFAULT.onsoon;
+    var s = sp[id] || {};
+    return { id: id, name: s.name || def.name, avatar: s.avatar || def.avatar };
+  }
+  function livingOtherSpeaker(id) { return livingSpeaker(id === 'onnam' ? 'onsoon' : 'onnam'); }
+
+  function livingProsEntry(itemId) {
+    var arr = (state.livingPros && state.livingPros.items) || [];
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === itemId) return arr[i];
+    return null;
+  }
+
+  /* 카테고리 칸별 추천: data/living-picks.json → 없으면 자동(근거 있는 상품 → 첫 상품) */
+  function livingPickList() {
+    var cats = livingCategories();
+    var defs = (state.livingPicks && state.livingPicks.picks) || null;
+    var out = [];
+    cats.forEach(function (cat, i) {
+      var def = null;
+      if (defs) {
+        for (var k = 0; k < defs.length; k++) if (defs[k].categoryId === cat.id) { def = defs[k]; break; }
+      }
+      var item = def ? livingItemById(def.itemId) : null;
+      if (!item) {
+        var ids = cat.itemIds || [];
+        for (var j = 0; j < ids.length; j++) {
+          var it = livingItemById(ids[j]);
+          if (!it) continue;
+          if (it.basis) { item = it; break; }
+          if (!item) item = it;
+        }
+      }
+      if (!item) return;
+      out.push({
+        cat: cat,
+        item: item,
+        entry: livingProsEntry(item.id),
+        speaker: livingSpeaker((def && def.speaker) || PICK_SPEAKERS_FALLBACK[i % PICK_SPEAKERS_FALLBACK.length])
+      });
+    });
+    return out;
+  }
+
+  function livingBasisLabel(item) { return (item && item.basis) ? item.basis : '온핏 추천'; }
+  function livingItemShort(item) { return (item && (item.short || item.name)) || ''; }
+  function livingReadTitle(item) { return livingItemShort(item) + ', 좋았던 점과 아쉬운 점'; }
+  function livingReadUrl(item) { return 'living/read.html?id=' + encodeURIComponent(item.id); }
+  function livingReadMinutes(entry) {
+    if (!entry) return 1;
+    var text = (entry.pros || []).join(' ') + ' ' + (entry.cons || []).join(' ') + ' ' + (entry.forWhom || '');
+    return Math.max(1, Math.round(text.length / 260));
+  }
+  function livingPriceText(item) {
+    if (typeof item.price !== 'number' || item.price <= 0) return '가격 미확인';
+    return won(item.price);
+  }
+  function livingPriceSub(item) {
+    var parts = [];
+    if (item.discount) parts.push(item.discount + '%');
+    parts.push(item.checkedAt ? (item.checkedAt + ' 확인') : '확인일 없음');
+    return parts.join(' · ');
+  }
+  function livingAvatarImg(speaker, cls, size) {
+    var img = el('img', cls || 'lv-avatar');
+    img.src = speaker.avatar;
+    img.alt = speaker.name + ' 아바타 (AI 생성 이미지)';
+    img.width = size || 24; img.height = size || 24;
+    img.loading = 'lazy';
+    return img;
+  }
+
+  /* ══ 핫딜 당일 전용 (2026-12-25 개편) ═══════════════════════════════════════
+     · 오늘(KST) 날짜에 확인된(checkedAt 또는 dealDate = 오늘) 핫딜 상품만 '오늘의 딜'이다.
+     · 지난 날짜 상품은 목록에서 내려가고 화면에는 빈 날 안내만 보인다(어제 목록 유지·누적 금지).
+     · 남은 시간은 자정(24:00 KST)까지, 빈 날 카운트다운은 다음 09:00(KST)까지 남은 시간이다. */
+  function isTodayHotDeal(item) {
+    return !!item && (item.tabs || []).indexOf('hotdeal') !== -1 &&
+      (item.dealDate || item.checkedAt) === kstDateKey();
+  }
+  function hotdealBaseCards() {
+    var tab = livingTabDef('hotdeal');
+    if (!tab) return [];
+    var out = [];
+    tab.categories.forEach(function (c) {
+      (c.itemIds || []).forEach(function (id) {
+        var it = livingItemById(id);
+        if (it && isTodayHotDeal(it)) out.push({ item: it, cat: c });
+      });
+    });
+    return out;
+  }
+  function msToMidnight(ms) {
+    var now = ms == null ? Date.now() : ms;
+    return kstDayStartMs(kstDateKey(now)) + 86400000 - now;
+  }
+  function nextOpenInfo(ms) {
+    var now = ms == null ? Date.now() : ms;
+    var open = kstDayStartMs(kstDateKey(now)) + HOTDEAL_OPEN_HOUR * 3600 * 1000;
+    if (now < open) return { ms: open - now, label: '오늘 ' + pad2(HOTDEAL_OPEN_HOUR) + ':00 새 딜 오픈까지' };
+    return { ms: open + 86400000 - now, label: '내일 ' + pad2(HOTDEAL_OPEN_HOUR) + ':00 새 딜 오픈까지' };
   }
 
   /* 사진이 없는 상품의 용도 아이콘 — 깔끔한 선(線) 아이콘 + 용도 이름. 다른 상품 사진으로 대신 채우지 않는다 */
@@ -1791,10 +1995,13 @@
       var item = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
       if (item) {
         bar.hidden = false;
-        bar.appendChild(el('span', 'focus-bar-label', '상품 코드'));
+        var expiredDeal = (axis === 'hotdeal' && !isTodayHotDeal(item));
+        bar.appendChild(el('span', 'focus-bar-label', expiredDeal ? '지난 딜' : '상품 코드'));
         bar.appendChild(el('strong', 'focus-bar-name', item.short || item.name));
-        bar.appendChild(el('span', 'focus-bar-note', '이 상품만 보고 있습니다 · 이 탭 ' + livingTabTotal(axis) + '종'));
-        var btn = el('button', 'focus-bar-btn', '전체 상품 보기');
+        bar.appendChild(el('span', 'focus-bar-note', expiredDeal
+          ? '지난 날짜에 확인된 딜입니다 · 오늘의 딜 목록에는 남아 있지 않아요'
+          : '이 상품만 보고 있습니다 · 이 탭 ' + livingTabTotal(axis) + '종'));
+        var btn = el('button', 'focus-bar-btn', expiredDeal ? '오늘의 딜 보기' : '전체 상품 보기');
         btn.type = 'button';
         btn.addEventListener('click', exitItemFocus);
         bar.appendChild(btn);
@@ -1827,7 +2034,398 @@
     try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
   }
 
+  /* ── 생활 탭: 오늘의 추천 순환 히어로 (2026-12-25 개편) ── */
+  function buildLivingFeature(pick) {
+    var item = pick.item, entry = pick.entry, cat = pick.cat, speaker = pick.speaker;
+    var card = el('article', 'lv-feature');
+    card.setAttribute('data-set-id', 'living-best-' + cat.id + '-' + item.id);
+
+    var media = el('div', 'lv-f-media');
+    if (item.image) {
+      var img = el('img');
+      img.src = item.image;
+      img.alt = item.name + ' 상품 사진';
+      img.width = 640; img.height = 480;
+      img.addEventListener('error', function () { if (img.parentNode === media) media.replaceChild(livingPlaceholder(item), img); });
+      media.appendChild(img);
+    } else {
+      media.appendChild(livingPlaceholder(item));
+    }
+    media.appendChild(el('span', 'lv-f-badge', '오늘의 추천'));
+    var who = el('span', 'lv-f-who');
+    who.appendChild(livingAvatarImg(speaker, 'lv-avatar', 28));
+    who.appendChild(el('b', null, speaker.name + '의 글'));
+    media.appendChild(who);
+    card.appendChild(media);
+
+    var body = el('div', 'lv-f-body');
+    var kicker = el('p', 'lv-f-kicker');
+    kicker.appendChild(el('span', 'lv-f-cat', cat.label));
+    kicker.appendChild(el('span', 'lv-basis', livingBasisLabel(item)));
+    kicker.appendChild(el('span', 'lv-read', '읽는 데 ' + livingReadMinutes(entry) + '분'));
+    body.appendChild(kicker);
+
+    body.appendChild(el('h3', 'lv-f-title', livingReadTitle(item)));
+    if (entry) {
+      body.appendChild(el('p', 'lv-f-lead', (entry.pros || [])[0] || ''));
+      var pts = el('ul', 'lv-f-points');
+      var proText = (entry.pros || [])[1] || (entry.pros || [])[0] || '';
+      var conText = (entry.cons || [])[0] || '';
+      if (proText) {
+        var liP = el('li', 'lv-f-point lv-f-point--pro');
+        liP.appendChild(el('span', 'lv-pt-icon', '+'));
+        liP.appendChild(el('span', 'lv-pt-text', proText));
+        pts.appendChild(liP);
+      }
+      if (conText) {
+        var liC = el('li', 'lv-f-point lv-f-point--con');
+        liC.appendChild(el('span', 'lv-pt-icon', '−'));
+        liC.appendChild(el('span', 'lv-pt-text', conText));
+        pts.appendChild(liC);
+      }
+      if (pts.childNodes.length) body.appendChild(pts);
+    } else {
+      body.appendChild(el('p', 'lv-f-lead', item.name + (item.priceNote ? ' · ' + item.priceNote : '')));
+    }
+
+    var foot = el('div', 'lv-f-foot');
+    var cta = el('a', 'lv-f-cta', speaker.name + '의 장단점 글 읽어보기 →');
+    cta.href = livingReadUrl(item);
+    cta.setAttribute('aria-label', livingItemShort(item) + ' 장단점 글 읽기');
+    foot.appendChild(cta);
+    var priceBox = el('div', 'lv-f-price');
+    priceBox.appendChild(el('b', null, livingPriceText(item)));
+    priceBox.appendChild(el('span', null, livingPriceSub(item)));
+    foot.appendChild(priceBox);
+    body.appendChild(foot);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function buildPickCard(pick) {
+    var item = pick.item, entry = pick.entry, cat = pick.cat, speaker = pick.speaker;
+    var a = el('a', 'lv-card');
+    a.href = livingReadUrl(item);
+    a.setAttribute('data-set-id', 'living-best-' + cat.id + '-' + item.id);
+    var thumb = el('span', 'lv-c-thumb');
+    if (item.image) {
+      var img = el('img');
+      img.src = item.image;
+      img.alt = item.name + ' 상품 사진';
+      img.width = 72; img.height = 72; img.loading = 'lazy';
+      img.addEventListener('error', function () { if (img.parentNode === thumb) thumb.replaceChild(livingPlaceholder(item), img); });
+      thumb.appendChild(img);
+    } else {
+      thumb.appendChild(livingPlaceholder(item));
+    }
+    a.appendChild(thumb);
+
+    var body = el('span', 'lv-c-body');
+    var meta = el('span', 'lv-c-meta');
+    meta.appendChild(el('span', 'lv-c-cat', cat.label));
+    var who = el('span', 'lv-c-who');
+    who.appendChild(livingAvatarImg(speaker, 'lv-avatar lv-avatar--sm', 20));
+    who.appendChild(document.createTextNode(speaker.name + '의 글'));
+    meta.appendChild(who);
+    if (entry) meta.appendChild(el('span', 'lv-c-count', '장점 ' + (entry.pros || []).length + ' · 아쉬움 ' + (entry.cons || []).length));
+    body.appendChild(meta);
+    body.appendChild(el('span', 'lv-c-title', livingReadTitle(item)));
+    body.appendChild(el('span', 'lv-c-snip', entry && entry.forWhom ? entry.forWhom : livingBasisLabel(item)));
+    a.appendChild(body);
+    a.appendChild(el('span', 'lv-c-arrow', '→'));
+    return a;
+  }
+
+  function renderLivingPicks() {
+    var host = document.getElementById('living-rot');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!state.living) { host.hidden = true; return; }
+    var rot = livingRotation();
+    var picks = livingPickList();
+    if (!rot || !picks.length) { host.hidden = true; return; }
+
+    /* 앞세우는 칸: 카테고리 칩을 골랐으면 그 칸, 아니면 오늘 차례 칸 */
+    var featCatId = state.cats.living || rot.todayCat.id;
+    var featPos = 0;
+    for (var i = 0; i < picks.length; i++) if (picks[i].cat.id === featCatId) { featPos = i; break; }
+    var ordered = [];
+    for (var k = 0; k < picks.length; k++) ordered.push(picks[(featPos + k) % picks.length]);
+    var feat = ordered[0];
+    var rest = ordered.slice(1);
+
+    var head = el('div', 'lv-head');
+    var headL = el('div', 'lv-head-l');
+    headL.appendChild(el('p', 'lv-kicker', 'ONFIT LIVING · 오늘의 추천'));
+    headL.appendChild(el('h2', 'lv-title', '생활 여섯 칸, 매일 한 칸씩'));
+    head.appendChild(headL);
+    head.appendChild(el('span', 'lv-date', kstTodayLabel()));
+    host.appendChild(head);
+    host.appendChild(el('p', 'lv-sub', '주방·설거지부터 침구·휴식·반려까지 생활 여섯 칸을 하루씩 돌아가며 한 상품씩 소개합니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위 표기는 상품 정보에 기록된 근거가 있는 곳만 그대로 씁니다.'));
+
+    var hasAff = picks.some(function (p) { return p.item.affiliate !== false; });
+    if (hasAff) host.appendChild(el('p', 'aff-line aff-line--brief aff-line--tab lv-aff', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));
+
+    host.appendChild(buildLivingFeature(feat));
+
+    var moreHead = el('div', 'lv-more-head');
+    moreHead.appendChild(el('h3', null, '이어서 읽는 오늘의 추천'));
+    moreHead.appendChild(el('span', null, '오늘 ' + picks.length + '편 중'));
+    host.appendChild(moreHead);
+
+    var list = el('div', 'lv-list');
+    var visibleRest = state.picksExpanded ? rest : rest.slice(0, 3);
+    visibleRest.forEach(function (p) { list.appendChild(buildPickCard(p)); });
+    host.appendChild(list);
+
+    var foot = el('div', 'lv-foot');
+    var allBtn = el('button', 'lv-all-btn', state.picksExpanded ? '오늘의 추천 접기 ↑' : ('오늘의 추천 ' + picks.length + '편 모두 보기 →'));
+    allBtn.type = 'button';
+    allBtn.setAttribute('aria-expanded', state.picksExpanded ? 'true' : 'false');
+    allBtn.addEventListener('click', function () { state.picksExpanded = !state.picksExpanded; renderLivingPicks(); });
+    foot.appendChild(allBtn);
+    var nextCat = rot.cats[(rot.index + 1) % rot.total];
+    foot.appendChild(el('span', 'lv-next', '내일은 ' + nextCat.label + ' 차례 · 매일 09:00'));
+    host.appendChild(foot);
+
+    host.appendChild(el('p', 'lv-ai-note', '온순이·온남이 아바타는 AI 생성 이미지 · 실제 인물 아님. 상품 사진은 판매처가 제공한 실제 상품 이미지입니다.'));
+    host.hidden = false;
+  }
+
+  /* ── 핫딜 탭: 오늘의 딜 (당일 확인 상품만 · 2026-12-25 개편) ── */
+  function buildDealCard(item, cat) {
+    var card = el('article', 'deal-card');
+    card.id = 'hotdeal-' + item.slug;
+    card.setAttribute('data-set-id', item.id);
+    if (state.itemFocus === item.id && state.itemFocusAxis === 'hotdeal') card.classList.add('lcard--focus');
+
+    var media = el('div', 'deal-card-media');
+    if (item.image) {
+      var img = el('img');
+      img.src = item.image;
+      img.alt = item.name + ' 상품 사진';
+      img.loading = 'lazy';
+      img.width = 144; img.height = 144;
+      img.addEventListener('error', function () { if (img.parentNode === media) media.replaceChild(livingPlaceholder(item), img); });
+      media.appendChild(img);
+    } else {
+      media.appendChild(livingPlaceholder(item));
+    }
+    card.appendChild(media);
+
+    var body = el('div', 'deal-card-body');
+    var top = el('div', 'deal-card-top');
+    top.appendChild(el('span', 'deal-cat', (cat && cat.label) || item.hotdealCategory || '오늘의 딜'));
+    top.appendChild(el('span', 'deal-tag', '오늘만'));
+    var remain = el('span', 'deal-remain js-deal-remain', 'D-0 · --:-- 남음');
+    remain.title = '오늘 자정(24:00)에 내려가요';
+    top.appendChild(remain);
+    body.appendChild(top);
+
+    body.appendChild(el('h3', 'deal-title', item.short || item.name));
+    if (item.short && item.name && item.name !== item.short) body.appendChild(el('p', 'deal-name', item.name));
+
+    var price = el('p', 'deal-price');
+    if (typeof item.price === 'number' && item.price > 0) price.appendChild(el('b', null, won(item.price)));
+    else price.appendChild(el('b', null, '가격 미확인'));
+    if (item.discount) price.appendChild(el('span', 'deal-disc', item.discount + '%'));
+    if (item.origPrice) price.appendChild(el('s', null, won(item.origPrice)));
+    body.appendChild(price);
+
+    var sub = [item.category || '', '오늘 올라옴', '자정에 내려가요'];
+    body.appendChild(el('p', 'deal-sub', sub.filter(Boolean).join(' · ')));
+    if (item.priceNote) body.appendChild(el('p', 'deal-sub', item.priceNote));
+
+    var meta = [sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크')];
+    if (item.rating) meta.push('평점 ' + item.rating);
+    if (item.reviewCount) meta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
+    if (item.checkedAt) meta.push(item.checkedAt + ' 확인');
+    body.appendChild(el('p', 'deal-meta', meta.join(' · ')));
+
+    var foot = el('div', 'deal-foot');
+    var go = el('a', 'deal-go', '상품 보러 가기 →');
+    go.href = item.url;
+    go.target = '_blank';
+    go.rel = item.affiliate === false ? 'noopener' : 'sponsored noopener';
+    go.setAttribute('aria-label', livingItemShort(item) + ' 상품 페이지로 이동 (' + sellerLabel(item) + ')');
+    foot.appendChild(go);
+    var perm = el('a', 'deal-link', '이 상품 링크');
+    perm.href = '#hotdeal-' + item.slug;
+    foot.appendChild(perm);
+    foot.appendChild(buildCopyProductBtn(item, 'copy-btn--deal'));
+    body.appendChild(foot);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  /* 딥링크(#hotdeal-<상품>)로 지난 날짜 딜을 열었을 때: 오늘 목록에 남기지 않았음을 밝히고
+     생활 탭의 같은 상품 카드로 안내한다(지난 딜을 오늘의 딜처럼 보여 주지 않는다). */
+  function buildExpiredDealCard(item) {
+    var card = el('article', 'deal-card deal-card--expired deal-card--focus');
+    card.id = 'hotdeal-' + item.slug;
+    card.setAttribute('data-set-id', item.id);
+    var media = el('div', 'deal-card-media');
+    if (item.image) {
+      var img = el('img');
+      img.src = item.image;
+      img.alt = item.name + ' 상품 사진';
+      img.width = 144; img.height = 144;
+      img.addEventListener('error', function () { if (img.parentNode === media) media.replaceChild(livingPlaceholder(item), img); });
+      media.appendChild(img);
+    } else {
+      media.appendChild(livingPlaceholder(item));
+    }
+    card.appendChild(media);
+
+    var body = el('div', 'deal-card-body');
+    var top = el('div', 'deal-card-top');
+    top.appendChild(el('span', 'deal-cat', item.hotdealCategory || item.category || '핫딜'));
+    top.appendChild(el('span', 'deal-tag deal-tag--expired', '지난 딜'));
+    top.appendChild(el('span', 'deal-remain deal-remain--expired', (item.checkedAt || '확인일 없음') + ' 확인'));
+    body.appendChild(top);
+    body.appendChild(el('h3', 'deal-title', item.short || item.name));
+    if (item.short && item.name && item.name !== item.short) body.appendChild(el('p', 'deal-name', item.name));
+    var price = el('p', 'deal-price');
+    price.appendChild(el('b', null, livingPriceText(item)));
+    if (item.discount) price.appendChild(el('span', 'deal-disc', item.discount + '%'));
+    if (item.origPrice) price.appendChild(el('s', null, won(item.origPrice)));
+    body.appendChild(price);
+    body.appendChild(el('p', 'deal-sub', '이 딜은 오늘 목록에서 내려갔어요. 지난 날짜에 확인된 가격이라 지금과 다를 수 있습니다.'));
+
+    var foot = el('div', 'deal-foot');
+    var go = el('a', 'deal-go', '상품 보러 가기 →');
+    go.href = item.url;
+    go.target = '_blank';
+    go.rel = item.affiliate === false ? 'noopener' : 'sponsored noopener';
+    foot.appendChild(go);
+    var toLiving = el('a', 'deal-link', '생활 탭에서 보기 →');
+    toLiving.href = '#' + item.id;
+    foot.appendChild(toLiving);
+    body.appendChild(foot);
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderHotdealChrome() {
+    var now = Date.now();
+    var p = kstParts(now);
+    var datechip = document.getElementById('hotdeal-datechip');
+    if (datechip) datechip.textContent = '오늘 ' + kstTodayLabel(now);
+    var cm = document.getElementById('deal-cal-month'); if (cm) cm.textContent = p.m + '월';
+    var cd = document.getElementById('deal-cal-day'); if (cd) cd.textContent = String(p.d);
+    var cw = document.getElementById('deal-cal-weekday'); if (cw) cw.textContent = WEEKDAY_KO[p.dow];
+    var allToday = state.living ? hotdealBaseCards().length : 0;
+    var ref = document.getElementById('deal-refresh-label');
+    if (ref) ref.textContent = (allToday > 0 ? '오늘 ' : '매일 ') + pad2(HOTDEAL_OPEN_HOUR) + ':00 갱신 · 자정 자동 종료';
+    var todayEl = document.getElementById('deal-today-count'); if (todayEl) todayEl.textContent = String(allToday);
+    var tail = document.getElementById('deal-count-tail');
+    if (tail) tail.textContent = allToday > 0 ? ' · 어제 딜 0개' : ' · 모두 마감';
+    var site = state.living && state.living.dealsSite;
+    ['deal-past-link', 'deal-past-link2'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (!a || !site || !site.url) return;
+      a.href = site.url;
+      if (id === 'deal-past-link2') a.textContent = (site.label || '냥박사 특가') + ' →';
+    });
+    updateHotdealCountdowns(now);
+  }
+
+  function updateHotdealCountdowns(now) {
+    now = now == null ? Date.now() : now;
+    var mid = msToMidnight(now);
+    var cd = document.getElementById('deal-countdown');
+    if (cd) cd.textContent = fmtHMS(mid);
+    var next = nextOpenInfo(now);
+    var nl = document.getElementById('deal-next-label'); if (nl) nl.textContent = next.label;
+    var nc = document.getElementById('deal-next-count'); if (nc) nc.textContent = fmtHMS(next.ms);
+    var rem = document.querySelectorAll('.js-deal-remain');
+    for (var i = 0; i < rem.length; i++) rem[i].textContent = 'D-0 · ' + fmtHM(mid) + ' 남음';
+  }
+
+  function fillDealEmpty() {
+    var body = document.getElementById('deal-empty-body');
+    if (body) {
+      body.textContent = '오늘 올라온 딜이 아직 없어요. 지난 날짜에 확인된 딜은 목록에 남기지 않습니다. 다음 09:00에 새 딜만 다시 올라와요.';
+    }
+    updateHotdealCountdowns();
+  }
+
+  function renderHotdeal() {
+    var host = document.getElementById('hotdeal-looks');
+    if (!host) return;
+    var countEl = document.getElementById('hotdeal-count');
+    var tab = livingTabDef('hotdeal');
+    var affEl = document.getElementById('hotdeal-aff');
+    var emptyEl = document.getElementById('deal-empty');
+    var expEl = document.getElementById('deal-expired');
+    var noteEl = document.getElementById('deal-note');
+    renderHotdealChrome();
+    if (expEl) { expEl.hidden = true; expEl.innerHTML = ''; }
+    if (!state.living) {
+      host.hidden = false; host.className = 'deal-list'; host.innerHTML = '';
+      if (emptyEl) emptyEl.hidden = true;
+      if (affEl) affEl.hidden = true;
+      if (noteEl) noteEl.hidden = true;
+      if (countEl) countEl.textContent = state.livingFailed ? '0개' : '불러오는 중';
+      updateMoreButton('hotdeal-more', null, 0, 0, true);
+      updateItemFocusBars();
+      return;
+    }
+    var allToday = hotdealBaseCards();
+    var focused = (state.itemFocusAxis === 'hotdeal' && state.itemFocus) ? livingItemById(state.itemFocus) : null;
+
+    /* 지난 날짜 딜 딥링크: 오늘의 딜 목록 대신 지난 딜 안내 카드 하나만 보여 준다 */
+    if (focused && !isTodayHotDeal(focused)) {
+      host.hidden = true; host.innerHTML = '';
+      if (emptyEl) emptyEl.hidden = true;
+      if (expEl) { expEl.hidden = false; expEl.appendChild(buildExpiredDealCard(focused)); }
+      if (affEl) affEl.hidden = !(focused.affiliate !== false);
+      if (noteEl) noteEl.hidden = allToday.length === 0;
+      if (countEl) countEl.textContent = '오늘 딜 ' + allToday.length + '개 · 지난 딜 1개 보는 중';
+      updateMoreButton('hotdeal-more', null, 0, 0, true);
+      updateIndexStatus();
+      updateItemFocusBars();
+      return;
+    }
+
+    var cards = focused
+      ? [{ item: focused, cat: livingCatOf(tab, focused.id) || { id: focused.categoryId, label: focused.hotdealCategory || focused.category } }]
+      : livingCards('hotdeal');
+    if (affEl) affEl.hidden = !cards.some(function (c) { return c.item && c.item.affiliate !== false; });
+
+    if (!allToday.length && !focused) {
+      /* 오늘 확인된 딜이 없으면 지난 목록 대신 빈 날 안내 */
+      host.hidden = true; host.innerHTML = '';
+      if (emptyEl) { emptyEl.hidden = false; fillDealEmpty(); }
+      if (noteEl) noteEl.hidden = true;
+    } else if (!cards.length) {
+      host.hidden = false; host.className = 'deal-list'; host.innerHTML = '';
+      host.appendChild(el('p', 'empty-note', livingEmptyMessage('hotdeal')));
+      if (emptyEl) emptyEl.hidden = true;
+      if (noteEl) noteEl.hidden = false;
+    } else {
+      if (emptyEl) emptyEl.hidden = true;
+      if (noteEl) noteEl.hidden = false;
+      host.hidden = false; host.className = 'deal-list'; host.innerHTML = '';
+      cards.forEach(function (c) { host.appendChild(buildDealCard(c.item, c.cat)); });
+      updateHotdealCountdowns();
+    }
+
+    if (countEl) {
+      if (!allToday.length) countEl.textContent = '오늘 확인된 딜 0개';
+      else if (focused) countEl.textContent = '오늘 딜 ' + allToday.length + '개 중 1개 보는 중';
+      else if (cards.length !== allToday.length) countEl.textContent = '오늘 딜 ' + allToday.length + '개 중 ' + cards.length + '개 보기 · 카테고리 칩으로 좁혀 볼 수 있어요';
+      else countEl.textContent = '오늘 딜 ' + allToday.length + '개 · 카테고리 칩으로 좁혀 볼 수 있어요';
+    }
+    updateMoreButton('hotdeal-more', null, 0, 0, true);
+    updateIndexStatus();
+    updateItemFocusBars();
+  }
+
   function renderLiving(axis) {
+    if (axis === 'hotdeal') { renderHotdeal(); return; }
     var host = document.getElementById(axis + '-looks');
     if (!host) return;
     var countEl = document.getElementById(axis + '-count');
@@ -1835,19 +2433,15 @@
     var tab = livingTabDef(axis);
     var introEl = document.getElementById(axis + '-intro');
     if (tab && introEl) introEl.textContent = tab.intro || '';
-    if (axis === 'hotdeal') {
-      var asOf = document.getElementById('hotdeal-asof');
-      if (asOf && tab && tab.asOf) { asOf.textContent = '기준 · ' + tab.asOf; asOf.hidden = false; }
-      var banner = document.getElementById('deals-banner');
-      if (banner && state.living && state.living.dealsSite && state.living.dealsSite.url) banner.href = state.living.dealsSite.url;
-    }
+    var rotHost = document.getElementById('living-rot');
     if (!state.living) {
+      if (rotHost) { rotHost.hidden = true; rotHost.innerHTML = ''; }
       host.hidden = false;
       host.className = 'living-grid';
       host.innerHTML = '';
       host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
       if (countEl) countEl.textContent = state.livingFailed ? '0종' : '불러오는 중';
-      if (sheetEl && axis === 'living') sheetEl.hidden = true;
+      if (sheetEl) sheetEl.hidden = true;
       var affLoading = document.getElementById(axis + '-aff');
       if (affLoading) affLoading.hidden = true;
       updateMoreButton(axis + '-more', null, 0, 0, true);
@@ -1856,6 +2450,12 @@
     }
     var total = livingTabTotal(axis);
     var focused = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
+    /* 오늘의 추천 순환 히어로: 딥링크로 한 상품만 볼 때나 검색 중에는 숨긴다 */
+    var showHero = !focused && !state.indexQuery;
+    if (rotHost) {
+      if (showHero) { renderLivingPicks(); rotHost.hidden = false; }
+      else { rotHost.hidden = true; }
+    }
     var cards;
     if (focused) {
       var fcat = livingCatOf(tab, focused.id) || { id: focused.categoryId, label: focused.category };
@@ -1931,11 +2531,24 @@
   }
 
   function loadLiving() {
-    fetch('data/living.json', { cache: 'no-store' })
+    var pLiving = fetch('data/living.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    /* 장단점 글(읽는 글)·카테고리 추천표는 보조 데이터 — 못 불러와도 상품 카드·목록은 그대로 동작한다 */
+    var pPros = fetch('data/living-pros-cons.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (data) {
-        state.living = data;
+      .catch(function () { return null; });
+    var pPicks = fetch('data/living-picks.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function () { return null; });
+    Promise.all([pLiving, pPros, pPicks])
+      .then(function (res) {
+        state.living = res[0];
+        state.livingPros = res[1];
+        state.livingPicks = res[2];
         state.livingFailed = false;
+        state.clockDayKey = kstDateKey();
+        state.clockRotKey = kstRotationKey();
+        if (state.axis === 'living' || state.axis === 'hotdeal') renderIndexTerms();
         renderLiving('living');
         renderLiving('hotdeal');
         updateIndexStatus();
@@ -1953,6 +2566,34 @@
         renderLiving('living');
         renderLiving('hotdeal');
       });
+  }
+
+  /* 1초 시계: 핫딜 남은 시간·다음 오픈 카운트다운을 갱신하고, 자정(날짜 변경)·09:00(생활 순환 변경)이
+     지나면 그 탭을 다시 그린다. */
+  function startClock() {
+    if (state.clockTimer) return;
+    state.clockDayKey = kstDateKey();
+    state.clockRotKey = kstRotationKey();
+    state.clockTimer = setInterval(function () {
+      var now = Date.now();
+      updateHotdealCountdowns(now);
+      var dk = kstDateKey(now);
+      if (dk !== state.clockDayKey) {
+        state.clockDayKey = dk;
+        if (state.living && (state.axis === 'living' || state.axis === 'hotdeal')) {
+          renderIndexTerms();
+          renderLiving(state.axis);
+        }
+      }
+      var rk = kstRotationKey(now);
+      if (rk !== state.clockRotKey) {
+        state.clockRotKey = rk;
+        if (state.living && state.axis === 'living') {
+          renderIndexTerms();
+          renderLiving('living');
+        }
+      }
+    }, 1000);
   }
 
   /* ── 생활·핫딜 상품 코드(딥링크) ─────────────────────────────────
@@ -2017,6 +2658,10 @@
   function scrollToItemFocus(axis) {
     var host = document.getElementById(axis + '-looks');
     var card = host ? host.querySelector('.lcard--focus') : null;
+    if (!card) {
+      var expHost = document.getElementById('deal-expired');
+      card = (expHost && !expHost.hidden) ? expHost.querySelector('.deal-card--focus') : null;
+    }
     var bar = document.getElementById('focus-' + axis);
     var node = (bar && !bar.hidden) ? bar : card;
     if (!node) return;
@@ -2368,6 +3013,7 @@
     if (window.ONFIT_HERO_ROTATE && window.ONFIT_HERO_ROTATE.setRanking) window.ONFIT_HERO_ROTATE.setRanking({}, state.rankingSettings);
     var dateEl = document.getElementById('today');
     if (dateEl) dateEl.textContent = today();
+    startClock();
 
     /* ★ 먼저 바인딩: fetch가 실패하거나 느려도 탭·필터는 즉시 반응한다 */
     bindTabs();
