@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="http://onfit.kro.kr/assets/img/og/home.jpg">
 <link rel="canonical" href="http://onfit.kro.kr/">
 <meta name="theme-color" content="#fdf8f5">
-<link rel="stylesheet" href="assets/style.css?v=20261225a1">
+<link rel="stylesheet" href="assets/style.css?v=20261225a2">
 <link rel="stylesheet" href="assets/member.css?v=20261218m1">
 <link rel="icon" type="image/svg+xml" href="assets/img/onfit-mark.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -63,7 +63,7 @@
   <noscript><p class="empty-note" style="margin:14px 16px 0">세트 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
   <p id="load-error" class="load-error" hidden></p>
 
-  <!-- ② 검색(상황·감정 인덱스): 히어로 미리보기 바로 아래. data/index.json 의 categories[탭] 으로 탭별 통합 카테고리 칩(코디 5·뷰티 6, 6개 이하)이 탭을 누를 때마다 바뀐다. 검색은 terms(상황·감정 단어)와 별칭으로 걸린다. -->
+  <!-- ② 검색(상황·감정 인덱스): 히어로 미리보기 바로 아래. data/index.json 의 categories[탭] 으로 탭별 통합 카테고리 칩(맨 앞 전체 + 코디 5·뷰티 6·생활 6·핫딜 2칸)이 탭을 누를 때마다 바뀐다. 검색은 terms(상황·감정 단어)와 별칭으로 걸린다. -->
   <section class="index-bar" id="index-bar" aria-label="상황·감정 인덱스" hidden>
     <div class="wrap index-bar-in">
       <label class="index-label" id="index-label" for="index-q">상황·감정 인덱스</label>
@@ -131,8 +131,9 @@
     </div>
   </section>
 
-  <!-- ③ 생활: 오늘의 추천 순환(여섯 칸을 하루 한 칸씩, 매일 09:00) 피드 하나.
-       검색어를 넣었을 때와 ?item= 상품 코드로 한 상품만 볼 때만 그 아래에 결과 목록(#living-search)을 보여 준다(app.js renderLiving). -->
+  <!-- ③ 생활: 오늘의 추천 순환(여섯 칸을 하루 한 칸씩, 매일 09:00) 피드 + 생활 33종 카드 그리드.
+       칩 줄의 '전체'(기본)면 33종 전체, 카테고리 칩을 고르면 그 카테고리 상품만 그리드에 보인다.
+       검색어를 넣었을 때와 ?item= 상품 코드로 한 상품만 볼 때는 피드·그리드 제목을 숨기고 결과 목록만 보여 준다(app.js renderLiving). -->
   <section id="sec-living" class="sec" role="tabpanel" aria-labelledby="tab-living" hidden>
     <div class="wrap">
       <!-- 오늘의 추천: 카테고리 순환 칩의 '오늘 차례 · n/6' 표시·피처 카드·이어서 읽는 추천은 app.js renderLivingPicks 가 채운다 -->
@@ -140,7 +141,14 @@
       <div class="focus-bar" id="focus-living" hidden></div>
       <!-- 제휴 고지: 생활 탭 검색 결과·?item= 다이렉트 진입에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
       <p class="aff-line aff-line--brief aff-line--tab" id="living-aff" hidden>제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).</p>
-      <!-- 검색 결과·상품 코드 한 상품 보기 목록: 평소(추천 피드)에는 숨김 -->
+      <!-- 전체 33종·카테고리 상품 그리드 제목: '생활 33종 전체' / '생활가전 19종'. 검색·한 상품 보기 중에는 JS가 숨긴다 -->
+      <div class="living-all-head" id="living-all-head" hidden>
+        <div class="living-all-head-in">
+          <h2 class="living-all-title" id="living-all-title">생활 33종 전체</h2>
+          <span class="living-all-note" id="living-all-note"></span>
+        </div>
+      </div>
+      <!-- 전체·카테고리·검색 결과·상품 코드 한 상품 보기 목록(카드 사진·제목·빈 곳 클릭 → p/<상품ID>.html 상세) -->
       <div class="living-grid living-search-results" id="living-search" hidden></div>
     </div>
   </section>
@@ -247,7 +255,7 @@
 <script src="assets/analytics.js?v=20261221r1" data-page="home"></script>
 <script src="assets/share.js?v=20261224a2"></script>
   <script src="assets/hero-rotate.js?v=20261221h5"></script>
-<script src="assets/app.js?v=20261225a3"></script>
+<script src="assets/app.js?v=20261225a4"></script>
 <script src="assets/member.js?v=20261218m1"></script>
 </body>
 </html>

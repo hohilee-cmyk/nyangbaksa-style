@@ -19,6 +19,8 @@
   var LIVING_ROT_START = '2026-12-25';
   var LIVING_ROT_HOUR = 9;
   var HOTDEAL_OPEN_HOUR = 9;
+  /* 카테고리 칩 줄 맨 앞의 '전체' 칩 — 누르면 카테고리 필터(state.cats[axis])를 비운다 */
+  var ALL_CAT = '__all';
   var KST_MS = 9 * 3600 * 1000;
   var AVATAR_DEFAULT = {
     onsoon: { name: '온순이', avatar: 'assets/img/living/avatar-onsoon.jpg' },
@@ -360,7 +362,9 @@
     }
     /* 생활·핫딜: 상품 코드로 한 상품만 보고 있었으면 칩을 누를 때 포커스를 푼다 */
     if (state.itemFocusAxis === axis) clearItemFocus();
-    state.cats[axis] = (state.cats[axis] === key) ? null : key;
+    /* '전체' 칩은 필터를 비우고, 카테고리 칩은 다시 누르면 해제한다(= 전체) */
+    if (key === ALL_CAT) state.cats[axis] = null;
+    else state.cats[axis] = (state.cats[axis] === key) ? null : key;
     refreshIndexViews();
   }
 
@@ -373,9 +377,14 @@
     Array.prototype.forEach.call(host.querySelectorAll('.index-chip'), function (btn) {
       var axis = btn.getAttribute('data-axis') || state.axis;
       var term = btn.getAttribute('data-term');
-      var on = !state.indexQuery && state.cats[axis] === term;
+      var isAll = btn.getAttribute('data-all') === '1';
+      /* 검색어가 있으면 '전체' 칩도 꺼진 상태 — 검색 결과를 보는 중이다 */
+      var on = !state.indexQuery && (isAll ? !state.cats[axis] : state.cats[axis] === term);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    /* '오늘 차례 · n/6' 카운터는 생활 탭에서 카테고리 칩을 골랐을 때만 보인다(전체·검색 중에는 숨김) */
+    var rotEl = host.querySelector('.index-rot');
+    if (rotEl) rotEl.hidden = !(!state.indexQuery && state.cats.living);
   }
 
   /* 상단 칩 = 지금 탭의 통합 카테고리 한 줄(코디 5개 · 뷰티 6개). 탭을 누르면 그 탭 카테고리로 바뀐다.
@@ -414,6 +423,21 @@
         hotTotal++;
       });
     }
+    /* 맨 앞 '전체' 칩 — 코디·뷰티·생활·핫딜 네 탭 공통. 기본(카테고리 필터 없음)에 눌린 상태다.
+       생활은 전체 33종, 핫딜은 오늘 딜 전체 개수를 붙인다(핫딜은 오늘 딜이 없으면 붙이지 않는다). */
+    var livingTotal = state.axis === 'living' ? livingTabTotal('living') : 0;
+    var allChip = el('button', 'index-chip index-chip--cat index-chip--all', '전체');
+    allChip.type = 'button';
+    allChip.setAttribute('data-term', ALL_CAT);
+    allChip.setAttribute('data-all', '1');
+    allChip.setAttribute('data-field', 'category');
+    allChip.setAttribute('data-axis', state.axis);
+    allChip.title = (AXIS_LABEL[state.axis] || '') + ' 전체 보기';
+    if (livingTotal > 0) allChip.appendChild(el('span', 'index-chip-n', String(livingTotal)));
+    if (hotTotal > 0) allChip.appendChild(el('span', 'index-chip-n', String(hotTotal)));
+    allChip.setAttribute('aria-pressed', (!state.indexQuery && !state.cats[state.axis]) ? 'true' : 'false');
+    allChip.addEventListener('click', function () { toggleCategory(ALL_CAT); });
+    chips.appendChild(allChip);
     cats.forEach(function (c) {
       var chip = el('button', 'index-chip index-chip--cat', c.label || c.key);
       chip.type = 'button';
@@ -1844,23 +1868,29 @@
      카드 id = 생활 카드 'living-<상품>' · 핫딜 카드 'hotdeal-<상품>' → 주소창 해시로 그 카드만 열 수 있다. */
   function buildLivingCard(item, cat, axis) {
     var isHot = axis === 'hotdeal';
+    /* 카드 사진·제목·빈 곳을 누르면 기존 상품 상세 주소(p/<상품ID>.html → ?p= 한 상품 보기)로 간다 */
+    var detailHref = 'p/' + encodeURIComponent(item.id) + '.html';
     var card = el('article', 'lcard');
     card.id = isHot ? ('hotdeal-' + item.slug) : item.id;
     card.setAttribute('data-set-id', item.id);
     if (state.itemFocus === item.id && state.itemFocusAxis === axis) card.classList.add('lcard--focus');
 
     var media = el('div', 'lcard-media');
+    var mediaLink = el('a', 'lcard-media-link');
+    mediaLink.href = detailHref;
+    mediaLink.setAttribute('aria-label', (item.short || item.name) + ' 상세 보기');
     if (item.image) {
       var img = el('img');
       img.src = item.image;
       img.alt = item.name + ' 상품 사진';
       img.loading = 'lazy';
       img.width = 320; img.height = 320;
-      img.addEventListener('error', function () { if (img.parentNode === media) media.replaceChild(livingPlaceholder(item), img); });
-      media.appendChild(img);
+      img.addEventListener('error', function () { if (img.parentNode === mediaLink) mediaLink.replaceChild(livingPlaceholder(item), img); });
+      mediaLink.appendChild(img);
     } else {
-      media.appendChild(livingPlaceholder(item));
+      mediaLink.appendChild(livingPlaceholder(item));
     }
+    media.appendChild(mediaLink);
     var badges = el('div', 'lcard-badges');
     if (isHot) {
       badges.appendChild(el('span', 'lcard-badge lcard-badge--hot', '오늘의 특가'));
@@ -1875,7 +1905,11 @@
 
     var body = el('div', 'lcard-body');
     body.appendChild(el('p', 'lcard-kicker', (cat && cat.label) || item.hotdealCategory || item.category || (isHot ? '핫딜' : '생활')));
-    body.appendChild(el('h3', 'lcard-title', item.short || item.name));
+    var titleEl = el('h3', 'lcard-title');
+    var titleA = el('a', null, item.short || item.name);
+    titleA.href = detailHref;
+    titleEl.appendChild(titleA);
+    body.appendChild(titleEl);
     if (item.short && item.name && item.name !== item.short) body.appendChild(el('p', 'lcard-name', item.name));
 
     var price = el('p', 'lcard-price');
@@ -1916,6 +1950,13 @@
     body.appendChild(foot);
 
     card.appendChild(body);
+    /* 카드의 사진·제목 밖 빈 곳을 눌러도 상세로 간다(안쪽 링크·버튼 클릭은 그대로 살린다) */
+    card.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('a, button')) return;
+      window.location.href = detailHref;
+    });
     return card;
   }
 
@@ -2098,7 +2139,7 @@
     head.appendChild(headL);
     head.appendChild(el('span', 'lv-date', kstTodayLabel()));
     host.appendChild(head);
-    host.appendChild(el('p', 'lv-sub', '사람들이 사기 전에 검색해 장단점을 비교하는 오래 쓰는 생활 여섯 칸(생활가전, 주방용품, 가구·인테리어, 미용기기, 출산·육아, 반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위와 가격 근거는 2026-12-25 쿠팡·네이버 가격비교(베스트·인기순, 리뷰 많은순·평점)에서 확인한 내용만 그대로 씁니다.'));
+    host.appendChild(el('p', 'lv-sub', '사람들이 사기 전에 검색해 장단점을 비교하는 오래 쓰는 생활 여섯 칸(생활가전, 주방용품, 가구·인테리어, 미용기기, 출산·육아, 반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 칩 줄의 ‘전체’를 누르면 33종을 한 번에 모두 볼 수 있고, 카테고리 칩을 고르면 그 칸의 상품만 모아 보여 드립니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위와 가격 근거는 2026-12-25 쿠팡·네이버 가격비교(베스트·인기순, 리뷰 많은순·평점)에서 확인한 내용만 그대로 씁니다.'));
 
     var hasAff = picks.some(function (p) { return p.item.affiliate !== false; });
     if (hasAff) host.appendChild(el('p', 'aff-line aff-line--brief aff-line--tab lv-aff', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));
@@ -2360,17 +2401,22 @@
     updateItemFocusBars();
   }
 
-  /* ── 생활 탭 (2026-12-25 2차 정리): 오늘의 추천 피드 하나만 ──
-     평소에는 #living-rot(칩 줄·피처 카드·이어서 읽는 추천)만 보여 주고, 옛 37종 그리드·용품 시트·더보기는 두지 않는다.
-     상단 검색어(state.indexQuery)가 있을 때와 ?item= 상품 코드로 한 상품만 볼 때만
-     피드 대신 #living-search 에 결과 목록을 보여 준다(검색어를 지우면 다시 피드만). */
+  /* ── 생활 탭 (2026-12-25 2차 정리 · 전체 칩 추가) ──
+     평소에는 #living-rot(오늘의 추천 피드) 아래에 생활 33종 카드 그리드(#living-search)를 함께 보여 준다.
+     칩 줄의 '전체'(기본)는 33종 전체, 카테고리 칩을 고르면 그 카테고리 상품만 그리드에 남는다.
+     상단 검색어(state.indexQuery)가 있거나 ?item= 상품 코드로 한 상품만 볼 때는 피드와 그리드 제목을 숨기고
+     #living-search 에 결과 목록만 보여 준다(검색어를 지우면 다시 전체 피드로). */
   function renderLiving(axis) {
     if (axis === 'hotdeal') { renderHotdeal(); return; }
     var host = document.getElementById('living-search');
     var rotHost = document.getElementById('living-rot');
     var affEl = document.getElementById('living-aff');
+    var headEl = document.getElementById('living-all-head');
+    var headTitle = document.getElementById('living-all-title');
+    var headNote = document.getElementById('living-all-note');
     if (!state.living) {
       if (rotHost) { rotHost.hidden = true; rotHost.innerHTML = ''; }
+      if (headEl) headEl.hidden = true;
       if (host) {
         host.hidden = false;
         host.className = 'living-grid living-search-results';
@@ -2389,14 +2435,6 @@
       else { rotHost.hidden = true; }
     }
     if (!host) { updateIndexStatus(); updateItemFocusBars(); return; }
-    if (!showResults) {
-      host.hidden = true;
-      host.innerHTML = '';
-      if (affEl) affEl.hidden = true;
-      updateIndexStatus();
-      updateItemFocusBars();
-      return;
-    }
     var cards;
     if (focused) {
       var fcat = livingCatOf(tab, focused.id) || { id: focused.categoryId, label: focused.category };
@@ -2409,9 +2447,21 @@
     host.innerHTML = '';
     if (!cards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
     else cards.forEach(function (c) { host.appendChild(buildLivingCard(c.item, c.cat, axis)); });
-    /* 제휴 고지 한 줄: 지금 보이는 결과 중 제휴 상품(affiliate !== false)이 하나라도 있을 때만 연다.
-       ?item= 딥링크로 한 상품만 보는 경우에도 포커스 줄 바로 아래라 첫 화면에 보인다. */
-    if (affEl) affEl.hidden = !cards.some(function (c) { return c.item && c.item.affiliate !== false; });
+    /* 그리드 제목: 전체면 '생활 33종 전체', 카테고리 칩을 골랐으면 '생활가전 19종'. 검색·한 상품 보기 중에는 숨긴다 */
+    if (headEl) {
+      if (showResults) {
+        headEl.hidden = true;
+      } else {
+        var sel = state.cats[axis];
+        if (headTitle) headTitle.textContent = sel ? (categoryLabel(axis, sel) + ' ' + cards.length + '종') : ('생활 ' + cards.length + '종 전체');
+        var pc = state.living.priceCheckedAt || state.living.updated || '';
+        if (headNote) headNote.textContent = pc ? ('가격 ' + pc + ' 확인') : '';
+        headEl.hidden = false;
+      }
+    }
+    /* 제휴 고지 한 줄: 피드를 보는 중에는 피드 안의 같은 고지(.lv-aff)가 맡고,
+       검색·한 상품 보기로 피드를 숨겼을 때만 결과 카드 위 구역에 이 줄을 보인다. */
+    if (affEl) affEl.hidden = !showResults || !cards.some(function (c) { return c.item && c.item.affiliate !== false; });
     updateIndexStatus();
     updateItemFocusBars();
   }
