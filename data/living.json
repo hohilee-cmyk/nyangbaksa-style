@@ -1064,12 +1064,12 @@
       "origPrice": 79000,
       "discount": 49,
       "priceNote": "쿠폰할인가 39,800원",
-      "url": "https://search.shopping.naver.com/catalog/62998754995",
+      "url": "https://brandconnect.naver.com/affiliates/1031771080740768?channelProductNo=280423930&ac=b_ed",
       "image": "assets/img/living/choirsk-chair.jpg",
       "seller": "네이버 쇼핑",
-      "affiliate": false,
+      "affiliate": true,
       "network": "naver",
-      "linkCheckedAt": "2026-12-25",
+      "linkCheckedAt": "2026-12-26",
       "checkedAt": "2026-12-25",
       "basis": "네이버 가격비교 '사무용 의자' 리뷰 많은순 상위 · 리뷰 12.3만·평점 4.65(2026-12-25 검색)",
       "keywords": [
@@ -1091,7 +1091,8 @@
       ],
       "mood": [
         "ease"
-      ]
+      ],
+      "affiliateSource": "네이버 쇼핑커넥트 회신 2026-12-25 23:21 (202종 결과 L-02)"
     },
     {
       "id": "living-unix-pan-irons",
@@ -1101,12 +1102,12 @@
       "origPrice": null,
       "discount": null,
       "priceNote": null,
-      "url": "https://search.shopping.naver.com/catalog/52798022588",
+      "url": "https://brandconnect.naver.com/affiliates/1031771304992768?channelProductNo=8771831768&ac=b_ed",
       "image": "assets/img/living/unix-pan-irons.jpg",
       "seller": "네이버 쇼핑",
-      "affiliate": false,
+      "affiliate": true,
       "network": "naver",
-      "linkCheckedAt": "2026-12-25",
+      "linkCheckedAt": "2026-12-26",
       "checkedAt": "2026-12-25",
       "basis": "네이버 가격비교 '고데기' 리뷰 많은순 1위 · 리뷰 3.1만(2026-12-25 검색)",
       "keywords": [
@@ -1128,7 +1129,8 @@
       ],
       "mood": [
         "ease"
-      ]
+      ],
+      "affiliateSource": "네이버 쇼핑커넥트 회신 2026-12-25 23:21 (202종 결과 L-03)"
     },
     {
       "id": "living-braun-series3-shaver",
@@ -1138,12 +1140,12 @@
       "origPrice": null,
       "discount": null,
       "priceNote": null,
-      "url": "https://search.shopping.naver.com/catalog/57827328529",
+      "url": "https://brandconnect.naver.com/affiliates/1031771415388800?channelProductNo=4827538507&ac=b_ed",
       "image": "assets/img/living/braun-series3-shaver.jpg",
       "seller": "네이버 쇼핑",
-      "affiliate": false,
+      "affiliate": true,
       "network": "naver",
-      "linkCheckedAt": "2026-12-25",
+      "linkCheckedAt": "2026-12-26",
       "checkedAt": "2026-12-25",
       "basis": "네이버 가격비교 '전기면도기' 리뷰 많은순 상위 · 리뷰 2.1만 / 다나와 최저가 47,300원(2026-12-25)",
       "keywords": [
@@ -1164,7 +1166,8 @@
       ],
       "mood": [
         "ease"
-      ]
+      ],
+      "affiliateSource": "네이버 쇼핑커넥트 회신 2026-12-25 23:21 (202종 결과 L-04)"
     },
     {
       "id": "living-oa-sonic-toothbrush",
@@ -1174,12 +1177,12 @@
       "origPrice": null,
       "discount": null,
       "priceNote": null,
-      "url": "https://search.shopping.naver.com/catalog/53510065799",
+      "url": "https://brandconnect.naver.com/affiliates/1031771601642016?channelProductNo=4939360155&ac=b_ed",
       "image": "assets/img/living/oa-sonic-toothbrush.jpg",
       "seller": "네이버 쇼핑",
-      "affiliate": false,
+      "affiliate": true,
       "network": "naver",
-      "linkCheckedAt": "2026-12-25",
+      "linkCheckedAt": "2026-12-26",
       "checkedAt": "2026-12-25",
       "basis": "네이버 가격비교 '전동칫솔' 리뷰 많은순 1위 · 리뷰 1.9만·평점 4.75(2026-12-25 검색)",
       "keywords": [
@@ -1200,7 +1203,8 @@
       ],
       "mood": [
         "ease"
-      ]
+      ],
+      "affiliateSource": "네이버 쇼핑커넥트 회신 2026-12-25 23:21 (202종 결과 L-05)"
     },
     {
       "id": "living-blauwolf-hairdryer",
