@@ -46,9 +46,9 @@
     focusId: null, focusMissing: '',
     /* ?p=<상품ID> 로 상품 직링크를 열었을 때: 그 상품을 강조할 세트 id와 상품 id */
     productFocus: null,
-    /* 생활·핫딜: living = data/living.json, livingView = 'card' | 'sheet'(생활 용품 시트 표 보기),
+    /* 생활·핫딜: living = data/living.json,
        itemFocus = 딥링크(#living-<상품> / #hotdeal-<상품>)로 한 상품만 볼 때의 상품 id */
-    living: null, livingFailed: false, livingView: 'card',
+    living: null, livingFailed: false,
     /* 2026-12-25 생활·핫딜 개편: livingPros = data/living-pros-cons.json(장단점 글), livingPicks = data/living-picks.json
        (카테고리 순환 추천표), picksExpanded = '오늘의 추천 6편 모두 보기' 펼침, clockDayKey/clockRotKey = 날짜·순환 경계 감지 */
     livingPros: null, livingPicks: null, picksExpanded: false,
@@ -1433,9 +1433,9 @@
     TAB_ORDER.forEach(function (a) { state.shown[a] = PAGE_SIZE; });
   }
 
-  /* 목록 아래 '더보기 (N개 남음)' 버튼 — 남은 항목이 있을 때만 보인다.
+  /* 목록 아래 '더보기 (N개 남음)' 버튼 — 남은 항목이 있을 때만 보인다(코디·뷰티 목록).
      클릭하면 그 탭의 노출 개수를 20개 늘리고, 이미 그려진 카드는 그대로 둔 채
-     새 카드만 아래에 이어 붙인다(appendLooks · appendLiving). */
+     새 카드만 아래에 이어 붙인다(appendLooks). 생활 탭은 추천 피드 하나만 있어 더보기를 쓰지 않는다. */
   function updateMoreButton(hostId, axis, total, shownCount, forceHide) {
     var host = document.getElementById(hostId);
     if (!host) return;
@@ -1451,8 +1451,7 @@
     btn.addEventListener('click', function () {
       state.shown[axis] = (state.shown[axis] || PAGE_SIZE) + PAGE_SIZE;
       /* 같은 목록 맨 아래에 새 카드만 덧붙인다 — 목록을 지우고 다시 그리지 않아 화면이 흔들리지 않는다 */
-      if (axis === 'style' || axis === 'beauty') appendLooks(axis);
-      else appendLiving(axis);
+      appendLooks(axis);
     });
     host.appendChild(btn);
     if (hadFocus) { try { btn.focus({ preventScroll: true }); } catch (e) { try { btn.focus(); } catch (e2) { /* ignore */ } } }
@@ -1920,76 +1919,6 @@
     return card;
   }
 
-  /* ── 생활 용품 시트: 한눈에 보는 표 (용도 · 상품 · 가격 · 확인일 · 링크) ── */
-  function renderLivingSheet(cards) {
-    var host = document.getElementById('living-sheet');
-    if (!host) return;
-    host.innerHTML = '';
-    var wrap = el('div', 'sheet-scroll');
-    var table = el('table', 'sheet-table');
-    table.appendChild(el('caption', 'sheet-caption', '생활 용품 시트 ' + cards.length + '종 — 가격은 확인일 기준, 결제 전 판매처에서 확인'));
-    var thead = el('thead');
-    var tr = el('tr');
-    ['용도', '상품', '가격', '확인일', '링크'].forEach(function (t) {
-      var th = el('th', null, t);
-      th.scope = 'col';
-      tr.appendChild(th);
-    });
-    thead.appendChild(tr);
-    table.appendChild(thead);
-    var tb = el('tbody');
-    cards.forEach(function (c) {
-      var it = c.item;
-      var row = el('tr');
-      var tdCat = el('td', 'sheet-cat-td');
-      tdCat.appendChild(el('span', 'sheet-cat', (c.cat && c.cat.label) || it.category || ''));
-      row.appendChild(tdCat);
-      var tdName = el('td');
-      var a = el('a', 'sheet-short', it.short || it.name);
-      a.href = '#' + it.id;
-      a.title = '이 상품 카드로 보기';
-      tdName.appendChild(a);
-      tdName.appendChild(el('span', 'sheet-full', it.name));
-      if (it.priceNote) tdName.appendChild(el('span', 'sheet-sub', it.priceNote));
-      /* 좁은 화면에서는 확인일 열을 숨기고(표 폭 확보) 상품 칸 안에 같은 날짜를 보여 준다 */
-      tdName.appendChild(el('span', 'sheet-sub sheet-date-inline', it.checkedAt ? (it.checkedAt + ' 확인') : '원본 목록 기준'));
-      row.appendChild(tdName);
-      var tdPrice = el('td', 'sheet-price');
-      tdPrice.appendChild(el('b', null, typeof it.price === 'number' ? won(it.price) : '가격 미확인'));
-      if (it.origPrice) tdPrice.appendChild(el('s', null, won(it.origPrice)));
-      if (it.discount) tdPrice.appendChild(el('span', 'sheet-disc', it.discount + '%'));
-      row.appendChild(tdPrice);
-      row.appendChild(el('td', 'sheet-date', it.checkedAt || '원본 목록 기준'));
-      var tdLink = el('td', 'sheet-links');
-      var go = el('a', null, '상품 보기 →');
-      go.href = it.url;
-      go.target = '_blank';
-      go.rel = it.affiliate === false ? 'noopener' : 'sponsored noopener';
-      tdLink.appendChild(go);
-      row.appendChild(tdLink);
-      tb.appendChild(row);
-    });
-    table.appendChild(tb);
-    wrap.appendChild(table);
-    host.appendChild(wrap);
-    if (!cards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage('living')));
-  }
-
-  function updateLivingViewButtons() {
-    var btns = document.querySelectorAll('.view-btn');
-    Array.prototype.forEach.call(btns, function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-view') === state.livingView ? 'true' : 'false');
-    });
-  }
-
-  function setLivingView(v) {
-    v = v === 'sheet' ? 'sheet' : 'card';
-    if (state.itemFocusAxis === 'living') clearItemFocus();
-    state.livingView = v;
-    updateLivingViewButtons();
-    renderLiving('living');
-  }
-
   /* ── 한 상품만 보기(딥링크) 안내 줄 ── */
   function updateItemFocusBars() {
     LIVING_AXES.forEach(function (axis) {
@@ -2005,8 +1934,10 @@
         bar.appendChild(el('strong', 'focus-bar-name', item.short || item.name));
         bar.appendChild(el('span', 'focus-bar-note', expiredDeal
           ? '지난 날짜에 확인된 딜입니다 · 오늘의 딜 목록에는 남아 있지 않아요'
-          : '이 상품만 보고 있습니다 · 이 탭 ' + livingTabTotal(axis) + '종'));
-        var btn = el('button', 'focus-bar-btn', expiredDeal ? '오늘의 딜 보기' : '전체 상품 보기');
+          : (axis === 'living'
+            ? '상품 코드로 연 상품입니다 · 이 탭 ' + livingTabTotal(axis) + '종 중 1종'
+            : '이 상품만 보고 있습니다 · 이 탭 ' + livingTabTotal(axis) + '종')));
+        var btn = el('button', 'focus-bar-btn', expiredDeal ? '오늘의 딜 보기' : (axis === 'living' ? '추천 피드 보기' : '전체 상품 보기'));
         btn.type = 'button';
         btn.addEventListener('click', exitItemFocus);
         bar.appendChild(btn);
@@ -2429,37 +2360,42 @@
     updateItemFocusBars();
   }
 
+  /* ── 생활 탭 (2026-12-25 2차 정리): 오늘의 추천 피드 하나만 ──
+     평소에는 #living-rot(칩 줄·피처 카드·이어서 읽는 추천)만 보여 주고, 옛 37종 그리드·용품 시트·더보기는 두지 않는다.
+     상단 검색어(state.indexQuery)가 있을 때와 ?item= 상품 코드로 한 상품만 볼 때만
+     피드 대신 #living-search 에 결과 목록을 보여 준다(검색어를 지우면 다시 피드만). */
   function renderLiving(axis) {
     if (axis === 'hotdeal') { renderHotdeal(); return; }
-    var host = document.getElementById(axis + '-looks');
-    if (!host) return;
-    var countEl = document.getElementById(axis + '-count');
-    var sheetEl = document.getElementById('living-sheet');
-    var tab = livingTabDef(axis);
-    var introEl = document.getElementById(axis + '-intro');
-    if (tab && introEl) introEl.textContent = tab.intro || '';
+    var host = document.getElementById('living-search');
     var rotHost = document.getElementById('living-rot');
+    var affEl = document.getElementById('living-aff');
     if (!state.living) {
       if (rotHost) { rotHost.hidden = true; rotHost.innerHTML = ''; }
-      host.hidden = false;
-      host.className = 'living-grid';
-      host.innerHTML = '';
-      host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
-      if (countEl) countEl.textContent = state.livingFailed ? '0종' : '불러오는 중';
-      if (sheetEl) sheetEl.hidden = true;
-      var affLoading = document.getElementById(axis + '-aff');
-      if (affLoading) affLoading.hidden = true;
-      updateMoreButton(axis + '-more', null, 0, 0, true);
+      if (host) {
+        host.hidden = false;
+        host.className = 'living-grid living-search-results';
+        host.innerHTML = '';
+        host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
+      }
+      if (affEl) affEl.hidden = true;
       updateItemFocusBars();
       return;
     }
-    var total = livingTabTotal(axis);
+    var tab = livingTabDef(axis);
     var focused = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
-    /* 오늘의 추천 순환 히어로: 딥링크로 한 상품만 볼 때나 검색 중에는 숨긴다 */
-    var showHero = !focused && !state.indexQuery;
+    var showResults = !!focused || !!state.indexQuery;
     if (rotHost) {
-      if (showHero) { renderLivingPicks(); rotHost.hidden = false; }
+      if (!showResults) { renderLivingPicks(); rotHost.hidden = false; }
       else { rotHost.hidden = true; }
+    }
+    if (!host) { updateIndexStatus(); updateItemFocusBars(); return; }
+    if (!showResults) {
+      host.hidden = true;
+      host.innerHTML = '';
+      if (affEl) affEl.hidden = true;
+      updateIndexStatus();
+      updateItemFocusBars();
+      return;
     }
     var cards;
     if (focused) {
@@ -2468,69 +2404,14 @@
     } else {
       cards = livingCards(axis);
     }
-    /* 제휴 고지 한 줄: 지금 보이는 카드 중 제휴 상품(affiliate !== false)이 하나라도 있을 때만 연다.
-       ?item=·?hotdeal= 딥링크로 한 상품만 보는 경우에도 포커스 줄 바로 아래라 첫 화면에 보인다.
-       비제휴 상품만 있으면 숨겨 허위 고지가 붙지 않게 한다. */
-    var affEl = document.getElementById(axis + '-aff');
-    if (affEl) affEl.hidden = !cards.some(function (c) { return c.item && c.item.affiliate !== false; });
-    /* 카드 보기도 한 번에 20개씩 — '더보기'로 20개씩 더 보여 준다. 용품 시트(표) 보기는 전체를 그린다 */
-    var shownCount = focused ? cards.length : Math.min(state.shown[axis] || PAGE_SIZE, cards.length);
-    var visibleCards = focused ? cards : cards.slice(0, shownCount);
-    /* 표(용품 시트) 보기는 생활 탭에서만 · 상품 하나에 포커스가 걸리면 카드로 보여 준다 */
-    var showSheet = (axis === 'living' && state.livingView === 'sheet' && !focused);
-    if (axis === 'living' && sheetEl) {
-      if (showSheet) renderLivingSheet(cards);
-      sheetEl.hidden = !showSheet;
-    }
-    host.hidden = showSheet;
-    host.className = 'living-grid' + (focused ? ' living-grid--single' : '');
+    host.hidden = false;
+    host.className = 'living-grid living-search-results' + (focused ? ' living-grid--single' : '');
     host.innerHTML = '';
-    if (!showSheet) {
-      if (!visibleCards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
-      else visibleCards.forEach(function (c) { host.appendChild(buildLivingCard(c.item, c.cat, axis)); });
-    }
-    if (countEl) {
-      if (focused) countEl.textContent = total + '종 중 1';
-      else if (cards.length === total) countEl.textContent = total + '종';
-      else countEl.textContent = total + '종 중 ' + cards.length + '종';
-    }
-    updateMoreButton(axis + '-more', axis, cards.length, visibleCards.length, showSheet || !!focused);
-    updateIndexStatus();
-    updateItemFocusBars();
-  }
-
-  /* '더보기'(생활·핫딜 카드 보기) — 이미 그려진 상품 카드는 그대로 두고 새 카드만 아래에 이어 붙인다.
-     용품 시트(표) 보기·한 상품만 보기에는 '더보기' 버튼이 없으므로 그때는 전체를 다시 그린다. */
-  function appendLiving(axis) {
-    var host = document.getElementById(axis + '-looks');
-    var countEl = document.getElementById(axis + '-count');
-    if (!host) return;
-    if (!state.living) { renderLiving(axis); return; }
-    var focused = (state.itemFocusAxis === axis && state.itemFocus) ? livingItemById(state.itemFocus) : null;
-    var showSheet = (axis === 'living' && state.livingView === 'sheet' && !focused);
-    if (focused || showSheet) { renderLiving(axis); return; }
-    var total = livingTabTotal(axis);
-    var cards = livingCards(axis);
-    var nodes = host.querySelectorAll('.lcard');
-    var oldShown = nodes.length;
-    var sameOrder = oldShown > 0 && oldShown <= cards.length;
-    for (var i = 0; sameOrder && i < oldShown; i++) {
-      if (nodes[i].getAttribute('data-set-id') !== cards[i].item.id) sameOrder = false;
-    }
-    if (!sameOrder) { renderLiving(axis); return; }
-    var target = Math.min(Math.max(state.shown[axis] || PAGE_SIZE, oldShown), cards.length);
-    if (target <= oldShown) {
-      updateMoreButton(axis + '-more', axis, cards.length, oldShown, false);
-      return;
-    }
-    var frag = document.createDocumentFragment();
-    for (var k = oldShown; k < target; k++) frag.appendChild(buildLivingCard(cards[k].item, cards[k].cat, axis));
-    host.appendChild(frag);
-    if (countEl) {
-      if (cards.length === total) countEl.textContent = total + '종';
-      else countEl.textContent = total + '종 중 ' + cards.length + '종';
-    }
-    updateMoreButton(axis + '-more', axis, cards.length, target, false);
+    if (!cards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
+    else cards.forEach(function (c) { host.appendChild(buildLivingCard(c.item, c.cat, axis)); });
+    /* 제휴 고지 한 줄: 지금 보이는 결과 중 제휴 상품(affiliate !== false)이 하나라도 있을 때만 연다.
+       ?item= 딥링크로 한 상품만 보는 경우에도 포커스 줄 바로 아래라 첫 화면에 보인다. */
+    if (affEl) affEl.hidden = !cards.some(function (c) { return c.item && c.item.affiliate !== false; });
     updateIndexStatus();
     updateItemFocusBars();
   }
@@ -2661,7 +2542,7 @@
   }
 
   function scrollToItemFocus(axis) {
-    var host = document.getElementById(axis + '-looks');
+    var host = document.getElementById(axis === 'living' ? 'living-search' : axis + '-looks');
     var card = host ? host.querySelector('.lcard--focus') : null;
     if (!card) {
       var expHost = document.getElementById('deal-expired');
@@ -2699,8 +2580,6 @@
     var tab = livingTabDef(axis);
     var cat = livingCatOf(tab, item.id);
     state.cats[axis] = cat ? cat.id : null;
-    if (axis === 'living') state.livingView = 'card';
-    updateLivingViewButtons();
     showTab(axis, { keepFocus: true, noScroll: true });
     renderLiving(axis);
     if (!(opts && opts.noScroll)) {
@@ -2779,14 +2658,6 @@
         var target = document.querySelector('.tab[data-tab="' + next + '"]');
         if (target) target.focus();
       });
-    });
-  }
-
-  /* 생활 탭: 카드 보기 ↔ 용품 시트(표) 보기 토글 */
-  function bindLivingView() {
-    var btns = document.querySelectorAll('.view-btn');
-    Array.prototype.forEach.call(btns, function (b) {
-      b.addEventListener('click', function () { setLivingView(b.getAttribute('data-view')); });
     });
   }
 
@@ -3024,7 +2895,6 @@
     bindTabs();
     bindFilters();
     bindHeroButton();
-    bindLivingView();
     bindCopyButtons();
     bindRecent();
     bindLookClicks();

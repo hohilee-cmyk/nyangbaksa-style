@@ -131,31 +131,17 @@
     </div>
   </section>
 
-  <!-- ③ 생활: 오늘의 추천 순환(여섯 칸을 하루 한 칸씩, 매일 09:00) + 생활용품 37종 전체(카드 ↔ 용품 시트 표) -->
+  <!-- ③ 생활: 오늘의 추천 순환(여섯 칸을 하루 한 칸씩, 매일 09:00) 피드 하나.
+       검색어를 넣었을 때와 ?item= 상품 코드로 한 상품만 볼 때만 그 아래에 결과 목록(#living-search)을 보여 준다(app.js renderLiving). -->
   <section id="sec-living" class="sec" role="tabpanel" aria-labelledby="tab-living" hidden>
     <div class="wrap">
       <!-- 오늘의 추천: 카테고리 순환 칩의 '오늘 차례 · n/6' 표시·피처 카드·이어서 읽는 추천은 app.js renderLivingPicks 가 채운다 -->
       <div class="living-rot" id="living-rot" hidden></div>
-
-      <div class="living-all-head" id="living-all-head">
-        <div class="sec-head">
-          <h2>생활용품 37종 전체</h2>
-          <span class="count" id="living-count">불러오는 중</span>
-        </div>
-        <p class="sec-intro" id="living-intro"></p>
-        <a class="living-guide-link" href="living/">생활용품 37종 장단점 한눈에 보기 →</a>
-        <div class="sheet-tools" role="group" aria-label="생활 탭 보기 방식">
-          <button type="button" class="view-btn" id="living-view-card" data-view="card" aria-pressed="true">카드 보기</button>
-          <button type="button" class="view-btn" id="living-view-sheet" data-view="sheet" aria-pressed="false">용품 시트 (표)</button>
-        </div>
-      </div>
       <div class="focus-bar" id="focus-living" hidden></div>
-      <!-- 제휴 고지: 생활 탭 카드 영역·?item= 다이렉트 진입(포커스 줄 바로 아래)에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
+      <!-- 제휴 고지: 생활 탭 검색 결과·?item= 다이렉트 진입에서 상품 링크 위에 보이도록 둔다. 제휴 상품이 있을 때만 JS가 연다 -->
       <p class="aff-line aff-line--brief aff-line--tab" id="living-aff" hidden>제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).</p>
-      <!-- 용품 시트: 한눈에 보는 표 (용도·상품·가격·확인일·링크). 위 칩·검색과 연동된다 -->
-      <div class="living-sheet" id="living-sheet" hidden></div>
-      <div class="living-grid" id="living-looks"></div>
-      <div class="more-wrap" id="living-more" hidden></div>
+      <!-- 검색 결과·상품 코드 한 상품 보기 목록: 평소(추천 피드)에는 숨김 -->
+      <div class="living-grid living-search-results" id="living-search" hidden></div>
     </div>
   </section>
 
@@ -261,7 +247,7 @@
 <script src="assets/analytics.js?v=20261221r1" data-page="home"></script>
 <script src="assets/share.js?v=20261224a2"></script>
   <script src="assets/hero-rotate.js?v=20261221h5"></script>
-<script src="assets/app.js?v=20261225a1"></script>
+<script src="assets/app.js?v=20261225a2"></script>
 <script src="assets/member.js?v=20261218m1"></script>
 </body>
 </html>
