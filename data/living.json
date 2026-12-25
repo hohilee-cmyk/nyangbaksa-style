@@ -1,8 +1,8 @@
 {
   "site": "온핏",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "priceCheckedAt": "2026-12-25",
-  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 33종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 같은 날 각 판매처(쿠팡·네이버 가격비교) 표시가 기준입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 가격비교 상품은 제휴 링크가 없어 affiliate:false로 표시했습니다. 핫딜 탭은 2026-12-25 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
+  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 33종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 같은 날 각 판매처(쿠팡·네이버 가격비교) 표시가 기준입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 가격비교 상품은 제휴 링크가 없어 affiliate:false로 표시했습니다. 핫딜 탭은 2026-12-26 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
   "dealsSite": {
     "label": "냥박사 특가",
     "url": "http://nyangbaksa.kro.kr/"
@@ -158,8 +158,8 @@
       "axis": "hotdeal",
       "kind": "오늘의 핫딜",
       "title": "오늘의 진짜 핫딜",
-      "intro": "오늘(2026-12-25) 실제 진행 중인 진짜 핫딜만 담았습니다 — 가격 기록 최저·정가 대비 파격 할인·한정수량으로 사람들이 공유할 만한 딜만 골랐고, 쿠팡·카카오톡딜·오늘의집 등 여러 몰에서 확인했습니다. 목록은 매일 새로 열리고 지난 날짜 딜은 남기지 않습니다.",
-      "asOf": "2026-12-25 당일 · 가격 기록 최저·한정수량 기준",
+      "intro": "오늘(2026-12-26) 실제 진행 중인 진짜 핫딜만 담았습니다 — 가격 기록 최저·정가 대비 파격 할인·한정수량으로 사람들이 공유할 만한 딜만 골랐고, 쿠팡·앤커코리아 공식몰 등 여러 몰에서 확인했습니다. 목록은 매일 새로 열리고 지난 날짜 딜은 남기지 않습니다.",
+      "asOf": "2026-12-26 당일 · 가격 기록 최저·한정수량 기준",
       "filter": {
         "primary": "category",
         "secondary": [
@@ -172,37 +172,21 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 미지아 가습기·레드미 스마트워치·앤커 보조배터리.",
+          "desc": "오늘의 진짜 핫딜 — 레드미 스마트워치·앤커 사운드코어 슬립 A20 수면 이어폰.",
           "keywords": [
             "가전",
             "디지털",
-            "가습기",
             "스마트워치",
-            "보조배터리"
+            "수면이어폰",
+            "이어폰"
           ],
           "itemIds": [
-            "hotdeal-mijia-humidifier-4l",
             "hotdeal-redmi-watch",
-            "hotdeal-anker-powerbank"
-          ]
-        },
-        {
-          "id": "home-living",
-          "label": "생활·침구",
-          "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 한일의료기 온열 탄소매트.",
-          "keywords": [
-            "생활",
-            "침구",
-            "전기요",
-            "탄소매트"
-          ],
-          "itemIds": [
-            "hotdeal-hanil-carbon-mat"
+            "hotdeal-anker-sleep-a20"
           ]
         }
       ],
-      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 가습기 스마트워치 탄소매트)"
+      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 스마트워치 수면이어폰)"
     }
   ],
   "items": [
@@ -1401,58 +1385,21 @@
       ]
     },
     {
-      "id": "hotdeal-mijia-humidifier-4l",
-      "name": "샤오미 미지아 대용량 가습기 II 4L (MJJSQ06DY)",
-      "short": "샤오미 미지아 가습기 II 4L",
-      "price": 18470,
-      "origPrice": 29900,
-      "discount": 38,
-      "priceNote": "가격 기록 최저 · 11/28 18,500원보다 낮음",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6751103510",
-      "image": "assets/img/living/mijia-humidifier-4l.jpg",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-25",
-      "checkedAt": "2026-12-25",
-      "basis": "쿠팡 핫딜 · 29,900 → 18,470(38%↓)·가격 기록 최저(핫딜킹 역대최저 표기) · FM코리아 댓글 40·아카라이브 4,192뷰(2026-12-25)",
-      "keywords": [
-        "가습기",
-        "미지아",
-        "샤오미"
-      ],
-      "slug": "mijia-humidifier-4l",
-      "category": "가전·디지털",
-      "hotdealCategoryId": "appliance",
-      "hotdealCategory": "가전·디지털",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "dealDate": "2026-12-25",
-      "situation": [
-        "daily"
-      ],
-      "mood": [
-        "ease"
-      ]
-    },
-    {
       "id": "hotdeal-redmi-watch",
       "name": "샤오미 Xiaomi 레드미 스마트워치 6, 옵시디언 블랙, 52.58mm, GPS + 블루투스",
       "short": "레드미 스마트워치 6",
       "price": 129800,
       "origPrice": 269000,
       "discount": 52,
-      "priceNote": "와우회원가 103,800원",
+      "priceNote": "와우회원가 103,800원 · 12/25 골드박스(오늘 07:00까지)",
       "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9616110980",
       "image": "assets/img/living/redmi-watch.jpg",
       "seller": "쿠팡",
       "affiliate": true,
       "network": "coupang",
-      "linkCheckedAt": "2026-12-25",
-      "checkedAt": "2026-12-25",
-      "basis": "쿠팡 골드박스 · 정가 269,000 → 129,800(52%↓)·와우 103,800 · FM코리아 추천 19·댓글 105(2026-12-25)",
+      "linkCheckedAt": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "basis": "쿠팡 골드박스(12/25 회차) · 정가 269,000 → 129,800(52%↓)·와우 103,800 · 골드박스 투데이 04:36 50% 판매·2시간 23분 남음 확인 · FM코리아 추천 19·댓글 105(2026-12-25) · 2026-12-26 04:36 재확인",
       "keywords": [
         "스마트워치",
         "레드미워치",
@@ -1466,7 +1413,7 @@
       "tabs": [
         "hotdeal"
       ],
-      "dealDate": "2026-12-25",
+      "dealDate": "2026-12-26",
       "situation": [
         "daily"
       ],
@@ -1475,27 +1422,29 @@
       ]
     },
     {
-      "id": "hotdeal-anker-powerbank",
-      "name": "앤커 랩탑 파워뱅크 25000mAh 165W 보조배터리 (C타입 케이블 일체형) A1695",
-      "short": "앤커 25000mAh 165W 보조배터리",
-      "price": 74465,
-      "origPrice": 149900,
-      "discount": 50,
-      "priceNote": "톡딜가 86,900원 · 카카오페이 7% 즉시할인 포함 최대혜택가 · 12/28 16:59 종료",
-      "url": "https://store.kakao.com/ankerkr/products/775871405",
-      "image": "assets/img/living/anker-powerbank.jpg",
-      "seller": "카카오 톡딜",
+      "id": "hotdeal-anker-sleep-a20",
+      "name": "앤커 사운드코어 슬립 A20 수면용 무선 블루투스 이어폰 A6611",
+      "short": "앤커 사운드코어 슬립 A20 수면 이어폰",
+      "price": 86900,
+      "origPrice": 199000,
+      "discount": 56,
+      "priceNote": "공식몰 할인가 · 무료배송 · 12/31 10:00까지",
+      "url": "https://ankerkorea.co.kr/product/a6611/95/category/61/display/1/",
+      "image": "assets/img/living/anker-sleep-a20.jpg",
+      "seller": "앤커코리아",
       "affiliate": false,
-      "network": "kakao",
-      "linkCheckedAt": "2026-12-25",
-      "checkedAt": "2026-12-25",
-      "basis": "카카오 톡딜 한정 특가 · 정가 149,900 → 최대혜택가 74,465(50%↓) · 루리웹·FM코리아 2출처 · 톡딜 12/28 16:59 종료(2026-12-25)",
+      "network": "ankerkorea",
+      "linkCheckedAt": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "basis": "앤커코리아 공식몰 · 정가 199,000 → 86,900(56%↓)·무료배송·재고 있음(28개)·12/31 10:00까지 · 뽐뿌 758893 1,266뷰·클리앙 19314977 2출처·핫딜킹 역대최저가(2026-12-26 04:36 직접 확인)",
       "keywords": [
-        "보조배터리",
-        "파워뱅크",
-        "앤커"
+        "수면이어폰",
+        "블루투스이어폰",
+        "이어폰",
+        "앤커",
+        "사운드코어"
       ],
-      "slug": "anker-powerbank",
+      "slug": "anker-sleep-a20",
       "category": "가전·디지털",
       "hotdealCategoryId": "appliance",
       "hotdealCategory": "가전·디지털",
@@ -1503,44 +1452,7 @@
       "tabs": [
         "hotdeal"
       ],
-      "dealDate": "2026-12-25",
-      "situation": [
-        "daily"
-      ],
-      "mood": [
-        "ease"
-      ]
-    },
-    {
-      "id": "hotdeal-hanil-carbon-mat",
-      "name": "한일의료기 온열 탄소매트 HI-2025S/D (싱글 110×200·더블 150×200)",
-      "short": "한일의료기 온열 탄소매트",
-      "price": 94000,
-      "origPrice": 180000,
-      "discount": 47,
-      "priceNote": "오늘의딜 쿠폰가 89,000원(로그인 조건) · 오늘 24:00 종료",
-      "url": "https://store.ohou.se/goods/4208841",
-      "image": "assets/img/living/hanil-carbon-mat.jpg",
-      "seller": "오늘의집",
-      "affiliate": false,
-      "network": "ohou",
-      "linkCheckedAt": "2026-12-25",
-      "checkedAt": "2026-12-25",
-      "basis": "오늘의집 오늘의딜 · 180,000 → 94,000(47%↓) · 5차 한정판매·리뷰 262(4.9)·구매 4위 · 오늘 24:00 종료(2026-12-25)",
-      "keywords": [
-        "전기요",
-        "탄소매트",
-        "온열매트"
-      ],
-      "slug": "hanil-carbon-mat",
-      "category": "생활·침구",
-      "hotdealCategoryId": "home-living",
-      "hotdealCategory": "생활·침구",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "dealDate": "2026-12-25",
+      "dealDate": "2026-12-26",
       "situation": [
         "daily"
       ],
@@ -1551,8 +1463,8 @@
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 4,
+    "hotdealCards": 2,
     "livingCategories": 6,
-    "hotdealCategories": 2
+    "hotdealCategories": 1
   }
 }
