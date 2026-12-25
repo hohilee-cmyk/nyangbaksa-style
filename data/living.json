@@ -1,1853 +1,1558 @@
 {
- "site": "온핏",
- "updated": "2026-12-25",
- "priceCheckedAt": "2026-12-25",
- "note": "생활 37종과 오늘의 핫딜 8종 모두 2026-12-25 쿠팡에서 확인한 값입니다. 판매순위 근거(basis)는 쿠팡 카테고리 베스트(주방용품·생활용품·가전디지털·식품·뷰티·반려동물용품·스포츠/레저) 순위와 쿠팡 검색 인기순 순위를 2026-12-25 고소미네(gosomi.net)·랭킹박스(rankingbox.kr) 기록에서 확인해 적었습니다. 가격은 같은 날 쿠팡 판매가(옵션·쿠폰·와우 할인 제외) 기준이고, 할인 전 가격(origPrice)·할인율(discount)은 판매처 정가가 확인된 상품만 적었으며 확인되지 않은 상품은 null입니다. 링크는 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고, 기존에 발급된 단축 링크가 있는 상품은 그 링크를 그대로 씁니다. 핫딜 탭은 오늘(2026-12-25) 골드박스 특가만 담았고 날짜가 지나면 자동으로 내려갑니다.",
- "dealsSite": {
-  "label": "냥박사 특가",
-  "url": "http://nyangbaksa.kro.kr/"
- },
- "tabs": [
-  {
-   "id": "living",
-   "label": "생활",
-   "axis": "living",
-   "kind": "오늘의 추천",
-   "title": "생활 여섯 칸, 매일 한 칸씩",
-   "intro": "쿠팡의 실제 카테고리(주방용품·생활용품·생활가전·식품·뷰티·반려동물용품)별 베스트·인기순 상위 상품을 하루 한 칸씩 소개합니다. 상품마다 2026-12-25 오늘 확인한 판매순위 근거와 가격을 적었습니다.",
-   "filter": {
-    "primary": "category",
-    "secondary": [
-     "situation",
-     "mood"
-    ]
-   },
-   "categories": [
+  "site": "온핏",
+  "updated": "2026-12-25",
+  "priceCheckedAt": "2026-12-25",
+  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 33종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 같은 날 각 판매처(쿠팡·네이버 가격비교) 표시가 기준입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 가격비교 상품은 제휴 링크가 없어 affiliate:false로 표시했습니다. 핫딜 탭은 2026-12-25 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
+  "dealsSite": {
+    "label": "냥박사 특가",
+    "url": "http://nyangbaksa.kro.kr/"
+  },
+  "tabs": [
     {
-     "id": "kitchen",
-     "label": "주방용품",
-     "kind": "쿠팡 카테고리",
-     "desc": "쿠팡 주방용품 베스트 상위 상품 — 종이컵·키친타올·주방저울·장갑·수세미·지퍼백·프라이팬.",
-     "keywords": [
-      "주방용품",
-      "종이컵",
-      "키친타올",
-      "주방저울",
-      "니트릴장갑",
-      "수세미",
-      "지퍼백",
-      "프라이팬"
-     ],
-     "itemIds": [
-      "living-comet-paper-cup",
-      "living-kleenex-kitchen-towel",
-      "living-hompla-kitchen-scale",
-      "living-comet-nitrile-black",
-      "living-houseclass-scrubber",
-      "living-comet-zipper-bag",
-      "living-kitchnart-frying-pan"
-     ]
+      "id": "living",
+      "label": "생활",
+      "axis": "living",
+      "kind": "오늘의 추천",
+      "title": "오래 쓰는 물건 여섯 칸, 매일 한 칸씩",
+      "intro": "사람들이 사기 전에 검색해서 장단점을 비교하는 오래 쓰는 상품만 모았습니다. 전기요·가습기·공기청정기·로봇청소기 같은 생활가전, 프라이팬·전기밥솥 같은 주방용품, 매트리스·의자, 고데기·전동칫솔 같은 미용기기, 카시트, 자동급식기·화장실까지 2026-12-25 오늘 확인한 인기 근거와 가격을 상품마다 적었습니다.",
+      "filter": {
+        "primary": "category",
+        "secondary": [
+          "situation",
+          "mood"
+        ]
+      },
+      "categories": [
+        {
+          "id": "appliances",
+          "label": "생활가전",
+          "kind": "쿠팡 가전디지털",
+          "desc": "가전디지털 분류의 생활가전 — 전기요·온수매트·가습기·공기청정기·로봇청소기·무선청소기·에어프라이어·커피머신·음식물처리기·전기히터.",
+          "keywords": [
+            "생활가전",
+            "가전디지털",
+            "전기요",
+            "온수매트",
+            "가습기",
+            "공기청정기",
+            "로봇청소기",
+            "무선청소기",
+            "에어프라이어",
+            "커피머신",
+            "음식물처리기",
+            "전기히터"
+          ],
+          "itemIds": [
+            "living-hanil-electric-blanket",
+            "living-inshin-electric-mat",
+            "living-boton-water-mat",
+            "living-ilwol-water-carpet",
+            "living-hompla-humidifier-4l",
+            "living-poreun-humidifier-6l",
+            "living-lg-puricare-hit",
+            "living-lavili-pet-air",
+            "living-lg-codezero-r5",
+            "living-holia-robot",
+            "living-bibreu-v25000",
+            "living-holia-cordless",
+            "living-hompla-airfryer-5l",
+            "living-livingwell-airfryer-16l",
+            "living-dolcegusto-genios",
+            "living-nespresso-citiz",
+            "living-cuckoo-foodwaste",
+            "living-hky-foodwaste",
+            "living-hky-heater"
+          ]
+        },
+        {
+          "id": "kitchen",
+          "label": "주방용품",
+          "kind": "쿠팡 주방용품",
+          "desc": "쿠팡 주방용품 분류 — 프라이팬·전기주전자·토스터기·전기밥솥.",
+          "keywords": [
+            "주방용품",
+            "프라이팬",
+            "전기주전자",
+            "토스터기",
+            "전기밥솥"
+          ],
+          "itemIds": [
+            "living-kitchnart-frying-pan",
+            "living-philips-kettle",
+            "living-philips-toaster",
+            "living-cuckoo-egg-ricecooker"
+          ]
+        },
+        {
+          "id": "furniture",
+          "label": "가구·인테리어",
+          "kind": "네이버 가격비교 가구/인테리어",
+          "desc": "가구/인테리어 분류 — 매트리스·사무용 의자.",
+          "keywords": [
+            "가구",
+            "인테리어",
+            "매트리스",
+            "의자",
+            "사무용의자"
+          ],
+          "itemIds": [
+            "living-mongze-mattress",
+            "living-choirsk-chair"
+          ]
+        },
+        {
+          "id": "beauty",
+          "label": "미용기기",
+          "kind": "네이버 화장품/미용>미용기기",
+          "desc": "화장품/미용>미용기기 분류 — 고데기·전기면도기·전동칫솔·헤어드라이어.",
+          "keywords": [
+            "미용기기",
+            "고데기",
+            "전기면도기",
+            "전동칫솔",
+            "헤어드라이어"
+          ],
+          "itemIds": [
+            "living-unix-pan-irons",
+            "living-braun-series3-shaver",
+            "living-oa-sonic-toothbrush",
+            "living-blauwolf-hairdryer",
+            "living-unix-hairdryer"
+          ]
+        },
+        {
+          "id": "baby",
+          "label": "출산·육아",
+          "kind": "네이버 출산/육아",
+          "desc": "출산/육아 분류 — 360도 회전형 카시트.",
+          "keywords": [
+            "출산육아",
+            "카시트",
+            "유아카시트"
+          ],
+          "itemIds": [
+            "living-poled-carseat"
+          ]
+        },
+        {
+          "id": "pet",
+          "label": "반려동물용품",
+          "kind": "쿠팡 반려동물용품",
+          "desc": "반려동물용품 분류 — 스마트 자동급식기·특대형 고양이 화장실.",
+          "keywords": [
+            "반려동물용품",
+            "자동급식기",
+            "고양이화장실"
+          ],
+          "itemIds": [
+            "living-varram-mily-feeder",
+            "living-mch-cat-litter"
+          ]
+        }
+      ],
+      "searchPlaceholder": "오래 쓰는 상품 찾기 (예: 가습기 전기요 매트리스)"
     },
     {
-     "id": "household",
-     "label": "생활용품",
-     "kind": "쿠팡 카테고리",
-     "desc": "쿠팡 생활용품 베스트 상위 상품 — 테이프클리너·막대걸레·매직블럭·문풍지·핫팩·숙면패드.",
-     "keywords": [
-      "생활용품",
-      "청소용품",
-      "테이프클리너",
-      "막대걸레",
-      "매직블럭",
-      "문풍지",
-      "핫팩",
-      "숙면패드"
-     ],
-     "itemIds": [
-      "living-comet-tape-cleaner-refill",
-      "living-comet-mop-pad",
-      "living-comet-magic-block",
-      "living-atex-draft-strip",
-      "living-comet-hotpack-100",
-      "living-sleep-pillowcover"
-     ]
-    },
-    {
-     "id": "appliances",
-     "label": "생활가전",
-     "kind": "쿠팡 카테고리",
-     "desc": "쿠팡 가전디지털 베스트·검색 인기순 상위 상품 — 전기요·가습기·온수매트·보풀제거기·청소기·공기청정기.",
-     "keywords": [
-      "생활가전",
-      "가전디지털",
-      "전기요",
-      "가습기",
-      "온수매트",
-      "보풀제거기",
-      "로봇청소기",
-      "무선청소기",
-      "공기청정기"
-     ],
-     "itemIds": [
-      "living-hanil-electric-blanket",
-      "living-hompla-humidifier-4l",
-      "living-boton-water-mat",
-      "living-philips-lint-remover",
-      "living-lg-codezero-r5",
-      "living-lg-puricare-hit",
-      "living-winix-tower-edge",
-      "living-bibreu-v25000"
-     ]
-    },
-    {
-     "id": "food",
-     "label": "식품",
-     "kind": "쿠팡 카테고리",
-     "desc": "쿠팡 식품 베스트 상위 상품 — 라면·간식·만두·생수·계란·콜라.",
-     "keywords": [
-      "식품",
-      "라면",
-      "짜파게티",
-      "신라면",
-      "초코파이",
-      "만두",
-      "생수",
-      "계란",
-      "콜라"
-     ],
-     "itemIds": [
-      "living-coca-cola",
-      "living-shin-ramen",
-      "living-chapagetti",
-      "living-choco-pie",
-      "living-bibigo-dumpling",
-      "living-jeju-samdasoo",
-      "living-ggomgol-egg"
-     ]
-    },
-    {
-     "id": "beauty",
-     "label": "뷰티",
-     "kind": "쿠팡 카테고리",
-     "desc": "쿠팡 뷰티 베스트 상위 상품 — 바디로션·면봉·헤어트리트먼트·비누·핸드워시.",
-     "keywords": [
-      "뷰티",
-      "로션",
-      "면봉",
-      "트리트먼트",
-      "비누",
-      "핸드워시"
-     ],
-     "itemIds": [
-      "living-cetaphil-lotion",
-      "living-comet-cotton-swab",
-      "living-kerasys-treatment",
-      "living-dove-bar-soap",
-      "living-dove-handwash"
-     ]
-    },
-    {
-     "id": "pet",
-     "label": "반려동물용품",
-     "kind": "쿠팡 카테고리",
-     "desc": "쿠팡 반려동물용품 베스트 상위 상품 — 배변패드·고양이 사료·간식·강아지 육포.",
-     "keywords": [
-      "반려동물",
-      "배변패드",
-      "고양이",
-      "강아지",
-      "사료",
-      "간식",
-      "육포"
-     ],
-     "itemIds": [
-      "living-tempsa-pet-pad",
-      "living-catsrang-cat-food",
-      "living-petresearch-cat-chu",
-      "living-goodday-dog-jerky"
-     ]
+      "id": "hotdeal",
+      "label": "핫딜",
+      "axis": "hotdeal",
+      "kind": "오늘의 핫딜",
+      "title": "오늘의 진짜 핫딜",
+      "intro": "오늘(2026-12-25) 실제 진행 중인 진짜 핫딜만 담았습니다 — 가격 기록 최저·정가 대비 파격 할인·한정수량으로 사람들이 공유할 만한 딜만 골랐고, 쿠팡·카카오톡딜·오늘의집 등 여러 몰에서 확인했습니다. 목록은 매일 새로 열리고 지난 날짜 딜은 남기지 않습니다.",
+      "asOf": "2026-12-25 당일 · 가격 기록 최저·한정수량 기준",
+      "filter": {
+        "primary": "category",
+        "secondary": [
+          "situation",
+          "mood"
+        ]
+      },
+      "categories": [
+        {
+          "id": "appliance",
+          "label": "가전·디지털",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 미지아 가습기·레드미 스마트워치·앤커 보조배터리.",
+          "keywords": [
+            "가전",
+            "디지털",
+            "가습기",
+            "스마트워치",
+            "보조배터리"
+          ],
+          "itemIds": [
+            "hotdeal-mijia-humidifier-4l",
+            "hotdeal-redmi-watch",
+            "hotdeal-anker-powerbank"
+          ]
+        },
+        {
+          "id": "home-living",
+          "label": "생활·침구",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 한일의료기 온열 탄소매트.",
+          "keywords": [
+            "생활",
+            "침구",
+            "전기요",
+            "탄소매트"
+          ],
+          "itemIds": [
+            "hotdeal-hanil-carbon-mat"
+          ]
+        }
+      ],
+      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 가습기 스마트워치 탄소매트)"
     }
-   ],
-   "searchPlaceholder": "생활용품 찾기 (예: 가습기 키친타올 물티슈)"
-  },
-  {
-   "id": "hotdeal",
-   "label": "핫딜",
-   "axis": "hotdeal",
-   "kind": "오늘의 특가",
-   "title": "오늘의 핫딜",
-   "intro": "오늘(2026-12-25) 쿠팡 골드박스에 올라온 특가 중 가격 기록상 최저가로 확인된 상품만 담았습니다. 목록은 매일 새로 열리고 지난 날짜 딜은 남기지 않습니다.",
-   "asOf": "2026-12-25 골드박스 · 기록 최저가 기준",
-   "filter": {
-    "primary": "category",
-    "secondary": [
-     "situation",
-     "mood"
-    ]
-   },
-   "categories": [
+  ],
+  "items": [
     {
-     "id": "food",
-     "label": "식품",
-     "kind": "쿠팡 카테고리",
-     "desc": "오늘 골드박스에 올라온 식품 특가.",
-     "keywords": [
-      "식품"
-     ],
-     "itemIds": [
-      "hotdeal-amazing-oat",
-      "hotdeal-grilled-egg"
-     ]
+      "id": "living-hanil-electric-blanket",
+      "name": "HanilMedical 탄소열선 고급 전기요 HL-D205(25)",
+      "short": "한일의료기 탄소열선 전기요",
+      "price": 27900,
+      "origPrice": 82300,
+      "discount": 66,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9150828084",
+      "image": "assets/img/living/hanil-electric-blanket.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '전기요' 1위 · 가전디지털 베스트 1위·28일 연속 · 리뷰 9,999+(2026-12-25 17:12 확인)",
+      "keywords": [
+        "전기요",
+        "전기매트",
+        "탄소열선",
+        "전기장판"
+      ],
+      "slug": "hanil-electric-blanket",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
     },
     {
-     "id": "home",
-     "label": "주방·생활용품",
-     "kind": "쿠팡 카테고리",
-     "desc": "오늘 골드박스에 올라온 주방·생활용품 특가.",
-     "keywords": [
-      "주방",
-      "생활용품"
-     ],
-     "itemIds": [
-      "hotdeal-modori-board",
-      "hotdeal-pigeon-deodor"
-     ]
+      "id": "living-inshin-electric-mat",
+      "name": "일신한일의료기 전기매트 에어퀄팅 카본 전기요 워셔블 탄소매트",
+      "short": "일신한일의료기 카본 전기매트",
+      "price": 139000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9046044472",
+      "image": "assets/img/living/inshin-electric-mat.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '전기요' 3위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "전기요",
+        "전기매트",
+        "카본매트",
+        "탄소매트"
+      ],
+      "slug": "inshin-electric-mat",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
     },
     {
-     "id": "beauty-fashion",
-     "label": "뷰티·패션잡화",
-     "kind": "쿠팡 카테고리",
-     "desc": "오늘 골드박스에 올라온 뷰티·패션잡화 특가.",
-     "keywords": [
-      "뷰티",
-      "패션잡화"
-     ],
-     "itemIds": [
-      "hotdeal-roundlab-suncream",
-      "hotdeal-neckwarmer"
-     ]
+      "id": "living-boton-water-mat",
+      "name": "보튼 프리미엄 슬림형 워셔블 온수매트 숙면매트 BT-2511",
+      "short": "보튼 워셔블 온수매트",
+      "price": 129000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/a/jvz6a82Tnw",
+      "image": "assets/img/living/boton-water-mat.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '온수매트' 1위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "온수매트",
+        "침대매트",
+        "숙면매트"
+      ],
+      "slug": "boton-water-mat",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
     },
     {
-     "id": "appliance",
-     "label": "가전·디지털",
-     "kind": "쿠팡 카테고리",
-     "desc": "오늘 골드박스에 올라온 가전·디지털 특가.",
-     "keywords": [
-      "가전",
-      "디지털"
-     ],
-     "itemIds": [
-      "hotdeal-shinil-heater",
-      "hotdeal-redmi-watch"
-     ]
+      "id": "living-ilwol-water-carpet",
+      "name": "일월 나노륨 카본 온수 카페트",
+      "short": "일월 카본 온수 카페트",
+      "price": 289000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6731360131",
+      "image": "assets/img/living/ilwol-water-carpet.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '온수매트' 2위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "온수매트",
+        "온수카페트",
+        "카본매트"
+      ],
+      "slug": "ilwol-water-carpet",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-hompla-humidifier-4l",
+      "name": "홈플래닛 초음파 가습기 4L",
+      "short": "홈플래닛 초음파 가습기 4L",
+      "price": 23690,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/a/jvz8pl6vaS",
+      "image": "assets/img/living/hompla-humidifier-4l.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '가습기' 6위 · 리뷰 9,999+(2026-12-25 17:12 확인)",
+      "keywords": [
+        "가습기",
+        "초음파가습기",
+        "4L"
+      ],
+      "slug": "hompla-humidifier-4l",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-poreun-humidifier-6l",
+      "name": "포른 UV살균 접이식 대용량 무드등 초음파 가습기 6L",
+      "short": "포른 UV살균 6L 가습기",
+      "price": 69000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9813757842",
+      "image": "assets/img/living/poreun-humidifier-6l.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '가습기' 1위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "가습기",
+        "대용량가습기",
+        "UV살균"
+      ],
+      "slug": "poreun-humidifier-6l",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-lg-puricare-hit",
+      "name": "LG전자 퓨리케어 360도 Hit 공기청정기 62㎡",
+      "short": "LG 퓨리케어 360도 Hit",
+      "price": 357710,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7298125487",
+      "image": "assets/img/living/lg-puricare-hit.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '공기청정기' 5위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "공기청정기",
+        "LG퓨리케어",
+        "360도"
+      ],
+      "slug": "lg-puricare-hit",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-lavili-pet-air",
+      "name": "라빌리 MLA023C 펫 공기청정기 고양이 강아지 털 냄새 제거 3단계 헤파필터 UV 음이온",
+      "short": "라빌리 펫 공기청정기",
+      "price": 329000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8803599901",
+      "image": "assets/img/living/lavili-pet-air.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '공기청정기' 1위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "공기청정기",
+        "펫공기청정기",
+        "반려동물"
+      ],
+      "slug": "lavili-pet-air",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-lg-codezero-r5",
+      "name": "LG전자 코드제로 R5 로봇청소기 R585WKA",
+      "short": "LG 코드제로 R5",
+      "price": 524920,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/a/jvPpxNtqgu",
+      "image": "assets/img/living/lg-codezero-r5.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '로봇청소기' 5위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "로봇청소기",
+        "LG코드제로",
+        "R5"
+      ],
+      "slug": "lg-codezero-r5",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-holia-robot",
+      "name": "홈리아 로봇청소기 스마트 물걸레 청소 강력 흡입 자동충전",
+      "short": "홈리아 물걸레 로봇청소기",
+      "price": 289820,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9273360431",
+      "image": "assets/img/living/holia-robot.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '로봇청소기' 1위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "로봇청소기",
+        "물걸레로봇청소기",
+        "자동충전"
+      ],
+      "slug": "holia-robot",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-bibreu-v25000",
+      "name": "최신형 비브르 무선 스틱 청소기 BLDC 흡입력 좋은 진공 청소기 + 다양한 구성품 V25000",
+      "short": "비브르 무선청소기 V25000",
+      "price": 168000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7706232248",
+      "image": "assets/img/living/bibreu-v25000.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '무선청소기' 1위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "무선청소기",
+        "스틱청소기",
+        "BLDC"
+      ],
+      "slug": "bibreu-v25000",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-holia-cordless",
+      "name": "홈리아 BLDC 무선 진공청소기",
+      "short": "홈리아 BLDC 무선청소기",
+      "price": 137820,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8234329353",
+      "image": "assets/img/living/holia-cordless.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '무선청소기' 2위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "무선청소기",
+        "BLDC",
+        "진공청소기"
+      ],
+      "slug": "holia-cordless",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-hompla-airfryer-5l",
+      "name": "홈플래닛 에어프라이어 5L",
+      "short": "홈플래닛 에어프라이어 5L",
+      "price": 39990,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8923990954",
+      "image": "assets/img/living/hompla-airfryer-5l.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '에어프라이어' 4위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "에어프라이어",
+        "5L",
+        "홈플래닛"
+      ],
+      "slug": "hompla-airfryer-5l",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-livingwell-airfryer-16l",
+      "name": "리빙웰 스텐 에어프라이어 대용량 16리터 AF16",
+      "short": "리빙웰 16L 스텐 에어프라이어",
+      "price": 147700,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=1730725229",
+      "image": "assets/img/living/livingwell-airfryer-16l.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '에어프라이어' 2위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "에어프라이어",
+        "대용량에어프라이어",
+        "스테인리스"
+      ],
+      "slug": "livingwell-airfryer-16l",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-dolcegusto-genios",
+      "name": "돌체구스토 지니오S 베이직 캡슐 커피머신",
+      "short": "돌체구스토 지니오S 베이직",
+      "price": 66910,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=1947444077",
+      "image": "assets/img/living/dolcegusto-genios.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '커피머신' 6위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "커피머신",
+        "캡슐커피머신",
+        "돌체구스토"
+      ],
+      "slug": "dolcegusto-genios",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-nespresso-citiz",
+      "name": "네스프레소 시티즈 캡슐커피머신",
+      "short": "네스프레소 시티즈",
+      "price": 265960,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=5237519960",
+      "image": "assets/img/living/nespresso-citiz.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '커피머신' 5위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "커피머신",
+        "네스프레소",
+        "캡슐커피머신"
+      ],
+      "slug": "nespresso-citiz",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-cuckoo-foodwaste",
+      "name": "쿠쿠 에코웨일 건조분쇄 음식물처리기 가정용",
+      "short": "쿠쿠 에코웨일 음식물처리기",
+      "price": 310590,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9173598865",
+      "image": "assets/img/living/cuckoo-foodwaste.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '음식물처리기' 6위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "음식물처리기",
+        "건조분쇄",
+        "쿠쿠"
+      ],
+      "slug": "cuckoo-foodwaste",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-hky-foodwaste",
+      "name": "한경희 AI 슬림 이지리프트 음식물처리기 HK-FT120",
+      "short": "한경희 이지리프트 음식물처리기",
+      "price": 279000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9699365082",
+      "image": "assets/img/living/hky-foodwaste.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '음식물처리기' 5위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "음식물처리기",
+        "한경희",
+        "슬림"
+      ],
+      "slug": "hky-foodwaste",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-hky-heater",
+      "name": "한경희 초저소음 그래핀 PTC 가정용 온풍기 AI온도조절 전기 히터 절전형",
+      "short": "한경희 그래핀 PTC 온풍기",
+      "price": 129000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7821738096",
+      "image": "assets/img/living/hky-heater.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 인기순 '전기히터' 3위(2026-12-25 17:12 확인)",
+      "keywords": [
+        "전기히터",
+        "온풍기",
+        "PTC히터"
+      ],
+      "slug": "hky-heater",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-kitchnart-frying-pan",
+      "name": "키친아트 뉴 티타늄 코팅 프라이팬",
+      "short": "키친아트 티타늄 프라이팬",
+      "price": 12800,
+      "origPrice": 25980,
+      "discount": 51,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9171562099",
+      "image": "assets/img/living/kitchnart-frying-pan.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 주방용품 베스트 20위 · 리뷰 9,999+(2026-12-25 확인)",
+      "keywords": [
+        "프라이팬",
+        "후라이팬",
+        "티타늄코팅"
+      ],
+      "slug": "kitchnart-frying-pan",
+      "category": "주방용품",
+      "categoryId": "kitchen",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-philips-kettle",
+      "name": "필립스 3000 시리즈 무선 전기 주전자",
+      "short": "필립스 3000 무선 주전자",
+      "price": 23710,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=2068932759",
+      "image": "assets/img/living/philips-kettle.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 주방용품 베스트 40위 · 리뷰 9,999+(2026-12-25 확인)",
+      "keywords": [
+        "전기주전자",
+        "무선주전자",
+        "필립스"
+      ],
+      "slug": "philips-kettle",
+      "category": "주방용품",
+      "categoryId": "kitchen",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-philips-toaster",
+      "name": "필립스 토스터기 데일리 컬렉션 시리즈 화이트",
+      "short": "필립스 데일리 토스터기",
+      "price": 25520,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=286139632",
+      "image": "assets/img/living/philips-toaster.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 주방용품 베스트 57위 · 리뷰 9,999+(2026-12-25 확인)",
+      "keywords": [
+        "토스터기",
+        "토스트기",
+        "필립스"
+      ],
+      "slug": "philips-toaster",
+      "category": "주방용품",
+      "categoryId": "kitchen",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-cuckoo-egg-ricecooker",
+      "name": "쿠쿠 전기보온 에그밥솥 6인용",
+      "short": "쿠쿠 에그밥솥 6인용",
+      "price": 69900,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=1868813621",
+      "image": "assets/img/living/cuckoo-egg-ricecooker.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 주방용품 베스트 78위(2026-12-25 확인)",
+      "keywords": [
+        "전기밥솥",
+        "밥솥",
+        "쿠쿠"
+      ],
+      "slug": "cuckoo-egg-ricecooker",
+      "category": "주방용품",
+      "categoryId": "kitchen",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-mongze-mattress",
+      "name": "몽제 딥슬립 매트리스",
+      "short": "몽제 딥슬립 매트리스",
+      "price": 369000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://search.shopping.naver.com/catalog/59776737648",
+      "image": "assets/img/living/mongze-mattress.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '매트리스' 리뷰 많은순 상위 · 리뷰 3만·평점 4.8(2026-12-25 검색)",
+      "keywords": [
+        "매트리스",
+        "침대매트리스",
+        "몽제"
+      ],
+      "slug": "mongze-mattress",
+      "category": "가구·인테리어",
+      "categoryId": "furniture",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-choirsk-chair",
+      "name": "체어스코 네이처 국산 허리편한 메쉬 컴퓨터의자 사무용 책상의자 기본세트",
+      "short": "체어스코 네이처 메쉬 의자",
+      "price": 39900,
+      "origPrice": 79000,
+      "discount": 49,
+      "priceNote": "쿠폰할인가 39,800원",
+      "url": "https://search.shopping.naver.com/catalog/62998754995",
+      "image": "assets/img/living/choirsk-chair.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '사무용 의자' 리뷰 많은순 상위 · 리뷰 12.3만·평점 4.65(2026-12-25 검색)",
+      "keywords": [
+        "사무용의자",
+        "컴퓨터의자",
+        "책상의자",
+        "메쉬의자"
+      ],
+      "slug": "choirsk-chair",
+      "category": "가구·인테리어",
+      "categoryId": "furniture",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-unix-pan-irons",
+      "name": "유닉스 세라믹 판고데기 UCI-A2521N",
+      "short": "유닉스 세라믹 판고데기",
+      "price": 24900,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://search.shopping.naver.com/catalog/52798022588",
+      "image": "assets/img/living/unix-pan-irons.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '고데기' 리뷰 많은순 1위 · 리뷰 3.1만(2026-12-25 검색)",
+      "keywords": [
+        "고데기",
+        "판고데기",
+        "매직기",
+        "유닉스"
+      ],
+      "slug": "unix-pan-irons",
+      "category": "미용기기",
+      "categoryId": "beauty",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-braun-series3-shaver",
+      "name": "BRAUN 시리즈3 전기면도기 300s 블랙",
+      "short": "브라운 시리즈3 300s",
+      "price": 47300,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://search.shopping.naver.com/catalog/57827328529",
+      "image": "assets/img/living/braun-series3-shaver.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '전기면도기' 리뷰 많은순 상위 · 리뷰 2.1만 / 다나와 최저가 47,300원(2026-12-25)",
+      "keywords": [
+        "전기면도기",
+        "면도기",
+        "브라운"
+      ],
+      "slug": "braun-series3-shaver",
+      "category": "미용기기",
+      "categoryId": "beauty",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-oa-sonic-toothbrush",
+      "name": "오아 클린이소프트 음파 전동칫솔",
+      "short": "오아 클린이소프트 전동칫솔",
+      "price": 39800,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://search.shopping.naver.com/catalog/53510065799",
+      "image": "assets/img/living/oa-sonic-toothbrush.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '전동칫솔' 리뷰 많은순 1위 · 리뷰 1.9만·평점 4.75(2026-12-25 검색)",
+      "keywords": [
+        "전동칫솔",
+        "음파칫솔",
+        "구강케어"
+      ],
+      "slug": "oa-sonic-toothbrush",
+      "category": "미용기기",
+      "categoryId": "beauty",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-blauwolf-hairdryer",
+      "name": "블라우풍트 전문가용 6step 풍속조절 초고출력 헤어드라이기 2400W",
+      "short": "블라우풍트 2400W 헤어드라이기",
+      "price": 19800,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8584993909",
+      "image": "assets/img/living/blauwolf-hairdryer.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 가전디지털 베스트 29위 · 리뷰 9,999+(2026-12-25 확인)",
+      "keywords": [
+        "헤어드라이어",
+        "드라이기",
+        "헤어드라이기"
+      ],
+      "slug": "blauwolf-hairdryer",
+      "category": "미용기기",
+      "categoryId": "beauty",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-unix-hairdryer",
+      "name": "유닉스 1700W 접이식 헤어 드라이어",
+      "short": "유닉스 1700W 접이식 드라이어",
+      "price": 25900,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=237746555",
+      "image": "assets/img/living/unix-hairdryer.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 가전디지털 베스트 51위 · 리뷰 9,999+(2026-12-25 확인)",
+      "keywords": [
+        "헤어드라이어",
+        "드라이기",
+        "접이식드라이어"
+      ],
+      "slug": "unix-hairdryer",
+      "category": "미용기기",
+      "categoryId": "beauty",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-poled-carseat",
+      "name": "폴레드 올에이지 360 회전형 신생아 유아 아기 전연령 카시트 ISOFIX&락킹벨트",
+      "short": "폴레드 올에이지 360 카시트",
+      "price": 410000,
+      "origPrice": 620000,
+      "discount": 33,
+      "priceNote": "쿠폰할인가 409,500원",
+      "url": "https://search.shopping.naver.com/catalog/53938450281",
+      "image": "assets/img/living/poled-carseat.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '카시트' 리뷰 많은순 상위 · 리뷰 8,544·평점 4.83(2026-12-25 검색)",
+      "keywords": [
+        "카시트",
+        "유아카시트",
+        "신생아카시트",
+        "회전형카시트"
+      ],
+      "slug": "poled-carseat",
+      "category": "출산·육아",
+      "categoryId": "baby",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-varram-mily-feeder",
+      "name": "바램펫 스마트 자동급식기 밀리",
+      "short": "바램펫 스마트 자동급식기 밀리",
+      "price": 129000,
+      "origPrice": 199100,
+      "discount": 35,
+      "priceNote": null,
+      "url": "https://search.shopping.naver.com/catalog/53000029260",
+      "image": "assets/img/living/varram-mily-feeder.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '자동급식기' 리뷰 많은순 상위 · 리뷰 1.1만·평점 4.9(2026-12-25 검색)",
+      "keywords": [
+        "자동급식기",
+        "반려동물급식기",
+        "고양이급식기",
+        "강아지급식기"
+      ],
+      "slug": "varram-mily-feeder",
+      "category": "반려동물용품",
+      "categoryId": "pet",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-mch-cat-litter",
+      "name": "ㅁㅊ 특대형 오픈형 고양이화장실",
+      "short": "ㅁㅊ 특대형 오픈형 화장실",
+      "price": 44900,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": null,
+      "url": "https://search.shopping.naver.com/catalog/62436311236",
+      "image": "assets/img/living/mch-cat-litter.jpg",
+      "seller": "네이버 쇼핑",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "네이버 가격비교 '고양이 화장실' 리뷰 많은순 1위 · 리뷰 2.6만·평점 4.7(2026-12-25 검색)",
+      "keywords": [
+        "고양이화장실",
+        "고양이배변통",
+        "오픈형화장실"
+      ],
+      "slug": "mch-cat-litter",
+      "category": "반려동물용품",
+      "categoryId": "pet",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "hotdeal-mijia-humidifier-4l",
+      "name": "샤오미 미지아 대용량 가습기 II 4L (MJJSQ06DY)",
+      "short": "샤오미 미지아 가습기 II 4L",
+      "price": 18470,
+      "origPrice": 29900,
+      "discount": 38,
+      "priceNote": "가격 기록 최저 · 11/28 18,500원보다 낮음",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6751103510",
+      "image": "assets/img/living/mijia-humidifier-4l.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 핫딜 · 29,900 → 18,470(38%↓)·가격 기록 최저(핫딜킹 역대최저 표기) · FM코리아 댓글 40·아카라이브 4,192뷰(2026-12-25)",
+      "keywords": [
+        "가습기",
+        "미지아",
+        "샤오미"
+      ],
+      "slug": "mijia-humidifier-4l",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-25",
+      "situation": [
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "hotdeal-redmi-watch",
+      "name": "샤오미 Xiaomi 레드미 스마트워치 6, 옵시디언 블랙, 52.58mm, GPS + 블루투스",
+      "short": "레드미 스마트워치 6",
+      "price": 129800,
+      "origPrice": 269000,
+      "discount": 52,
+      "priceNote": "와우회원가 103,800원",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9616110980",
+      "image": "assets/img/living/redmi-watch.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "쿠팡 골드박스 · 정가 269,000 → 129,800(52%↓)·와우 103,800 · FM코리아 추천 19·댓글 105(2026-12-25)",
+      "keywords": [
+        "스마트워치",
+        "레드미워치",
+        "샤오미"
+      ],
+      "slug": "redmi-watch",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-25",
+      "situation": [
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "hotdeal-anker-powerbank",
+      "name": "앤커 랩탑 파워뱅크 25000mAh 165W 보조배터리 (C타입 케이블 일체형) A1695",
+      "short": "앤커 25000mAh 165W 보조배터리",
+      "price": 74465,
+      "origPrice": 149900,
+      "discount": 50,
+      "priceNote": "톡딜가 86,900원 · 카카오페이 7% 즉시할인 포함 최대혜택가 · 12/28 16:59 종료",
+      "url": "https://store.kakao.com/ankerkr/products/775871405",
+      "image": "assets/img/living/anker-powerbank.jpg",
+      "seller": "카카오 톡딜",
+      "affiliate": false,
+      "network": "kakao",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "카카오 톡딜 한정 특가 · 정가 149,900 → 최대혜택가 74,465(50%↓) · 루리웹·FM코리아 2출처 · 톡딜 12/28 16:59 종료(2026-12-25)",
+      "keywords": [
+        "보조배터리",
+        "파워뱅크",
+        "앤커"
+      ],
+      "slug": "anker-powerbank",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-25",
+      "situation": [
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "hotdeal-hanil-carbon-mat",
+      "name": "한일의료기 온열 탄소매트 HI-2025S/D (싱글 110×200·더블 150×200)",
+      "short": "한일의료기 온열 탄소매트",
+      "price": 94000,
+      "origPrice": 180000,
+      "discount": 47,
+      "priceNote": "오늘의딜 쿠폰가 89,000원(로그인 조건) · 오늘 24:00 종료",
+      "url": "https://store.ohou.se/goods/4208841",
+      "image": "assets/img/living/hanil-carbon-mat.jpg",
+      "seller": "오늘의집",
+      "affiliate": false,
+      "network": "ohou",
+      "linkCheckedAt": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "basis": "오늘의집 오늘의딜 · 180,000 → 94,000(47%↓) · 5차 한정판매·리뷰 262(4.9)·구매 4위 · 오늘 24:00 종료(2026-12-25)",
+      "keywords": [
+        "전기요",
+        "탄소매트",
+        "온열매트"
+      ],
+      "slug": "hanil-carbon-mat",
+      "category": "생활·침구",
+      "hotdealCategoryId": "home-living",
+      "hotdealCategory": "생활·침구",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-25",
+      "situation": [
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ]
     }
-   ],
-   "searchPlaceholder": "오늘의 딜 찾기 (예: 도마 히터 선크림)"
+  ],
+  "counts": {
+    "livingCards": 33,
+    "hotdealCards": 4,
+    "livingCategories": 6,
+    "hotdealCategories": 2
   }
- ],
- "items": [
-  {
-   "id": "living-comet-paper-cup",
-   "name": "코멧 종이컵 185ml",
-   "short": "코멧 종이컵",
-   "price": 9990,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8194763460",
-   "image": "assets/img/living/comet-paper-cup.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 1위(2026-12-25) · 14일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-paper-cup",
-   "keywords": [
-    "종이컵",
-    "일회용컵"
-   ]
-  },
-  {
-   "id": "living-kleenex-kitchen-towel",
-   "name": "크리넥스 안심 3겹 키친타올",
-   "short": "크리넥스 키친타올",
-   "price": 7000,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7134558328",
-   "image": "assets/img/living/kleenex-kitchen-towel.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 3위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "kleenex-kitchen-towel",
-   "keywords": [
-    "키친타올",
-    "주방티슈"
-   ]
-  },
-  {
-   "id": "living-hompla-kitchen-scale",
-   "name": "홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg",
-   "short": "홈플래닛 주방저울",
-   "price": 6590,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=1541104559",
-   "image": "assets/img/living/hompla-kitchen-scale.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 7위(2026-12-25) · 21일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "hompla-kitchen-scale",
-   "keywords": [
-    "주방저울",
-    "디지털저울"
-   ]
-  },
-  {
-   "id": "living-comet-nitrile-black",
-   "name": "코멧 니트릴장갑 블랙",
-   "short": "코멧 니트릴장갑",
-   "price": 6990,
-   "origPrice": 21900,
-   "discount": 68,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6101620244",
-   "image": "assets/img/living/comet-nitrile-black.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 8위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-nitrile-black",
-   "keywords": [
-    "니트릴장갑",
-    "요리장갑",
-    "위생장갑"
-   ]
-  },
-  {
-   "id": "living-houseclass-scrubber",
-   "name": "하우스클래스 자연주의 일회용 수세미",
-   "short": "하우스클래스 수세미",
-   "price": 4800,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8355778781",
-   "image": "assets/img/living/houseclass-scrubber.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 9위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "houseclass-scrubber",
-   "keywords": [
-    "수세미",
-    "일회용수세미"
-   ]
-  },
-  {
-   "id": "living-comet-zipper-bag",
-   "name": "코멧 더블 지퍼백 중형 50매 + 대형 50매",
-   "short": "코멧 지퍼백",
-   "price": 9890,
-   "origPrice": 11900,
-   "discount": 17,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=170016366",
-   "image": "assets/img/living/comet-zipper-bag.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 17위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-zipper-bag",
-   "keywords": [
-    "지퍼백",
-    "냉동보관"
-   ]
-  },
-  {
-   "id": "living-kitchnart-frying-pan",
-   "name": "키친아트 뉴 티타늄 코팅 프라이팬",
-   "short": "키친아트 프라이팬",
-   "price": 12800,
-   "origPrice": 25980,
-   "discount": 51,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9171562099",
-   "image": "assets/img/living/kitchnart-frying-pan.jpg",
-   "category": "주방용품",
-   "categoryId": "kitchen",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 주방용품 베스트 20위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "kitchnart-frying-pan",
-   "keywords": [
-    "프라이팬",
-    "후라이팬"
-   ]
-  },
-  {
-   "id": "living-comet-tape-cleaner-refill",
-   "name": "코멧 사선컷팅 일반형 테이프 클리너 리필, 16cm x 12m",
-   "short": "코멧 테이프클리너 리필",
-   "price": 10890,
-   "origPrice": 15000,
-   "discount": 27,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7828230571",
-   "image": "assets/img/living/comet-tape-cleaner-refill.jpg",
-   "category": "생활용품",
-   "categoryId": "household",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 생활용품 베스트 2위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-tape-cleaner-refill",
-   "keywords": [
-    "테이프클리너",
-    "돌돌이",
-    "청소"
-   ]
-  },
-  {
-   "id": "living-comet-mop-pad",
-   "name": "코멧 막대걸레 + 물걸레 청소포 30매 2팩",
-   "short": "코멧 막대걸레 세트",
-   "price": 9990,
-   "origPrice": 14990,
-   "discount": 33,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=5171607790",
-   "image": "assets/img/living/comet-mop-pad.jpg",
-   "category": "생활용품",
-   "categoryId": "household",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 생활용품 베스트 46위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-mop-pad",
-   "keywords": [
-    "막대걸레",
-    "물걸레",
-    "청소포"
-   ]
-  },
-  {
-   "id": "living-comet-magic-block",
-   "name": "코멧 매직블럭 중형 100개",
-   "short": "코멧 매직블럭",
-   "price": 6000,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=2311796549",
-   "image": "assets/img/living/comet-magic-block.jpg",
-   "category": "생활용품",
-   "categoryId": "household",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 생활용품 베스트 62위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-magic-block",
-   "keywords": [
-    "매직블럭",
-    "지우개",
-    "청소"
-   ]
-  },
-  {
-   "id": "living-atex-draft-strip",
-   "name": "주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프 반투명 45mm x 5m",
-   "short": "아텍스 문풍지",
-   "price": 3000,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9287063502",
-   "image": "assets/img/living/atex-draft-strip.jpg",
-   "category": "생활용품",
-   "categoryId": "household",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 생활용품 베스트 7위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "atex-draft-strip",
-   "keywords": [
-    "문풍지",
-    "외풍차단",
-    "틈새차단"
-   ]
-  },
-  {
-   "id": "living-comet-hotpack-100",
-   "name": "코멧 포켓형 손난로 핫팩 100g",
-   "short": "코멧 핫팩 100g",
-   "price": 8490,
-   "origPrice": 11490,
-   "discount": 26,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9670451408",
-   "image": "assets/img/living/comet-hotpack-100.jpg",
-   "category": "생활용품",
-   "categoryId": "household",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 생활용품 베스트 1위 · 스포츠/레저 베스트 1위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-hotpack-100",
-   "keywords": [
-    "핫팩",
-    "손난로"
-   ]
-  },
-  {
-   "id": "living-sleep-pillowcover",
-   "name": "바른피부연구소 뽑아쓰는 일회용 숙면패드 베개커버",
-   "short": "일회용 숙면패드 베개커버",
-   "price": 7800,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9453346482",
-   "image": "assets/img/living/sleep-pillowcover.jpg",
-   "category": "생활용품",
-   "categoryId": "household",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 생활용품 베스트 15위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "sleep-pillowcover",
-   "keywords": [
-    "베개커버",
-    "숙면패드",
-    "침구"
-   ]
-  },
-  {
-   "id": "living-hanil-electric-blanket",
-   "name": "HanilMedical 탄소열선 고급 전기요 HL-D205(25)",
-   "short": "한일 전기요 HL-D205",
-   "price": 27900,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9150828084",
-   "image": "assets/img/living/hanil-electric-blanket.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 가전디지털 베스트 1위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "hanil-electric-blanket",
-   "keywords": [
-    "전기요",
-    "전기매트",
-    "전기장판"
-   ]
-  },
-  {
-   "id": "living-hompla-humidifier-4l",
-   "name": "홈플래닛 초음파 가습기 4L",
-   "short": "홈플래닛 가습기 4L",
-   "price": 23690,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/a/jvz8pl6vaS",
-   "image": "assets/img/living/hompla-humidifier-4l.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 가전디지털 베스트 17위 · 인기순 '가습기' 6위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "hompla-humidifier-4l",
-   "keywords": [
-    "가습기",
-    "초음파가습기"
-   ]
-  },
-  {
-   "id": "living-boton-water-mat",
-   "name": "보튼 프리미엄 슬림형 워셔블 온수매트 숙면매트 BT-2511",
-   "short": "보튼 온수매트",
-   "price": 129000,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/a/jvz6a82Tnw",
-   "image": "assets/img/living/boton-water-mat.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 인기순 '온수매트' 1위(2026-12-25 17:12 확인)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "boton-water-mat",
-   "keywords": [
-    "온수매트",
-    "숙면매트"
-   ]
-  },
-  {
-   "id": "living-philips-lint-remover",
-   "name": "필립스 보풀제거기",
-   "short": "필립스 보풀제거기",
-   "price": 12900,
-   "origPrice": 25000,
-   "discount": 48,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=4947594003",
-   "image": "assets/img/living/philips-lint-remover.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 가전디지털 베스트 2위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "philips-lint-remover",
-   "keywords": [
-    "보풀제거기",
-    "의류관리"
-   ]
-  },
-  {
-   "id": "living-lg-codezero-r5",
-   "name": "LG전자 코드제로 R5 로봇청소기 R585WKA",
-   "short": "LG 코드제로 R5",
-   "price": 524920,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/a/jvPpxNtqgu",
-   "image": "assets/img/living/lg-codezero-r5.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 인기순 '로봇청소기' 5위(2026-12-25 17:12 확인)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "lg-codezero-r5",
-   "keywords": [
-    "로봇청소기"
-   ]
-  },
-  {
-   "id": "living-lg-puricare-hit",
-   "name": "LG전자 퓨리케어 360도 Hit 공기청정기 62㎡",
-   "short": "LG 퓨리케어 360도 Hit",
-   "price": 357710,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7298125487",
-   "image": "assets/img/living/lg-puricare-hit.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 인기순 '공기청정기' 5위(2026-12-25 17:12 확인)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "lg-puricare-hit",
-   "keywords": [
-    "공기청정기"
-   ]
-  },
-  {
-   "id": "living-winix-tower-edge",
-   "name": "위닉스 타워 엣지 공기청정기 43㎡",
-   "short": "위닉스 타워 엣지",
-   "price": 171940,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/a/jvPtmBtt9w",
-   "image": "assets/img/living/winix-tower-edge.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 인기순 '공기청정기' 9위(2026-12-25 17:12 확인)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "winix-tower-edge",
-   "keywords": [
-    "공기청정기"
-   ]
-  },
-  {
-   "id": "living-bibreu-v25000",
-   "name": "최신형 비브르 무선 스틱 청소기 BLDC 흡입력 좋은 진공 청소기 + 다양한 구성품 V25000",
-   "short": "비브르 무선청소기 V25000",
-   "price": 168000,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7706232248",
-   "image": "assets/img/living/bibreu-v25000.jpg",
-   "category": "생활가전",
-   "categoryId": "appliances",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 인기순 '무선청소기' 1위(2026-12-25 17:12 확인)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "bibreu-v25000",
-   "keywords": [
-    "무선청소기",
-    "스틱청소기"
-   ]
-  },
-  {
-   "id": "living-coca-cola",
-   "name": "코카콜라 오리지널",
-   "short": "코카콜라 오리지널",
-   "price": 22210,
-   "origPrice": 30900,
-   "discount": 28,
-   "priceNote": null,
-   "url": "https://link.coupang.com/a/jwundpE8aW",
-   "image": "assets/img/living/coca-cola.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 54위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "coca-cola",
-   "keywords": [
-    "콜라",
-    "탄산음료"
-   ]
-  },
-  {
-   "id": "living-shin-ramen",
-   "name": "신라면 120g",
-   "short": "신라면 120g",
-   "price": 7470,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7958974",
-   "image": "assets/img/living/shin-ramen.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 17위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "shin-ramen",
-   "keywords": [
-    "라면",
-    "신라면"
-   ]
-  },
-  {
-   "id": "living-chapagetti",
-   "name": "짜파게티 140g",
-   "short": "짜파게티 140g",
-   "price": 5300,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7038381329",
-   "image": "assets/img/living/chapagetti.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 34위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "chapagetti",
-   "keywords": [
-    "라면",
-    "짜파게티",
-    "짜장라면"
-   ]
-  },
-  {
-   "id": "living-choco-pie",
-   "name": "오리온초코파이 초코파이 28p",
-   "short": "오리온 초코파이",
-   "price": 8540,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9073375",
-   "image": "assets/img/living/choco-pie.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 62위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "choco-pie",
-   "keywords": [
-    "초코파이",
-    "과자",
-    "간식"
-   ]
-  },
-  {
-   "id": "living-bibigo-dumpling",
-   "name": "비비고 왕교자 (냉동)",
-   "short": "비비고 왕교자",
-   "price": 9960,
-   "origPrice": 14980,
-   "discount": 34,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=158010844",
-   "image": "assets/img/living/bibigo-dumpling.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 29위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "bibigo-dumpling",
-   "keywords": [
-    "만두",
-    "냉동만두",
-    "왕교자"
-   ]
-  },
-  {
-   "id": "living-jeju-samdasoo",
-   "name": "제주삼다수 그린 무라벨",
-   "short": "제주삼다수 무라벨",
-   "price": 9490,
-   "origPrice": 17200,
-   "discount": 45,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9725928327",
-   "image": "assets/img/living/jeju-samdasoo.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 11위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "jeju-samdasoo",
-   "keywords": [
-    "생수",
-    "삼다수",
-    "무라벨"
-   ]
-  },
-  {
-   "id": "living-ggomgol-egg",
-   "name": "곰곰 맥반석 구운란",
-   "short": "곰곰 구운란",
-   "price": 10990,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=1354181605",
-   "image": "assets/img/living/ggomgol-egg.jpg",
-   "category": "식품",
-   "categoryId": "food",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 식품 베스트 18위(2026-12-25) · 18일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "ggomgol-egg",
-   "keywords": [
-    "계란",
-    "구운란",
-    "맥반석계란"
-   ]
-  },
-  {
-   "id": "living-cetaphil-lotion",
-   "name": "세타필 모이스춰라이징 로션",
-   "short": "세타필 로션",
-   "price": 12360,
-   "origPrice": 24500,
-   "discount": 50,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7164345502",
-   "image": "assets/img/living/cetaphil-lotion.jpg",
-   "category": "뷰티",
-   "categoryId": "beauty",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 뷰티 베스트 1위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "cetaphil-lotion",
-   "keywords": [
-    "바디로션",
-    "세타필",
-    "보습"
-   ]
-  },
-  {
-   "id": "living-comet-cotton-swab",
-   "name": "코멧 베이직 나무 순면 면봉",
-   "short": "코멧 면봉",
-   "price": 4690,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7742021454",
-   "image": "assets/img/living/comet-cotton-swab.jpg",
-   "category": "뷰티",
-   "categoryId": "beauty",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 뷰티 베스트 4위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "comet-cotton-swab",
-   "keywords": [
-    "면봉",
-    "위생용품"
-   ]
-  },
-  {
-   "id": "living-kerasys-treatment",
-   "name": "케라시스 케라마이드 극손상 헤어트리트먼트",
-   "short": "케라시스 헤어트리트먼트",
-   "price": 9500,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6789548230",
-   "image": "assets/img/living/kerasys-treatment.jpg",
-   "category": "뷰티",
-   "categoryId": "beauty",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 뷰티 베스트 5위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "kerasys-treatment",
-   "keywords": [
-    "트리트먼트",
-    "헤어트리트먼트",
-    "헤어케어"
-   ]
-  },
-  {
-   "id": "living-dove-bar-soap",
-   "name": "도브 뷰티 크림 바 비누",
-   "short": "도브 비누",
-   "price": 5140,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8059755411",
-   "image": "assets/img/living/dove-bar-soap.jpg",
-   "category": "뷰티",
-   "categoryId": "beauty",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 뷰티 베스트 6위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "dove-bar-soap",
-   "keywords": [
-    "비누",
-    "세수비누",
-    "바디비누"
-   ]
-  },
-  {
-   "id": "living-dove-handwash",
-   "name": "도브 포밍 핸드워시 딥 모이스처",
-   "short": "도브 핸드워시",
-   "price": 6400,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6945258911",
-   "image": "assets/img/living/dove-handwash.jpg",
-   "category": "뷰티",
-   "categoryId": "beauty",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 뷰티 베스트 13위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "dove-handwash",
-   "keywords": [
-    "핸드워시",
-    "손세정제"
-   ]
-  },
-  {
-   "id": "living-tempsa-pet-pad",
-   "name": "탐사 실속형 배변패드",
-   "short": "탐사 배변패드",
-   "price": 6190,
-   "origPrice": 10190,
-   "discount": 39,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7299719601",
-   "image": "assets/img/living/tempsa-pet-pad.jpg",
-   "category": "반려동물용품",
-   "categoryId": "pet",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 반려동물용품 베스트 1위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "tempsa-pet-pad",
-   "keywords": [
-    "배변패드",
-    "강아지패드",
-    "반려동물"
-   ]
-  },
-  {
-   "id": "living-catsrang-cat-food",
-   "name": "캐츠랑 전연령 고양이 건식사료",
-   "short": "캐츠랑 고양이 사료",
-   "price": 16190,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8615130283",
-   "image": "assets/img/living/catsrang-cat-food.jpg",
-   "category": "반려동물용품",
-   "categoryId": "pet",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 반려동물용품 베스트 2위(2026-12-25) · 28일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "catsrang-cat-food",
-   "keywords": [
-    "고양이사료",
-    "건식사료"
-   ]
-  },
-  {
-   "id": "living-petresearch-cat-chu",
-   "name": "펫리서치 짜먹는 고양이 간식 츄",
-   "short": "펫리서치 고양이 츄",
-   "price": 12690,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8082859174",
-   "image": "assets/img/living/petresearch-cat-chu.jpg",
-   "category": "반려동물용품",
-   "categoryId": "pet",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 반려동물용품 베스트 3위(2026-12-25)",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "petresearch-cat-chu",
-   "keywords": [
-    "고양이간식",
-    "층",
-    "츄르"
-   ]
-  },
-  {
-   "id": "living-goodday-dog-jerky",
-   "name": "굿데이 강아지 건강한 육포",
-   "short": "굿데이 강아지 육포",
-   "price": 8800,
-   "origPrice": null,
-   "discount": null,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9456947062",
-   "image": "assets/img/living/goodday-dog-jerky.jpg",
-   "category": "반려동물용품",
-   "categoryId": "pet",
-   "axis": "living",
-   "tabs": [
-    "living"
-   ],
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 반려동물용품 베스트 4위(2026-12-25) · 19일 연속 순위권",
-   "situation": [
-    "daily",
-    "home"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "goodday-dog-jerky",
-   "keywords": [
-    "강아지간식",
-    "육포"
-   ]
-  },
-  {
-   "id": "hotdeal-modori-board",
-   "name": "모도리 깔끔 304 스텐 도마, 1개",
-   "short": "모도리 스텐 도마",
-   "price": 18700,
-   "origPrice": 76600,
-   "discount": 76,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7774161761",
-   "image": "assets/img/living/modori-board.jpg",
-   "category": "주방·생활용품",
-   "hotdealCategoryId": "home",
-   "hotdealCategory": "주방·생활용품",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "modori-board",
-   "keywords": [
-    "도마",
-    "주방"
-   ]
-  },
-  {
-   "id": "hotdeal-pigeon-deodor",
-   "name": "피죤 스프레이 강력 섬유탈취제 옐로미모사, 430ml, 3개",
-   "short": "피죤 섬유탈취제",
-   "price": 10900,
-   "origPrice": 26700,
-   "discount": 59,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=4842103286",
-   "image": "assets/img/living/pigeon-deodor.jpg",
-   "category": "주방·생활용품",
-   "hotdealCategoryId": "home",
-   "hotdealCategory": "주방·생활용품",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "pigeon-deodor",
-   "keywords": [
-    "탈취제",
-    "섬유탈취"
-   ]
-  },
-  {
-   "id": "hotdeal-amazing-oat",
-   "name": "매일유업 어메이징오트 오리지널 혼합음료, 190ml, 24개",
-   "short": "어메이징오트 오리지널",
-   "price": 14200,
-   "origPrice": 36000,
-   "discount": 61,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6330671687",
-   "image": "assets/img/living/amazing-oat.jpg",
-   "category": "식품",
-   "hotdealCategoryId": "food",
-   "hotdealCategory": "식품",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "amazing-oat",
-   "keywords": [
-    "귀리음료",
-    "오트밀크"
-   ]
-  },
-  {
-   "id": "hotdeal-grilled-egg",
-   "name": "해썹인증 파손보장 맥반석 찜질방 구운계란 대란 훈제란, 1개, 30구",
-   "short": "맥반석 구운계란 30구",
-   "price": 11300,
-   "origPrice": 17900,
-   "discount": 37,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9288246057",
-   "image": "assets/img/living/grilled-egg.jpg",
-   "category": "식품",
-   "hotdealCategoryId": "food",
-   "hotdealCategory": "식품",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "grilled-egg",
-   "keywords": [
-    "계란",
-    "구운란"
-   ]
-  },
-  {
-   "id": "hotdeal-roundlab-suncream",
-   "name": "라운드랩 1025 독도 톤업 선크림 SPF50+ PA++++, 1개, 50ml",
-   "short": "라운드랩 톤업 선크림",
-   "price": 14000,
-   "origPrice": 25000,
-   "discount": 44,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9672194334",
-   "image": "assets/img/living/roundlab-suncream.jpg",
-   "category": "뷰티·패션잡화",
-   "hotdealCategoryId": "beauty-fashion",
-   "hotdealCategory": "뷰티·패션잡화",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "roundlab-suncream",
-   "keywords": [
-    "선크림",
-    "톤업선크림"
-   ]
-  },
-  {
-   "id": "hotdeal-neckwarmer",
-   "name": "르까프 방한 스트링 넥워머 LE6O005BLK, 블랙, 1개",
-   "short": "르까프 방한 넥워머",
-   "price": 11900,
-   "origPrice": 19000,
-   "discount": 37,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9775241266",
-   "image": "assets/img/living/neckwarmer.jpg",
-   "category": "뷰티·패션잡화",
-   "hotdealCategoryId": "beauty-fashion",
-   "hotdealCategory": "뷰티·패션잡화",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "neckwarmer",
-   "keywords": [
-    "넥워머",
-    "방한"
-   ]
-  },
-  {
-   "id": "hotdeal-shinil-heater",
-   "name": "신일 2단 석영관히터, SEH-SY800CP, 아이보리",
-   "short": "신일 2단 석영관히터",
-   "price": 23900,
-   "origPrice": 75600,
-   "discount": 68,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8440518678",
-   "image": "assets/img/living/shinil-heater.jpg",
-   "category": "가전·디지털",
-   "hotdealCategoryId": "appliance",
-   "hotdealCategory": "가전·디지털",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "shinil-heater",
-   "keywords": [
-    "전기히터",
-    "석영관히터"
-   ]
-  },
-  {
-   "id": "hotdeal-redmi-watch",
-   "name": "샤오미 Xiaomi 레드미 스마트워치 6, 옵시디언 블랙, 52.58mm, GPS + 블루투스",
-   "short": "레드미 스마트워치 6",
-   "price": 129800,
-   "origPrice": 269000,
-   "discount": 52,
-   "priceNote": null,
-   "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9616110980",
-   "image": "assets/img/living/redmi-watch.jpg",
-   "category": "가전·디지털",
-   "hotdealCategoryId": "appliance",
-   "hotdealCategory": "가전·디지털",
-   "axis": "hotdeal",
-   "tabs": [
-    "hotdeal"
-   ],
-   "dealDate": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "seller": "쿠팡",
-   "affiliate": true,
-   "network": "coupang",
-   "linkCheckedAt": "2026-12-25",
-   "basis": "쿠팡 골드박스 오늘의 특가 · 기록 최저(2026-12-25)",
-   "situation": [
-    "daily"
-   ],
-   "mood": [
-    "ease"
-   ],
-   "slug": "redmi-watch",
-   "keywords": [
-    "스마트워치",
-    "샤오미"
-   ]
-  }
- ],
- "counts": {
-  "livingCards": 37,
-  "hotdealCards": 8,
-  "livingCategories": 6,
-  "hotdealCategories": 4
- }
 }
