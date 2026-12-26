@@ -150,8 +150,15 @@
     foot.appendChild(copyBtn);
     card.appendChild(foot);
 
-    if (entry.source) card.appendChild(el('p', 'plcard-src', '출처: ' + entry.source));
+    var srcLabel = sourceLabel(entry.source);
+    if (srcLabel) card.appendChild(el('p', 'plcard-src', srcLabel));
     return card;
+  }
+
+  /* 출처 문구: 화면에는 고객이 읽을 말만 보여 준다(내부 파일 이름·구분선은 걸러 낸다) */
+  function sourceLabel(src) {
+    var s = String(src || '').replace(/^\s*(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.json\s*(?:[\u2014\u2013\-|:\u00b7]\s*)?/g, '').trim();
+    return s;
   }
 
   /* 「이 상품 링크 복사」 — main 의 app.js 와 같은 주소 형식(http://onfit.kro.kr/p/<상품ID>)을 복사한다 */

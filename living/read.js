@@ -250,7 +250,7 @@
     var sum = el('div', 'read-summary');
     sum.appendChild(el('p', 'read-summary-k', '한 줄 정리'));
     sum.appendChild(el('p', 'read-summary-t', short + ' — ' + priceSummary(item) + '. ' +
-      (item.basis ? ('근거: ' + item.basis + '.') : '판매 순위 근거는 기록돼 있지 않아, 온핏이 고른 추천 상품이에요.')));
+      (item.basis ? ('고른 기준: ' + item.basis + '.') : '온핏이 고른 추천 상품이에요.')));
     sum.appendChild(el('p', 'read-summary-s', (item.checkedAt ? item.checkedAt + ' 확인 기준 · ' : '') + '결제 전 판매처에서 최종 금액을 확인해 주세요.'));
     wrap.appendChild(sum);
 
