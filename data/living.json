@@ -158,7 +158,7 @@
       "axis": "hotdeal",
       "kind": "오늘의 핫딜",
       "title": "오늘의 진짜 핫딜",
-      "intro": "오늘(2026-12-26) 실제 진행 중인 진짜 핫딜만 담았습니다 — 가격 기록 최저·정가 대비 파격 할인·한정수량으로 사람들이 공유할 만한 딜만 골랐고, 쿠팡·앤커코리아 공식몰 등 여러 몰에서 확인했습니다. 목록은 매일 새로 열리고 지난 날짜 딜은 남기지 않습니다.",
+      "intro": "오늘(2026-12-26) 실제 진행 중인 진짜 핫딜만 담았습니다 — 가격 기록 최저·정가 대비 파격 할인·한정수량으로 사람들이 공유할 만한 딜만 골랐고, 쿠팡 골드박스·G마켓·29CM·무신사·유니클로·오늘의집·롯데온·CJ온스타일·토스쇼핑·네이버·앤커코리아 공식몰 등 여러 몰에서 확인했습니다. 목록은 매일 새로 열리고 지난 날짜 딜은 남기지 않습니다.",
       "asOf": "2026-12-26 당일 · 가격 기록 최저·한정수량 기준",
       "filter": {
         "primary": "category",
@@ -172,19 +172,118 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 앤커 사운드코어 슬립 A20 수면 이어폰.",
+          "desc": "오늘의 진짜 핫딜 — 샥즈 오픈도트 2·앤커 슬립 A20 이어폰, 르젠 미니 가습기, 모란카노 25W 충전기 3개, 씽크웨이 키보드.",
           "keywords": [
             "가전",
             "디지털",
-            "수면이어폰",
-            "이어폰"
+            "이어폰",
+            "가습기",
+            "충전기",
+            "키보드"
           ],
           "itemIds": [
-            "hotdeal-anker-sleep-a20"
+            "hotdeal-anker-sleep-a20",
+            "hotdeal-shokz-opendot-2-e320",
+            "hotdeal-morankano-gan-25w-3p",
+            "hotdeal-lezen-mini-humidifier",
+            "hotdeal-thinkway-topef-101-keyboard"
+          ]
+        },
+        {
+          "id": "fashion",
+          "label": "패션·코디",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 뉴발란스키즈·유니클로 다운, 푸마 밀레니오 23,000원, 무신사 플리스, 벤시몽 팬츠 세트.",
+          "keywords": [
+            "패션",
+            "코디",
+            "운동화",
+            "패딩",
+            "플리스",
+            "팬츠"
+          ],
+          "itemIds": [
+            "hotdeal-newbalance-kids-down-jumper",
+            "hotdeal-puma-milenio-tech-lt",
+            "hotdeal-uniqlo-seamless-down-parka",
+            "hotdeal-vensim-corduroy-pants-set",
+            "hotdeal-musinsa-mesh-fleece-quarter-zip"
+          ]
+        },
+        {
+          "id": "beauty",
+          "label": "뷰티·욕실",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 키엘 수분 장벽 크림, 도브 헤어테라피 샴푸, 케라시스 클린노트, 아이깨끗해 핸드워시.",
+          "keywords": [
+            "뷰티",
+            "욕실",
+            "크림",
+            "샴푸",
+            "바디로션",
+            "핸드워시"
+          ],
+          "itemIds": [
+            "hotdeal-kiehl-barrier-cream-125",
+            "hotdeal-dove-hairtherapy-shampoo-380",
+            "hotdeal-ikeukae-hello-kitty-handwash-2",
+            "hotdeal-kerasis-clean-note-set"
+          ]
+        },
+        {
+          "id": "living",
+          "label": "생활·주방",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제.",
+          "keywords": [
+            "생활",
+            "주방",
+            "베개",
+            "핫팩",
+            "손난로",
+            "물티슈",
+            "주방세제"
+          ],
+          "itemIds": [
+            "hotdeal-memil-pillow-2p",
+            "hotdeal-snuggle-dryer-sheet-120",
+            "hotdeal-nuart-dual-handwarmer-6000",
+            "hotdeal-signiang75-wipes-20p",
+            "hotdeal-sysmax-drawer-shelf-42300",
+            "hotdeal-happyone-pocket-hotpack-60",
+            "hotdeal-pril-dish-soap-grapefruit-2"
+          ]
+        },
+        {
+          "id": "pet",
+          "label": "반려동물",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 풀무원 아미오 자연담은 육포 8팩 세트.",
+          "keywords": [
+            "반려동물",
+            "강아지간식",
+            "육포"
+          ],
+          "itemIds": [
+            "hotdeal-amio-jerky-8pack"
+          ]
+        },
+        {
+          "id": "stationery",
+          "label": "문구",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 2027년 벽걸이 달력 990원.",
+          "keywords": [
+            "문구",
+            "달력",
+            "2027년달력"
+          ],
+          "itemIds": [
+            "hotdeal-2027-wall-calendar"
           ]
         }
       ],
-      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 수면이어폰)"
+      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 다운점퍼 이어폰 핫팩)"
     }
   ],
   "items": [
@@ -1424,12 +1523,929 @@
       "mood": [
         "ease"
       ]
+    },
+    {
+      "id": "hotdeal-shokz-opendot-2-e320",
+      "slug": "shokz-opendot-2-e320",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 299000,
+      "discount": 50,
+      "priceNote": "와우회원가 · 일반 299,000원 · 골드박스 오늘 24:00까지",
+      "rating": 4.5,
+      "reviewCount": 304,
+      "image": "assets/img/living/shokz-opendot-2-e320.jpg",
+      "affiliate": true,
+      "name": "샥즈 오픈도트 2 이어 클립 블루투스 이어폰, 실버, E320",
+      "short": "샥즈 오픈도트 2 이어 클립 이어폰 E320",
+      "price": 149990,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9523271849",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26 · 정가 299,000 → 와우 149,990(50%↓)·골드박스 첫 등장·리뷰 304(4.5) · 에펨코리아 10691634189 09:05·FM 쿠팡필터 13:47 2출처 (양이 93차 스캔 14:01)",
+      "keywords": [
+        "샥즈",
+        "오픈도트2",
+        "이어클립",
+        "블루투스이어폰",
+        "이어폰"
+      ],
+      "category": "가전·디지털",
+      "catId": "appliance",
+      "situation": [
+        "daily",
+        "workout"
+      ],
+      "mood": [
+        "refresh"
+      ],
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털"
+    },
+    {
+      "id": "hotdeal-memil-pillow-2p",
+      "slug": "memil-pillow-2p",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 44900,
+      "discount": 30,
+      "priceNote": "와우회원가 · 일반 37,200원 · 골드박스 오늘 24:00까지",
+      "rating": 4.5,
+      "reviewCount": 2094,
+      "image": "assets/img/living/memil-pillow-2p.jpg",
+      "affiliate": true,
+      "name": "숙면예감 순면 피그먼트 패치형 메밀 베개, 2개 (중형)",
+      "short": "숙면예감 메밀 베개 2개",
+      "price": 31620,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7665556743",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26 · 정가 44,900 → 와우 31,620(30%↓)·골드박스 첫 등장·역대 최저 34,220보다 낮음·리뷰 2,094(4.5) · 더쿠 덬딜 4444450707 09:54 2출처",
+      "keywords": [
+        "메밀베개",
+        "베개",
+        "숙면",
+        "경추베개"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "comfort"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-snuggle-dryer-sheet-120",
+      "slug": "snuggle-dryer-sheet-120",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 26900,
+      "discount": 59,
+      "priceNote": "와우회원가 · 일반 14,850원 · 골드박스 오늘 24:00까지",
+      "rating": 5.0,
+      "reviewCount": 5845,
+      "image": "assets/img/living/snuggle-dryer-sheet-120.jpg",
+      "affiliate": true,
+      "name": "스너글 건조기용 드라이시트 블루스파클 플러스 상쾌한 포근향 본품 120개입",
+      "short": "스너글 건조기용 드라이시트 120개입",
+      "price": 11100,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9185737514",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26 · 정가 26,900 → 와우 11,100(59%↓)·역대 와우 최저·리뷰 5,845(5.0) · 더쿠 덬딜 4444446854 09:42 2출처",
+      "keywords": [
+        "스너글",
+        "드라이시트",
+        "건조기시트",
+        "섬유유연제"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "fresh"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-kiehl-barrier-cream-125",
+      "slug": "kiehl-barrier-cream-125",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 95000,
+      "discount": 45,
+      "priceNote": "와우회원가 · 일반 68,310원 · 골드박스 오늘 24:00까지",
+      "rating": 5.0,
+      "reviewCount": 3005,
+      "image": "assets/img/living/kiehl-barrier-cream-125.jpg",
+      "affiliate": true,
+      "name": "키엘 수분 장벽 크림 125ml",
+      "short": "키엘 수분 장벽 크림 125ml",
+      "price": 51910,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8688195459",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26 · 정가 95,000 → 와우 51,910(45%↓)·와우 역대 최저·리뷰 3,005(5.0) · 다사자 636542 07:50 2출처",
+      "keywords": [
+        "키엘",
+        "수분크림",
+        "보습크림",
+        "장벽크림"
+      ],
+      "category": "뷰티·욕실",
+      "catId": "beauty",
+      "situation": [
+        "daily"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실"
+    },
+    {
+      "id": "hotdeal-newbalance-kids-down-jumper",
+      "slug": "newbalance-kids-down-jumper",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 329000,
+      "discount": 53,
+      "priceNote": "와우회원가 · 일반 210,250원 · 골드박스 오늘 24:00까지",
+      "rating": 4.5,
+      "reviewCount": 12,
+      "image": "assets/img/living/newbalance-kids-down-jumper.jpg",
+      "affiliate": true,
+      "name": "뉴발란스키즈 에센셜 롱 다운점퍼",
+      "short": "뉴발란스키즈 에센셜 롱 다운점퍼",
+      "price": 154870,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9811735867",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26 · 정가 329,000 → 와우 154,870(53%↓)·골드박스 첫 등장·오늘 12:31 기준 60% 판매·리뷰 12(4.5) · 다사자 636745 13:55 2출처(양이 스캔 예비 194)",
+      "keywords": [
+        "뉴발란스키즈",
+        "다운점퍼",
+        "롱패딩",
+        "키즈패딩"
+      ],
+      "category": "패션·코디",
+      "catId": "fashion",
+      "situation": [
+        "outing",
+        "daily"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디"
+    },
+    {
+      "id": "hotdeal-puma-milenio-tech-lt",
+      "slug": "puma-milenio-tech-lt",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 89000,
+      "discount": 74,
+      "priceNote": "클리어런스 · 무료배송 · 첫 구매가 19,550원(앱 15% 쿠폰)",
+      "rating": null,
+      "reviewCount": 17,
+      "image": "assets/img/living/puma-milenio-tech-lt.jpg",
+      "affiliate": false,
+      "name": "푸마 밀레니오 테크 LT (40679101)",
+      "short": "푸마 밀레니오 테크 LT",
+      "price": 23000,
+      "url": "https://www.29cm.co.kr/products/3629233",
+      "seller": "29CM",
+      "network": "29cm",
+      "basis": "29CM · 정가 89,000 → 23,000(74%↓)·클리어런스·리뷰 17 · 아카라이브 193393651 09:43·에펨코리아 10691711742 10:01 2출처 (15:05 직접 확인)",
+      "keywords": [
+        "푸마",
+        "운동화",
+        "스니커즈",
+        "밀레니오"
+      ],
+      "category": "패션·코디",
+      "catId": "fashion",
+      "situation": [
+        "daily",
+        "workout"
+      ],
+      "mood": [
+        "refresh"
+      ],
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디"
+    },
+    {
+      "id": "hotdeal-dove-hairtherapy-shampoo-380",
+      "slug": "dove-hairtherapy-shampoo-380",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "쿠폰가 · 1개당 3,960원 · 무료배송 · 모음전",
+      "rating": 4.8,
+      "reviewCount": 3031,
+      "image": "assets/img/living/dove-hairtherapy-shampoo-380.jpg",
+      "affiliate": false,
+      "name": "도브 헤어테라피 샴푸 380ml 2개 (오늘의집 유니레버 BEST 모음전)",
+      "short": "도브 헤어테라피 샴푸 380ml 2개",
+      "price": 7920,
+      "url": "https://store.ohou.se/goods/2415718",
+      "seller": "오늘의집",
+      "network": "ohou",
+      "basis": "오늘의집 유니레버 BEST 모음전 · 쿠폰가 7,920(1개당 3,960원)·리뷰 3,031(4.8) · 에펨코리아 10691025140 00:02·뽐뿌 758967 10:26:07 2출처 (15:0x 뽐뿌 확인)",
+      "keywords": [
+        "도브",
+        "헤어테라피",
+        "샴푸",
+        "모음전"
+      ],
+      "category": "뷰티·욕실",
+      "catId": "beauty",
+      "situation": [
+        "daily"
+      ],
+      "mood": [
+        "fresh"
+      ],
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실"
+    },
+    {
+      "id": "hotdeal-uniqlo-seamless-down-parka",
+      "slug": "uniqlo-seamless-down-parka",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 169000,
+      "discount": 41,
+      "priceNote": "정가 169,000 → 149,000 → 99,000 · 베스트셀러",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/uniqlo-seamless-down-parka.jpg",
+      "affiliate": false,
+      "name": "유니클로 남성 심리스 다운파카 (제품번호 486176)",
+      "short": "유니클로 남성 심리스 다운파카",
+      "price": 99000,
+      "url": "https://www.uniqlo.com/kr/ko/products/E486176-000/00",
+      "seller": "유니클로",
+      "network": "uniqlo",
+      "basis": "유니클로 공홈(제품번호 486176·베스트셀러) · 정가 169,000 → 99,000(41%↓) · 어미새 /fs/217629671 12/25 22:55(추천 16·샀어요 12·댓글 24)·퀘이사존(지름알림 45345129) 2출처 (양이 스캔 예비 193)",
+      "keywords": [
+        "유니클로",
+        "다운파카",
+        "심리스",
+        "패딩"
+      ],
+      "category": "패션·코디",
+      "catId": "fashion",
+      "situation": [
+        "daily",
+        "outing"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디"
+    },
+    {
+      "id": "hotdeal-nuart-dual-handwarmer-6000",
+      "slug": "nuart-dual-handwarmer-6000",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 32000,
+      "discount": 69,
+      "priceNote": "아이보리 · 쿠폰 적용가 · 다른 색상 13,900원 · 무료배송",
+      "rating": 4.7,
+      "reviewCount": 349,
+      "image": "assets/img/living/nuart-dual-handwarmer-6000.jpg",
+      "affiliate": false,
+      "name": "누아트 듀얼 손난로 충전식 자석 분리형 6000mAh (화이트)",
+      "short": "누아트 듀얼 손난로 6000mAh",
+      "price": 9900,
+      "url": "https://brand.naver.com/nuart/products/12633191035",
+      "seller": "네이버",
+      "network": "naver",
+      "basis": "네이버 NUART 브랜드스토어 · 정가 32,000 → 9,900(69%↓)·6,000mAh·리뷰 349(4.7) · 뽐뿌 758951 00:33:32(5,531뷰+)·어미새 /rt 217664134 08:32 2출처",
+      "keywords": [
+        "손난로",
+        "누아트",
+        "충전식손난로",
+        "방한용품"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "outing",
+        "work"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-amio-jerky-8pack",
+      "slug": "amio-jerky-8pack",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 27900,
+      "discount": 24,
+      "priceNote": "선착순 10% 쿠폰가 · 무료배송 · 팩당 2천원대",
+      "rating": 4.91,
+      "reviewCount": 278,
+      "image": "assets/img/living/amio-jerky-8pack.jpg",
+      "affiliate": false,
+      "name": "풀무원 아미오 자연담은 육포 4종 8팩 세트 (사슴·칠면조·닭고기 칼슘·닭고기 유산균)",
+      "short": "풀무원 아미오 자연담은 육포 8팩",
+      "price": 21110,
+      "url": "https://brand.naver.com/amio/products/13660768875",
+      "seller": "네이버",
+      "network": "naver",
+      "basis": "네이버 풀무원아미오 브랜드스토어 · 27,900 → 쿠폰 21,110(24%↓)·리뷰 278(4.91) · 뽐뿌 758781 18:06(9,685뷰)·지름알림 2출처",
+      "keywords": [
+        "강아지간식",
+        "반려동물",
+        "육포",
+        "아미오"
+      ],
+      "category": "반려동물",
+      "catId": "pet",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "pet",
+      "hotdealCategory": "반려동물"
+    },
+    {
+      "id": "hotdeal-morankano-gan-25w-3p",
+      "slug": "morankano-gan-25w-3p",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "3개 세트 · 개당 3,300원 · 무료배송",
+      "rating": 5,
+      "reviewCount": 2,
+      "image": "assets/img/living/morankano-gan-25w-3p.jpg",
+      "affiliate": false,
+      "name": "모란카노 GaN PD 3.0 25W C타입 고속 충전기 3개 (HY-014-25WC1, 화이트)",
+      "short": "모란카노 GaN 25W 충전기 3개",
+      "price": 9900,
+      "url": "https://toss.shopping/t/2802968933",
+      "seller": "토스쇼핑",
+      "network": "toss",
+      "basis": "토스쇼핑 · 25W GaN PD 3.0 충전기 3개 9,900(개당 3,300원) · 뽐뿌 758766 17:28·지름알림 45113833·다사자 2출처",
+      "keywords": [
+        "충전기",
+        "GaN",
+        "고속충전기",
+        "USB-C"
+      ],
+      "category": "가전·디지털",
+      "catId": "appliance",
+      "situation": [
+        "daily",
+        "travel"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털"
+    },
+    {
+      "id": "hotdeal-lezen-mini-humidifier",
+      "slug": "lezen-mini-humidifier",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "선착순 200명 9,800원 조건가 · 무료배송",
+      "rating": 4.75,
+      "reviewCount": 219,
+      "image": "assets/img/living/lezen-mini-humidifier.jpg",
+      "affiliate": false,
+      "name": "르젠 듀웰 미니 가습기 LZHD-MM100 (0.7L·3단 무드등·무소음)",
+      "short": "르젠 듀웰 미니 가습기",
+      "price": 10800,
+      "url": "https://brand.naver.com/lezen/products/13765348449",
+      "seller": "네이버",
+      "network": "naver",
+      "basis": "네이버 르젠 브랜드스토어 · 르젠 듀웰 미니 가습기 10,800(선착 200명 9,800 조건가)·리뷰 219(4.75) · 뽐뿌 758686·다사자 635280 2출처",
+      "keywords": [
+        "가습기",
+        "미니가습기",
+        "르젠",
+        "무드등"
+      ],
+      "category": "가전·디지털",
+      "catId": "appliance",
+      "situation": [
+        "home",
+        "work"
+      ],
+      "mood": [
+        "comfort"
+      ],
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털"
+    },
+    {
+      "id": "hotdeal-vensim-corduroy-pants-set",
+      "slug": "vensim-corduroy-pants-set",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 199000,
+      "discount": 90,
+      "priceNote": "네이버 경유 쿠폰가 · 표시가 24,900원 · 무료배송",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/vensim-corduroy-pants-set.jpg",
+      "affiliate": false,
+      "name": "벤시몽 여성 니팅 코듀로이 스트레치 팬츠 2종 세트",
+      "short": "벤시몽 코듀로이 스트레치 팬츠 2종 세트",
+      "price": 19900,
+      "url": "https://display.cjonstyle.com/p/item/2102468387",
+      "seller": "CJ온스타일",
+      "network": "cjonstyle",
+      "basis": "CJ온스타일 · 최초가 199,000 → 네이버 경유 19,900(90%↓)·표시가 24,900 · 뽐뿌 758706·다사자 635386·지름알림 45083554 2출처",
+      "keywords": [
+        "벤시몽",
+        "코듀로이",
+        "팬츠",
+        "기모바지"
+      ],
+      "category": "패션·코디",
+      "catId": "fashion",
+      "situation": [
+        "daily",
+        "outing"
+      ],
+      "mood": [
+        "comfort"
+      ],
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디"
+    },
+    {
+      "id": "hotdeal-musinsa-mesh-fleece-quarter-zip",
+      "slug": "musinsa-mesh-fleece-quarter-zip",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 49900,
+      "discount": 60,
+      "priceNote": "무신사단독 · 무료배송 · 플리스/뽀글이 2위",
+      "rating": 4.8,
+      "reviewCount": 130,
+      "image": "assets/img/living/musinsa-mesh-fleece-quarter-zip.jpg",
+      "affiliate": false,
+      "name": "무신사 스탠다드 [시티 레저] 메시 플리스 쿼터 집 [그레이] (6719782)",
+      "short": "무신사 스탠다드 메시 플리스 쿼터 집",
+      "price": 19990,
+      "url": "https://www.musinsa.com/products/6719782",
+      "seller": "무신사",
+      "network": "musinsa",
+      "basis": "무신사 · 49,900 → 19,990(60%↓)·후기 4.8(130)·플리스/뽀글이 2위 · 에펨코리아 10686540362·다사자 635307 2출처 (15:05 직접 확인)",
+      "keywords": [
+        "무신사",
+        "플리스",
+        "집업",
+        "아우터"
+      ],
+      "category": "패션·코디",
+      "catId": "fashion",
+      "situation": [
+        "daily",
+        "outing"
+      ],
+      "mood": [
+        "comfort"
+      ],
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디"
+    },
+    {
+      "id": "hotdeal-thinkway-topef-101-keyboard",
+      "slug": "thinkway-topef-101-keyboard",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 79900,
+      "discount": 40,
+      "priceNote": "조건가 · 표시가 52,920원 · 무료배송 · 12/28 출발",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/thinkway-topef-101-keyboard.jpg",
+      "affiliate": false,
+      "name": "씽크웨이 토체프 101 108키 기계식 유무선 키보드",
+      "short": "씽크웨이 토체프 101 기계식 키보드",
+      "price": 47900,
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4810261225",
+      "seller": "G마켓",
+      "network": "gmarket",
+      "basis": "G마켓 · 79,900 → 47,900(40%↓·표시가 52,920원)·'가격인하' · 15:07 직접 확인(52,920원)·양이 93차 통과",
+      "keywords": [
+        "키보드",
+        "기계식키보드",
+        "무선키보드",
+        "씽크웨이"
+      ],
+      "category": "가전·디지털",
+      "catId": "appliance",
+      "situation": [
+        "work",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털"
+    },
+    {
+      "id": "hotdeal-ikeukae-hello-kitty-handwash-2",
+      "slug": "ikeukae-hello-kitty-handwash-2",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 36480,
+      "discount": 56,
+      "priceNote": "조건가 · 표시 쿠폰가 19,710원 · 무료배송 · 내일 도착보장",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/ikeukae-hello-kitty-handwash-2.jpg",
+      "affiliate": false,
+      "name": "아이깨끗해X헬로키티 핸드워시 순향 리필 1.8L×2",
+      "short": "아이깨끗해 헬로키티 핸드워시 리필 1.8L×2",
+      "price": 16110,
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4532629602",
+      "seller": "G마켓",
+      "network": "gmarket",
+      "basis": "G마켓 · 36,480 → 16,110(56%↓·표시 쿠폰가 19,710원)·내일 도착보장 · 15:07 직접 확인 · 양이 93차 통과",
+      "keywords": [
+        "핸드워시",
+        "아이깨끗해",
+        "헬로키티",
+        "리필"
+      ],
+      "category": "뷰티·욕실",
+      "catId": "beauty",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "fresh"
+      ],
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실"
+    },
+    {
+      "id": "hotdeal-signiang75-wipes-20p",
+      "slug": "signiang75-wipes-20p",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 18950,
+      "discount": 16,
+      "priceNote": "쿠폰가 · 무료배송 · 1매당 11.4원",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/signiang75-wipes-20p.jpg",
+      "affiliate": false,
+      "name": "시그니앙75 오션 70매×20팩 캡형 75g 고평량 엠보 아기물티슈",
+      "short": "시그니앙75 오션 아기물티슈 70매×20팩",
+      "price": 15900,
+      "url": "https://item.gmarket.co.kr/Item?goodscode=3094789285",
+      "seller": "G마켓",
+      "network": "gmarket",
+      "basis": "G마켓 · 18,950 → 쿠폰가 15,900(16%↓)·20팩 · 15:07 직접 확인 · 어미새·뽐뿌 758879 2출처",
+      "keywords": [
+        "아기물티슈",
+        "물티슈",
+        "시그니앙",
+        "육아"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-sysmax-drawer-shelf-42300",
+      "slug": "sysmax-drawer-shelf-42300",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "쿠폰가 · 무료배송 · 타이밍 역대최저",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/sysmax-drawer-shelf-42300.jpg",
+      "affiliate": true,
+      "name": "시스맥스 서랍 책꽂이 42300 화이트 (404×210×207mm)",
+      "short": "시스맥스 서랍 책꽂이 42300",
+      "price": 12080,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=11670522",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 · 쿠폰가 12,080(타이밍 역대최저)·무료배송 · 지름알림 45081012(7,784명·3명 구매) 2출처",
+      "keywords": [
+        "책꽂이",
+        "서랍책꽂이",
+        "시스맥스",
+        "수납"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home",
+        "work"
+      ],
+      "mood": [
+        "calm"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-happyone-pocket-hotpack-60",
+      "slug": "happyone-pocket-hotpack-60",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 27300,
+      "discount": 27,
+      "priceNote": "로켓배송 · 1개당 330원 · 역대최저",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/happyone-pocket-hotpack-60.jpg",
+      "affiliate": true,
+      "name": "해피원 전준태 포켓형 핫팩 100g × 60개",
+      "short": "해피원 포켓형 핫팩 100g 60개",
+      "price": 19800,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9122104618",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 · 27,300 → 19,800(27%↓)·1개당 330원·역대최저(로우차트 12/25)·리뷰 2,665 · 어미새 217448980·지름알림 45084117 2출처",
+      "keywords": [
+        "핫팩",
+        "손난로",
+        "방한용품",
+        "대용량"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "outing",
+        "workout"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-pril-dish-soap-grapefruit-2",
+      "slug": "pril-dish-soap-grapefruit-2",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "농카 쿠폰 시 6,130원 · 무료배송 · 평소 핫딜가보다 640원↓",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/pril-dish-soap-grapefruit-2.jpg",
+      "affiliate": true,
+      "name": "프릴 맑은 식초 산뜻한 자몽향 주방세제 1L × 2개",
+      "short": "프릴 맑은 식초 자몽향 주방세제 1L×2",
+      "price": 6600,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9826340008",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 · 6,600(지난 1년 핫딜 3건 중 100%보다 쌈)·평소 핫딜가보다 640원↓ · 지름알림 45174550(1,416명·3명 구매)·어미새 2출처",
+      "keywords": [
+        "주방세제",
+        "프릴",
+        "식초",
+        "자몽향"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "fresh"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-kerasis-clean-note-set",
+      "slug": "kerasis-clean-note-set",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 17900,
+      "discount": 48,
+      "priceNote": "쿠폰+삼성페이 롯데카드 조건가 · 표시 10,070원 · 무료배송",
+      "rating": null,
+      "reviewCount": null,
+      "image": "assets/img/living/kerasis-clean-note-set.jpg",
+      "affiliate": false,
+      "name": "케라시스 클린노트 퓨어코튼 바디로션 500ml×2 + 바디워시 180ml×2",
+      "short": "케라시스 클린노트 바디로션 500ml×2 + 바디워시",
+      "price": 9370,
+      "url": "https://www.lotteon.com/p/product/LO2588254983",
+      "seller": "롯데온",
+      "network": "lotteon",
+      "basis": "롯데온 · 17,900 → 9,370(쿠폰+삼성페이 롯데카드 조건가·표시 10,070원)·총 1,360ml · 뽐뿌 758868 11:32(1,211뷰)·FM 2출처",
+      "keywords": [
+        "케라시스",
+        "바디로션",
+        "바디워시",
+        "클린노트"
+      ],
+      "category": "뷰티·욕실",
+      "catId": "beauty",
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "comfort"
+      ],
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실"
+    },
+    {
+      "id": "hotdeal-2027-wall-calendar",
+      "slug": "2027-wall-calendar",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "배송비 3,000원 별도 · 990원(+300P)",
+      "rating": null,
+      "reviewCount": null,
+      "image": null,
+      "affiliate": false,
+      "name": "2027년 벽걸이 달력 (네이버 스마트스토어 everyday7410)",
+      "short": "2027년 벽걸이 달력",
+      "price": 990,
+      "url": "https://smartstore.naver.com/everyday7410/products/12900453121",
+      "seller": "네이버",
+      "network": "naver",
+      "basis": "네이버 스마트스토어 · 990원+배송 3,000원 · 지름알림 45113607(4,748명)·뽐뿌 758753·다사자 2출처",
+      "keywords": [
+        "달력",
+        "2027년달력",
+        "벽걸이달력",
+        "캘린더"
+      ],
+      "category": "문구",
+      "catId": "stationery",
+      "situation": [
+        "home",
+        "work"
+      ],
+      "mood": [
+        "calm"
+      ],
+      "hotdealCategoryId": "stationery",
+      "hotdealCategory": "문구"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 1,
+    "hotdealCards": 23,
     "livingCategories": 6,
-    "hotdealCategories": 1
+    "hotdealCategories": 6
   }
 }
