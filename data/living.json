@@ -172,7 +172,7 @@
           "id": "living",
           "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제.",
+          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제, 피지 세탁세제.",
           "keywords": [
             "생활",
             "주방",
@@ -187,6 +187,7 @@
             "hotdeal-nuart-dual-handwarmer-6000",
             "hotdeal-snuggle-dryer-sheet-120",
             "hotdeal-sysmax-drawer-shelf-42300",
+            "hotdeal-fiji-moraxella-detergent-2300",
             "hotdeal-signiang75-wipes-20p",
             "hotdeal-happyone-pocket-hotpack-60",
             "hotdeal-memil-pillow-2p"
@@ -265,7 +266,7 @@
           "id": "fashion",
           "label": "패션·코디",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 뉴발란스키즈·유니클로 다운, 푸마 밀레니오 23,000원, 무신사 플리스, 벤시몽 팬츠 세트.",
+          "desc": "오늘의 진짜 핫딜 — 뉴발란스키즈·유니클로 다운, 푸마 밀레니오 23,000원, 무신사 플리스, 벤시몽 팬츠 세트, 휠라 방한 귀마개.",
           "keywords": [
             "패션",
             "코디",
@@ -275,6 +276,7 @@
             "팬츠"
           ],
           "itemIds": [
+            "hotdeal-fila-winter-earmuff-black",
             "hotdeal-vensim-corduroy-pants-set",
             "hotdeal-musinsa-mesh-fleece-quarter-zip",
             "hotdeal-puma-milenio-tech-lt",
@@ -2440,11 +2442,102 @@
       ],
       "hotdealCategoryId": "stationery",
       "hotdealCategory": "문구"
+    },
+    {
+      "id": "hotdeal-fiji-moraxella-detergent-2300",
+      "slug": "fiji-moraxella-detergent-2300",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 30900,
+      "discount": 58,
+      "priceNote": "와우회원가 · 일반 15,900원 · 무료배송",
+      "rating": 5.0,
+      "reviewCount": 9999,
+      "image": "assets/img/living/fiji-moraxella-detergent-2300.jpg",
+      "affiliate": true,
+      "name": "피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필 2.3L",
+      "short": "피지 모락셀라 세탁세제 2.3L",
+      "price": 12850,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8542806480",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26(78781, 일반 최저 15,900/와우 최저 12,850, 2회 등장) + 에펨코리아(10692212748, 14:05) + 어미새(/rt/217700449, 14:31) + 다사자(636757, 14:12). 리뷰 9,999+·평점 5.0. 2026-12-26 15:5x 확인.",
+      "keywords": [
+        "피지",
+        "모락셀라",
+        "세탁세제",
+        "실내건조",
+        "코튼향",
+        "리필",
+        "2.3L",
+        "쿠팡",
+        "골드박스"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home"
+      ],
+      "mood": [
+        "fresh"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
+    },
+    {
+      "id": "hotdeal-fila-winter-earmuff-black",
+      "slug": "fila-winter-earmuff-black",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 15900,
+      "discount": 69,
+      "priceNote": "와우회원가 · 일반 9,400원 · 무료배송",
+      "rating": 4.5,
+      "reviewCount": 1101,
+      "image": "assets/img/living/fila-winter-earmuff-black.jpg",
+      "affiliate": true,
+      "name": "휠라 방한 귀마개 블랙",
+      "short": "휠라 방한 귀마개",
+      "price": 4890,
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7525717109",
+      "seller": "쿠팡",
+      "network": "coupang",
+      "basis": "쿠팡 골드박스 12/26(1845, 일반 역대 최저 9,400/와우 최저 4,890, 3회 등장, 12:31 기준 60% 판매) + 다사자(636772, 14:43, 화이트 4,990원 표기 참고). 리뷰 1,101·평점 4.5. 2026-12-26 15:5x 확인.",
+      "keywords": [
+        "휠라",
+        "방한귀마개",
+        "귀마개",
+        "겨울방한",
+        "블랙",
+        "쿠팡",
+        "골드박스"
+      ],
+      "category": "패션·코디",
+      "catId": "fashion",
+      "situation": [
+        "outing",
+        "daily"
+      ],
+      "mood": [
+        "reassure"
+      ],
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 23,
+    "hotdealCards": 25,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
