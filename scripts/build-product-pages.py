@@ -19,6 +19,8 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from PIL import Image
@@ -36,7 +38,7 @@ OG_WIDTH = 800
 OG_RATIO = 1.91                 # 카톡·X 미리보기 큰 카드 비율 (1.91:1)
 OG_HEIGHT = round(OG_WIDTH / OG_RATIO)   # 419
 OG_QUALITY = 86
-LASTMOD = "2026-12-21"
+KST = timezone(timedelta(hours=9))
 
 # 상품 ID는 주소·파일 이름으로 그대로 쓴다(hair_essence의 밑줄 포함)
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
@@ -143,13 +145,53 @@ def image_size(path: Path) -> tuple[int, int]:
         return im.size
 
 
+def _url_to_file(loc: str) -> str | None:
+    """sitemap <loc> → 저장소 안의 실제 파일 경로(상대 경로)."""
+    if not loc.startswith(BASE):
+        return None
+    rel = loc[len(BASE):]
+    if rel == "":
+        return "index.html"
+    if rel.endswith("/"):
+        rel += "index.html"
+    return rel
+
+
+def _last_modified(path: str) -> str | None:
+    """그 파일의 실제 마지막 수정일(KST, YYYY-MM-DD).
+
+    git 이력이 있으면 그 파일을 마지막으로 바꾼 커밋 날짜를 쓴다. 아직 커밋하지 않은
+    변경이 작업트리에 있으면 오늘 날짜(KST). git 을 쓸 수 없으면 None(기존 값 유지).
+    """
+    if not (ROOT / path).is_file():
+        return None
+    try:
+        dirty = subprocess.run(
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--", path],
+            capture_output=True, text=True, check=False,
+        ).stdout.strip()
+        if dirty:
+            return datetime.now(KST).strftime("%Y-%m-%d")
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct", "--", path],
+            capture_output=True, text=True, check=False,
+        ).stdout.strip()
+    except OSError:
+        return None
+    if not out.isdigit():
+        return None
+    return datetime.fromtimestamp(int(out), KST).strftime("%Y-%m-%d")
+
+
 def update_sitemap() -> int:
-    """sitemap.xml 에서 /s/·/p/ 항목을 걷어낸다(다시 넣지 않는다).
+    """sitemap.xml 에서 /s/·/p/ 항목을 걷어내고, 남은 27개 URL의 lastmod를 실제 수정일로 맞춘다.
 
     /s/{세트ID}.html·/p/{상품ID}.html 는 <meta name="robots" content="noindex,follow"> 와
     0초 리다이렉트를 가진 공유 미리보기 페이지라 색인 대상이 아니다. sitemap에 남기면
     Search Console에 '제출된 URL에 noindex 태그가 있음'으로 대량 보고되므로, sitemap에는
     색인 가능한 페이지(홈·about·privacy·ad·living·posts)만 둔다(2026-12-27).
+    lastmod 는 고정 상수(2026-12-21)로 다시 되돌리지 않고, URL에 해당하는 파일의
+    git 마지막 커밋 날짜(커밋 전 변경은 오늘)로 매번 다시 계산한다(2026-12-27).
     """
     text = SITEMAP.read_text(encoding="utf-8") if SITEMAP.is_file() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -161,6 +203,14 @@ def update_sitemap() -> int:
     text = re.sub(r"\n?[ \t]*<url><loc>[^<]*/(?:s|p)/[^<]*</loc>[^\n]*</url>", "", text)
     # 닫는 태그 앞 빈 줄 정리
     text = re.sub(r"\n{3,}</urlset>", "\n</urlset>", text)
+
+    def refresh(m: re.Match) -> str:
+        loc, old = m.group(1), m.group(2)
+        path = _url_to_file(loc)
+        new = _last_modified(path) if path else None
+        return f"<loc>{loc}</loc><lastmod>{new or old}</lastmod>"
+
+    text = re.sub(r"<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>", refresh, text)
     SITEMAP.write_text(text, encoding="utf-8")
     return len(re.findall(r"<loc>", text))
 
