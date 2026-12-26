@@ -101,7 +101,7 @@
       meta.push(sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크'));
       if (item.rating) meta.push('평점 ' + item.rating);
       if (item.reviewCount) meta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
-      meta.push(item.checkedAt ? (item.checkedAt + ' 확인') : '원본 목록 기준');
+      if (item.checkedAt) meta.push(item.checkedAt + ' 확인');
     }
     if (meta.length) head.appendChild(el('p', 'plcard-meta', meta.join(' · ')));
     top.appendChild(head);

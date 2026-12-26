@@ -296,7 +296,7 @@
     var pmeta = [sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크')];
     if (item.rating) pmeta.push('평점 ' + item.rating);
     if (item.reviewCount) pmeta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
-    pmeta.push(item.checkedAt ? (item.checkedAt + ' 확인') : '원본 목록 기준');
+    if (item.checkedAt) pmeta.push(item.checkedAt + ' 확인');
     pbody.appendChild(el('p', 'read-product-meta', pmeta.join(' · ')));
 
     var plinks = el('div', 'read-product-links');

@@ -718,7 +718,6 @@
     body.appendChild(el('span', 'pick-name', item.name));
     var seller = item.seller || '쿠팡';
     body.appendChild(el('span', 'pick-seller', item.affiliate === false ? seller : seller + ' · 제휴 링크'));
-    if (entry && entry.match) body.appendChild(el('span', 'pick-note', entry.match));
     a.appendChild(body);
 
     var right = el('span', 'pick-right');
@@ -1409,7 +1408,7 @@
       id: id, type: axis, solo: true,
       name: item.name,
       keyMain: item.short || item.name,
-      keySub: '세트에 묶이지 않은 단품 상품',
+      keySub: '한 가지 상품만으로 완성한 스타일',
       hook: item.name,
       why: item.note || '',
       items: [{ id: item.id, key: true }],
@@ -1924,7 +1923,7 @@
     if (item.rating) meta.push('평점 ' + item.rating);
     if (item.ratingNote) meta.push(item.ratingNote);
     if (item.reviewCount) meta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
-    meta.push(item.checkedAt ? (item.checkedAt + ' 확인') : '원본 목록 기준');
+    if (item.checkedAt) meta.push(item.checkedAt + ' 확인');
     body.appendChild(el('p', 'lcard-meta', meta.join(' · ')));
 
     if (item.angle) body.appendChild(el('p', 'lcard-angle', item.angle));
