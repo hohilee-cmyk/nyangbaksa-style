@@ -172,7 +172,7 @@
           "id": "living",
           "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제, 피지 세탁세제.",
+          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제, 피지 세탁세제, 이너홈 니트릴장갑.",
           "keywords": [
             "생활",
             "주방",
@@ -188,6 +188,7 @@
             "hotdeal-snuggle-dryer-sheet-120",
             "hotdeal-sysmax-drawer-shelf-42300",
             "hotdeal-fiji-moraxella-detergent-2300",
+            "hotdeal-innerhome-nitrile-gloves-300",
             "hotdeal-signiang75-wipes-20p",
             "hotdeal-happyone-pocket-hotpack-60",
             "hotdeal-memil-pillow-2p"
@@ -2533,11 +2534,55 @@
       ],
       "hotdealCategoryId": "fashion",
       "hotdealCategory": "패션·코디"
+    },
+    {
+      "id": "hotdeal-innerhome-nitrile-gloves-300",
+      "slug": "innerhome-nitrile-gloves-300",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-26",
+      "checkedAt": "2026-12-26",
+      "linkCheckedAt": "2026-12-26",
+      "origPrice": 19800,
+      "discount": 34,
+      "priceNote": "쿠폰 적용가 · 톡딜가 13,900원 · 정가 19,800원 · 무료배송 · 12/28 23:59까지",
+      "image": "assets/img/living/innerhome-nitrile-gloves-300.jpg",
+      "affiliate": false,
+      "name": "이너홈 식품용 니트릴장갑 300매 (흰색/검정)",
+      "short": "이너홈 식품용 니트릴장갑 300매",
+      "price": 13110,
+      "url": "https://store.kakao.com/brandinomarket/products/267044267",
+      "seller": "카카오 톡딜",
+      "network": "kakao",
+      "basis": "카카오 톡딜 12/26(267044267, 정가 19,800 → 톡딜가 13,900 → 쿠폰 적용 최대혜택가 13,110원·1개당 4,370원·무료배송·리뷰 787·재고 있음, 17:2x 직접 확인) + 퀘이사존(지름알림 45250900, 22시간 전·1,159명) + 에펨코리아(10691632260, 09:04, 추천 3). 2026-12-26 17:2x 확인.",
+      "keywords": [
+        "이너홈",
+        "니트릴장갑",
+        "일회용장갑",
+        "주방장갑",
+        "위생장갑",
+        "300매",
+        "카카오",
+        "톡딜"
+      ],
+      "category": "생활·주방",
+      "catId": "living",
+      "situation": [
+        "home",
+        "kitchen"
+      ],
+      "mood": [
+        "fresh"
+      ],
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 25,
+    "hotdealCards": 26,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
