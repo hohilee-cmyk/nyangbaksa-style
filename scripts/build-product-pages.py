@@ -11,7 +11,7 @@ og:* 메타에 담은 정적 HTML을 만들어 두고, 사람이 열면 ../?p={�
 - 출력:
     p/{상품ID}.html               상품별 직링크 페이지 (og 메타 + ../?p= 리다이렉트)
     assets/img/og/p-{상품ID}.jpg  상품 사진을 800px 폭 JPG로 변환 (사진이 있는 상품만)
-    sitemap.xml                    /s/ 212개 · /p/ 196개 항목 추가(기존 다른 항목은 유지)
+    sitemap.xml                    /s/·/p/ 항목은 넣지 않는다(noindex 리다이렉트 페이지라 색인 대상이 아님) — 기존에 남아 있으면 걷어낸다
 - 상품·가격·링크가 바뀌면 다시 실행:  python3 scripts/build-product-pages.py
 """
 from __future__ import annotations
@@ -143,25 +143,23 @@ def image_size(path: Path) -> tuple[int, int]:
         return im.size
 
 
-def update_sitemap(set_ids: list[str], product_ids: list[str]) -> int:
-    """sitemap.xml 에서 기존 /s/·/p/ 항목을 새로 만들고 나머지 항목은 그대로 둔다."""
+def update_sitemap() -> int:
+    """sitemap.xml 에서 /s/·/p/ 항목을 걷어낸다(다시 넣지 않는다).
+
+    /s/{세트ID}.html·/p/{상품ID}.html 는 <meta name="robots" content="noindex,follow"> 와
+    0초 리다이렉트를 가진 공유 미리보기 페이지라 색인 대상이 아니다. sitemap에 남기면
+    Search Console에 '제출된 URL에 noindex 태그가 있음'으로 대량 보고되므로, sitemap에는
+    색인 가능한 페이지(홈·about·privacy·ad·living·posts)만 둔다(2026-12-27).
+    """
     text = SITEMAP.read_text(encoding="utf-8") if SITEMAP.is_file() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n'
     )
-    # 이전에 넣은 /s/·/p/ 항목만 걷어낸다
-    text = re.sub(r"\n?[ \t]*<url><loc>[^<]*/(?:s|p)/[^<]*</loc>[^\n]*</url>", "", text)
-    lines = []
-    for sid in set_ids:
-        lines.append(f"  <url><loc>{BASE}s/{sid}.html</loc><lastmod>{LASTMOD}</lastmod></url>")
-    for pid in product_ids:
-        lines.append(f"  <url><loc>{BASE}p/{pid}.html</loc><lastmod>{LASTMOD}</lastmod></url>")
-    block = "\n".join(lines)
-    if "</urlset>" in text:
-        text = text.replace("</urlset>", block + "\n</urlset>", 1)
-    else:
+    if "</urlset>" not in text:
         raise SystemExit("sitemap.xml 에 </urlset> 가 없습니다")
-    # 마지막 닫는 태그 앞 빈 줄 정리
+    # 이전에 넣은 /s/·/p/ 항목을 걷어낸다(다른 항목은 그대로 둔다)
+    text = re.sub(r"\n?[ \t]*<url><loc>[^<]*/(?:s|p)/[^<]*</loc>[^\n]*</url>", "", text)
+    # 닫는 태그 앞 빈 줄 정리
     text = re.sub(r"\n{3,}</urlset>", "\n</urlset>", text)
     SITEMAP.write_text(text, encoding="utf-8")
     return len(re.findall(r"<loc>", text))
@@ -253,13 +251,11 @@ def main() -> int:
             old.unlink()
             print(f"  removed stale assets/img/og/{old.name}")
 
-    set_ids = sorted(str(l.get("id")) for l in looks if l.get("id"))
-    product_ids = sorted(seen)
-    total_urls = update_sitemap(set_ids, product_ids)
+    total_urls = update_sitemap()
 
     print(f"상품 페이지: {len(generated)}개 (코디·뷰티 {len(items)} + 생활·핫딜 {len(living_items)})")
     print(f"  og 이미지 변환 {converted}개 · 세트 모델 컷 대체 {fallback_look}개 · 홈 대표 이미지 대체 {fallback_home}개")
-    print(f"  sitemap.xml: <loc> {total_urls}개 (s/ {len(set_ids)} + p/ {len(product_ids)} 포함)")
+    print(f"  sitemap.xml: <loc> {total_urls}개 (색인 대상만 — /s/·/p/ 제외)")
     return 0
 
 

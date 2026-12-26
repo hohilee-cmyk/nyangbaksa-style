@@ -1724,8 +1724,8 @@
       "name": "온핏 상황·감정 검색용 유사어 사전 (검색 단어 DB 수준 확대판)",
       "version": "2026-12-22",
       "source": {
-        "indexUrl": "https://hohilee-cmyk.github.io/nyangbaksa-style/data/index.json",
-        "looksUrl": "https://hohilee-cmyk.github.io/nyangbaksa-style/data/looks.json",
+        "indexUrl": "http://onfit.kro.kr/data/index.json",
+        "looksUrl": "http://onfit.kro.kr/data/looks.json",
         "indexUpdated": "2026-12-20",
         "looksSets": 212,
         "moodKeys": 8,
