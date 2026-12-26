@@ -1,4 +1,4 @@
-/* 온핏 ONFIT — 생활 37종 장단점 페이지 (/living/)
+/* 온핏 ONFIT — 생활 33종 장단점 페이지 (/living/)
    ─────────────────────────────────────────────────────────────────────────────
    읽는 데이터: ../data/living-pros-cons.json (장단점 초안) + ../data/living.json (상품명·가격·사진·링크)
    · 상품명·가격·사진·제휴 링크는 living.json 값만 쓴다(화면에서 값을 만들지 않는다).
@@ -281,7 +281,8 @@
       (living.tabs || []).forEach(function (t) { if (t.id === 'living') tab = t; });
       state.cats = (tab && tab.categories || []).map(function (c) { return { id: c.id, label: c.label }; });
       state.byId = byId;
-      state.items = (pros.items || []).filter(function (e) { return e && e.id; });
+      /* 이 페이지는 생활 탭 상품만 다룬다 — living-pros-cons.json 에 함께 담긴 핫딜 항목(hotdeal-*)은 뺀다 */
+      state.items = (pros.items || []).filter(function (e) { return e && e.id && e.id.indexOf('living-') === 0; });
       buildChips();
       render();
     }).catch(function () {

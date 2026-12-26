@@ -92,7 +92,7 @@ a{color:var(--accent-ink)}
 }
 .hero-copy{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 20px;color:#fff}
 .hero-kicker{margin:0 0 7px;font-size:11px;letter-spacing:.18em;font-weight:800;opacity:.92}
-.hero-line{margin:0;font-size:27px;line-height:1.24;letter-spacing:-.03em;font-weight:800;text-shadow:0 2px 16px rgba(0,0,0,.28)}
+.hero-line{margin:0;font-size:27px;line-height:1.24;letter-spacing:-.03em;font-weight:800;text-shadow:0 2px 16px rgba(0,0,0,.28);word-break:keep-all;overflow-wrap:anywhere}
 .hero-hook{margin:8px 0 0;font-size:14.5px;line-height:1.5;opacity:.96;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .hero-btn{
   display:inline-block;margin:15px 0 0;padding:0 20px;min-height:46px;line-height:46px;
@@ -289,9 +289,9 @@ a{color:var(--accent-ink)}
 .shot--wide .shot-cap{position:static;margin:0;padding:8px 12px;background:none;color:var(--muted);font-size:10.5px;border-radius:0}
 .look-body{padding:15px 16px 18px}
 .look-kicker{margin:0;font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--accent-ink)}
-.look-title{margin:6px 0 0;font-size:24px;line-height:1.26;letter-spacing:-.035em;font-weight:800}
-.look-hook{margin:7px 0 0;font-size:15px;line-height:1.45;font-weight:800;color:var(--sage)}
-.look-name{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:.01em}
+.look-title{margin:6px 0 0;font-size:24px;line-height:1.26;letter-spacing:-.035em;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+.look-hook{margin:7px 0 0;font-size:15px;line-height:1.45;font-weight:800;color:var(--sage);word-break:keep-all;overflow-wrap:anywhere}
+.look-name{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
 
 /* ── 세트 아래 짧은 이야기 3칸(스토리 탭) — 2026-12-22 가독성 개선 ──
    첫 문장(질문 훅)은 굵은 리드로 앞세우고, 긴 글은 세 줄로 접어 [더 읽기] 버튼으로 펼친다. */
@@ -1006,10 +1006,10 @@ a.tab{display:inline-flex;align-items:center;text-decoration:none;line-height:1.
 .lv-f-point--pro .lv-pt-icon{background:#5f7360}
 .lv-f-point--con .lv-pt-icon{background:var(--rose)}
 .lv-pt-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lv-f-foot{margin-top:5px;display:flex;align-items:center;gap:10px;justify-content:space-between}
-.lv-f-cta{flex:1 1 auto;min-height:48px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--rose);color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-align:center;line-height:1.3}
+.lv-f-foot{margin-top:5px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;justify-content:space-between}
+.lv-f-cta{flex:1 1 200px;min-width:0;min-height:48px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--rose);color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-align:center;line-height:1.3}
 .lv-f-cta:active{background:var(--accent-ink)}
-.lv-f-price{flex:0 0 auto;text-align:right;line-height:1.3}
+.lv-f-price{flex:0 1 auto;min-width:0;max-width:100%;margin-left:auto;text-align:right;line-height:1.3}
 .lv-f-price b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .lv-f-price span{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;margin-top:2px}
 .lv-more-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 8px}

@@ -1070,11 +1070,13 @@
     head.appendChild(buildShareBtn(look));
     body.appendChild(head);
     /* 카드 맨 윗줄 = 관찰·테크닉 한 문장, 그 아래 작은 줄 = 그게 통하는 상황·기분 */
-    body.appendChild(el('h3', 'look-title', look.keyMain || look.hook || look.name));
+    var cardTitle = look.keyMain || look.hook || look.name || '';
+    body.appendChild(el('h3', 'look-title', cardTitle));
     if (look.keySub) body.appendChild(el('p', 'look-hook', look.keySub));
     else if (look.hook) body.appendChild(el('p', 'look-hook', look.hook));
-    /* 룩 이름은 스타일 카드에서만 작게 남긴다 — 뷰티 룩 이름은 서브 상황 문장과 같은 말이 된다 */
-    if (look.type !== 'beauty' && look.keyMain && look.name) body.appendChild(el('p', 'look-name', look.name));
+    /* 룩 이름은 스타일 카드에서만 작게 남긴다 — 뷰티 룩 이름은 서브 상황 문장과 같은 말이 된다.
+       제목(.look-title)과 같은 말이면 제목이 두 줄로 겹쳐 보이므로 다시 적지 않는다 */
+    if (look.type !== 'beauty' && look.name && look.name !== cardTitle) body.appendChild(el('p', 'look-name', look.name));
     var picks = el('ul', 'picks');
     var total = 0;
     var pricedCount = 0;
@@ -2133,8 +2135,8 @@
 
     var head = el('div', 'lv-head');
     var headL = el('div', 'lv-head-l');
-    headL.appendChild(el('p', 'lv-kicker', 'ONFIT LIVING · 오늘의 1위'));
-    headL.appendChild(el('h2', 'lv-title', '카테고리 1위만, 매일 돌아가며'));
+    headL.appendChild(el('p', 'lv-kicker', 'ONFIT LIVING · 오늘의 추천'));
+    headL.appendChild(el('h2', 'lv-title', '생활용품 여섯 칸, 매일 하나씩'));
     head.appendChild(headL);
     head.appendChild(el('span', 'lv-date', kstTodayLabel()));
     host.appendChild(head);
