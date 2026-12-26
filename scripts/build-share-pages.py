@@ -263,8 +263,9 @@ def main() -> int:
         if old.stem not in ids:
             old.unlink()
             print(f"  removed stale s/{old.name}")
+    # post-*(글 OG)·p-*(상품 페이지 OG, build-product-pages.py 산출물)는 세트 목록과 무관하므로 보존
     for old in OG_DIR.glob("*.jpg"):
-        if old.name not in keep_og and not old.name.startswith("post-"):
+        if old.name not in keep_og and not old.name.startswith(("post-", "p-")):
             old.unlink()
             print(f"  removed stale assets/img/og/{old.name}")
 
