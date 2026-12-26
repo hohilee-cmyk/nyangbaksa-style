@@ -169,45 +169,27 @@
       },
       "categories": [
         {
-          "id": "appliance",
-          "label": "가전·디지털",
+          "id": "living",
+          "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 샥즈 오픈도트 2·앤커 슬립 A20 이어폰, 르젠 미니 가습기, 모란카노 25W 충전기 3개, 씽크웨이 키보드.",
+          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제.",
           "keywords": [
-            "가전",
-            "디지털",
-            "이어폰",
-            "가습기",
-            "충전기",
-            "키보드"
+            "생활",
+            "주방",
+            "베개",
+            "핫팩",
+            "손난로",
+            "물티슈",
+            "주방세제"
           ],
           "itemIds": [
-            "hotdeal-anker-sleep-a20",
-            "hotdeal-shokz-opendot-2-e320",
-            "hotdeal-morankano-gan-25w-3p",
-            "hotdeal-lezen-mini-humidifier",
-            "hotdeal-thinkway-topef-101-keyboard"
-          ]
-        },
-        {
-          "id": "fashion",
-          "label": "패션·코디",
-          "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 뉴발란스키즈·유니클로 다운, 푸마 밀레니오 23,000원, 무신사 플리스, 벤시몽 팬츠 세트.",
-          "keywords": [
-            "패션",
-            "코디",
-            "운동화",
-            "패딩",
-            "플리스",
-            "팬츠"
-          ],
-          "itemIds": [
-            "hotdeal-newbalance-kids-down-jumper",
-            "hotdeal-puma-milenio-tech-lt",
-            "hotdeal-uniqlo-seamless-down-parka",
-            "hotdeal-vensim-corduroy-pants-set",
-            "hotdeal-musinsa-mesh-fleece-quarter-zip"
+            "hotdeal-pril-dish-soap-grapefruit-2",
+            "hotdeal-nuart-dual-handwarmer-6000",
+            "hotdeal-snuggle-dryer-sheet-120",
+            "hotdeal-sysmax-drawer-shelf-42300",
+            "hotdeal-signiang75-wipes-20p",
+            "hotdeal-happyone-pocket-hotpack-60",
+            "hotdeal-memil-pillow-2p"
           ]
         },
         {
@@ -224,34 +206,10 @@
             "핸드워시"
           ],
           "itemIds": [
-            "hotdeal-kiehl-barrier-cream-125",
             "hotdeal-dove-hairtherapy-shampoo-380",
+            "hotdeal-kerasis-clean-note-set",
             "hotdeal-ikeukae-hello-kitty-handwash-2",
-            "hotdeal-kerasis-clean-note-set"
-          ]
-        },
-        {
-          "id": "living",
-          "label": "생활·주방",
-          "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 메밀 베개, 스너글 드라이시트, 해피원 핫팩, 누아트 손난로, 시그니앙75 물티슈, 시스맥스 책꽂이, 프릴 주방세제.",
-          "keywords": [
-            "생활",
-            "주방",
-            "베개",
-            "핫팩",
-            "손난로",
-            "물티슈",
-            "주방세제"
-          ],
-          "itemIds": [
-            "hotdeal-memil-pillow-2p",
-            "hotdeal-snuggle-dryer-sheet-120",
-            "hotdeal-nuart-dual-handwarmer-6000",
-            "hotdeal-signiang75-wipes-20p",
-            "hotdeal-sysmax-drawer-shelf-42300",
-            "hotdeal-happyone-pocket-hotpack-60",
-            "hotdeal-pril-dish-soap-grapefruit-2"
+            "hotdeal-kiehl-barrier-cream-125"
           ]
         },
         {
@@ -280,6 +238,48 @@
           ],
           "itemIds": [
             "hotdeal-2027-wall-calendar"
+          ]
+        },
+        {
+          "id": "appliance",
+          "label": "가전·디지털",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 샥즈 오픈도트 2·앤커 슬립 A20 이어폰, 르젠 미니 가습기, 모란카노 25W 충전기 3개, 씽크웨이 키보드.",
+          "keywords": [
+            "가전",
+            "디지털",
+            "이어폰",
+            "가습기",
+            "충전기",
+            "키보드"
+          ],
+          "itemIds": [
+            "hotdeal-morankano-gan-25w-3p",
+            "hotdeal-lezen-mini-humidifier",
+            "hotdeal-thinkway-topef-101-keyboard",
+            "hotdeal-anker-sleep-a20",
+            "hotdeal-shokz-opendot-2-e320"
+          ]
+        },
+        {
+          "id": "fashion",
+          "label": "패션·코디",
+          "kind": "몰 분류",
+          "desc": "오늘의 진짜 핫딜 — 뉴발란스키즈·유니클로 다운, 푸마 밀레니오 23,000원, 무신사 플리스, 벤시몽 팬츠 세트.",
+          "keywords": [
+            "패션",
+            "코디",
+            "운동화",
+            "패딩",
+            "플리스",
+            "팬츠"
+          ],
+          "itemIds": [
+            "hotdeal-vensim-corduroy-pants-set",
+            "hotdeal-musinsa-mesh-fleece-quarter-zip",
+            "hotdeal-puma-milenio-tech-lt",
+            "hotdeal-uniqlo-seamless-down-parka",
+            "hotdeal-newbalance-kids-down-jumper"
           ]
         }
       ],
