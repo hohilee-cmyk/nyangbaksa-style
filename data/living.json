@@ -184,7 +184,8 @@
             "hotdeal-royallife-toilet-paper-60",
             "hotdeal-myhot-handwarmer-40",
             "hotdeal-yejimiin-long-liner-323",
-            "hotdeal-roroboa-pook-pot-12l"
+            "hotdeal-roroboa-pook-pot-12l",
+            "hotdeal-trio-dish-detergent-14kg"
           ]
         },
         {
@@ -242,7 +243,6 @@
           ],
           "itemIds": [
             "hotdeal-amd-ryzen-7800x3d-multipack",
-            "hotdeal-dyson-digital-slim-630942",
             "hotdeal-galaxy-buds-core-sm-r410",
             "hotdeal-bose-qc-ultra-sandstone"
           ]
@@ -1601,51 +1601,6 @@
       "hotdealCategory": "가전·디지털"
     },
     {
-      "id": "hotdeal-dyson-digital-slim-630942",
-      "slug": "dyson-digital-slim-630942",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "dealDate": "2026-12-27",
-      "checkedAt": "2026-12-27",
-      "linkCheckedAt": "2026-12-27",
-      "origPrice": 599000,
-      "discount": 54,
-      "priceNote": "골드박스 와우회원가 275,820원 (캐시적립 3만원 포함 체감가 245,820원) · 일반회원가 310,820원 · 정가 599,000원",
-      "rating": 5.0,
-      "reviewCount": 219,
-      "image": "assets/img/living/dyson-digital-slim-630942.jpg",
-      "affiliate": true,
-      "name": "다이슨 디지털 슬림 청소기, 니켈 + 니켈, 630942-01",
-      "short": "다이슨 디지털 슬림 무선청소기 (니켈)",
-      "price": 275820,
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9785447536",
-      "seller": "쿠팡",
-      "network": "coupang",
-      "basis": "쿠팡 골드박스(2026-12-27) · 와우회원가 275,820원(캐시적립 3만원 체감가 245,820원) · 일반회원가 310,820원(역대 골드박스 일반가 최저) · 정가 599,000원(54%↓) · 쿠팡 리뷰 219개·평점 5.0 · 골드박스·네이버 카페(핫딜킹·핫딜연구소) 2출처 (2026-12-27 확인)",
-      "keywords": [
-        "다이슨",
-        "디지털슬림",
-        "무선청소기",
-        "청소기",
-        "630942",
-        "가전",
-        "골드박스"
-      ],
-      "category": "가전·디지털",
-      "catId": "appliance",
-      "situation": [
-        "home",
-        "daily"
-      ],
-      "mood": [
-        "ease"
-      ],
-      "hotdealCategoryId": "appliance",
-      "hotdealCategory": "가전·디지털"
-    },
-    {
       "id": "hotdeal-galaxy-buds-core-sm-r410",
       "slug": "galaxy-buds-core-sm-r410",
       "axis": "hotdeal",
@@ -1904,7 +1859,7 @@
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 11,
+    "hotdealCards": 10,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
