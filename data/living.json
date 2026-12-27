@@ -181,7 +181,8 @@
             "두루마리"
           ],
           "itemIds": [
-            "hotdeal-royallife-toilet-paper-60"
+            "hotdeal-royallife-toilet-paper-60",
+            "hotdeal-myhot-handwarmer-40"
           ]
         },
         {
@@ -197,7 +198,8 @@
             "가그린"
           ],
           "itemIds": [
-            "hotdeal-garglin-advanced-zero-5p"
+            "hotdeal-garglin-advanced-zero-5p",
+            "hotdeal-homevaccine-magicfoam-2p"
           ]
         },
         {
@@ -1685,11 +1687,82 @@
       ],
       "hotdealCategoryId": "appliance",
       "hotdealCategory": "가전·디지털"
+    },
+    {
+      "id": "hotdeal-myhot-handwarmer-40",
+      "name": "[2026년 최신 제조] 마이핫 주머니난로 90g × 40개 국내 제조 핫팩 손난로",
+      "short": "마이핫 주머니난로 90g 40개",
+      "price": 12190,
+      "origPrice": 13100,
+      "discount": 7,
+      "priceNote": "조건가 12,190원 · 페이지 표시 판매가 13,100원 · 무료배송 (12/29 도착예정 · 지속 15시간)",
+      "url": "https://www.lotteon.com/p/product/LO2845098011",
+      "image": "assets/img/living/myhot-handwarmer-40.jpg",
+      "seller": "롯데온 (주식회사 서울홈쇼핑)",
+      "affiliate": false,
+      "network": "lotteon",
+      "linkCheckedAt": "2026-12-27",
+      "checkedAt": "2026-12-27",
+      "dealDate": "2026-12-27",
+      "basis": "HD-1223-205 (105차 스캔) · 어미새 217789343 + 다사자 637148 + 지름알림 45421369 · 역대최저 12,190원 (직전 12,240원 · 쿠팡 12,880원) · 2026-12-27 롯데온 확인",
+      "keywords": [
+        "마이핫",
+        "핫팩",
+        "주머니난로",
+        "손난로",
+        "방한",
+        "겨울"
+      ],
+      "slug": "myhot-handwarmer-40",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "외출·출퇴근·야외활동 겨울 보온",
+      "mood": "실속 특가"
+    },
+    {
+      "id": "hotdeal-homevaccine-magicfoam-2p",
+      "name": "홈백신 매직폼 욕실세정제 500ml × 2개 + 손소독티슈 20매 증정",
+      "short": "홈백신 매직폼 욕실세정제 2개+티슈",
+      "price": 11640,
+      "origPrice": 19900,
+      "discount": 42,
+      "priceNote": "삼성페이 조건가 11,640원 · 페이지 표시 판매가 19,900원 · 무료배송 (애경산업 본사직영 · 1일 최대 2개)",
+      "url": "https://www.lotteon.com/p/product/LO2802934067",
+      "image": "assets/img/living/homevaccine-magicfoam-2p.jpg",
+      "seller": "롯데온 (애경산업 본사직영)",
+      "affiliate": false,
+      "network": "lotteon",
+      "linkCheckedAt": "2026-12-27",
+      "checkedAt": "2026-12-27",
+      "dealDate": "2026-12-27",
+      "basis": "HD-1223-206 (105차 스캔) · 뽐뿌 759090 + 다사자 637167 + 지름알림 · 종전 2개 최저 12,490원 대비 850원↓ + 손소독티슈 20매 증정 · 2026-12-27 롯데온 확인",
+      "keywords": [
+        "홈백신",
+        "매직폼",
+        "욕실세정제",
+        "화장실청소",
+        "애경"
+      ],
+      "slug": "homevaccine-magicfoam-2p",
+      "category": "뷰티·욕실",
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "물때·변기 거품형 간편 욕실 청소",
+      "mood": "살림 특가"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 5,
+    "hotdealCards": 7,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
