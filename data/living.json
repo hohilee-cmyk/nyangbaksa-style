@@ -243,7 +243,8 @@
           "itemIds": [
             "hotdeal-amd-ryzen-7800x3d-multipack",
             "hotdeal-dyson-digital-slim-630942",
-            "hotdeal-galaxy-buds-core-sm-r410"
+            "hotdeal-galaxy-buds-core-sm-r410",
+            "hotdeal-bose-qc-ultra-sandstone"
           ]
         },
         {
@@ -1856,11 +1857,54 @@
       "linkCheckedAt": "2026-12-28",
       "summary": "에펨코리아·뽐뿌·어미새 독립 3출처 확인. 14kg 대용량 무료배송, 삼성페이 롯데카드·첫구매 조건 시 11,510원(쿠폰가 12,370원).",
       "reason": "1kg당 약 822원 수준으로 최근 2개월 커뮤니티 최저 수준이에요."
+    },
+    {
+      "id": "hotdeal-bose-qc-ultra-sandstone",
+      "name": "보스(BOSE) QC 울트라 헤드폰 1세대 샌드스톤 (정품)",
+      "short": "보스 QC 울트라 1세대 샌드스톤",
+      "price": 309000,
+      "origPrice": 499000,
+      "discount": "38%",
+      "priceNote": "정가 499,000원에서 19만 원 쿠폰 적용가(샌드스톤 한정·무료배송·판매자 로켓 · 구매 전 보스코리아 공식 A/S 여부 확인 권장)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7662468776",
+      "image": "assets/img/living/bose-qc-ultra-sandstone.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-28",
+      "checkedAt": "2026-12-28",
+      "dealDate": "2026-12-28",
+      "basis": "퀘이사존 2011808(12-28 05:28) + 아카라이브 193552242(4,020뷰·댓글 15) + FM코리아 10696518352(추천 28·댓글 53) 독립 3출처 · 딜키피디아 최저가 309,000원 확인(2026-12-28 06:23 KST)",
+      "keywords": [
+        "보스",
+        "BOSE",
+        "QC 울트라",
+        "헤드폰",
+        "노이즈캔슬링",
+        "샌드스톤",
+        "무선헤드폰"
+      ],
+      "slug": "bose-qc-ultra-sandstone",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": [
+        "home",
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "catId": "appliance"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 10,
+    "hotdealCards": 11,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
