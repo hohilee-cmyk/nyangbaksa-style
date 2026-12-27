@@ -238,7 +238,8 @@
           ],
           "itemIds": [
             "hotdeal-amd-ryzen-7800x3d-multipack",
-            "hotdeal-dyson-digital-slim-630942"
+            "hotdeal-dyson-digital-slim-630942",
+            "hotdeal-galaxy-buds-core-sm-r410"
           ]
         },
         {
@@ -1638,11 +1639,57 @@
       ],
       "hotdealCategoryId": "appliance",
       "hotdealCategory": "가전·디지털"
+    },
+    {
+      "id": "hotdeal-galaxy-buds-core-sm-r410",
+      "slug": "galaxy-buds-core-sm-r410",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "dealDate": "2026-12-27",
+      "checkedAt": "2026-12-27",
+      "linkCheckedAt": "2026-12-27",
+      "origPrice": 62900,
+      "discount": 31,
+      "priceNote": "톡딜 최대혜택가 43,600원 (카카오페이머니 7만원 이상 7% 즉시할인 조건) · 톡딜가 45,900원 · 정가 62,900원 · 무료배송(중국 직배송, 관부가세 포함)",
+      "rating": 4.0,
+      "reviewCount": 35,
+      "image": "assets/img/living/galaxy-buds-core-sm-r410.jpg",
+      "affiliate": false,
+      "name": "SAMSUNG 삼성 갤럭시 버즈코어 SM-R410 블루투스 이어폰 액티브 노이즈캔슬링",
+      "short": "삼성 갤럭시 버즈코어 SM-R410 (ANC·직배송)",
+      "price": 43600,
+      "url": "https://store.kakao.com/mkhide/products/805295290",
+      "seller": "카카오 톡딜",
+      "network": "kakao",
+      "basis": "카카오 톡딜(12/21~12/28 16:59) · 최대혜택가 43,600원(톡딜가 45,900원·정가 62,900원, 31%↓) · 무료배송(중국 발송·관부가세 포함) · 리뷰 35개·평점 4.0·누적구매 1,900 · 다사자(12-27 09:50)·뽐뿌(12-27)·FM코리아(12-25 역대 최저가) 3출처 확인 (2026-12-27)",
+      "keywords": [
+        "삼성",
+        "갤럭시버즈코어",
+        "SM-R410",
+        "블루투스이어폰",
+        "노이즈캔슬링",
+        "ANC",
+        "가전",
+        "톡딜"
+      ],
+      "category": "가전·디지털",
+      "catId": "appliance",
+      "situation": [
+        "commute",
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 4,
+    "hotdealCards": 5,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
