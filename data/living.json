@@ -182,7 +182,9 @@
           ],
           "itemIds": [
             "hotdeal-royallife-toilet-paper-60",
-            "hotdeal-myhot-handwarmer-40"
+            "hotdeal-myhot-handwarmer-40",
+            "hotdeal-yejimiin-long-liner-323",
+            "hotdeal-roroboa-pook-pot-12l"
           ]
         },
         {
@@ -1758,11 +1760,86 @@
       ],
       "situation": "물때·변기 거품형 간편 욕실 청소",
       "mood": "살림 특가"
+    },
+    {
+      "id": "hotdeal-yejimiin-long-liner-323",
+      "name": "예지미인 데일리코튼 롱 팬티라이너 81P×3팩 + 20P×4팩 (총 323개)",
+      "short": "예지미인 롱 팬티라이너 323개",
+      "price": 15900,
+      "origPrice": 48000,
+      "discount": 67,
+      "priceNote": "톡채널 친구 쿠폰 적용가 (표시 톡딜가 16,900원~ · 카카오페이 7만원↑ 최대혜택 15,100원) · 무료배송",
+      "url": "https://store.kakao.com/yejimiin/products/147947462",
+      "image": "assets/img/living/yejimiin-long-liner-323.jpg",
+      "seller": "카카오 톡딜 (예지미인)",
+      "affiliate": false,
+      "network": "kakao",
+      "linkCheckedAt": "2026-12-28",
+      "checkedAt": "2026-12-28",
+      "dealDate": "2026-12-28",
+      "basis": "114차 독립 2출처(뽐뿌 759147 + 더쿠 4445169301) · 개당 49.2원 · 카카오 톡딜 12/27 17:00~12/30 23:59 진행 · 2026-12-28 04:24 KST 확인",
+      "keywords": [
+        "예지미인",
+        "데일리코튼",
+        "팬티라이너",
+        "롱라이너",
+        "323개",
+        "카카오톡딜",
+        "핫딜"
+      ],
+      "slug": "hotdeal-yejimiin-long-liner-323",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "생필품 쟁여두기",
+      "mood": "실속 특가"
+    },
+    {
+      "id": "hotdeal-roroboa-pook-pot-12l",
+      "name": "로로보아 푹(POOK) 대용량 IH 진공 저압 냄비 곰솥 12L",
+      "short": "로로보아 IH 저압 곰솥 12L",
+      "price": 29900,
+      "origPrice": 159000,
+      "discount": 81,
+      "priceNote": "톡딜가 29,900원 (정가 159,000원, 81%↓) · 무료배송",
+      "url": "https://store.kakao.com/dealandgo/products/796458603",
+      "image": "assets/img/living/roroboa-pook-pot-12l.jpg",
+      "seller": "카카오 톡딜 (딜앤고)",
+      "affiliate": false,
+      "network": "kakao",
+      "linkCheckedAt": "2026-12-28",
+      "checkedAt": "2026-12-28",
+      "dealDate": "2026-12-28",
+      "basis": "113차 독립 2출처(뽐뿌 759145 + 시티 43717295) · 카카오 톡딜 12/27 17:00~12/30 23:59 진행 · 2026-12-28 04:24 KST 확인",
+      "keywords": [
+        "로로보아",
+        "푹",
+        "곰솥",
+        "12L",
+        "IH냄비",
+        "저압냄비",
+        "카카오톡딜",
+        "핫딜"
+      ],
+      "slug": "hotdeal-roroboa-pook-pot-12l",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "집밥·대용량 조리",
+      "mood": "실속 특가"
     }
   ],
   "counts": {
     "livingCards": 33,
-    "hotdealCards": 7,
+    "hotdealCards": 9,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
