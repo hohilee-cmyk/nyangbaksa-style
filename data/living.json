@@ -1,8 +1,8 @@
 {
   "site": "온핏",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "priceCheckedAt": "2026-12-25",
-  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 33종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 상품마다 적은 확인일 기준 각 판매처(쿠팡·네이버 브랜드스토어·네이버 가격비교) 표시가입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 상품 8종 중 4종(체어스코·유닉스 판고데기·브라운·오아 전동칫솔)은 네이버 쇼핑커넥트(브랜드커넥트) 제휴 링크(affiliate:true), 나머지 4종(몽제·폴레드·바램펫·ㅁㅊ)은 제휴 링크가 없는 네이버 가격비교 카탈로그 링크(affiliate:false)입니다. 핫딜 탭은 2026-12-27 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
+  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 34종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 상품마다 적은 확인일 기준 각 판매처(쿠팡·네이버 브랜드스토어·네이버 가격비교) 표시가입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 상품 9종 중 5종(체어스코·유닉스 판고데기·브라운·오아 전동칫솔·샤오미 공기청정기)은 네이버 쇼핑커넥트(브랜드커넥트) 제휴 링크(affiliate:true), 나머지 4종(몽제·폴레드·바램펫·ㅁㅊ)은 제휴 링크가 없는 네이버 가격비교 카탈로그 링크(affiliate:false)입니다. 2026-12-28에 온핏 블로그 공기청정기 글(2026-12-27)에서 소개한 샤오미 스마트 공기청정기 4 컴팩트(샤오미 공식 브랜드스토어 118,000원, 네이버 쇼핑커넥트 제휴 링크)를 추가했습니다. 핫딜 탭은 2026-12-27 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
   "dealsSite": {
     "label": "냥박사 특가",
     "url": "http://nyangbaksa.kro.kr/"
@@ -51,6 +51,7 @@
             "living-poreun-humidifier-6l",
             "living-lg-puricare-hit",
             "living-lavili-pet-air",
+            "living-xiaomi-air-purifier-4-compact",
             "living-lg-codezero-r5",
             "living-holia-robot",
             "living-bibreu-v25000",
@@ -556,6 +557,44 @@
       "mood": [
         "ease"
       ]
+    },
+    {
+      "id": "living-xiaomi-air-purifier-4-compact",
+      "name": "샤오미 스마트 공기청정기 4 컴팩트 AC-M18-SC",
+      "short": "샤오미 공기청정기 4 컴팩트",
+      "price": 118000,
+      "origPrice": 158000,
+      "discount": 25,
+      "priceNote": null,
+      "url": "https://brandconnect.naver.com/affiliates/1032405663249088?channelProductNo=13273410009&ac=b_ed",
+      "image": "assets/img/living/xiaomi-air-purifier-4-compact.jpg",
+      "seller": "네이버 브랜드스토어",
+      "affiliate": true,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-28",
+      "checkedAt": "2026-12-28",
+      "basis": "온핏 블로그 공기청정기 글(2026-12-27)에서 비교 검색이 많은 예시 상품으로 소개 / 샤오미 공식 브랜드스토어 118,000원(정가 158,000원, 25% 할인)·무료배송·평점 4.84·리뷰 171건·사용면적 48㎡(2026-12-28 확인)",
+      "keywords": [
+        "공기청정기",
+        "샤오미",
+        "미에어4",
+        "컴팩트"
+      ],
+      "slug": "xiaomi-air-purifier-4-compact",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "affiliateSource": "네이버 블로그 글 224532587340 쇼핑커넥트 카드(2026-12-27)"
     },
     {
       "id": "living-lg-codezero-r5",
@@ -1858,7 +1897,7 @@
     }
   ],
   "counts": {
-    "livingCards": 33,
+    "livingCards": 34,
     "hotdealCards": 10,
     "livingCategories": 6,
     "hotdealCategories": 6
