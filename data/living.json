@@ -173,16 +173,12 @@
           "id": "living",
           "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 로얄라이프 순수 3겹 천연펄프 화장지 30m 30롤×2팩(총 60롤).",
+          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 90g 40개.",
           "keywords": [
             "생활",
-            "주방",
-            "화장지",
-            "휴지",
-            "두루마리"
+            "주방"
           ],
           "itemIds": [
-            "hotdeal-royallife-toilet-paper-60",
             "hotdeal-myhot-handwarmer-40",
             "hotdeal-yejimiin-long-liner-323",
             "hotdeal-roroboa-pook-pot-12l",
@@ -264,7 +260,7 @@
           "itemIds": []
         }
       ],
-      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 화장지 가그린 라이젠)"
+      "searchPlaceholder": "오늘의 핫딜 찾기 (예: 가그린 라이젠)"
     }
   ],
   "items": [
@@ -1505,50 +1501,6 @@
       ]
     },
     {
-      "id": "hotdeal-royallife-toilet-paper-60",
-      "slug": "royallife-toilet-paper-60",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "dealDate": "2026-12-27",
-      "checkedAt": "2026-12-28",
-      "linkCheckedAt": "2026-12-28",
-      "origPrice": 16900,
-      "discount": 1,
-      "priceNote": "11번가 표시 판매가 16,900원 → 1%↓ 16,570원(즉시할인 330원, 쿠폰·멤버십·카드 조건 없음) · 무료배송(제주·도서 3,000원)",
-      "rating": 4.8,
-      "reviewCount": 17,
-      "image": "assets/img/living/royallife-toilet-paper-60.jpg",
-      "affiliate": false,
-      "name": "로얄라이프 순수 3겹 천연펄프 화장지 30m 30롤 × 2팩 (총 60롤)",
-      "short": "로얄라이프 순수 3겹 화장지 30m 30롤×2팩",
-      "price": 16570,
-      "url": "https://www.11st.co.kr/products/9652494443",
-      "seller": "쇼핑쇼킹",
-      "network": "11st",
-      "basis": "11번가 쇼킹딜 · 판매가 16,900 → 16,570원(1%↓·11번가 직접할인 330원, 쿠폰·멤버십·카드 조건 없음)·무료배송(제주·도서 3,000원)·'30일 내 최저가'·화장지 베스트 1위·평점 4.8(리뷰 17)·현재 구매 311개 · 퀘이사존·시티 2출처 (2026-12-27 확인, 2026-12-28 08:26 표시가 재확인)",
-      "keywords": [
-        "화장지",
-        "두루마리휴지",
-        "휴지",
-        "3겹",
-        "천연펄프",
-        "로얄라이프",
-        "60롤"
-      ],
-      "category": "생활·주방",
-      "catId": "living",
-      "situation": [
-        "home"
-      ],
-      "mood": [
-        "reassure"
-      ],
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방"
-    },
-    {
       "id": "hotdeal-garglin-advanced-zero-5p",
       "slug": "garglin-advanced-zero-5p",
       "axis": "hotdeal",
@@ -1898,7 +1850,7 @@
   ],
   "counts": {
     "livingCards": 34,
-    "hotdealCards": 10,
+    "hotdealCards": 9,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
