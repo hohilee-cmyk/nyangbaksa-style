@@ -183,7 +183,8 @@
             "hotdeal-yejimiin-long-liner-323",
             "hotdeal-roroboa-pook-pot-12l",
             "hotdeal-trio-dish-detergent-14kg",
-            "hotdeal-safe-kf94-100"
+            "hotdeal-safe-kf94-100",
+            "hotdeal-doble-antibacterial-cutting-board"
           ]
         },
         {
@@ -1838,11 +1839,49 @@
       ],
       "situation": "외출·환절기",
       "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-doble-antibacterial-cutting-board",
+      "name": "도블레 칼집나지 않는 항균도마, 차콜, 1개",
+      "short": "도블레 항균도마 차콜 1개",
+      "price": 9950,
+      "origPrice": 41000,
+      "discount": 76,
+      "priceNote": "쿠팡 와우회원가 9,950원 (일반 14,900원 · 정가 41,000원) · 무료배송(로켓배송)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=127817014",
+      "image": "assets/img/living/doble-antibacterial-cutting-board.jpg",
+      "seller": "쿠팡(로켓배송)",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "쿠팡 골드박스 6931 + 더쿠 덬딜 4446040358(12/29 07:31) — 총 13회 등장 중 역대 최저(직전 와우 최저 14,550원)",
+      "keywords": [
+        "도블레",
+        "항균도마",
+        "도마",
+        "칼집나지않는",
+        "차콜",
+        "주방용품",
+        "쿠팡골드박스",
+        "핫딜"
+      ],
+      "slug": "doble-antibacterial-cutting-board",
+      "category": "living",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "주방·요리 준비",
+      "mood": "실속 특가"
     }
   ],
   "counts": {
     "livingCards": 34,
-    "hotdealCards": 9,
+    "hotdealCards": 10,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
