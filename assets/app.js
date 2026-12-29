@@ -2542,7 +2542,18 @@
   function livingIdFrom(v) {
     v = String(v || '').trim();
     if (v.indexOf('item-') === 0) v = v.slice(5);
+    /* 핫딜 상품 id는 'hotdeal-' 접두를 쓴다(생활 상품과 구분) */
+    if (v.indexOf('hotdeal-') === 0) return v.replace(/^(hotdeal-)+/, 'hotdeal-');
     if (v.indexOf('living-') !== 0) v = 'living-' + v;
+    return v;
+  }
+
+  /* #hotdeal-<slug> · ?hotdeal=<slug> — 핫딜 상품 id는 'hotdeal-<slug>' */
+  function hotdealIdFrom(v) {
+    v = String(v || '').trim();
+    if (v.indexOf('item-') === 0) v = v.slice(5);
+    v = v.replace(/^(hotdeal-)+/, 'hotdeal-');
+    if (v.indexOf('hotdeal-') !== 0) v = 'hotdeal-' + v;
     return v;
   }
 
@@ -2554,13 +2565,13 @@
       var kv = pair.split('=');
       params[decodePart(kv[0]).toLowerCase()] = decodePart(kv.slice(1).join('=')).trim();
     });
-    if (params.hotdeal) return { axis: 'hotdeal', id: livingIdFrom(params.hotdeal) };
+    if (params.hotdeal) return { axis: 'hotdeal', id: hotdealIdFrom(params.hotdeal) };
     if (params.living) return { axis: 'living', id: livingIdFrom(params.living) };
     if (params.item) return { axis: null, id: livingIdFrom(params.item) };
     var h = String(window.location.hash || '').replace(/^#/, '').trim();
     if (!h) return null;
     h = decodePart(h);
-    if (h.indexOf('hotdeal-') === 0) return { axis: 'hotdeal', id: 'living-' + h.slice('hotdeal-'.length) };
+    if (h.indexOf('hotdeal-') === 0) return { axis: 'hotdeal', id: hotdealIdFrom(h) };
     if (h.indexOf('item-living-') === 0) return { axis: null, id: h.slice('item-'.length) };
     if (h.indexOf('item-') === 0) return { axis: null, id: livingIdFrom(h.slice('item-'.length)) };
     if (h.indexOf('living-') === 0) return { axis: 'living', id: h };
@@ -2623,7 +2634,7 @@
     }
     var axis = req.axis;
     if (axis === 'hotdeal' && (item.tabs || []).indexOf('hotdeal') === -1) axis = 'living';
-    if (!axis) axis = 'living';
+    if (!axis) axis = ((item.tabs || []).indexOf('living') === -1 && (item.tabs || []).indexOf('hotdeal') !== -1) ? 'hotdeal' : 'living';
     state.itemFocus = item.id;
     state.itemFocusAxis = axis;
     state.itemFocusMissing = '';
@@ -2919,7 +2930,7 @@
         if (wanted) applyDeepLink(wanted);
         /* 상품 직링크(?p=<상품ID>) — 코디·뷰티 상품이면 그 상품이 든 세트를 열고 상품 줄을 강조한다.
            생활·핫딜 상품은 loadLiving 쪽에서 처리한다. */
-        if (pWanted && !applyProductDeepLink(pWanted) && pWanted.indexOf('living-') !== 0) {
+        if (pWanted && !applyProductDeepLink(pWanted) && pWanted.indexOf('living-') !== 0 && pWanted.indexOf('hotdeal-') !== 0) {
           state.productFocus = null;
           state.focusId = null;
           state.focusMissing = '‘' + pWanted + '’ 상품을 찾을 수 없어 전체 세트를 보여 드립니다.';
