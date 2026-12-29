@@ -188,7 +188,8 @@
             "hotdeal-safe-kf94-100",
             "hotdeal-doble-antibacterial-cutting-board",
             "hotdeal-soonsaem-dish-detergent-3p",
-            "hotdeal-winist-military-hotpack-50"
+            "hotdeal-winist-military-hotpack-50",
+            "hotdeal-chamgreen-truewash-dw-refill-3p"
           ]
         },
         {
@@ -246,7 +247,8 @@
           ],
           "itemIds": [
             "hotdeal-amd-ryzen-7800x3d-multipack",
-            "hotdeal-bose-qc-ultra-sandstone"
+            "hotdeal-bose-qc-ultra-sandstone",
+            "hotdeal-shokz-openrun-pro2-mini"
           ]
         },
         {
@@ -1996,11 +1998,91 @@
       ],
       "situation": "외출·출퇴근·야외활동 겨울 보온",
       "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-shokz-openrun-pro2-mini",
+      "name": "샥즈 오픈런 프로 2 미니 스포츠 블루투스 방수 골전도 이어폰, 블랙, S821",
+      "short": "샥즈 오픈런 프로 2 미니 S821",
+      "price": 139000,
+      "origPrice": 269000,
+      "discount": 48,
+      "priceNote": "와우회원가 139,000원 (일반 149,000원 · 정가 269,000원 · 무료배송)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9794307265",
+      "image": "assets/img/living/shokz-openrun-pro2-mini.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "쿠팡 골드박스 87003 + 에펨코리아 10700086103(12/29 09:11) · vendorItemId 93318269190 완전 일치 · 골드박스 첫 등장·리뷰 518(4.5)",
+      "keywords": [
+        "샥즈",
+        "Shokz",
+        "오픈런프로2",
+        "오픈런 프로 2 미니",
+        "골전도",
+        "이어폰",
+        "블루투스",
+        "방수",
+        "S821",
+        "쿠팡골드박스",
+        "핫딜"
+      ],
+      "slug": "shokz-openrun-pro2-mini",
+      "category": "living",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "러닝·야외운동",
+      "mood": "가성비 특가"
+    },
+    {
+      "id": "hotdeal-chamgreen-truewash-dw-refill-3p",
+      "name": "참그린 트루워시 식기세척기 액체세제 리필 1.15L×3개 (옵션2)",
+      "short": "참그린 식세기 액체세제 리필 1.15L×3",
+      "price": 13532,
+      "origPrice": 19900,
+      "discount": 32,
+      "priceNote": "옵션2 리필 1.15L×3개 쿠폰가(기본가 19,900원 · 개당 약 4,510원 · 15%+20% 쿠폰 · 무료배송)",
+      "url": "https://store.ohou.se/goods/3830436",
+      "image": "assets/img/living/chamgreen-truewash-dw-refill-3p.jpg",
+      "seller": "오늘의집",
+      "affiliate": false,
+      "network": "ohou",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "에펨코리아 10699509662(12/29 09:29) + 뽐뿌 759430(12/29 09:57) 2출처 · 오늘의집 3830436 옵션2 19,900원 확인(쿠폰가 13,532원)",
+      "keywords": [
+        "참그린",
+        "트루워시",
+        "식기세척기세제",
+        "식세기",
+        "액체세제",
+        "리필",
+        "1.15L",
+        "오늘의집",
+        "핫딜"
+      ],
+      "slug": "chamgreen-truewash-dw-refill-3p",
+      "category": "living",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "주방·설거지",
+      "mood": "실속 특가"
     }
   ],
   "counts": {
     "livingCards": 35,
-    "hotdealCards": 12,
+    "hotdealCards": 14,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
