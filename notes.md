@@ -453,3 +453,31 @@
 - **커밋·배포**: **`7eb42cb`** `fix(온핏): 네이버 제휴 2건(#88·#90) 및 핫딜 139차 반영` (12파일 +192/−42) → GitHub Pages `built`(2026-12-29T04:39:54Z→04:40:29Z).
 - **라이브 검증(`work/hd139/verify_live.py`, 390px)**: **48/48 PASS** — 라이브 `data/living.json`·`data/looks.json`·`data/index.json`·`p/` 5개·사진 2·OG 2 로컬 바이트 일치 · `?set=beauty-scalp-scaling`(28,800원·릴리이브·합계 70,000원·`sponsored noopener` 링크) · `?set=beauty-scalp-flake-ampoule`(16,000원·아로마티카·합계 95,000원·99,000 없음·`sponsored noopener`) · `?p=hotdeal-amd-ryzen-7800x3d-multipack`(347,900원/355,000원·357,700 없음·킹덤몰 noopener) · `?p=hotdeal-fiji…`(19,900원/23,900원) · `?p=hotdeal-gillette…`(45,832원/69,900원·조건가 문구) · `#hotdeal` 오늘 딜 8개(기존 6+신규 2) · 신규 카드 사진 로드 · `p/` → `?p=` 리다이렉트 · 콘솔 오류 0 · 스크린샷 `work/hd139/screens/`.
 - **미등록 보류**: 없음(139차 신규 2건 모두 등록). 이전 보류 유지: `HD-1223-245` ASUS ROG 20주년 세트 · `HD-1223-246` 러닝양말 5켤레. (138차 스캔의 신규 통과 `HD-1223-247` 피죤 드라이시트 240매 · `HD-1223-248` 앙블랑 휴대 물티슈 12팩은 이번 브리프 범위 밖으로 미등록.)
+
+## 2026-12-29 추가 — 생활 탭 일주일 계획(2026-12-30~2027-01-05) 생활상품 4종 등록 (생활 35→39종)
+
+- **출처**: 2026-12-29 19:29 KST Gmail `1a2c1596d516e90c` `[Muse가 보낸 메일] 온핏 일주일 계획과 실어야 하는 상품 목록 — 피클 작업 지침`. 온핏 생활 탭에 없던 생활상품 4종을 실상품·실가격·실판매 URL·대표 이미지로 확인해 등록. 모두 **비제휴(affiliate:false)** 실판매 URL 그대로(쇼핑커넥트 제휴 발급 전까지). 네이버 브랜드스토어·스마트스토어 2종은 추후 발급 요청용 채널 상품번호를 함께 기록.
+  1. **`living-lg-codezero-a9-ax920bwe` — LG 코드제로 오브제컬렉션 A9 무선청소기 AX920BWE** (12/30 수 연말 대청소 글 핵심 · 최우선)
+     - 판매처: **LG전자 공식몰** · 실판매 URL `https://www.lge.co.kr/product/vacuum-cleaners/ax920bwe-bkor1` · 모델코드 `AX920BWE`(구성 O920BWE 본체 + T-ST4WL 올인원타워 · 카밍 베이지 · 흡입 전용)
+     - 가격: **760,000원**(정가 1,180,000원, 35% 할인 · 쿠폰 적용 시 710,000원 · 최대혜택가 660,300원) · 무료배송·설치비 무료 · 평점 4.9·리뷰 1,578건 · 최근 7일 244대 판매 · 최대 흡입력 280W·약 2.49kg
+     - 근거: LG전자 공식몰 상품 페이지 직접 확인(2026-12-29 19:36 KST). 다나와 최저 665,630원·쿠팡 716,500원 등도 확인했으나 공식몰을 등록 URL로 채택. (네이버 브랜드스토어에는 해당 모델 미취급 — brand.naver.com/lge 베스트 상품에 없음)
+     - 대표 이미지: `assets/img/living/lg-codezero-a9-ax920bwe.jpg` (LG 공식몰 갤러리 `static.lge.co.kr/kr/images/vacuum-cleaners/md10328840/gallery/large01.jpg` 2000×2000 → 1000×1000 JPG)
+  2. **`living-philips-airfryer-na342-00` — 필립스 3000시리즈 에어프라이어 7.2L NA342/00 + 베이킹트레이** (1/1 금 새해 집밥 글 핵심)
+     - 판매처: **필립스생활가전코리아 공식 네이버 브랜드스토어** · 실판매 URL `https://brand.naver.com/philipsdomesticappliances/products/11255636949` · **channelProductNo(상품번호) `11255636949`** · 모델코드 `NA342/00`(7.2L 바스켓형 · 상단 투명창 · 2000W)
+     - 가격: **169,000원**(정가 279,000원, 39% 할인 · 쿠폰할인가 168,000원) · 무료배송 · 평점 4.88·리뷰 1,640건·구매 1,630 · 베이킹트레이 포함
+     - 근거: 네이버 쇼핑 검색(2026-12-29)에서 판매자 "필립스생활가전코리아공식" 공식 브랜드스토어 상품 확인 + 브랜드스토어 페이지 평점 4.88(1,640건 리뷰) 확인. (네이버 가격비교 최저 123,360원은 제3자 판매자라 제외)
+     - 대표 이미지: `assets/img/living/philips-airfryer-na342-00.jpg` (브랜드스토어 대표 이미지 `shop-phinf.pstatic.net/20261222_157/..._347394348.jpg?type=o1000` 1000×1000 JPG)
+  3. **`living-roborock-qrevo-l-pro` — 로보락 Qrevo L Pro 로봇청소기** (1/3 일 로봇청소기 글 핵심)
+     - 판매처: **로보락 공식 수입사 (주)한의코퍼레이션의 '로보락판매점' 네이버 스마트스토어** · 실판매 URL `https://smartstore.naver.com/roborock/products/13297904540` · **channelProductNo(상품번호) `13297904540`** · 모델코드 `Qrevo L Pro`(RRE0PEE · 화이트)
+     - 가격: **559,000원**(정가 1,190,000원, 53% 할인 · 쿠폰할인가 558,000원) · 무료배송 · 평점 4.87·리뷰 2,211건 · 흡입력 18,500Pa·고온 물걸레 세척(최대 75℃)·온풍 건조·자동 먼지 비움·자동 물통 채움·물걸레 리프팅 10mm
+     - 근거: 네이버 쇼핑 검색(2026-12-29)에서 로보락판매점 559,000원·평점 4.87(2,211건) 확인, N프라이스·프라이스토리 2026-12-28 19:00~12-29 00:30 관측가 559,000원 일치. 스마트스토어 주소는 공개 리뷰 인용(2026-12-22)에서 확인. (로보락 공식 브랜드스토어 brand.naver.com/roborock은 S10/S9 시리즈만 취급, Qrevo L Pro 미등록)
+     - 대표 이미지: `assets/img/living/roborock-qrevo-l-pro.jpg` (로보락판매점 판매 페이지 대표 제품 컷, 흰 배경 860×860)
+  4. **`living-nespresso-essenza-mini-c30` — 네스프레소 에센자 미니 C30 캡슐커피머신 (화이트, C30-WH)** (1/5 화 커피머신 글 핵심)
+     - 판매처: **네스프레소 공식몰** · 실판매 URL `https://www.nespresso.com/kr/ko/order/machines/original/essenza-mini-c30-w-ref` · 모델코드 `C30-WH`(에센자 미니 C30 화이트)
+     - 가격: **219,000원** · 머신 페이백(커피 12회 분할 할인) 적용가 88,920원(최대 130,080원 페이백) · 웰컴 기프트 오리지널 커피 7캡슐 · 19bar·물통 0.6L·2.3kg·예열 약 25초
+     - 근거: 네스프레소 공식몰 상품 페이지 라이브 확인(2026-12-29 19:39 KST). 네이버 검색(2026-12-29)에서 네이버 공식스토어 스타터팩 148,560원(정가 218,560원, 32% 할인, 쿠폰할인가 147,560원, 평점 4.92·리뷰 1,947건)도 확인했으나 공식스토어 상품 URL을 확보하지 못해 공식몰 상품 페이지를 등록 URL로 채택(스타터팩 가격은 basis에 기록).
+     - 대표 이미지: `assets/img/living/nespresso-essenza-mini-c30.jpg` (네스프레소 공식몰 갤러리 `essenza-mini-C-gallery-3.jpg` 화이트 C30 800×800 JPG)
+- **데이터**: `data/living.json` items 51→55 · 생활가전 itemIds 21→25 · `counts.livingCards` 35→**39** · note 갱신 · `data/index.json` `updated` 2026-12-29(생활 카테고리 4개 품목은 기존 desc의 로봇청소기·무선청소기·에어프라이어·커피머신에 이미 포함 → desc 변경 없음) · `index.html`·`assets/app.js` "생활 39종 전체"·"생활가전 25종" 표기, `app.js?v=20261229a3` · `python3 scripts/build-product-pages.py` → 상품 페이지 543개(488+55) · `p/living-*.html` 4개·OG 800×419 4장 신규, 기존 파일 변동 0.
+- **커밋·배포**: **`fb192ef`** `feat(온핏): 생활 탭 일주일 계획 생활상품 4종 추가 — LG 코드제로 A9 AX920BWE·필립스 NA342/00·로보락 Qrevo L Pro·네스프레소 에센자 미니 C30 (생활 35→39종)` (16파일 +307/−15) → GitHub Pages `built`(commit `fb192ef3570a3d9c3046f57b8fc455152d290629`).
+- **라이브 검증(`work/onfit-living-week/verify_live.py`, 390px)**: **54/54 PASS** — 라이브 `data/living.json`·`data/index.json`·`index.html`·`assets/app.js`·`p/` 4개·사진 4·OG 4 로컬 바이트 일치 · `?p=living-lg-codezero-a9-ax920bwe`(760,000원/1,180,000원/35%·평점 4.9·리뷰 1,578·LG전자 공식몰 `rel=noopener`·`target=_blank`) · `?p=living-philips-airfryer-na342-00`(169,000원/279,000원/39%·평점 4.88·필립스 브랜드스토어 `noopener`) · `?p=living-roborock-qrevo-l-pro`(559,000원/1,190,000원/53%·평점 4.87·로보락판매점 `noopener`) · `?p=living-nespresso-essenza-mini-c30`(219,000원·88,920원 페이백 문구·공식몰 `noopener`) · 생활 탭 `전체 39` 칩·그리드 39종·신규 4종 카드 사진 로드(naturalWidth 800~1000)·`생활 39종 전체` 제목 · `p/` → `?p=` 4건 리다이렉트 · 콘솔 오류 0 · 스크린샷 `work/onfit-living-week/screens/`(live-p-*-390.png 4장·live-living-all-390.png).
+- **미등록 보류**: 없음(4종 모두 등록). 참고: 로보락 Qrevo L Pro는 로보락 공식 브랜드스토어에 없어 공식 수입사 스마트스토어를, 네스프레소 에센자 미니 C30은 네이버 공식스토어 상품 URL 미확보로 공식몰 페이지를 등록 URL로 사용. 추후 쇼핑커넥트 제휴 발급 가능 상품: 필립스 `11255636949`(brand.naver.com/philipsdomesticappliances), 로보락 `13297904540`(smartstore.naver.com/roborock).
