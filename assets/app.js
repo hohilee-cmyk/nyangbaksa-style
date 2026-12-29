@@ -424,7 +424,7 @@
       });
     }
     /* 맨 앞 '전체' 칩 — 코디·뷰티·생활·핫딜 네 탭 공통. 기본(카테고리 필터 없음)에 눌린 상태다.
-       생활은 전체 34종, 핫딜은 오늘 딜 전체 개수를 붙인다(핫딜은 오늘 딜이 없으면 붙이지 않는다). */
+       생활은 전체 35종, 핫딜은 오늘 딜 전체 개수를 붙인다(핫딜은 오늘 딜이 없으면 붙이지 않는다). */
     var livingTotal = state.axis === 'living' ? livingTabTotal('living') : 0;
     var allChip = el('button', 'index-chip index-chip--cat index-chip--all', '전체');
     allChip.type = 'button';
@@ -2140,7 +2140,7 @@
     head.appendChild(headL);
     head.appendChild(el('span', 'lv-date', kstTodayLabel()));
     host.appendChild(head);
-    host.appendChild(el('p', 'lv-sub', '사람들이 사기 전에 검색해 장단점을 비교하는 오래 쓰는 생활 여섯 칸(생활가전, 주방용품, 가구·인테리어, 미용기기, 출산·육아, 반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 칩 줄의 ‘전체’를 누르면 34종을 한 번에 모두 볼 수 있고, 카테고리 칩을 고르면 그 칸의 상품만 모아 보여 드립니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위와 가격 근거는 2026-12-25 쿠팡·네이버 가격비교(베스트·인기순, 리뷰 많은순·평점)에서 확인한 내용만 그대로 씁니다.'));
+    host.appendChild(el('p', 'lv-sub', '사람들이 사기 전에 검색해 장단점을 비교하는 오래 쓰는 생활 여섯 칸(생활가전, 주방용품, 가구·인테리어, 미용기기, 출산·육아, 반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 칩 줄의 ‘전체’를 누르면 35종을 한 번에 모두 볼 수 있고, 카테고리 칩을 고르면 그 칸의 상품만 모아 보여 드립니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위와 가격 근거는 2026-12-25 쿠팡·네이버 가격비교(베스트·인기순, 리뷰 많은순·평점)에서 확인한 내용만 그대로 씁니다.'));
 
     var hasAff = picks.some(function (p) { return p.item.affiliate !== false; });
     if (hasAff) host.appendChild(el('p', 'aff-line aff-line--brief aff-line--tab lv-aff', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));
@@ -2403,8 +2403,8 @@
   }
 
   /* ── 생활 탭 (2026-12-25 2차 정리 · 전체 칩 추가) ──
-     평소에는 #living-rot(오늘의 추천 피드) 아래에 생활 34종 카드 그리드(#living-search)를 함께 보여 준다.
-     칩 줄의 '전체'(기본)는 34종 전체, 카테고리 칩을 고르면 그 카테고리 상품만 그리드에 남는다.
+     평소에는 #living-rot(오늘의 추천 피드) 아래에 생활 35종 카드 그리드(#living-search)를 함께 보여 준다.
+     칩 줄의 '전체'(기본)는 35종 전체, 카테고리 칩을 고르면 그 카테고리 상품만 그리드에 남는다.
      상단 검색어(state.indexQuery)가 있거나 ?item= 상품 코드로 한 상품만 볼 때는 피드와 그리드 제목을 숨기고
      #living-search 에 결과 목록만 보여 준다(검색어를 지우면 다시 전체 피드로). */
   function renderLiving(axis) {
@@ -2448,7 +2448,7 @@
     host.innerHTML = '';
     if (!cards.length) host.appendChild(el('p', 'empty-note', livingEmptyMessage(axis)));
     else cards.forEach(function (c) { host.appendChild(buildLivingCard(c.item, c.cat, axis)); });
-    /* 그리드 제목: 전체면 '생활 34종 전체', 카테고리 칩을 골랐으면 '생활가전 20종'. 검색·한 상품 보기 중에는 숨긴다 */
+    /* 그리드 제목: 전체면 '생활 35종 전체', 카테고리 칩을 골랐으면 '생활가전 21종'. 검색·한 상품 보기 중에는 숨긴다 */
     if (headEl) {
       if (showResults) {
         headEl.hidden = true;
