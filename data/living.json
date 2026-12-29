@@ -184,7 +184,9 @@
             "hotdeal-roroboa-pook-pot-12l",
             "hotdeal-trio-dish-detergent-14kg",
             "hotdeal-safe-kf94-100",
-            "hotdeal-doble-antibacterial-cutting-board"
+            "hotdeal-doble-antibacterial-cutting-board",
+            "hotdeal-soonsaem-dish-detergent-3p",
+            "hotdeal-winist-military-hotpack-50"
           ]
         },
         {
@@ -1877,11 +1879,88 @@
       ],
       "situation": "주방·요리 준비",
       "mood": "실속 특가"
+    },
+    {
+      "id": "hotdeal-soonsaem-dish-detergent-3p",
+      "name": "순샘 베이킹소다 피톤치드향 주방세제 리필, 1.4L, 3개",
+      "short": "순샘 베이킹소다 피톤치드 주방세제 리필 1.4L 3개",
+      "price": 6280,
+      "origPrice": 20700,
+      "discount": 70,
+      "priceNote": "쿠팡 와우회원가 · 일반 8,850원 · 정가 20,700원 · 무료배송(로켓배송)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=59120556",
+      "image": "assets/img/living/soonsaem-dish-detergent-3p.jpg",
+      "seller": "쿠팡(로켓배송)",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "쿠팡 골드박스 37918 + 에펨코리아 10700032001(12/29 08:35) · 3회 등장 중 일반·와우 역대 최저(직전 와우 최저 6,300원 → 6,280원)",
+      "keywords": [
+        "순샘",
+        "베이킹소다",
+        "피톤치드",
+        "주방세제",
+        "리필",
+        "1.4L",
+        "쿠팡골드박스",
+        "핫딜"
+      ],
+      "slug": "soonsaem-dish-detergent-3p",
+      "category": "living",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "주방·설거지",
+      "mood": "실속 특가"
+    },
+    {
+      "id": "hotdeal-winist-military-hotpack-50",
+      "name": "위니스트 국내생산 대용량 군인 핫팩 160g 50개 대형",
+      "short": "위니스트 국내생산 군인 핫팩 160g 50개 대형",
+      "price": 16910,
+      "origPrice": 21000,
+      "discount": 19,
+      "priceNote": "G마켓 쿠폰가(판매가 21,000원 → 판매자 −2,100 · 추가할인 −1,050 · 5% 쿠폰 −940) · 개당 약 338원 · 무료배송",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4888272496",
+      "image": "assets/img/living/winist-military-hotpack-50.jpg",
+      "seller": "G마켓",
+      "affiliate": false,
+      "network": "gmarket",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "에펨코리아 10699924834(12/29 06:49) + 뽐뿌 759423(12/29 08:59) 2출처 · G마켓 상품 페이지 직접 확인(쿠폰가 16,910원)",
+      "keywords": [
+        "위니스트",
+        "군인핫팩",
+        "핫팩",
+        "군용",
+        "손난로",
+        "160g",
+        "50개",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "winist-military-hotpack-50",
+      "category": "living",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "외출·출퇴근·야외활동 겨울 보온",
+      "mood": "실속·대용량"
     }
   ],
   "counts": {
     "livingCards": 34,
-    "hotdealCards": 10,
+    "hotdealCards": 12,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
