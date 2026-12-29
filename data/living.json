@@ -2,7 +2,7 @@
   "site": "온핏",
   "updated": "2026-12-29",
   "priceCheckedAt": "2026-12-25",
-  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 35종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 상품마다 적은 확인일 기준 각 판매처(쿠팡·네이버 브랜드스토어·네이버 가격비교) 표시가입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 상품 10종 중 6종(체어스코·유닉스 판고데기·브라운·오아 전동칫솔·샤오미 공기청정기·위닉스 멀티온풍기)은 네이버 쇼핑커넥트(브랜드커넥트) 제휴 링크(affiliate:true), 나머지 4종(몽제·폴레드·바램펫·ㅁㅊ)은 제휴 링크가 없는 네이버 가격비교 카탈로그 링크(affiliate:false)입니다. 2026-12-28에 온핏 블로그 공기청정기 글(2026-12-27)에서 소개한 샤오미 스마트 공기청정기 4 컴팩트(샤오미 공식 브랜드스토어 118,000원, 네이버 쇼핑커넥트 제휴 링크)를 추가했습니다. 2026-12-29에 온핏 블로그 전기히터 글(2026-12-28)에서 소개한 위닉스 멀티온풍기 FBHE150-PWK(위닉스공식파트너 가람 109,000원, 네이버 쇼핑커넥트 제휴 링크)를 추가했습니다. 핫딜 탭은 2026-12-27 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
+  "note": "생활 탭은 오래 쓰는 내구재 중 사람들이 검색해서 장단점·후기를 비교하는 상품 39종입니다(소모품·식품·화장품·리필은 제외). 상품마다 2026-12-25 확인한 검색 수요·인기 근거(basis: 쿠팡 인기순·베스트 순위, 네이버 가격비교 리뷰 많은순·리뷰 수·평점, 다나와 최저가)를 적었고, 가격은 상품마다 적은 확인일 기준 각 판매처(쿠팡·네이버 브랜드스토어·네이버 가격비교) 표시가입니다. 쿠팡 상품은 쿠팡 파트너스 링크(link.coupang.com, lptag=AF9747118)이고 기존 단축 링크가 있는 상품은 그 링크를 유지했습니다. 네이버 상품 12종 중 6종(체어스코·유닉스 판고데기·브라운·오아 전동칫솔·샤오미 공기청정기·위닉스 멀티온풍기)은 네이버 쇼핑커넥트(브랜드커넥트) 제휴 링크(affiliate:true), 나머지 6종(몽제·폴레드·바램펫·ㅁㅊ·필립스 에어프라이어·로보락 Qrevo L Pro)은 제휴 링크가 없는 네이버 가격비교 카탈로그·브랜드스토어·스마트스토어 링크(affiliate:false)입니다. 2026-12-28에 온핏 블로그 공기청정기 글(2026-12-27)에서 소개한 샤오미 스마트 공기청정기 4 컴팩트(샤오미 공식 브랜드스토어 118,000원, 네이버 쇼핑커넥트 제휴 링크)를 추가했습니다. 2026-12-29에 온핏 블로그 전기히터 글(2026-12-28)에서 소개한 위닉스 멀티온풍기 FBHE150-PWK(위닉스공식파트너 가람 109,000원, 네이버 쇼핑커넥트 제휴 링크)를 추가했습니다. 2026-12-29에 온핏 일주일 계획(2026-12-30~2027-01-05)의 생활상품 4종을 추가했습니다 — LG 코드제로 오브제컬렉션 A9 무선청소기 AX920BWE(LG전자 공식몰 760,000원), 필립스 3000시리즈 에어프라이어 7.2L NA342/00(필립스생활가전코리아 네이버 브랜드스토어 169,000원), 로보락 Qrevo L Pro 로봇청소기(로보락판매점 네이버 스마트스토어 559,000원), 네스프레소 에센자 미니 C30 캡슐커피머신(네스프레소 공식몰 219,000원). 4종 모두 비제휴(affiliate:false) 실판매 링크입니다. 핫딜 탭은 2026-12-27 당일 진행 중인 진짜 핫딜(가격 기록 최저·파격 할인·한정수량)만 담았고 날짜가 지나면 자동으로 내려갑니다.",
   "dealsSite": {
     "label": "냥박사 특가",
     "url": "http://nyangbaksa.kro.kr/"
@@ -64,7 +64,11 @@
             "living-cuckoo-foodwaste",
             "living-hky-foodwaste",
             "living-hky-heater",
-            "living-winix-heater-fbhe150-pwk"
+            "living-winix-heater-fbhe150-pwk",
+            "living-lg-codezero-a9-ax920bwe",
+            "living-philips-airfryer-na342-00",
+            "living-roborock-qrevo-l-pro",
+            "living-nespresso-essenza-mini-c30"
           ]
         },
         {
@@ -1034,6 +1038,170 @@
         "ease"
       ],
       "affiliateSource": "네이버 블로그 글 224533855708 쇼핑커넥트 카드(2026-12-28)"
+    },
+    {
+      "id": "living-lg-codezero-a9-ax920bwe",
+      "name": "LG 코드제로 오브제컬렉션 A9 무선청소기 AX920BWE",
+      "short": "LG 코드제로 오브제컬렉션 A9 AX920BWE",
+      "price": 760000,
+      "origPrice": 1180000,
+      "discount": 35,
+      "priceNote": "쿠폰 적용 시 710,000원 · 최대혜택가 660,300원",
+      "url": "https://www.lge.co.kr/product/vacuum-cleaners/ax920bwe-bkor1",
+      "image": "assets/img/living/lg-codezero-a9-ax920bwe.jpg",
+      "seller": "LG전자 공식몰",
+      "affiliate": false,
+      "network": "lge",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "rating": 4.9,
+      "reviewCount": 1578,
+      "basis": "LG전자 공식몰 760,000원(정가 1,180,000원, 35% 할인)·쿠폰 적용 시 710,000원·최대혜택가 660,300원·무료배송·설치비 무료·평점 4.9·리뷰 1,578건·최근 7일 244대 판매·최대 흡입력 280W·약 2.49kg·흡입 전용·올인원타워 포함(구성 O920BWE+T-ST4WL)·카밍 베이지 (2026-12-29 확인)",
+      "keywords": [
+        "무선청소기",
+        "코드제로",
+        "LG코드제로",
+        "A9",
+        "AX920BWE",
+        "올인원타워",
+        "연말대청소"
+      ],
+      "slug": "lg-codezero-a9-ax920bwe",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-philips-airfryer-na342-00",
+      "name": "필립스 3000시리즈 에어프라이어 7.2L NA342/00 + 베이킹트레이",
+      "short": "필립스 3000시리즈 에어프라이어 7.2L NA342/00",
+      "price": 169000,
+      "origPrice": 279000,
+      "discount": 39,
+      "priceNote": "쿠폰할인가 168,000원 · 베이킹트레이 포함",
+      "url": "https://brand.naver.com/philipsdomesticappliances/products/11255636949",
+      "image": "assets/img/living/philips-airfryer-na342-00.jpg",
+      "seller": "네이버 브랜드스토어",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "rating": 4.88,
+      "reviewCount": 1640,
+      "basis": "필립스생활가전코리아 공식 브랜드스토어 169,000원(정가 279,000원, 39% 할인)·쿠폰할인가 168,000원·무료배송·평점 4.88·리뷰 1,640건·구매 1,630·7.2L 바스켓형·상단 투명창·2000W·베이킹트레이 포함 (2026-12-29 확인)",
+      "keywords": [
+        "에어프라이어",
+        "필립스에어프라이어",
+        "대용량에어프라이어",
+        "7.2L",
+        "NA342",
+        "베이킹트레이",
+        "새해집밥"
+      ],
+      "slug": "philips-airfryer-na342-00",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-roborock-qrevo-l-pro",
+      "name": "로보락 Qrevo L Pro 로봇청소기",
+      "short": "로보락 Qrevo L Pro",
+      "price": 559000,
+      "origPrice": 1190000,
+      "discount": 53,
+      "priceNote": "쿠폰할인가 558,000원 · 무료배송",
+      "url": "https://smartstore.naver.com/roborock/products/13297904540",
+      "image": "assets/img/living/roborock-qrevo-l-pro.jpg",
+      "seller": "네이버 스마트스토어(로보락판매점)",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "rating": 4.87,
+      "reviewCount": 2211,
+      "basis": "로보락 공식 수입사 한의코퍼레이션의 로보락판매점 네이버 스마트스토어 559,000원(정가 1,190,000원, 53% 할인)·쿠폰할인가 558,000원·무료배송·평점 4.87·리뷰 2,211건·흡입력 18,500Pa·고온 물걸레 세척(최대 75℃)·온풍 건조·자동 먼지 비움·자동 물통 채움·물걸레 리프팅 10mm (2026-12-29 네이버 검색 확인)",
+      "keywords": [
+        "로봇청소기",
+        "로보락",
+        "Qrevo",
+        "Qrevo L Pro",
+        "물걸레로봇청소기",
+        "자동먼지비움"
+      ],
+      "slug": "roborock-qrevo-l-pro",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
+    },
+    {
+      "id": "living-nespresso-essenza-mini-c30",
+      "name": "네스프레소 에센자 미니 C30 캡슐커피머신 (화이트, C30-WH)",
+      "short": "네스프레소 에센자 미니 C30",
+      "price": 219000,
+      "origPrice": null,
+      "discount": null,
+      "priceNote": "머신 페이백(커피 12회 분할 할인) 적용 시 88,920원 · 웰컴 기프트 커피 7캡슐 증정",
+      "url": "https://www.nespresso.com/kr/ko/order/machines/original/essenza-mini-c30-w-ref",
+      "image": "assets/img/living/nespresso-essenza-mini-c30.jpg",
+      "seller": "네스프레소 공식몰",
+      "affiliate": false,
+      "network": "nespresso",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "basis": "네스프레소 공식몰 219,000원·머신 페이백(커피 12회 분할 할인) 적용가 88,920원(최대 130,080원 페이백)·웰컴 기프트 커피 7캡슐·19bar·물통 0.6L·2.3kg·예열 약 25초 (2026-12-29 확인) / 네이버 공식스토어 스타터팩 148,560원(정가 218,560원, 32% 할인, 쿠폰할인가 147,560원, 평점 4.92·리뷰 1,947건, 2026-12-29 네이버 검색 확인)",
+      "keywords": [
+        "커피머신",
+        "캡슐커피머신",
+        "네스프레소",
+        "에센자",
+        "에센자미니",
+        "C30"
+      ],
+      "slug": "nespresso-essenza-mini-c30",
+      "category": "생활가전",
+      "categoryId": "appliances",
+      "axis": "living",
+      "tabs": [
+        "living"
+      ],
+      "situation": [
+        "daily",
+        "home"
+      ],
+      "mood": [
+        "ease"
+      ]
     },
     {
       "id": "living-kitchnart-frying-pan",
@@ -2163,7 +2331,7 @@
     }
   ],
   "counts": {
-    "livingCards": 35,
+    "livingCards": 39,
     "hotdealCards": 16,
     "livingCategories": 6,
     "hotdealCategories": 6
