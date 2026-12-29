@@ -1736,6 +1736,18 @@
     return { id: id, name: s.name || def.name, avatar: s.avatar || def.avatar };
   }
   function livingOtherSpeaker(id) { return livingSpeaker(id === 'onnam' ? 'onsoon' : 'onnam'); }
+  /* 이 상품의 이야기를 쓴 화자 — living/read.js 와 같은 규칙(상품 지정 pick → 카테고리 pick → 온순이) */
+  function livingSpeakerForItem(item, cat) {
+    var defs = (state.livingPicks && state.livingPicks.picks) || [];
+    var catId = (cat && cat.id) || item.categoryId;
+    var pick = null, byCat = null, i;
+    for (i = 0; i < defs.length; i++) {
+      if (defs[i].itemId === item.id) { pick = defs[i]; break; }
+      if (defs[i].categoryId === catId) byCat = defs[i];
+    }
+    pick = pick || byCat;
+    return livingSpeaker((pick && pick.speaker) || 'onsoon');
+  }
 
   function livingProsEntry(itemId) {
     var arr = (state.livingPros && state.livingPros.items) || [];
@@ -1869,8 +1881,10 @@
      카드 id = 생활 카드 'living-<상품>' · 핫딜 카드 'hotdeal-<상품>' → 주소창 해시로 그 카드만 열 수 있다. */
   function buildLivingCard(item, cat, axis) {
     var isHot = axis === 'hotdeal';
-    /* 카드 사진·제목·빈 곳을 누르면 기존 상품 상세 주소(p/<상품ID>.html → ?p= 한 상품 보기)로 간다 */
-    var detailHref = 'p/' + encodeURIComponent(item.id) + '.html';
+    /* 생활 카드: 사진·제목·빈 곳을 누르면 상품 이야기(장단점 글 living/read.html?id=)로 가고,
+       이야기 화면 안에서 판매처 제휴링크로 이동한다. 카드 겉면에는 외부 상품 직행 버튼을 두지 않는다. */
+    var storyHref = livingReadUrl(item);
+    var detailHref = isHot ? ('p/' + encodeURIComponent(item.id) + '.html') : storyHref;
     var card = el('article', 'lcard');
     card.id = isHot ? ('hotdeal-' + item.slug) : item.id;
     card.setAttribute('data-set-id', item.id);
@@ -1879,7 +1893,7 @@
     var media = el('div', 'lcard-media');
     var mediaLink = el('a', 'lcard-media-link');
     mediaLink.href = detailHref;
-    mediaLink.setAttribute('aria-label', (item.short || item.name) + ' 상세 보기');
+    mediaLink.setAttribute('aria-label', (item.short || item.name) + (isHot ? ' 상세 보기' : ' 이야기 바로보기'));
     if (item.image) {
       var img = el('img');
       img.src = item.image;
@@ -1921,34 +1935,61 @@
     body.appendChild(price);
     if (item.priceNote) body.appendChild(el('p', 'lcard-sub', item.priceNote));
 
-    var meta = [sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크')];
-    if (item.rating) meta.push('평점 ' + item.rating);
-    if (item.ratingNote) meta.push(item.ratingNote);
-    if (item.reviewCount) meta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
-    if (item.checkedAt) meta.push(item.checkedAt + ' 확인');
-    body.appendChild(el('p', 'lcard-meta', meta.join(' · ')));
+    if (!isHot) {
+      /* 온순이·온남이의 이야기 — 노란색 추천 카드처럼 아바타·이름·장단점 개수·한 줄 소개를 넣는다.
+         이야기 데이터가 없는 상품도 깨지지 않게 근거 라벨로 대신하고, 이야기 버튼은 그대로 연다. */
+      var entry = livingProsEntry(item.id);
+      var speaker = livingSpeakerForItem(item, cat);
+      var story = el('div', 'lcard-story');
+      var storyTop = el('div', 'lcard-story-top');
+      var who = el('span', 'lcard-story-who');
+      who.appendChild(livingAvatarImg(speaker, 'lv-avatar lv-avatar--sm', 16));
+      who.appendChild(document.createTextNode(speaker.name + '의 글'));
+      storyTop.appendChild(who);
+      if (entry) storyTop.appendChild(el('span', 'lcard-story-count', '장점 ' + (entry.pros || []).length + ' · 아쉬움 ' + (entry.cons || []).length));
+      story.appendChild(storyTop);
+      story.appendChild(el('p', 'lcard-story-snip', entry && entry.forWhom ? entry.forWhom : livingBasisLabel(item)));
+      body.appendChild(story);
 
-    if (item.angle) body.appendChild(el('p', 'lcard-angle', item.angle));
-    if (item.note) {
-      var noteEl = el('p', 'lcard-note', item.note);
-      noteEl.title = item.note;
-      body.appendChild(noteEl);
+      var lmeta = [sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크')];
+      body.appendChild(el('p', 'lcard-meta', lmeta.join(' · ')));
+
+      var footS = el('div', 'lcard-foot lcard-foot--story');
+      var cta = el('a', 'lcard-cta', '이야기 바로보기 →');
+      cta.href = storyHref;
+      cta.setAttribute('aria-label', (item.short || item.name) + ' 이야기 바로보기');
+      footS.appendChild(cta);
+      body.appendChild(footS);
+    } else {
+      var meta = [sellerLabel(item) + (item.affiliate === false ? '' : ' · 제휴 링크')];
+      if (item.rating) meta.push('평점 ' + item.rating);
+      if (item.ratingNote) meta.push(item.ratingNote);
+      if (item.reviewCount) meta.push('리뷰 ' + Number(item.reviewCount).toLocaleString('ko-KR') + '개');
+      if (item.checkedAt) meta.push(item.checkedAt + ' 확인');
+      body.appendChild(el('p', 'lcard-meta', meta.join(' · ')));
+
+      if (item.angle) body.appendChild(el('p', 'lcard-angle', item.angle));
+      if (item.note) {
+        var noteEl = el('p', 'lcard-note', item.note);
+        noteEl.title = item.note;
+        body.appendChild(noteEl);
+      }
+      if (item.imageNote) body.appendChild(el('p', 'lcard-note', item.imageNote));
+
+      var foot = el('div', 'lcard-foot');
+      var go = el('a', 'lcard-go', '상품 보러 가기 →');
+      go.href = item.url;
+      go.target = '_blank';
+      go.rel = item.affiliate === false ? 'noopener' : 'sponsored noopener';
+      go.setAttribute('aria-label', (item.short || item.name) + ' 상품 페이지로 이동 (' + sellerLabel(item) + ')');
+      foot.appendChild(go);
+      var perm = el('a', 'lcard-link', '이 상품 링크');
+      perm.href = isHot ? ('#hotdeal-' + item.slug) : ('#' + item.id);
+      perm.title = '이 상품만 열리는 주소로 이동';
+      foot.appendChild(perm);
+      foot.appendChild(buildCopyProductBtn(item, 'copy-btn--lcard'));
+      body.appendChild(foot);
     }
-    if (item.imageNote) body.appendChild(el('p', 'lcard-note', item.imageNote));
-
-    var foot = el('div', 'lcard-foot');
-    var go = el('a', 'lcard-go', '상품 보러 가기 →');
-    go.href = item.url;
-    go.target = '_blank';
-    go.rel = item.affiliate === false ? 'noopener' : 'sponsored noopener';
-    go.setAttribute('aria-label', (item.short || item.name) + ' 상품 페이지로 이동 (' + sellerLabel(item) + ')');
-    foot.appendChild(go);
-    var perm = el('a', 'lcard-link', '이 상품 링크');
-    perm.href = isHot ? ('#hotdeal-' + item.slug) : ('#' + item.id);
-    perm.title = '이 상품만 열리는 주소로 이동';
-    foot.appendChild(perm);
-    foot.appendChild(buildCopyProductBtn(item, 'copy-btn--lcard'));
-    body.appendChild(foot);
 
     card.appendChild(body);
     /* 카드의 사진·제목 밖 빈 곳을 눌러도 상세로 간다(안쪽 링크·버튼 클릭은 그대로 살린다) */
@@ -2140,8 +2181,6 @@
     head.appendChild(headL);
     head.appendChild(el('span', 'lv-date', kstTodayLabel()));
     host.appendChild(head);
-    host.appendChild(el('p', 'lv-sub', '사람들이 사기 전에 검색해 장단점을 비교하는 오래 쓰는 생활 여섯 칸(생활가전, 주방용품, 가구·인테리어, 미용기기, 출산·육아, 반려동물용품)을 하루씩 돌아가며 한 상품씩 소개합니다. 칩 줄의 ‘전체’를 누르면 39종을 한 번에 모두 볼 수 있고, 카테고리 칩을 고르면 그 칸의 상품만 모아 보여 드립니다. 온순이·온남이가 장단점을 일상 말투로 읽어 드리고, 순위와 가격 근거는 2026-12-25 쿠팡·네이버 가격비교(베스트·인기순, 리뷰 많은순·평점)에서 확인한 내용만 그대로 씁니다.'));
-
     var hasAff = picks.some(function (p) { return p.item.affiliate !== false; });
     if (hasAff) host.appendChild(el('p', 'aff-line aff-line--brief aff-line--tab lv-aff', '제휴 링크 구매 시 일정액의 수수료를 제공받습니다(구매가 동일).'));
 

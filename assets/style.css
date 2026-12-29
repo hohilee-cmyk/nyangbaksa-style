@@ -736,7 +736,7 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
 .lcard-title a:hover{color:var(--accent-ink)}
 .lcard-name{
   margin:0;font-size:11px;line-height:1.45;color:var(--muted);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
 }
 .lcard-price{margin:3px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;line-height:1.25}
 .lcard-price b{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
@@ -757,6 +757,16 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
 }
 .lcard-go:active{background:var(--accent-ink)}
 .lcard-link{font-size:10.5px;font-weight:700;color:var(--accent-ink);text-decoration:none;white-space:nowrap;border-bottom:1px dashed #e2b9ad}
+/* 생활 39종 카드 안의 온순이·온남이 이야기 블록 (2026-12-30) */
+.lcard-story{margin-top:6px;padding:8px 9px;border-radius:11px;background:#faf3ee;border:1px solid #f1e4da;display:flex;flex-direction:column;gap:4px;min-width:0}
+.lcard-story-top{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;font-size:10px;line-height:1.2;color:var(--muted)}
+.lcard-story-who{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:var(--ink);white-space:nowrap}
+.lcard-story-who .lv-avatar--sm{width:16px;height:16px}
+.lcard-story-count{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.lcard-story-snip{margin:0;font-size:11px;line-height:1.45;color:#4a413b;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lcard-foot--story{padding-top:2px}
+.lcard-cta{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border-radius:10px;background:var(--rose);color:#fff;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.lcard-cta:active{background:var(--accent-ink)}
 
 /* 용품 시트: 한눈에 보는 표 */
 .living-sheet[hidden]{display:none}
@@ -981,7 +991,6 @@ a.tab{display:inline-flex;align-items:center;text-decoration:none;line-height:1.
 .lv-kicker{margin:0;font-size:11px;letter-spacing:.1em;font-weight:800;color:var(--rose-ink)}
 .lv-title{margin:5px 0 0;font-size:25px;line-height:1.24;letter-spacing:-.03em;font-weight:800;color:var(--ink);word-break:keep-all}
 .lv-date{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;padding-bottom:3px}
-.lv-sub{margin:8px 0 0;font-size:13px;line-height:1.62;color:#4a413b;word-break:keep-all}
 .lv-aff{margin:10px 0 0}
 .lv-feature{margin:14px 0 0;background:var(--paper-2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lv-f-media{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden}
