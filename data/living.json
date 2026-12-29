@@ -194,7 +194,9 @@
             "hotdeal-soonsaem-dish-detergent-3p",
             "hotdeal-winist-military-hotpack-50",
             "hotdeal-chamgreen-truewash-dw-refill-3p",
-            "hotdeal-fiji-moraxella-laundry-detergent-herb-3p"
+            "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
+            "hotdeal-pigeon-signature-dryer-sheet-240",
+            "hotdeal-enblanc-portable-wipes-12p"
           ]
         },
         {
@@ -212,7 +214,8 @@
           "itemIds": [
             "hotdeal-garglin-advanced-zero-5p",
             "hotdeal-homevaccine-magicfoam-2p",
-            "hotdeal-gillette-proshield-chill-blades-16p"
+            "hotdeal-gillette-proshield-chill-blades-16p",
+            "hotdeal-cetaphil-moisturising-lotion-set"
           ]
         },
         {
@@ -2328,11 +2331,131 @@
       ],
       "situation": "면도·쉐이빙 교체날",
       "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-pigeon-signature-dryer-sheet-240",
+      "name": "드라이시트 건조기용 피죤 시그니처 120매 x1개+40매x2개+1개p(향3종택1) 총240매",
+      "short": "피죤 시그니처 건조기용 드라이시트 240매",
+      "price": 19510,
+      "origPrice": 23500,
+      "discount": 16,
+      "priceNote": "쿠폰가 19,510원 · 판매가 23,500원 → [피죤]마트&라이프 건조기용120매 10%할인 −2,350원 · [누구나] SUPER 마트&라이프 7% 쿠폰 −1,640원 · 무료배송(CJ택배)",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=2133979989",
+      "image": "assets/img/living/pigeon-signature-dryer-sheet-240.jpg",
+      "seller": "G마켓 (피죤공식몰)",
+      "affiliate": false,
+      "network": "gmarket",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "HD-1223-247 (138차 스캔) · 에펨코리아 10700389515(12/29 11:36) + 더쿠 4446135166(12/29 11:50) 2출처 · 2026-12-30 04:14 KST G마켓 2133979989 직접 확인(쿠폰가 19,510원·판매가 23,500원·무료배송 CJ택배·평점 4.5·상품평 242·30일 내 가장 저렴한 가격 표시)",
+      "keywords": [
+        "피죤",
+        "시그니처",
+        "드라이시트",
+        "건조기용",
+        "건조기 시트",
+        "섬유유연제",
+        "240매",
+        "향3종택1",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "pigeon-signature-dryer-sheet-240",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "세탁·건조기 빨래",
+      "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-enblanc-portable-wipes-12p",
+      "name": "앙블랑 휴대 물티슈 12팩 (20매×12팩, 총 240매)",
+      "short": "앙블랑 휴대 물티슈 12팩 (240매)",
+      "price": 4900,
+      "origPrice": 16000,
+      "discount": 69,
+      "priceNote": "쿠폰 적용가 4,900원(쿠폰 받기 필요) · 페이지 판매가 16,000원(할인 전 44,000원 63%↓) · 배송비 3,500원(네이버 멤버십 무료배송·N내일배송) · 선착순 2,027명 한정 3차 물량 추가 입고",
+      "url": "https://brand.naver.com/enblanc/products/13971930801",
+      "image": "assets/img/living/enblanc-portable-wipes-12p.jpg",
+      "seller": "네이버 앙블랑 브랜드스토어",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "HD-1223-248 (138차 스캔) · 더쿠 4446113324(12/29 11:07) + 어미새 218085674(12/29 11:18) 2출처 · 2026-12-30 04:07 KST 브랜드스토어 직접 확인(3차 물량 추가 입고·구매하기 활성·재고 3,896개·페이지 판매가 16,000원·쿠폰 적용가 4,900원·배송비 3,500원·N내일배송·최근 1주간 5,111명 구매)",
+      "keywords": [
+        "앙블랑",
+        "물티슈",
+        "휴대 물티슈",
+        "휴대용",
+        "아기물티슈",
+        "20매",
+        "12팩",
+        "240매",
+        "네이버",
+        "핫딜"
+      ],
+      "slug": "enblanc-portable-wipes-12p",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "외출·휴대용 물티슈",
+      "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-cetaphil-moisturising-lotion-set",
+      "name": "세타필 로션 473ml 3개 + 118ml 로션 2개 + 50g 크림 + 샤워글러브 증정",
+      "short": "세타필 로션 473ml×3+118ml×2+50g크림+샤워글러브",
+      "price": 25410,
+      "origPrice": 49900,
+      "discount": 49,
+      "priceNote": "시크릿 쿠폰 적용가 25,410원(대상자 한정) · [누구나] 쿠폰가 27,900원 · 판매가 49,900원 · 무료배송(1.5만원 이상)·스타배송",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=3108637509",
+      "image": "assets/img/living/cetaphil-moisturising-lotion-set.jpg",
+      "seller": "G마켓 (갈더마코리아 공식)",
+      "affiliate": false,
+      "network": "gmarket",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "HD-1223-251 (140차 스캔) · 뽐뿌 759454(12/29 11:13) + 에펨코리아 10700696806(12/29 13:50) + 어미새 218104378(12/29 13:53) 3출처 · 2026-12-30 04:14 KST G마켓 3108637509 직접 확인(판매가 49,900원 → 쿠폰가 27,900원·G마켓 추가할인 −12,020원·[누구나] 세타필 스타배송 20% 중복쿠폰 −9,980원·평점 4.8·상품평 21,195·무료배송 1.5만원 이상·내일 12/31 도착보장)",
+      "keywords": [
+        "세타필",
+        "로션",
+        "모이스처라이징",
+        "바디로션",
+        "473ml",
+        "118ml",
+        "샤워글러브",
+        "대용량",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "cetaphil-moisturising-lotion-set",
+      "category": "뷰티·욕실",
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "건조한 피부·바디로션 대용량",
+      "mood": "실속·대용량"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 16,
+    "hotdealCards": 19,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
