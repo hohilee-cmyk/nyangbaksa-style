@@ -246,7 +246,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — AMD 라이젠7-5세대 7800X3D (라파엘) 멀티팩 정품.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 샥즈 오픈런 프로 2 미니 S821.",
           "keywords": [
             "가전",
             "디지털",
@@ -255,7 +255,6 @@
             "프로세서"
           ],
           "itemIds": [
-            "hotdeal-amd-ryzen-7800x3d-multipack",
             "hotdeal-bose-qc-ultra-sandstone",
             "hotdeal-shokz-openrun-pro2-mini"
           ]
@@ -1764,52 +1763,6 @@
       "hotdealCategory": "뷰티·욕실"
     },
     {
-      "id": "hotdeal-amd-ryzen-7800x3d-multipack",
-      "slug": "amd-ryzen-7800x3d-multipack",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "dealDate": "2026-12-27",
-      "checkedAt": "2026-12-29",
-      "linkCheckedAt": "2026-12-29",
-      "origPrice": 355000,
-      "discount": 2,
-      "priceNote": "맞춤가 347,900원 · 판매가 355,000원 · 멀티팩(쿨러 미포함) · 무료배송",
-      "rating": null,
-      "reviewCount": null,
-      "image": "assets/img/living/amd-ryzen-7800x3d-multipack.jpg",
-      "affiliate": false,
-      "name": "AMD 라이젠7-5세대 7800X3D (라파엘) 멀티팩 정품",
-      "short": "AMD 라이젠7-5세대 7800X3D 멀티팩 정품",
-      "price": 347900,
-      "url": "https://kingdommol.com/shop/product_detail.html?pd_no=110252",
-      "seller": "킹덤몰(구매가이드)",
-      "network": "kingdommol",
-      "basis": "킹덤몰 · 판매가 355,000원 → 맞춤가 347,900원·무료배송·멀티팩(쿨러 미포함)·품절 아님 · 퀘이사존·아카라이브 2출처 (2026-12-27 확인 · 2026-12-28 재확인 · 2026-12-29 11:00 가격 인상 반영 · 2026-12-29 13:35 재확인 가격 정정)",
-      "keywords": [
-        "CPU",
-        "프로세서",
-        "라이젠",
-        "7800X3D",
-        "AMD",
-        "라파엘",
-        "컴퓨터부품",
-        "게이밍"
-      ],
-      "category": "가전·디지털",
-      "catId": "appliance",
-      "situation": [
-        "work",
-        "home"
-      ],
-      "mood": [
-        "ease"
-      ],
-      "hotdealCategoryId": "appliance",
-      "hotdealCategory": "가전·디지털"
-    },
-    {
       "id": "hotdeal-myhot-handwarmer-40",
       "name": "[2026년 최신 제조] 마이핫 주머니난로 90g × 40개 국내 제조 핫팩 손난로",
       "short": "마이핫 주머니난로 90g 40개",
@@ -2137,19 +2090,19 @@
       "id": "hotdeal-winist-military-hotpack-50",
       "name": "위니스트 국내생산 대용량 군인 핫팩 160g 50개 대형",
       "short": "위니스트 국내생산 군인 핫팩 160g 50개 대형",
-      "price": 16910,
+      "price": 19950,
       "origPrice": 21000,
-      "discount": 19,
-      "priceNote": "G마켓 쿠폰가(판매가 21,000원 → 판매자 −2,100 · 추가할인 −1,050 · 5% 쿠폰 −940) · 개당 약 338원 · 무료배송",
+      "discount": 5,
+      "priceNote": "G마켓 쿠폰가(판매가 21,000원 → [누구나] SUPER 마트&라이프 5% 쿠폰 −1,050원) · 개당 약 399원 · 무료배송",
       "url": "https://item.gmarket.co.kr/Item?goodscode=4888272496",
       "image": "assets/img/living/winist-military-hotpack-50.jpg",
       "seller": "G마켓",
       "affiliate": false,
       "network": "gmarket",
-      "linkCheckedAt": "2026-12-29",
-      "checkedAt": "2026-12-29",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
       "dealDate": "2026-12-29",
-      "basis": "에펨코리아 10699924834(12/29 06:49) + 뽐뿌 759423(12/29 08:59) 2출처 · G마켓 상품 페이지 직접 확인(쿠폰가 16,910원)",
+      "basis": "HD-1223-242 (135차 스캔) · 에펨코리아 10699924834(12/29 06:49) + 뽐뿌 759423(12/29 08:59) 2출처 · 2026-12-30 04:48 KST G마켓 직접 확인: 판매가 21,000원 → [누구나] 5% 쿠폰 −1,050원 → 쿠폰가 19,950원(판매자 할인 종료·기존 16,910원 → 19,950원 인상) · 평점 4.6·상품평 133·구매하기 활성·오늘출발·무료배송",
       "keywords": [
         "위니스트",
         "군인핫팩",
@@ -2455,7 +2408,7 @@
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 19,
+    "hotdealCards": 18,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
