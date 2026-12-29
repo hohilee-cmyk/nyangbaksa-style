@@ -189,7 +189,8 @@
             "hotdeal-doble-antibacterial-cutting-board",
             "hotdeal-soonsaem-dish-detergent-3p",
             "hotdeal-winist-military-hotpack-50",
-            "hotdeal-chamgreen-truewash-dw-refill-3p"
+            "hotdeal-chamgreen-truewash-dw-refill-3p",
+            "hotdeal-fiji-moraxella-laundry-detergent-herb-3p"
           ]
         },
         {
@@ -206,7 +207,8 @@
           ],
           "itemIds": [
             "hotdeal-garglin-advanced-zero-5p",
-            "hotdeal-homevaccine-magicfoam-2p"
+            "hotdeal-homevaccine-magicfoam-2p",
+            "hotdeal-gillette-proshield-chill-blades-16p"
           ]
         },
         {
@@ -1600,20 +1602,20 @@
       "dealDate": "2026-12-27",
       "checkedAt": "2026-12-29",
       "linkCheckedAt": "2026-12-29",
-      "origPrice": 365000,
+      "origPrice": 355000,
       "discount": 2,
-      "priceNote": "맞춤가 357,700원 · 판매가 365,000원 · 멀티팩(쿨러 미포함) · 무료배송",
+      "priceNote": "맞춤가 347,900원 · 판매가 355,000원 · 멀티팩(쿨러 미포함) · 무료배송",
       "rating": null,
       "reviewCount": null,
       "image": "assets/img/living/amd-ryzen-7800x3d-multipack.jpg",
       "affiliate": false,
       "name": "AMD 라이젠7-5세대 7800X3D (라파엘) 멀티팩 정품",
       "short": "AMD 라이젠7-5세대 7800X3D 멀티팩 정품",
-      "price": 357700,
+      "price": 347900,
       "url": "https://kingdommol.com/shop/product_detail.html?pd_no=110252",
       "seller": "킹덤몰(구매가이드)",
       "network": "kingdommol",
-      "basis": "킹덤몰 · 판매가 365,000원 → 맞춤가 357,700원·무료배송·멀티팩(쿨러 미포함)·품절 아님 · 퀘이사존·아카라이브 2출처 (2026-12-27 확인 · 2026-12-28 재확인 · 2026-12-29 11:00 기준 가격 인상 반영)",
+      "basis": "킹덤몰 · 판매가 355,000원 → 맞춤가 347,900원·무료배송·멀티팩(쿨러 미포함)·품절 아님 · 퀘이사존·아카라이브 2출처 (2026-12-27 확인 · 2026-12-28 재확인 · 2026-12-29 11:00 가격 인상 반영 · 2026-12-29 13:35 재확인 가격 정정)",
       "keywords": [
         "CPU",
         "프로세서",
@@ -2078,11 +2080,91 @@
       ],
       "situation": "주방·설거지",
       "mood": "실속 특가"
+    },
+    {
+      "id": "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
+      "name": "피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+냄새제거부스터 N단독기획",
+      "short": "피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+부스터",
+      "price": 19900,
+      "origPrice": 23900,
+      "discount": 17,
+      "priceNote": "쿠폰가 19,900원 · 페이지 판매가 23,900원(정가 42,900원 44%↓) · 17% 쿠폰(3,000원) 적용 시 · 무료배송",
+      "url": "https://brand.naver.com/lgcaremall/products/11896593622",
+      "image": "assets/img/living/fiji-moraxella-laundry-detergent-herb-3p.jpg",
+      "seller": "네이버 LG생활건강 브랜드스토어",
+      "affiliate": false,
+      "network": "naver",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "HD-1223-249 (139차 스캔) · 뽐뿌 759465(12/29 11:48) + 어미새 218090746(11:56) 2출처 · 네이버 LG생활건강 브랜드스토어 확인(페이지 23,900원·17% 쿠폰가 19,900원·무료배송·평점 4.85·리뷰 9,459)",
+      "keywords": [
+        "피지",
+        "모락셀라",
+        "세탁세제",
+        "실내건조",
+        "허브향",
+        "냄새제거",
+        "빨래쉰내",
+        "LG생활건강",
+        "네이버",
+        "핫딜"
+      ],
+      "slug": "fiji-moraxella-laundry-detergent-herb-3p",
+      "category": "living",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "세탁·실내건조 빨래 냄새",
+      "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-gillette-proshield-chill-blades-16p",
+      "name": "질레트 프로쉴드 칠 면도날 16입 + 면도기 핸들 + 미니젤 증정",
+      "short": "질레트 프로쉴드 칠 면도날 16입+핸들+미니젤",
+      "price": 45832,
+      "origPrice": 69900,
+      "discount": 34,
+      "priceNote": "조건가 45,832원 · 페이지 판매가 69,900원(정가 109,900원 36%↓) · 상품쿠폰 20% + 장바구니 2,000원 쿠폰 + 토스페이 15% 결제할인 적용 시 · 개당 약 2,865원 · 무료배송",
+      "url": "https://store.ohou.se/goods/2873035",
+      "image": "assets/img/living/gillette-proshield-chill-blades-16p.jpg",
+      "seller": "오늘의집",
+      "affiliate": false,
+      "network": "ohou",
+      "linkCheckedAt": "2026-12-29",
+      "checkedAt": "2026-12-29",
+      "dealDate": "2026-12-29",
+      "basis": "HD-1223-250 (139차 스캔) · 에펨코리아 10699499682(12/29 00:02) + 어미새 218085557(12:14) 2출처 · 오늘의집 2873035 확인(69,900원 36%·토스 최대 15% 결제할인·무료배송·리뷰 75)",
+      "keywords": [
+        "질레트",
+        "프로쉴드",
+        "칠",
+        "면도날",
+        "16입",
+        "면도기",
+        "면도",
+        "미니젤",
+        "오늘의집",
+        "핫딜"
+      ],
+      "slug": "gillette-proshield-chill-blades-16p",
+      "category": "beauty",
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "면도·쉐이빙 교체날",
+      "mood": "실속·대용량"
     }
   ],
   "counts": {
     "livingCards": 35,
-    "hotdealCards": 14,
+    "hotdealCards": 16,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
