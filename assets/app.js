@@ -1609,15 +1609,19 @@
     return null;
   }
 
+  /* 상황·감정 태그는 보통 배열이지만 핫딜 상품 일부는 문자열 하나로 들어온다 — 문자열이어도 배열처럼 다룬다 */
+  function livingTagList(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
+
   /* 검색어: 상품명·짧은 이름·카테고리·키워드·상황/감정 라벨(기존 index.json terms) 어디서든 부분일치(띄어쓰기 무시) */
   function livingMatchesQuery(it, cat, query) {
     var toks = String(query || '').split(/\s+/).map(norm).filter(Boolean);
     if (!toks.length) return true;
-    var tags = [it.categoryId || '', cat.id || '', it.hotdealCategoryId || ''].concat(it.situation || [], it.mood || []);
+    var sits = livingTagList(it.situation), moods = livingTagList(it.mood);
+    var tags = [it.categoryId || '', cat.id || '', it.hotdealCategoryId || ''].concat(sits, moods);
     var hay = [it.name, it.short, it.category, it.hotdealCategory || '', cat.label || '', (it.keywords || []).join(' '), it.angle || '', it.note || '', it.priceNote || ''];
     /* 카테고리 공통 keywords(예: 겨울나기·빨래의 '가습기')는 그 카테고리 모든 상품에 걸리므로 쓰지 않는다 —
        검색은 상품명·짧은 이름·카테고리 이름·상품별 keywords(it.keywords)에서만 찾는다. */
-    (it.situation || []).concat(it.mood || []).forEach(function (k) {
+    sits.concat(moods).forEach(function (k) {
       var t = termByKey(k);
       if (t) { hay.push(t.label); hay.push(t.key); (t.aliases || []).forEach(function (a) { hay.push(a); }); }
     });
