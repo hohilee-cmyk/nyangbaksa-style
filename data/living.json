@@ -190,13 +190,12 @@
             "hotdeal-roroboa-pook-pot-12l",
             "hotdeal-trio-dish-detergent-14kg",
             "hotdeal-safe-kf94-100",
-            "hotdeal-doble-antibacterial-cutting-board",
-            "hotdeal-soonsaem-dish-detergent-3p",
             "hotdeal-winist-military-hotpack-50",
             "hotdeal-chamgreen-truewash-dw-refill-3p",
             "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
             "hotdeal-pigeon-signature-dryer-sheet-240",
-            "hotdeal-enblanc-portable-wipes-12p"
+            "hotdeal-enblanc-portable-wipes-12p",
+            "hotdeal-why-liquid-laundry-detergent-10l"
           ]
         },
         {
@@ -246,7 +245,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 샥즈 오픈런 프로 2 미니 S821.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤.",
           "keywords": [
             "가전",
             "디지털",
@@ -255,15 +254,14 @@
             "프로세서"
           ],
           "itemIds": [
-            "hotdeal-bose-qc-ultra-sandstone",
-            "hotdeal-shokz-openrun-pro2-mini"
+            "hotdeal-bose-qc-ultra-sandstone"
           ]
         },
         {
           "id": "fashion",
           "label": "패션·코디",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 오늘은 이 카테고리 딜이 없어요. 내일 새 딜로 다시 채웁니다.",
+          "desc": "오늘의 진짜 핫딜 — 폴햄 남성 플리스 와이드 팬츠 PHF4PT1009.",
           "keywords": [
             "패션",
             "코디",
@@ -272,7 +270,9 @@
             "플리스",
             "팬츠"
           ],
-          "itemIds": []
+          "itemIds": [
+            "hotdeal-polham-fleece-wide-pants"
+          ]
         }
       ],
       "searchPlaceholder": "오늘의 핫딜 찾기 (예: 가그린 라이젠)"
@@ -2011,82 +2011,6 @@
       "mood": "실속·대용량"
     },
     {
-      "id": "hotdeal-doble-antibacterial-cutting-board",
-      "name": "도블레 칼집나지 않는 항균도마, 차콜, 1개",
-      "short": "도블레 항균도마 차콜 1개",
-      "price": 9950,
-      "origPrice": 41000,
-      "discount": 76,
-      "priceNote": "쿠팡 와우회원가 9,950원 (일반 14,900원 · 정가 41,000원) · 무료배송(로켓배송)",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=127817014",
-      "image": "assets/img/living/doble-antibacterial-cutting-board.jpg",
-      "seller": "쿠팡(로켓배송)",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-29",
-      "checkedAt": "2026-12-29",
-      "dealDate": "2026-12-29",
-      "basis": "쿠팡 골드박스 6931 + 더쿠 덬딜 4446040358(12/29 07:31) — 총 13회 등장 중 역대 최저(직전 와우 최저 14,550원)",
-      "keywords": [
-        "도블레",
-        "항균도마",
-        "도마",
-        "칼집나지않는",
-        "차콜",
-        "주방용품",
-        "쿠팡골드박스",
-        "핫딜"
-      ],
-      "slug": "doble-antibacterial-cutting-board",
-      "category": "living",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "주방·요리 준비",
-      "mood": "실속 특가"
-    },
-    {
-      "id": "hotdeal-soonsaem-dish-detergent-3p",
-      "name": "순샘 베이킹소다 피톤치드향 주방세제 리필, 1.4L, 3개",
-      "short": "순샘 베이킹소다 피톤치드 주방세제 리필 1.4L 3개",
-      "price": 6280,
-      "origPrice": 20700,
-      "discount": 70,
-      "priceNote": "쿠팡 와우회원가 · 일반 8,850원 · 정가 20,700원 · 무료배송(로켓배송)",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=59120556",
-      "image": "assets/img/living/soonsaem-dish-detergent-3p.jpg",
-      "seller": "쿠팡(로켓배송)",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-29",
-      "checkedAt": "2026-12-29",
-      "dealDate": "2026-12-29",
-      "basis": "쿠팡 골드박스 37918 + 에펨코리아 10700032001(12/29 08:35) · 3회 등장 중 일반·와우 역대 최저(직전 와우 최저 6,300원 → 6,280원)",
-      "keywords": [
-        "순샘",
-        "베이킹소다",
-        "피톤치드",
-        "주방세제",
-        "리필",
-        "1.4L",
-        "쿠팡골드박스",
-        "핫딜"
-      ],
-      "slug": "soonsaem-dish-detergent-3p",
-      "category": "living",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "주방·설거지",
-      "mood": "실속 특가"
-    },
-    {
       "id": "hotdeal-winist-military-hotpack-50",
       "name": "위니스트 국내생산 대용량 군인 핫팩 160g 50개 대형",
       "short": "위니스트 국내생산 군인 핫팩 160g 50개 대형",
@@ -2124,47 +2048,6 @@
       ],
       "situation": "외출·출퇴근·야외활동 겨울 보온",
       "mood": "실속·대용량"
-    },
-    {
-      "id": "hotdeal-shokz-openrun-pro2-mini",
-      "name": "샥즈 오픈런 프로 2 미니 스포츠 블루투스 방수 골전도 이어폰, 블랙, S821",
-      "short": "샥즈 오픈런 프로 2 미니 S821",
-      "price": 139000,
-      "origPrice": 269000,
-      "discount": 48,
-      "priceNote": "와우회원가 139,000원 (일반 149,000원 · 정가 269,000원 · 무료배송)",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9794307265",
-      "image": "assets/img/living/shokz-openrun-pro2-mini.jpg",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-29",
-      "checkedAt": "2026-12-29",
-      "dealDate": "2026-12-29",
-      "basis": "쿠팡 골드박스 87003 + 에펨코리아 10700086103(12/29 09:11) · vendorItemId 93318269190 완전 일치 · 골드박스 첫 등장·리뷰 518(4.5)",
-      "keywords": [
-        "샥즈",
-        "Shokz",
-        "오픈런프로2",
-        "오픈런 프로 2 미니",
-        "골전도",
-        "이어폰",
-        "블루투스",
-        "방수",
-        "S821",
-        "쿠팡골드박스",
-        "핫딜"
-      ],
-      "slug": "shokz-openrun-pro2-mini",
-      "category": "living",
-      "hotdealCategoryId": "appliance",
-      "hotdealCategory": "가전·디지털",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "러닝·야외운동",
-      "mood": "가성비 특가"
     },
     {
       "id": "hotdeal-chamgreen-truewash-dw-refill-3p",
@@ -2404,11 +2287,92 @@
       ],
       "situation": "건조한 피부·바디로션 대용량",
       "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-polham-fleece-wide-pants",
+      "name": "폴햄 남성 플리스 와이드 팬츠_PHF4PT1009",
+      "short": "폴햄 남성 플리스 와이드 팬츠",
+      "price": 11480,
+      "origPrice": 29900,
+      "discount": 61,
+      "priceNote": "쿠폰가 11,480원 · 판매가 29,900원 → 판매자할인 −15,000원 · [누구나] 패션잡화 18% 일반쿠폰 −2,680원 · [누구나] SUPER 마트&라이프 5% 쿠폰 −740원 · 무료배송(한진택배·1/4 출발 예정)",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4843350513",
+      "image": "assets/img/living/polham-fleece-wide-pants.jpg",
+      "seller": "G마켓 (폴햄 공식스토어)",
+      "affiliate": false,
+      "network": "gmarket",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "에펨코리아 12/30 00:03 + 지름알림·딜키피디아·핫딜킹·픽딜 다수(90일 최저가 갱신) · 2026-12-30 07:31 KST G마켓 4843350513 직접 확인(11,480원 쿠폰가·기존가 29,900원 61%·평점 4.5·상품평 229·오트밀 28~34 재고 있음(36 품절)·무료배송 한진택배·1/4 출발 예정)",
+      "keywords": [
+        "폴햄",
+        "PLH",
+        "플리스",
+        "기모",
+        "와이드 팬츠",
+        "남성 팬츠",
+        "겨울 바지",
+        "PHF4PT1009",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "polham-fleece-wide-pants",
+      "category": "패션·코디",
+      "hotdealCategoryId": "fashion",
+      "hotdealCategory": "패션·코디",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "겨울 남성 데일리·출근 바지",
+      "mood": "실속 특가"
+    },
+    {
+      "id": "hotdeal-why-liquid-laundry-detergent-10l",
+      "name": "(단독 초특가) 와이 액체세제 2.5L x 4개 세제 세탁세제 총10L 제조사 직접판매",
+      "short": "와이 액체세탁세제 2.5L×4개 총 10L",
+      "price": 6540,
+      "origPrice": 7100,
+      "discount": 7,
+      "priceNote": "할인가 6,540원 · 판매가 7,100원 → G마켓 추가할인 −560원 · 1L당 약 654원 · 무료배송(한진택배·12/31 출발 예정·최대구매수량 1개)",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4441849180",
+      "image": "assets/img/living/why-liquid-laundry-detergent-10l.jpg",
+      "seller": "G마켓 (WHY와이 제조사 직접판매)",
+      "affiliate": false,
+      "network": "gmarket",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "뽐뿌 759611(12/30 00:18·1,452뷰) + 핫딜오마카세·딜키피디아·핫딜모음 다수(52일 최저가 갱신) · 2026-12-30 07:33 KST G마켓 4441849180 직접 확인(6,540원 할인가·기존가 7,100원 7%·평점 4.6·상품평 4,864·재고 있음·무료배송 한진택배·12/31 출발 예정·공식 대표이미지에도 최종가 6,540원 표기; 게시글 표기 6,530원 대비 10원 차이)",
+      "keywords": [
+        "와이",
+        "WHY",
+        "액체세제",
+        "세탁세제",
+        "대용량",
+        "2.5L",
+        "10L",
+        "4개",
+        "크린피아",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "why-liquid-laundry-detergent-10l",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "세탁·대용량 세제 쟁여두기",
+      "mood": "실속·대용량"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 18,
+    "hotdealCards": 17,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
