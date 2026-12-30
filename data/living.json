@@ -243,7 +243,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙.",
           "keywords": [
             "가전",
             "디지털",
@@ -253,7 +253,8 @@
           ],
           "itemIds": [
             "hotdeal-bose-qc-ultra-sandstone",
-            "hotdeal-freedy-30w-pd-charger-ea1710"
+            "hotdeal-freedy-30w-pd-charger-ea1710",
+            "hotdeal-northbayou-nb-a5-sandblack"
           ]
         },
         {
@@ -2346,11 +2347,53 @@
       "situation": "두피·샴푸 대용량",
       "mood": "실속·대용량",
       "catId": "beauty"
+    },
+    {
+      "id": "hotdeal-northbayou-nb-a5-sandblack",
+      "name": "노스바유 싱글 모니터암 거치대 NB A5 (샌드블랙)",
+      "short": "노스바유 NB A5 싱글 모니터암 샌드블랙",
+      "price": 19900,
+      "origPrice": 23900,
+      "discount": 17,
+      "priceNote": "쿠팡 로켓배송 무료배송 · 평소가 23,900원 대비 17% 할인(11월 최고가 29,000원 대비 -31%) · 샌드블랙 · 17~32형 · 2~9kg · 리뷰 207·평점 4.7",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9411947620",
+      "image": "assets/img/living/northbayou-nb-a5-sandblack.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "basis": "아카라이브 12/30 19:46 + 에펨코리아 10705048970 + 딜키피디아·이슈모아 2출처↑ · 지름알림 90일 최저가 19,900원 동일(평소 핫딜가 대비 −5,690원·22%) · 바닥가 12일 최저 19,900원(12/16)·평소가 23,900원 대비 −16.7%·11월 최고가 29,000원 대비 −31.4% · 핫딜닷쿨 3회(12/16·12/23·12/30) 모두 19,900원 · 타 몰 화이트 최저 23,900원 대비 −4,000원 · 2026-12-31 05:00 KST 이슈모아(04:35)·다잡아 19,900원 판매 중 확인 · 쿠팡 페이지 직접 조회 403",
+      "keywords": [
+        "노스바유",
+        "NorthBayou",
+        "NB A5",
+        "모니터암",
+        "싱글 모니터암",
+        "거치대",
+        "샌드블랙",
+        "32인치",
+        "로켓배송",
+        "쿠팡",
+        "핫딜"
+      ],
+      "slug": "northbayou-nb-a5-sandblack",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "재택·사무실 모니터 높이 맞춤",
+      "mood": "실속 특가",
+      "catId": "appliance"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 16,
+    "hotdealCards": 17,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
