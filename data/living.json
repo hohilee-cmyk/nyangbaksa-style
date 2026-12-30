@@ -179,28 +179,27 @@
           "id": "living",
           "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 90g 40개.",
+          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 40개, 트리오 대용량 주방세제 14kg, 세이피 새부리형 KF94 100매, 참그린 식세기 액체세제 리필 1.15L×3, 피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+냄새제거부스터 N단독기획, 피죤 시그니처 건조기용 드라이시트 240매, 와이 액체세탁세제 2.5L×4개 총 10L, 스너글 오리지널 초고농축 섬유유연제 4L+2.6L+세탁망.",
           "keywords": [
             "생활",
             "주방"
           ],
           "itemIds": [
             "hotdeal-myhot-handwarmer-40",
-            "hotdeal-yejimiin-long-liner-323",
-            "hotdeal-roroboa-pook-pot-12l",
             "hotdeal-trio-dish-detergent-14kg",
             "hotdeal-safe-kf94-100",
             "hotdeal-chamgreen-truewash-dw-refill-3p",
             "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
             "hotdeal-pigeon-signature-dryer-sheet-240",
-            "hotdeal-why-liquid-laundry-detergent-10l"
+            "hotdeal-why-liquid-laundry-detergent-10l",
+            "hotdeal-snuggle-original-softener-6-6l"
           ]
         },
         {
           "id": "beauty",
           "label": "뷰티·욕실",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 가그린 어드밴스드 제로 750ml 5개+100ml 3개 증정.",
+          "desc": "오늘의 진짜 핫딜 — 가그린 어드밴스드 제로 750ml 5개+100ml 3개 증정, 홈백신 매직폼 욕실세정제, 질레트 프로쉴드 칠 면도날 16입 + 면도기 핸들 + 미니젤 증정, 세타필 로션 473ml×3+118ml×2+50g크림+샤워글러브, 헤드앤숄더 샴푸·트리트먼트 3개 + 미니샴푸 2개 증정.",
           "keywords": [
             "뷰티",
             "욕실",
@@ -212,7 +211,8 @@
             "hotdeal-garglin-advanced-zero-5p",
             "hotdeal-homevaccine-magicfoam-2p",
             "hotdeal-gillette-proshield-chill-blades-16p",
-            "hotdeal-cetaphil-moisturising-lotion-set"
+            "hotdeal-cetaphil-moisturising-lotion-set",
+            "hotdeal-head-and-shoulders-3p-mini2"
           ]
         },
         {
@@ -1836,81 +1836,6 @@
       "mood": "살림 특가"
     },
     {
-      "id": "hotdeal-yejimiin-long-liner-323",
-      "name": "예지미인 데일리코튼 롱 팬티라이너 81P×3팩 + 20P×4팩 (총 323개)",
-      "short": "예지미인 롱 팬티라이너 323개",
-      "price": 15900,
-      "origPrice": 48000,
-      "discount": 67,
-      "priceNote": "톡채널 친구 쿠폰 적용가 (표시 톡딜가 16,900원~ · 카카오페이 7만원↑ 최대혜택 15,100원) · 무료배송",
-      "url": "https://store.kakao.com/yejimiin/products/147947462",
-      "image": "assets/img/living/yejimiin-long-liner-323.jpg",
-      "seller": "카카오 톡딜 (예지미인)",
-      "affiliate": false,
-      "network": "kakao",
-      "linkCheckedAt": "2026-12-28",
-      "checkedAt": "2026-12-28",
-      "dealDate": "2026-12-28",
-      "basis": "114차 독립 2출처(뽐뿌 759147 + 더쿠 4445169301) · 개당 49.2원 · 카카오 톡딜 12/27 17:00~12/30 23:59 진행 · 2026-12-28 04:24 KST 확인",
-      "keywords": [
-        "예지미인",
-        "데일리코튼",
-        "팬티라이너",
-        "롱라이너",
-        "323개",
-        "카카오톡딜",
-        "핫딜"
-      ],
-      "slug": "hotdeal-yejimiin-long-liner-323",
-      "category": "생활·주방",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "생필품 쟁여두기",
-      "mood": "실속 특가"
-    },
-    {
-      "id": "hotdeal-roroboa-pook-pot-12l",
-      "name": "로로보아 푹(POOK) 대용량 IH 진공 저압 냄비 곰솥 12L",
-      "short": "로로보아 IH 저압 곰솥 12L",
-      "price": 29900,
-      "origPrice": 159000,
-      "discount": 81,
-      "priceNote": "톡딜가 29,900원 (정가 159,000원, 81%↓) · 무료배송",
-      "url": "https://store.kakao.com/dealandgo/products/796458603",
-      "image": "assets/img/living/roroboa-pook-pot-12l.jpg",
-      "seller": "카카오 톡딜 (딜앤고)",
-      "affiliate": false,
-      "network": "kakao",
-      "linkCheckedAt": "2026-12-28",
-      "checkedAt": "2026-12-28",
-      "dealDate": "2026-12-28",
-      "basis": "113차 독립 2출처(뽐뿌 759145 + 시티 43717295) · 카카오 톡딜 12/27 17:00~12/30 23:59 진행 · 2026-12-28 04:24 KST 확인",
-      "keywords": [
-        "로로보아",
-        "푹",
-        "곰솥",
-        "12L",
-        "IH냄비",
-        "저압냄비",
-        "카카오톡딜",
-        "핫딜"
-      ],
-      "slug": "hotdeal-roroboa-pook-pot-12l",
-      "category": "생활·주방",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "집밥·대용량 조리",
-      "mood": "실속 특가"
-    },
-    {
       "id": "hotdeal-trio-dish-detergent-14kg",
       "tab": "hotdeal",
       "category": "생활·주방",
@@ -2337,6 +2262,90 @@
         "ease"
       ],
       "catId": "appliance"
+    },
+    {
+      "id": "hotdeal-snuggle-original-softener-6-6l",
+      "name": "스너글 오리지널 초고농축 섬유유연제 본품 4L + 리필 2.6L + 세탁망 증정 (총 6.6L)",
+      "short": "스너글 오리지널 초고농축 섬유유연제 4L+2.6L+세탁망",
+      "price": 21960,
+      "origPrice": 30500,
+      "discount": 28,
+      "priceNote": "쿠폰가 21,960원 · 판매가 30,500원 → 28% 쿠폰 적용 · 허거블 코튼/블루밍 부케 2종 · 세탁망 증정 · 무료배송 · 오늘의딜 12/31 23:59까지",
+      "url": "https://store.ohou.se/goods/4123162",
+      "image": "assets/img/living/snuggle-original-softener-6-6l.jpg",
+      "seller": "오늘의집",
+      "affiliate": false,
+      "network": "ohou",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "basis": "뽐뿌 12/31 00:16 + 아카라이브 00:54 + 핫딜모음 00:18·00:28·00:56 2출처↑ · 2026-12-31 04:28 KST 오늘의집 4123162 확인: 오리지널 4L+2.6L 30,500원 → 28% 쿠폰가 21,960원(세탁망 증정·리뷰 7,509·평점 4.9·무료배송·오늘출발·오늘의딜 12/31 23:59까지) · 하우스프라이스 역대 최저가 21,960원 동일(현재가 26,230원·60일 평균 27,877원 대비 −21%)",
+      "keywords": [
+        "스너글",
+        "Snuggle",
+        "섬유유연제",
+        "초고농축",
+        "오리지널",
+        "4L",
+        "2.6L",
+        "6.6L",
+        "세탁망",
+        "대용량",
+        "오늘의집",
+        "핫딜"
+      ],
+      "slug": "snuggle-original-softener-6-6l",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "빨래·섬유유연제 대용량",
+      "mood": "실속·대용량",
+      "catId": "living"
+    },
+    {
+      "id": "hotdeal-head-and-shoulders-3p-mini2",
+      "name": "헤드앤숄더 샴푸/트리트먼트 850ml·800ml 3개 + 미니샴푸 2개 증정 (선택 1~3)",
+      "short": "헤드앤숄더 샴푸/트리트먼트 3개 + 미니샴푸 2개",
+      "price": 22174,
+      "origPrice": 42500,
+      "discount": 48,
+      "priceNote": "조건가 22,174원 · 판매가 42,500원 → 상품쿠폰 34%(28,050원) + 장바구니 쿠폰 7% + 토스페이 15% 결제할인(12/22~12/31·1만원↑ 최대 2만원) 적용 시 · 미니샴푸 2개 증정 · 무료배송 · 오늘의딜 12/31 23:59까지",
+      "url": "https://store.ohou.se/goods/2958313",
+      "image": "assets/img/living/head-and-shoulders-3p-mini2.jpg",
+      "seller": "오늘의집",
+      "affiliate": false,
+      "network": "ohou",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "basis": "뽐뿌 12/31 00:53 + 아카라이브 00:56 + 에펨코리아 01:05 + 어미새 02:10 2출처↑ · 2026-12-31 04:30 KST 오늘의집 2958313 확인: 42,500원 → 34% 쿠폰가 28,050원·토스페이 15% 결제할인(12/22~12/31)·미니샴푸 2개 증정·리뷰 16,841·평점 4.9·무료배송·오늘출발·오늘의딜 12/31 23:59까지 · 지름알림 1년 핫딜 68건 중 94%보다 싸요·평소 핫딜가 대비 −1,226원",
+      "keywords": [
+        "헤드앤숄더",
+        "샴푸",
+        "트리트먼트",
+        "850ml",
+        "800ml",
+        "3개",
+        "미니샴푸",
+        "대용량",
+        "오늘의집",
+        "핫딜"
+      ],
+      "slug": "head-and-shoulders-3p-mini2",
+      "category": "뷰티·욕실",
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "두피·샴푸 대용량",
+      "mood": "실속·대용량",
+      "catId": "beauty"
     }
   ],
   "counts": {
