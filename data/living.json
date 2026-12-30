@@ -1839,6 +1839,10 @@
     {
       "id": "hotdeal-trio-dish-detergent-14kg",
       "tab": "hotdeal",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
       "category": "생활·주방",
       "name": "트리오 대용량 주방세제 14kg",
       "brand": "트리오",
