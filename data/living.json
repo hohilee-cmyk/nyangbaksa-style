@@ -193,9 +193,7 @@
             "hotdeal-chamgreen-truewash-dw-refill-3p",
             "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
             "hotdeal-pigeon-signature-dryer-sheet-240",
-            "hotdeal-enblanc-portable-wipes-12p",
-            "hotdeal-why-liquid-laundry-detergent-10l",
-            "hotdeal-persil-deepclean-lavender-gel-refill-2l-3p"
+            "hotdeal-why-liquid-laundry-detergent-10l"
           ]
         },
         {
@@ -2140,7 +2138,7 @@
       "price": 19980,
       "origPrice": 23500,
       "discount": 14,
-      "priceNote": "쿠폰가 19,980원 · 기존가 23,500원 → 23,500→19,980원(쿠폰 −3,520원·페이지 표기 할인율 14%) · 무료배송(CJ택배)·1/7 도착 88%", 
+      "priceNote": "쿠폰가 19,980원 · 기존가 23,500원 → 23,500→19,980원(쿠폰 −3,520원·페이지 표기 할인율 14%) · 무료배송(CJ택배)·1/7 도착 88%",
       "url": "https://item.gmarket.co.kr/Item?goodscode=2133979989",
       "image": "assets/img/living/pigeon-signature-dryer-sheet-240.jpg",
       "seller": "G마켓 (피죤공식몰)",
@@ -2149,7 +2147,7 @@
       "linkCheckedAt": "2026-12-30",
       "checkedAt": "2026-12-30",
       "dealDate": "2026-12-30",
-      "basis": "HD-1223-247 (138차 스캔) · 에펨코리아 10700389515(12/29 11:36) + 더쿠 4446135166(12/29 11:50) 2출처 · 2026-12-30 10:45~10:56 KST(147차)·11:25 KST G마켓 2133979989 확인: 쿠폰가 19,980원(기존가 23,500원·페이지 표기 할인율 14%·23,500→19,980원·무료배송 CJ택배·1/7 도착 88%·피죤공식몰)" ,
+      "basis": "HD-1223-247 (138차 스캔) · 에펨코리아 10700389515(12/29 11:36) + 더쿠 4446135166(12/29 11:50) 2출처 · 2026-12-30 10:45~10:56 KST(147차)·11:25 KST G마켓 2133979989 확인: 쿠폰가 19,980원(기존가 23,500원·페이지 표기 할인율 14%·23,500→19,980원·무료배송 CJ택배·1/7 도착 88%·피죤공식몰)",
       "keywords": [
         "피죤",
         "시그니처",
@@ -2171,46 +2169,6 @@
         "hotdeal"
       ],
       "situation": "세탁·건조기 빨래",
-      "mood": "실속·대용량"
-    },
-    {
-      "id": "hotdeal-enblanc-portable-wipes-12p",
-      "name": "앙블랑 휴대 물티슈 12팩 (20매×12팩, 총 240매)",
-      "short": "앙블랑 휴대 물티슈 12팩 (240매)",
-      "price": 4900,
-      "origPrice": 16000,
-      "discount": 69,
-      "priceNote": "쿠폰 적용가 4,900원(쿠폰 받기 필요) · 페이지 판매가 16,000원(할인 전 44,000원 63%↓) · 배송비 3,500원(네이버 멤버십 무료배송·N내일배송) · 선착순 2,027명 한정 3차 물량 추가 입고",
-      "url": "https://brand.naver.com/enblanc/products/13971930801",
-      "image": "assets/img/living/enblanc-portable-wipes-12p.jpg",
-      "seller": "네이버 앙블랑 브랜드스토어",
-      "affiliate": false,
-      "network": "naver",
-      "linkCheckedAt": "2026-12-30",
-      "checkedAt": "2026-12-30",
-      "dealDate": "2026-12-30",
-      "basis": "HD-1223-248 (138차 스캔) · 더쿠 4446113324(12/29 11:07) + 어미새 218085674(12/29 11:18) 2출처 · 2026-12-30 04:07 KST 브랜드스토어 직접 확인(3차 물량 추가 입고·구매하기 활성·재고 3,896개·페이지 판매가 16,000원·쿠폰 적용가 4,900원·배송비 3,500원·N내일배송·최근 1주간 5,111명 구매)",
-      "keywords": [
-        "앙블랑",
-        "물티슈",
-        "휴대 물티슈",
-        "휴대용",
-        "아기물티슈",
-        "20매",
-        "12팩",
-        "240매",
-        "네이버",
-        "핫딜"
-      ],
-      "slug": "enblanc-portable-wipes-12p",
-      "category": "생활·주방",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "외출·휴대용 물티슈",
       "mood": "실속·대용량"
     },
     {
@@ -2260,7 +2218,7 @@
       "price": 11180,
       "origPrice": 29900,
       "discount": 62,
-      "priceNote": "쿠폰가 11,180원 · 판매가 29,900원 → 판매자할인 −15,000원 · [누구나] 패션잡화 18% 일반쿠폰 −2,680원 · [누구나] SUPER 마트&라이프 7% 쿠폰 −1,040원 · 무료배송(한진택배·1/4 출발 예정)", 
+      "priceNote": "쿠폰가 11,180원 · 판매가 29,900원 → 판매자할인 −15,000원 · [누구나] 패션잡화 18% 일반쿠폰 −2,680원 · [누구나] SUPER 마트&라이프 7% 쿠폰 −1,040원 · 무료배송(한진택배·1/4 출발 예정)",
       "url": "https://item.gmarket.co.kr/Item?goodscode=4843350513",
       "image": "assets/img/living/polham-fleece-wide-pants.jpg",
       "seller": "G마켓 (폴햄 공식스토어)",
@@ -2335,47 +2293,6 @@
       "mood": "실속·대용량"
     },
     {
-      "id": "hotdeal-persil-deepclean-lavender-gel-refill-2l-3p",
-      "name": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필 2L×3개 (총 6L)",
-      "short": "퍼실 딥클린 라벤더젤 리필 2L×3개 (총 6L)",
-      "price": 18900,
-      "priceNote": "무료배송 · 2L×3개(총 6L, 1L당 3,150원) · 다나와 최저가 동일(타 판매처 24,900~27,420원)",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9491755451",
-      "image": "assets/img/living/persil-deepclean-lavender-gel-refill-2l-3p.jpg",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-30",
-      "checkedAt": "2026-12-30",
-      "dealDate": "2026-12-30",
-      "basis": "HD-1223-253 (145차 신규·146차 최저가 검증 통과) · 에펨코리아 10702737642(12/30 04:18·추천 16·댓글 13) + 지름알림 45792138(12/30 07:5x·쿠팡 18,900원·495명 살펴봄) + 맘이베베 제보 · 다나와 동일 상품('퍼실 라벤더젤, 3개') 최저 18,900원(전체 최저 18,740원 대비 +0.9%·최근 3개월 최저 24,900원) · 타 판매처 24,900~27,420원(에누리 최저 24,900원) · 지름알림 45792138 24개월 최저 18,900원 · FM 단축링크 link.coupang.com/a/jSWIOfaIpg 302 → 쿠팡 pageKey 9491755451 확인(2026-12-30 10:27 KST, 쿠팡 직접 조회 403)",
-      "keywords": [
-        "퍼실",
-        "Persil",
-        "딥클린",
-        "초미세세탁",
-        "라벤더젤",
-        "액체세제",
-        "세탁세제",
-        "리필",
-        "2L",
-        "6L",
-        "대용량",
-        "쿠팡",
-        "핫딜"
-      ],
-      "slug": "persil-deepclean-lavender-gel-refill-2l-3p",
-      "category": "생활·주방",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "세탁·대용량 세제 쟁여두기",
-      "mood": "실속·대용량"
-    },
-    {
       "id": "hotdeal-freedy-30w-pd-charger-ea1710",
       "name": "프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙",
       "short": "프리디 30W PD 충전기 EA1710",
@@ -2424,7 +2341,7 @@
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 18,
+    "hotdealCards": 16,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
