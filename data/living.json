@@ -243,7 +243,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙, 네오메타 접이식 파티션 발히터 HP-2024NM3.",
           "keywords": [
             "가전",
             "디지털",
@@ -254,7 +254,8 @@
           "itemIds": [
             "hotdeal-bose-qc-ultra-sandstone",
             "hotdeal-freedy-30w-pd-charger-ea1710",
-            "hotdeal-northbayou-nb-a5-sandblack"
+            "hotdeal-northbayou-nb-a5-sandblack",
+            "hotdeal-neometa-partition-foot-heater-hp2024nm3"
           ]
         },
         {
@@ -1805,19 +1806,19 @@
       "id": "hotdeal-homevaccine-magicfoam-2p",
       "name": "홈백신 매직폼 욕실세정제 500ml × 2개 + 손소독티슈 20매 증정",
       "short": "홈백신 매직폼 욕실세정제 2개+티슈",
-      "price": 10740,
+      "price": 10970,
       "origPrice": 19900,
-      "discount": 46,
-      "priceNote": "삼성페이 롯데카드 첫구매 혜택가 10,740원 · 쿠폰받기 적용가 11,540원 · 페이지 판매가 13,900원(할인전 19,900원, 30% 할인) · 무료배송 (애경산업 본사직영 · 1일 최대 2개)",
+      "discount": 45,
+      "priceNote": "롯데카드 결제 시 혜택가 10,970원 · 쿠폰받기 적용가 11,540원 · 페이지 판매가 13,900원(할인전 19,900원, 30% 할인) · 무료배송 (애경산업 본사직영 · 1일 최대 2개 · 라스트찬스)",
       "url": "https://www.lotteon.com/p/product/LO2802934067",
       "image": "assets/img/living/homevaccine-magicfoam-2p.jpg",
       "seller": "롯데온 (애경산업 본사직영)",
       "affiliate": false,
       "network": "lotteon",
-      "linkCheckedAt": "2026-12-27",
-      "checkedAt": "2026-12-27",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
       "dealDate": "2026-12-27",
-      "basis": "HD-1223-206 (105차 스캔) · 롯데온 · 할인율 30% 판매가 13,900원(할인전 19,900원) → 쿠폰받기 적용가 11,540원 → 삼성페이 롯데카드 첫구매 혜택가 10,740원·무료배송·손소독티슈 20매 증정·애경산업 본사직영·1일 최대 2개 · 뽐뿌 759090 + 다사자 637167 + 지름알림 (2026-12-27 확인 · 2026-12-28 재확인)",
+      "basis": "HD-1223-206 (105차 스캔) · 롯데온 · 할인율 30% 판매가 13,900원(할인전 19,900원) → 쿠폰받기 적용가 11,540원 → 롯데카드 결제 시 혜택가 10,970원·무료배송·손소독티슈 20매 증정·애경산업 본사직영·1일 최대 2개 · 뽐뿌 759090 + 다사자 637167 + 지름알림 (2026-12-27 확인 · 2026-12-28 재확인) · 2026-12-31 05:13 KST 롯데온 LO2802934067 직접 확인: [라스트찬스] 혜택가 10,970원·쿠폰가 11,540원·판매가 13,900원·리뷰 0·무료배송·1/4(월) 도착확률 84%",
       "keywords": [
         "홈백신",
         "매직폼",
@@ -1846,20 +1847,20 @@
       "category": "생활·주방",
       "name": "트리오 대용량 주방세제 14kg",
       "brand": "트리오",
-      "price": 11510,
+      "price": 11760,
       "listPrice": 22900,
-      "discount": 50,
-      "priceNote": "삼성페이 롯데카드·첫구매 혜택가 11,510원 / 쿠폰가 12,370원 / 판매가 14,900원 · 무료배송(애경산업 본사직영)",
+      "discount": 49,
+      "priceNote": "롯데카드 결제 시 혜택가 11,760원 / 쿠폰가 12,370원 / 판매가 14,900원 · 무료배송(애경산업 본사직영 · 3일 최대 5개 · 라스트찬스)",
       "image": "assets/img/living/trio-dish-detergent-14kg.jpg",
       "url": "https://www.lotteon.com/p/product/LO2545306842",
       "seller": "롯데온",
       "network": "lotteon",
       "affiliate": false,
       "dealDate": "2026-12-28",
-      "checkedAt": "2026-12-28",
-      "linkCheckedAt": "2026-12-28",
-      "summary": "에펨코리아·뽐뿌·어미새 독립 3출처 확인. 14kg 대용량 무료배송, 삼성페이 롯데카드·첫구매 조건 시 11,510원(쿠폰가 12,370원).",
-      "reason": "1kg당 약 822원 수준으로 최근 2개월 커뮤니티 최저 수준이에요."
+      "checkedAt": "2026-12-31",
+      "linkCheckedAt": "2026-12-31",
+      "summary": "에펨코리아·뽐뿌·어미새 독립 3출처 확인. 14kg 대용량 무료배송, 롯데카드 결제 시 11,760원(쿠폰가 12,370원).",
+      "reason": "1kg당 약 840원 수준으로 최근 2개월 커뮤니티 최저 수준이에요."
     },
     {
       "id": "hotdeal-bose-qc-ultra-sandstone",
@@ -2393,11 +2394,56 @@
       "situation": "재택·사무실 모니터 높이 맞춤",
       "mood": "실속 특가",
       "catId": "appliance"
+    },
+    {
+      "id": "hotdeal-neometa-partition-foot-heater-hp2024nm3",
+      "name": "네오메타 접이식 파티션 발히터 3단 발난로 HP-2024NM3 (사무실 책상밑)",
+      "short": "네오메타 접이식 파티션 발히터 3단 발난로 HP-2024NM3",
+      "price": 23900,
+      "origPrice": 59000,
+      "discount": 59,
+      "priceNote": "59,000원 → 59% 23,900원 · 무료배송(제주·도서산간 제외) · 밤사특가 오늘의상품 — 12/31 07:00 종료(매일 18:00~다음날 07:00) · 딥블루펭귄/크림베이지판다/웜옐로우곰돌이 3색 · 유선 AC 220V 150W · 3단 온도조절·타이머·전도안전·자동전원차단",
+      "url": "https://thirtymall.com/detail?id=129186291",
+      "image": "assets/img/living/neometa-partition-foot-heater-hp2024nm3.jpg",
+      "seller": "떠리몰",
+      "affiliate": false,
+      "network": "thirtymall",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "rating": 5,
+      "reviewCount": 1,
+      "basis": "HD-1223-259 (155차 스캔) · 에펨코리아 12/30 23:08 + 아카라이브 193848839 12/30 23:4x + 어미새 218315279 12/30 23:47 2출처↑ · 2026-12-31 05:14 KST 떠리몰 detail?id=129186291 직접 확인: 판매 중(딥블루펭귄/크림베이지판다/웜옐로우곰돌이 3색 선택·구매하기 활성·품절 표시 0) · 59,000원 → 59% 23,900원 · 무료배송(제주·도서산간 제외) · 밤사특가 오늘의상품(매일 18:00~다음날 07:00 → 12/31 07:00 종료) · 평점 5.0·리뷰 1 · 유선 AC 220V 150W·450×370×560mm·KC 안전인증 HU072530-19001A · 최저가: 커뮤니티 원문 비교 다나와 최저 33,900(와우 27,520)·G마켓/옥션 35,000~36,000·11번가 45,000~49,000·쿠팡 역대 최저 39,000 대비 −29~−39%",
+      "keywords": [
+        "네오메타",
+        "접이식 발히터",
+        "파티션 발히터",
+        "발난로",
+        "3단 발난로",
+        "HP-2024NM3",
+        "사무실 발난로",
+        "책상밑 발난로",
+        "히팅패드",
+        "겨울 난방",
+        "떠리몰",
+        "핫딜"
+      ],
+      "slug": "neometa-partition-foot-heater-hp2024nm3",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "책상 밑·사무실 발 난방",
+      "mood": "실속 특가",
+      "catId": "appliance"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 17,
+    "hotdealCards": 18,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
