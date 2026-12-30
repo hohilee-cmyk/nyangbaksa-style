@@ -245,7 +245,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙.",
           "keywords": [
             "가전",
             "디지털",
@@ -254,7 +254,8 @@
             "프로세서"
           ],
           "itemIds": [
-            "hotdeal-bose-qc-ultra-sandstone"
+            "hotdeal-bose-qc-ultra-sandstone",
+            "hotdeal-freedy-30w-pd-charger-ea1710"
           ]
         },
         {
@@ -2373,11 +2374,57 @@
       ],
       "situation": "세탁·대용량 세제 쟁여두기",
       "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-freedy-30w-pd-charger-ea1710",
+      "name": "프리디 30W USB PD 고속 충전기 EA1710 C타입 블랙",
+      "short": "프리디 30W PD 충전기 EA1710",
+      "price": 4900,
+      "origPrice": 7670,
+      "discount": 36,
+      "priceNote": "무료배송 · 토스쇼핑 특가(타 판매처 최저 7,670원 대비 -36%)",
+      "url": "https://toss.shopping/t/2817285317",
+      "image": "assets/img/living/freedy-30w-pd-charger-ea1710.jpg",
+      "seller": "토스쇼핑 (코마테크(주))",
+      "affiliate": false,
+      "network": "toss",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "뽐뿌 759696(14:42) + 어미새 218252955(14:56) 2출처 · 다나와 비교 타 판매처 최저 쿠팡 7,670원 대비 -36% · 역대 첫 기록 최저가 (152차 스캔, 2026-12-30 확인)",
+      "keywords": [
+        "프리디",
+        "Freedy",
+        "30W",
+        "USB PD",
+        "고속 충전기",
+        "EA1710",
+        "C타입",
+        "충전기",
+        "토스쇼핑",
+        "핫딜"
+      ],
+      "slug": "freedy-30w-pd-charger-ea1710",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": [
+        "home",
+        "daily"
+      ],
+      "mood": [
+        "ease"
+      ],
+      "catId": "appliance"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 17,
+    "hotdealCards": 18,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
