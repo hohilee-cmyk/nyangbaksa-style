@@ -190,12 +190,12 @@
             "hotdeal-roroboa-pook-pot-12l",
             "hotdeal-trio-dish-detergent-14kg",
             "hotdeal-safe-kf94-100",
-            "hotdeal-winist-military-hotpack-50",
             "hotdeal-chamgreen-truewash-dw-refill-3p",
             "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
             "hotdeal-pigeon-signature-dryer-sheet-240",
             "hotdeal-enblanc-portable-wipes-12p",
-            "hotdeal-why-liquid-laundry-detergent-10l"
+            "hotdeal-why-liquid-laundry-detergent-10l",
+            "hotdeal-persil-deepclean-lavender-gel-refill-2l-3p"
           ]
         },
         {
@@ -2014,45 +2014,6 @@
       "mood": "실속·대용량"
     },
     {
-      "id": "hotdeal-winist-military-hotpack-50",
-      "name": "위니스트 국내생산 대용량 군인 핫팩 160g 50개 대형",
-      "short": "위니스트 국내생산 군인 핫팩 160g 50개 대형",
-      "price": 19950,
-      "origPrice": 21000,
-      "discount": 5,
-      "priceNote": "G마켓 쿠폰가(판매가 21,000원 → [누구나] SUPER 마트&라이프 5% 쿠폰 −1,050원) · 개당 약 399원 · 무료배송",
-      "url": "https://item.gmarket.co.kr/Item?goodscode=4888272496",
-      "image": "assets/img/living/winist-military-hotpack-50.jpg",
-      "seller": "G마켓",
-      "affiliate": false,
-      "network": "gmarket",
-      "linkCheckedAt": "2026-12-30",
-      "checkedAt": "2026-12-30",
-      "dealDate": "2026-12-29",
-      "basis": "HD-1223-242 (135차 스캔) · 에펨코리아 10699924834(12/29 06:49) + 뽐뿌 759423(12/29 08:59) 2출처 · 2026-12-30 04:48 KST G마켓 직접 확인: 판매가 21,000원 → [누구나] 5% 쿠폰 −1,050원 → 쿠폰가 19,950원(판매자 할인 종료로 등록가 인상 반영) · 평점 4.6·상품평 133·구매하기 활성·오늘출발·무료배송",
-      "keywords": [
-        "위니스트",
-        "군인핫팩",
-        "핫팩",
-        "군용",
-        "손난로",
-        "160g",
-        "50개",
-        "지마켓",
-        "핫딜"
-      ],
-      "slug": "winist-military-hotpack-50",
-      "category": "living",
-      "hotdealCategoryId": "living",
-      "hotdealCategory": "생활·주방",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "외출·출퇴근·야외활동 겨울 보온",
-      "mood": "실속·대용량"
-    },
-    {
       "id": "hotdeal-chamgreen-truewash-dw-refill-3p",
       "name": "참그린 트루워시 식기세척기 액체세제 리필 1.15L×3개 (옵션2)",
       "short": "참그린 식세기 액체세제 리필 1.15L×3",
@@ -2362,6 +2323,47 @@
         "핫딜"
       ],
       "slug": "why-liquid-laundry-detergent-10l",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "세탁·대용량 세제 쟁여두기",
+      "mood": "실속·대용량"
+    },
+    {
+      "id": "hotdeal-persil-deepclean-lavender-gel-refill-2l-3p",
+      "name": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필 2L×3개 (총 6L)",
+      "short": "퍼실 딥클린 라벤더젤 리필 2L×3개 (총 6L)",
+      "price": 18900,
+      "priceNote": "무료배송 · 2L×3개(총 6L, 1L당 3,150원) · 다나와 최저가 동일(타 판매처 24,900~27,420원)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=9491755451",
+      "image": "assets/img/living/persil-deepclean-lavender-gel-refill-2l-3p.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-30",
+      "checkedAt": "2026-12-30",
+      "dealDate": "2026-12-30",
+      "basis": "HD-1223-253 (145차 신규·146차 최저가 검증 통과) · 에펨코리아 10702737642(12/30 04:18·추천 16·댓글 13) + 지름알림 45792138(12/30 07:5x·쿠팡 18,900원·495명 살펴봄) + 맘이베베 제보 · 다나와 동일 상품('퍼실 라벤더젤, 3개') 최저 18,900원(전체 최저 18,740원 대비 +0.9%·최근 3개월 최저 24,900원) · 타 판매처 24,900~27,420원(에누리 최저 24,900원) · 지름알림 45792138 24개월 최저 18,900원 · FM 단축링크 link.coupang.com/a/jSWIOfaIpg 302 → 쿠팡 pageKey 9491755451 확인(2026-12-30 10:27 KST, 쿠팡 직접 조회 403)",
+      "keywords": [
+        "퍼실",
+        "Persil",
+        "딥클린",
+        "초미세세탁",
+        "라벤더젤",
+        "액체세제",
+        "세탁세제",
+        "리필",
+        "2L",
+        "6L",
+        "대용량",
+        "쿠팡",
+        "핫딜"
+      ],
+      "slug": "persil-deepclean-lavender-gel-refill-2l-3p",
       "category": "생활·주방",
       "hotdealCategoryId": "living",
       "hotdealCategory": "생활·주방",
