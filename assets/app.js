@@ -689,7 +689,7 @@
   }
 
   /* ── 세트 카드 ── */
-  function buildPick(item, idx, entry) {
+  function buildPick(item, idx, entry, isFocus) {
     var li = el('li', 'pick-row');
     li.setAttribute('data-item-id', item.id);
     if (state.productFocus && state.productFocus.id === item.id) li.classList.add('pick-row--focus');
@@ -702,7 +702,8 @@
       var img = el('img');
       img.src = item.image;
       img.alt = item.name + ' 상품 사진';
-      img.loading = 'lazy';
+      img.loading = isFocus ? 'eager' : 'lazy';
+      if (isFocus) img.setAttribute('fetchpriority', 'high');
       img.width = 52; img.height = 52;
       img.addEventListener('error', function () {
         if (img.parentNode === a) a.replaceChild(swatchChip(item, 'pick-thumb'), img);
@@ -1091,7 +1092,7 @@
       if (typeof it.price === 'number' && it.price > 0) { total += it.price; pricedCount++; }
       if (!keyItem) keyItem = it;
       if (typeof entry !== 'string' && entry.key) keyItem = it;
-      rows.push(buildPick(it, i, typeof entry === 'string' ? null : entry));
+      rows.push(buildPick(it, i, typeof entry === 'string' ? null : entry, state.focusId === look.id));
     });
     rows.forEach(function (row) { picks.appendChild(row); });
 
@@ -2374,6 +2375,8 @@
   }
 
   function renderHotdeal() {
+    var sec = document.getElementById('sec-hotdeal');
+    if (sec && sec.hidden) return; /* 숨은 탭은 열 때 showTab→renderLiving 이 그린다 (이미지 선요청 방지) */
     var host = document.getElementById('hotdeal-looks');
     if (!host) return;
     var countEl = document.getElementById('hotdeal-count');
@@ -2452,6 +2455,8 @@
      #living-search 에 결과 목록만 보여 준다(검색어를 지우면 다시 전체 피드로). */
   function renderLiving(axis) {
     if (axis === 'hotdeal') { renderHotdeal(); return; }
+    var sec = document.getElementById('sec-' + axis);
+    if (sec && sec.hidden) return; /* 숨은 탭은 열 때 showTab→renderLiving 이 그린다 (이미지 선요청 방지) */
     var host = document.getElementById('living-search');
     var rotHost = document.getElementById('living-rot');
     var affEl = document.getElementById('living-aff');
