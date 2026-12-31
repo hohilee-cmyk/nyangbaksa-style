@@ -95,7 +95,7 @@
   function avatarImg(sp) {
     var img = el('img', 'lv-avatar');
     img.src = sp.avatar;
-    img.alt = sp.name + ' 아바타 (AI 생성 이미지)';
+    img.alt = sp.name + ' 아바타';
     img.width = 30; img.height = 30;
     return img;
   }

@@ -1813,7 +1813,7 @@
   function livingAvatarImg(speaker, cls, size) {
     var img = el('img', cls || 'lv-avatar');
     img.src = speaker.avatar;
-    img.alt = speaker.name + ' 아바타 (AI 생성 이미지)';
+    img.alt = speaker.name + ' 아바타';
     img.width = size || 24; img.height = size || 24;
     img.loading = 'lazy';
     return img;

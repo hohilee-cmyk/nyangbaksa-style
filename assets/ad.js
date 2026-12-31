@@ -56,7 +56,7 @@
       kind: look.type === 'beauty' ? 'beauty' : 'style',
       kicker: (look.type === 'beauty' ? '뷰티' : '코디') + ' · 세트',
       image: assetUrl(look.modelImage),
-      alt: look.modelAlt || (look.name + ' 모델 컷 (AI 생성 이미지)'),
+      alt: look.modelAlt || (look.name + ' 모델 컷'),
       ai: true,
       contain: false,
       title: look.name || look.keyMain || keyItem.name,
