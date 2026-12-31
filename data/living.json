@@ -242,7 +242,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙, 네오메타 접이식 파티션 발히터 HP-2024NM3, AULA 독거미 F108pro 세이야축 기계식키보드.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙, 네오메타 접이식 파티션 발히터 HP-2024NM3, AULA 독거미 F108pro 세이야축 기계식키보드, GIGABYTE B850 AORUS ELITE-P ICE 메인보드.",
           "keywords": [
             "가전",
             "디지털",
@@ -254,7 +254,8 @@
             "hotdeal-bose-qc-ultra-sandstone",
             "hotdeal-northbayou-nb-a5-sandblack",
             "hotdeal-neometa-partition-foot-heater-hp2024nm3",
-            "hotdeal-aula-f108pro-seiyah-mechanical-keyboard"
+            "hotdeal-aula-f108pro-seiyah-mechanical-keyboard",
+            "hotdeal-gigabyte-b850-aorus-elite-p-ice"
           ]
         },
         {
@@ -2408,11 +2409,58 @@
       "situation": "PC·게이밍 기계식 키보드",
       "mood": "역대 최저가급",
       "catId": "appliance"
+    },
+    {
+      "id": "hotdeal-gigabyte-b850-aorus-elite-p-ice",
+      "name": "GIGABYTE B850 AORUS ELITE-P ICE 피씨디렉트 (AMD B850·AM5 ATX 메인보드)",
+      "short": "GIGABYTE B850 AORUS ELITE-P ICE 메인보드",
+      "price": 274790,
+      "origPrice": 331820,
+      "discount": 17,
+      "priceNote": "결제할인가 274,790원 · 할인가 301,960원(기존가 331,820원 8%↓) → 현대카드·G마켓삼성카드·IBK나라사랑 X 스마일페이 9% 즉시할인(7만원 이상 결제 시 최대 20만원, ~1/5) · 스마일카드·삼성·롯데·비씨 X 스마일페이 7% 시 280,830원 · 배송비 2,500원(로젠택배·1/4 출발 예정) · 평점 5.0·상품평 50",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4852489782",
+      "image": "assets/img/living/gigabyte-b850-aorus-elite-p-ice.jpg",
+      "seller": "G마켓 (픽셀스테이션)",
+      "affiliate": false,
+      "network": "gmarket",
+      "rating": 5.0,
+      "reviewCount": 50,
+      "linkCheckedAt": "2027-01-01",
+      "checkedAt": "2027-01-01",
+      "dealDate": "2027-01-01",
+      "basis": "HD-1223-269 · 퀘이사존 2012700(2027-01-01 03:45·조회 481) + 아카라이브 193995900(02:45·'카드할인 적용시 274,790원'·추천 3·댓글 8) + 다사자 640606(03:02) 2출처↑ · 90일 최저 갱신: 다나와 최저가 기록 12/29 307,660원·핫딜투데이 최저 287,540원(11/6)·핫딜연구소 관측 최저 285,040원 대비 카드가 274,790원(배송 포함 277,290원), 표시가 301,960원도 다나와 최저 대비 −2% · 2027-01-01 05:58~06:00 KST G마켓 4852489782 직접 확인: 기존가 331,820원 → G마켓 추가할인 −29,860원 → 할인가 301,960원(8%↓·'오늘 15,470원 저렴해졌어요') → 결제할인가 274,790원(지마켓꼭현대·G마켓삼성카드·IBK나라사랑 X 스마일페이 9%, 7만원 이상 최대 20만원, ~01/05) · 스마일카드 등 X 스마일페이 7% 280,830원 · 배송비 2,500원 로젠택배(제주 3,000·도서산간 7,000, 1/4 출발 예정·1/5 도착 97%) · 구매하기 활성·품절 표시 없음 · 평점 5.0·상품평 50 · 퀘이사존 게시가 283,330원은 페이지에서 재현되지 않음 · 아카라이브·퀘이사존 모두 동일 상품 4852489782",
+      "keywords": [
+        "기가바이트",
+        "GIGABYTE",
+        "B850",
+        "AORUS",
+        "ELITE-P ICE",
+        "아리",
+        "메인보드",
+        "AM5",
+        "AMD",
+        "화이트",
+        "ATX",
+        "DDR5",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "gigabyte-b850-aorus-elite-p-ice",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "AM5 화이트 아리 메인보드 조립",
+      "mood": "역대 최저가급",
+      "catId": "appliance"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 17,
+    "hotdealCards": 18,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
