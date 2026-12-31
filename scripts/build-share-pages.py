@@ -37,6 +37,22 @@ OG_QUALITY = 86
 
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
+# 글별 대표 세트 — 같은 글에 여러 세트가 연결돼 있어도 그 글의 OG 는 이 세트를 쓴다 (2026-12-31)
+POST_PRIMARY_LOOK = {
+    "posts/winter-base-semi-matte.html": "beauty-semi-matte-base",
+    "posts/winter-hair-flyaway-five-min.html": "beauty-flyaway-hair-stick",
+}
+
+# 다른 작업에서 납품한 표준 OG — 재실행해도 덮어쓰지 않는다 (2026-12-31)
+PRESERVE_OG_JPG = {
+    "beauty-bob-curl.jpg",
+    "beauty-cuticle-home-nail.jpg",
+    "beauty-onsun-outing.jpg",
+    "style-brown-short-puffer.jpg",
+    "style-mackintosh-half-coat.jpg",
+    "style-onsun-party.jpg",
+}
+
 
 def esc(s: str) -> str:
     return html.escape(str(s or ""), quote=True)
@@ -147,6 +163,13 @@ def update_posts(data: dict, ids: set[str]) -> None:
     posts = data.get("posts") or []
     # 글에 연결된 세트(같은 post 경로) 중 모델 컷이 있는 첫 세트의 og 이미지를 쓴다
     look_by_post: dict[str, dict] = {}
+    look_by_id = {look.get("id"): look for look in data.get("looks") or []}
+    for p, primary_id in POST_PRIMARY_LOOK.items():
+        primary = look_by_id.get(primary_id)
+        if primary:
+            look_by_post[p] = primary
+        else:
+            print(f"  warn {p}: 대표 세트 {primary_id} 를 looks.json 에서 찾지 못했습니다")
     for look in data.get("looks") or []:
         p = look.get("post")
         if p and p not in look_by_post and look.get("id") in ids:
@@ -237,7 +260,13 @@ def main() -> int:
         if not src:
             raise SystemExit(f"{look_id}: 모델 컷도 상품 사진도 없습니다")
         dst = OG_DIR / f"{look_id}.jpg"
-        size = to_og_jpg(ROOT / src, dst, anchor=og_anchor(look, is_model))
+        if dst.name in PRESERVE_OG_JPG and dst.is_file():
+            # 납품된 표준 OG 는 그대로 둔다 — 크기만 읽어 s/{세트ID}.html 에 적는다
+            with Image.open(dst) as im:
+                size = im.size
+            print(f"  keep assets/img/og/{dst.name}  ({size[0]}x{size[1]})")
+        else:
+            size = to_og_jpg(ROOT / src, dst, anchor=og_anchor(look, is_model))
         img_url = f"{BASE}assets/img/og/{look_id}.jpg"
 
         out = S_DIR / f"{look_id}.html"
