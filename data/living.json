@@ -199,7 +199,7 @@
           "id": "beauty",
           "label": "뷰티·욕실",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 가그린 어드밴스드 제로 750ml 5개+100ml 3개 증정, 홈백신 매직폼 욕실세정제, 질레트 프로쉴드 칠 면도날 16입 + 면도기 핸들 + 미니젤 증정, 세타필 로션 473ml×3+118ml×2+50g크림+샤워글러브, 헤드앤숄더 샴푸·트리트먼트 3개 + 미니샴푸 2개 증정.",
+          "desc": "오늘의 진짜 핫딜 — 가그린 어드밴스드 제로 750ml 5개+100ml 3개 증정, 홈백신 매직폼 욕실세정제, 질레트 프로쉴드 칠 면도날 16입 + 면도기 핸들 + 미니젤 증정, 세타필 로션 473ml×3+118ml×2+50g크림+샤워글러브, 헤드앤숄더 샴푸·트리트먼트 3개 + 미니샴푸 2개 증정, 지아자 산양유 나이트크림 50ml 3개.",
           "keywords": [
             "뷰티",
             "욕실",
@@ -212,7 +212,8 @@
             "hotdeal-homevaccine-magicfoam-2p",
             "hotdeal-gillette-proshield-chill-blades-16p",
             "hotdeal-cetaphil-moisturising-lotion-set",
-            "hotdeal-head-and-shoulders-3p-mini2"
+            "hotdeal-head-and-shoulders-3p-mini2",
+            "hotdeal-ziaja-goats-milk-night-cream-50ml-3p"
           ]
         },
         {
@@ -231,13 +232,15 @@
           "id": "stationery",
           "label": "문구",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 오늘은 이 카테고리 딜이 없어요. 내일 새 딜로 다시 채웁니다.",
+          "desc": "오늘의 진짜 핫딜 — 글월 투프롬 다이어리 2027 (29CM 이구런, 290원).",
           "keywords": [
             "문구",
             "달력",
             "2027년달력"
           ],
-          "itemIds": []
+          "itemIds": [
+            "hotdeal-geulwoll-to-from-diary-2027"
+          ]
         },
         {
           "id": "appliance",
@@ -2402,7 +2405,7 @@
       "price": 23900,
       "origPrice": 59000,
       "discount": 59,
-      "priceNote": "59,000원 → 59% 23,900원 · 무료배송(제주·도서산간 제외) · 밤사특가 오늘의상품 — 12/31 07:00 종료(매일 18:00~다음날 07:00) · 딥블루펭귄/크림베이지판다/웜옐로우곰돌이 3색 · 유선 AC 220V 150W · 3단 온도조절·타이머·전도안전·자동전원차단",
+      "priceNote": "59,000원 → 59% 23,900원 · 무료배송(제주·도서산간 제외) · 딥블루펭귄/크림베이지판다/웜옐로우곰돌이 3색 · 유선 AC 220V 150W · 3단 온도조절·타이머·전도안전·자동전원차단",
       "url": "https://thirtymall.com/detail?id=129186291",
       "image": "assets/img/living/neometa-partition-foot-heater-hp2024nm3.jpg",
       "seller": "떠리몰",
@@ -2413,7 +2416,7 @@
       "dealDate": "2026-12-31",
       "rating": 5,
       "reviewCount": 1,
-      "basis": "HD-1223-259 (155차 스캔) · 에펨코리아 12/30 23:08 + 아카라이브 193848839 12/30 23:4x + 어미새 218315279 12/30 23:47 2출처↑ · 2026-12-31 05:14 KST 떠리몰 detail?id=129186291 직접 확인: 판매 중(딥블루펭귄/크림베이지판다/웜옐로우곰돌이 3색 선택·구매하기 활성·품절 표시 0) · 59,000원 → 59% 23,900원 · 무료배송(제주·도서산간 제외) · 밤사특가 오늘의상품(매일 18:00~다음날 07:00 → 12/31 07:00 종료) · 평점 5.0·리뷰 1 · 유선 AC 220V 150W·450×370×560mm·KC 안전인증 HU072530-19001A · 최저가: 커뮤니티 원문 비교 다나와 최저 33,900(와우 27,520)·G마켓/옥션 35,000~36,000·11번가 45,000~49,000·쿠팡 역대 최저 39,000 대비 −29~−39%",
+      "basis": "HD-1223-259 (155차 스캔) · 에펨코리아 12/30 23:08 + 아카라이브 193848839 12/30 23:4x + 어미새 218315279 12/30 23:47 2출처↑ · 2026-12-31 05:14 KST 떠리몰 detail?id=129186291 직접 확인: 판매 중(딥블루펭귄/크림베이지판다/웜옐로우곰돌이 3색 선택·구매하기 활성·품절 표시 0) · 59,000원 → 59% 23,900원 · 무료배송(제주·도서산간 제외) · 평점 5.0·리뷰 1 · 유선 AC 220V 150W·450×370×560mm·KC 안전인증 HU072530-19001A · 최저가: 커뮤니티 원문 비교 다나와 최저 33,900(와우 27,520)·G마켓/옥션 35,000~36,000·11번가 45,000~49,000·쿠팡 역대 최저 39,000 대비 −29~−39% · 2026-12-31 07:25~07:28·10:44~10:51·11:27 KST 재확인: 떠리몰 판매중 23,900원 무료배송(시간대 표기로 '12/31 07:00 종료'라 적었던 문구는 실제 판매 계속 확인되어 정정)",
       "keywords": [
         "네오메타",
         "접이식 발히터",
@@ -2439,11 +2442,92 @@
       "situation": "책상 밑·사무실 발 난방",
       "mood": "실속 특가",
       "catId": "appliance"
+    },
+    {
+      "id": "hotdeal-ziaja-goats-milk-night-cream-50ml-3p",
+      "name": "지아자 산양유 나이트크림 50ml 3개",
+      "short": "지아자 산양유 나이트크림 50ml 3개",
+      "price": 10900,
+      "origPrice": 15900,
+      "discount": 31,
+      "priceNote": "무료배송 · 50ml×3개(개당 약 3,634원) · 역대 최저가 수준",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7127065235",
+      "image": "assets/img/living/ziaja-goats-milk-night-cream-50ml-3p.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "basis": "HD-1223-261 (161차 스캔) · 에펨코리아 10706060847 12/31 10:07 + 어미새 218356229 12/31 10:30 2출처 · 다나와 3개 최저 10,900원(17몰) · 타이밍 역대 최저 10,900원(역대 최고 15,900원·평균 15,377원·리뷰 865) · 에누리 3개 최저 14,230원 대비 −23% · 12/9 10,670원 1회 기록 있음 · 딜바고 최저가 10,900원(다음 14,750원) · 쿠팡 직접 조회 차단(403)으로 페이지 실측 불가",
+      "keywords": [
+        "지아자",
+        "Ziaja",
+        "산양유",
+        "나이트크림",
+        "50ml",
+        "3개",
+        "보습",
+        "쿠팡",
+        "핫딜"
+      ],
+      "slug": "ziaja-goats-milk-night-cream-50ml-3p",
+      "category": "뷰티·욕실",
+      "hotdealCategoryId": "beauty",
+      "hotdealCategory": "뷰티·욕실",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "건조한 피부·나이트 보습",
+      "mood": "역대 최저가",
+      "catId": "beauty"
+    },
+    {
+      "id": "hotdeal-geulwoll-to-from-diary-2027",
+      "name": "글월 투프롬 다이어리 2027 (29CM 이구런)",
+      "short": "글월 투프롬 다이어리 2027",
+      "price": 290,
+      "origPrice": 26000,
+      "discount": 99,
+      "priceNote": "무료배송 · 12/31 11:29 선착순 오픈 · 1인 1개(재고 초과 시 자동 취소)",
+      "url": "https://www.29cm.co.kr/products/4427216",
+      "image": "assets/img/living/geulwoll-to-from-diary-2027.jpg",
+      "seller": "29CM",
+      "affiliate": false,
+      "network": "29cm",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "basis": "HD-1223-262 (161차 스캔) · 더쿠 4447211122 12/31 10:05 + 어미새 218356794 12/31 10:34 + 29CM 공식 4427216 확인(12월의 29DAY 이구런 이벤트, 416p, Mini/S, 4color, 1인 1개·쿠폰적용불가) · 2026-12-31 11:24 KST 29CM 페이지 직접 확인: 26,000원 → 99% 290원 · 무료배송 · 판매개시 11:29 예정(availableBeginTimestamp 2026-12-31 11:29:00) · 품절 표시 없음 · 정상가 2027 다이어리는 품절 · 만년형 4427267(15:29)·4427319(19:29)",
+      "keywords": [
+        "글월",
+        "geulwoll",
+        "투프롬",
+        "다이어리",
+        "2027다이어리",
+        "To&From",
+        "29CM",
+        "이구런",
+        "문구",
+        "핫딜"
+      ],
+      "slug": "geulwoll-to-from-diary-2027",
+      "category": "문구",
+      "hotdealCategoryId": "stationery",
+      "hotdealCategory": "문구",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "2027 다이어리·새해 계획",
+      "mood": "파격 할인",
+      "catId": "stationery"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 18,
+    "hotdealCards": 20,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
