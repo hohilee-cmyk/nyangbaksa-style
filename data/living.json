@@ -179,7 +179,7 @@
           "id": "living",
           "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 40개, 트리오 대용량 주방세제 14kg, 세이피 새부리형 KF94 100매, 참그린 식세기 액체세제 리필 1.15L×3, 피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+냄새제거부스터 N단독기획, 피죤 시그니처 건조기용 드라이시트 240매, 와이 액체세탁세제 2.5L×4개 총 10L, 스너글 오리지널 초고농축 섬유유연제 4L+2.6L+세탁망.",
+          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 40개, 트리오 대용량 주방세제 14kg, 세이피 새부리형 KF94 100매, 참그린 식세기 액체세제 리필 1.15L×3, 피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+냄새제거부스터 N단독기획, 피죤 시그니처 건조기용 드라이시트 240매, 와이 액체세탁세제 2.5L×4개 총 10L, 스너글 오리지널 초고농축 섬유유연제 4L+2.6L+세탁망. 르샤트라1802 인퓨전 초고농축 실내건조 섬유유연제 피오니부케향 리필 2L×2.",
           "keywords": [
             "생활",
             "주방"
@@ -192,7 +192,8 @@
             "hotdeal-fiji-moraxella-laundry-detergent-herb-3p",
             "hotdeal-pigeon-signature-dryer-sheet-240",
             "hotdeal-why-liquid-laundry-detergent-10l",
-            "hotdeal-snuggle-original-softener-6-6l"
+            "hotdeal-snuggle-original-softener-6-6l",
+            "hotdeal-lechatelard-1802-peony-refill-2l-2p"
           ]
         },
         {
@@ -2480,11 +2481,56 @@
       "situation": "건조한 피부·나이트 보습",
       "mood": "역대 최저가",
       "catId": "beauty"
+    },
+    {
+      "id": "hotdeal-lechatelard-1802-peony-refill-2l-2p",
+      "name": "르샤트라1802 인퓨전 초고농축 실내건조 섬유유연제 피오니부케향 리필 2L×2 (총 4L)",
+      "short": "르샤트라1802 인퓨전 피오니부케 리필 2L×2 (총 4L)",
+      "price": 10650,
+      "origPrice": 15900,
+      "discount": 33,
+      "priceNote": "와우회원가 10,650원 · 무료배송 (일반가 15,900원, 2L 리필 2개 총 4L · 100ml당 266원 · 개당 5,325원)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=6612343792",
+      "image": "assets/img/living/lechatelard-1802-peony-refill-2l-2p.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "linkCheckedAt": "2026-12-31",
+      "checkedAt": "2026-12-31",
+      "dealDate": "2026-12-31",
+      "basis": "HD-1223-263 (162차 스캔) · 쿠팡 골드박스 23570(12/31 골드박스·상품 ID 6612343792) + 에펨코리아 10706038840 12/31 09:56 + 지름알림 45921090(\"1시간 전\") · 2026-12-31 12:24 KST goldbox.today/products/23570 직접 확인: 와우회원가 10,650원·일반회원가 15,900원·정가 31,600원·평점 5·리뷰 9,999+·골드박스 통산 10회·역대 와우 최저 10,650원(10/24·11/26·12/31 동일가, 8/11·9/25 10,810원) · 타이밍 역대 최저 10,650원(평소 15,900·평균 14,996·리뷰 65,600) · 꿀딜 45일 최저 10,650원(평균 약 14,000원 대비 −23%) · 다나와·에누리 타 몰 최저(옥션 15,720원) 대비 −32% · 쿠팡 직접 조회 차단(403)으로 페이지 실측 불가",
+      "keywords": [
+        "르샤트라",
+        "르샤트라1802",
+        "르샤트라 1802",
+        "인퓨전",
+        "피오니부케",
+        "섬유유연제",
+        "실내건조",
+        "초고농축",
+        "리필",
+        "2L",
+        "2개",
+        "4L",
+        "쿠팡",
+        "핫딜"
+      ],
+      "slug": "lechatelard-1802-peony-refill-2l-2p",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "빨래·섬유유연제 실내건조",
+      "mood": "역대 최저가",
+      "catId": "living"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 19,
+    "hotdealCards": 20,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
