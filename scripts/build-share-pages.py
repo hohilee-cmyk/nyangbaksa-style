@@ -45,12 +45,17 @@ POST_PRIMARY_LOOK = {
 
 # 다른 작업에서 납품한 표준 OG — 재실행해도 덮어쓰지 않는다 (2026-12-31)
 PRESERVE_OG_JPG = {
+    "beauty-base.jpg",
     "beauty-bob-curl.jpg",
+    "beauty-cleansing.jpg",
     "beauty-cuticle-home-nail.jpg",
     "beauty-onsun-outing.jpg",
     "style-brown-short-puffer.jpg",
+    "style-burgundy-evening.jpg",
     "style-mackintosh-half-coat.jpg",
+    "style-navy-velvet-party.jpg",
     "style-onsun-party.jpg",
+    "style-shirt-dress-knit-vest.jpg",
 }
 
 
