@@ -1007,7 +1007,7 @@
       img.addEventListener('load', markWide);
       if (img.complete) markWide();
       fig.appendChild(img);
-      fig.appendChild(el('figcaption', 'shot-cap', look.imageNote || 'AI 생성 이미지 · 실제 인물 아님'));
+      if (look.imageNote) fig.appendChild(el('figcaption', 'shot-cap', look.imageNote));
     } else {
       /* 모델 컷이 없는 세트: 상품 사진을 01·02·03 순서로 나란히 놓은 구성 패널.
          착장 사진이 아닌 것을 캡션에 밝히고, 사진이 없는 상품은 옷걸이 안내로 대체한다. */
@@ -2211,7 +2211,7 @@
     foot.appendChild(el('span', 'lv-next', '내일은 ' + nextCat.label + ' 차례 · 매일 09:00'));
     host.appendChild(foot);
 
-    host.appendChild(el('p', 'lv-ai-note', '온순이·온남이 아바타는 AI 생성 이미지 · 실제 인물 아님. 상품 사진은 판매처가 제공한 실제 상품 이미지입니다.'));
+    host.appendChild(el('p', 'lv-ai-note', '상품 사진은 판매처가 제공한 실제 상품 이미지입니다.'));
     host.hidden = false;
   }
 

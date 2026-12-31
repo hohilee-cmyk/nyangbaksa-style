@@ -206,7 +206,6 @@
     }
     fig.appendChild(el('figcaption', 'read-media-note', '상품 사진 · 판매처 제공'));
     wrap.appendChild(fig);
-    wrap.appendChild(el('p', 'read-ai-note', '프로필의 온순이·온남이 아바타는 AI 생성 이미지 · 실제 인물 아님.'));
 
     /* 도입 */
     var lead = (cat && cat.desc) ? cat.desc : (cat && cat.label ? cat.label + ' 칸의 상품이에요.' : '생활용품 장단점 글입니다.');

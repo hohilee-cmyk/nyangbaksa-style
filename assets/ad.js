@@ -124,7 +124,6 @@
       ph.innerHTML = HANGER;
       fig.appendChild(ph);
     }
-    if (c.ai) fig.appendChild(el('span', 'adcard-ai', 'AI 생성 이미지'));
     a.appendChild(fig);
 
     var body = el('div', 'adcard-body');
