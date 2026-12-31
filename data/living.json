@@ -232,15 +232,13 @@
           "id": "stationery",
           "label": "문구",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 글월 투프롬 다이어리 2027 (29CM 이구런, 290원).",
+          "desc": "오늘의 진짜 핫딜 — 오늘은 이 카테고리 딜이 없어요. 내일 새 딜로 다시 채웁니다.",
           "keywords": [
             "문구",
             "달력",
             "2027년달력"
           ],
-          "itemIds": [
-            "hotdeal-geulwoll-to-from-diary-2027"
-          ]
+          "itemIds": []
         },
         {
           "id": "appliance",
@@ -2482,52 +2480,11 @@
       "situation": "건조한 피부·나이트 보습",
       "mood": "역대 최저가",
       "catId": "beauty"
-    },
-    {
-      "id": "hotdeal-geulwoll-to-from-diary-2027",
-      "name": "글월 투프롬 다이어리 2027 (29CM 이구런)",
-      "short": "글월 투프롬 다이어리 2027",
-      "price": 290,
-      "origPrice": 26000,
-      "discount": 99,
-      "priceNote": "무료배송 · 12/31 11:29 선착순 오픈 · 1인 1개(재고 초과 시 자동 취소)",
-      "url": "https://www.29cm.co.kr/products/4427216",
-      "image": "assets/img/living/geulwoll-to-from-diary-2027.jpg",
-      "seller": "29CM",
-      "affiliate": false,
-      "network": "29cm",
-      "linkCheckedAt": "2026-12-31",
-      "checkedAt": "2026-12-31",
-      "dealDate": "2026-12-31",
-      "basis": "HD-1223-262 (161차 스캔) · 더쿠 4447211122 12/31 10:05 + 어미새 218356794 12/31 10:34 + 29CM 공식 4427216 확인(12월의 29DAY 이구런 이벤트, 416p, Mini/S, 4color, 1인 1개·쿠폰적용불가) · 2026-12-31 11:24 KST 29CM 페이지 직접 확인: 26,000원 → 99% 290원 · 무료배송 · 판매개시 11:29 예정(availableBeginTimestamp 2026-12-31 11:29:00) · 품절 표시 없음 · 정상가 2027 다이어리는 품절 · 만년형 4427267(15:29)·4427319(19:29)",
-      "keywords": [
-        "글월",
-        "geulwoll",
-        "투프롬",
-        "다이어리",
-        "2027다이어리",
-        "To&From",
-        "29CM",
-        "이구런",
-        "문구",
-        "핫딜"
-      ],
-      "slug": "geulwoll-to-from-diary-2027",
-      "category": "문구",
-      "hotdealCategoryId": "stationery",
-      "hotdealCategory": "문구",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "2027 다이어리·새해 계획",
-      "mood": "파격 할인",
-      "catId": "stationery"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 20,
+    "hotdealCards": 19,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
