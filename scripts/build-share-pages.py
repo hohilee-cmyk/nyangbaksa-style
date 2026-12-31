@@ -64,6 +64,8 @@ PRESERVE_OG_JPG = {
     "beauty-onsun-outing.jpg",
     "beauty-pore-elasticity.jpg",
     "beauty-root-volume-care.jpg",
+    "beauty-warm-shadow-eye.jpg",
+    "beauty-winter-barrier-care.jpg",
     "style-black-offshoulder-party.jpg",
     "style-black-tweed-ribbon.jpg",
     "style-boucle-knit-setup.jpg",
@@ -79,6 +81,7 @@ PRESERVE_OG_JPG = {
     "style-onsun-party.jpg",
     "style-shirt-dress-knit-vest.jpg",
     "style-tailored-wool-jacket.jpg",
+    "style-travel-longflight.jpg",
 }
 
 
