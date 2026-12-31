@@ -47,8 +47,11 @@ POST_PRIMARY_LOOK = {
 PRESERVE_OG_JPG = {
     "beauty-base.jpg",
     "beauty-bob-curl.jpg",
+    "beauty-brow-cara.jpg",
     "beauty-cleansing.jpg",
+    "beauty-concealer-base.jpg",
     "beauty-cuticle-home-nail.jpg",
+    "beauty-eye-tail-shadow-stick.jpg",
     "beauty-onsun-outing.jpg",
     "style-black-offshoulder-party.jpg",
     "style-black-tweed-ribbon.jpg",
