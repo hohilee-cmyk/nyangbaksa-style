@@ -50,12 +50,17 @@ PRESERVE_OG_JPG = {
     "beauty-cleansing.jpg",
     "beauty-cuticle-home-nail.jpg",
     "beauty-onsun-outing.jpg",
+    "style-black-offshoulder-party.jpg",
+    "style-black-tweed-ribbon.jpg",
     "style-brown-short-puffer.jpg",
     "style-burgundy-evening.jpg",
+    "style-ceremony-guest.jpg",
+    "style-chiffon-silk-skirt.jpg",
     "style-mackintosh-half-coat.jpg",
     "style-navy-velvet-party.jpg",
     "style-onsun-party.jpg",
     "style-shirt-dress-knit-vest.jpg",
+    "style-tailored-wool-jacket.jpg",
 }
 
 
