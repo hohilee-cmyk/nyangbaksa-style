@@ -242,7 +242,7 @@
           "id": "appliance",
           "label": "가전·디지털",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙, 네오메타 접이식 파티션 발히터 HP-2024NM3.",
+          "desc": "오늘의 진짜 핫딜 — 보스 QC 울트라 헤드폰 1세대 샌드스톤, 노스바유 싱글 모니터암 거치대 NB A5 샌드블랙, 네오메타 접이식 파티션 발히터 HP-2024NM3, AULA 독거미 F108pro 세이야축 기계식키보드.",
           "keywords": [
             "가전",
             "디지털",
@@ -253,7 +253,8 @@
           "itemIds": [
             "hotdeal-bose-qc-ultra-sandstone",
             "hotdeal-northbayou-nb-a5-sandblack",
-            "hotdeal-neometa-partition-foot-heater-hp2024nm3"
+            "hotdeal-neometa-partition-foot-heater-hp2024nm3",
+            "hotdeal-aula-f108pro-seiyah-mechanical-keyboard"
           ]
         },
         {
@@ -2361,11 +2362,57 @@
       "situation": "볼륨 헤어 연출·해리포터 에디션",
       "mood": "한정판",
       "catId": "beauty"
+    },
+    {
+      "id": "hotdeal-aula-f108pro-seiyah-mechanical-keyboard",
+      "name": "AULA 독거미 F108pro 3모드 기계식키보드 블루투스 세이야축 화이트/블랙 8000mAh",
+      "short": "AULA 독거미 F108pro 세이야축 기계식키보드",
+      "price": 48900,
+      "origPrice": 61120,
+      "discount": 20,
+      "priceNote": "쿠폰가 52,580원 → 현대카드·스마일카드 7% 결제할인 시 48,900원 · 무료배송(CJ택배) · 블랙/화이트 2색 · 해외직구(관세·부가세 별도)",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4871773313",
+      "image": "assets/img/living/aula-f108pro-seiyah-mechanical-keyboard.jpg",
+      "seller": "G마켓 (코어파트너스)",
+      "affiliate": false,
+      "network": "gmarket",
+      "rating": 4.2,
+      "reviewCount": 38,
+      "linkCheckedAt": "2027-01-01",
+      "checkedAt": "2027-01-01",
+      "dealDate": "2027-01-01",
+      "basis": "뽐뿌 759927(2027-01-01 00:36) + 에펨코리아 + 아카라이브 + 다사자 640524(00:43) 2출처↑ · 핫딜 기록 111회 최저 48,890원(12/21 옥션) 대비 +10원(역대 최저가급)·직전 핫딜 49,800(12/1)·51,900(12/4)·49,900(12/12)·55,800(12/11) · 다나와 국내정품 최저 85,000원 · 2027-01-01 05:05 KST G마켓 4871773313 직접 확인: 기존가 61,120원 → [월첫세일] 쿠폰가 52,580원(13%↓·'30일 내 가장 저렴한 가격'·'오늘 2,980원 저렴해졌어요') → 현대카드·스마일카드 7% 결제할인 시 48,900원 · 블랙 570개·화이트 664개 남음(품절 표시 없음) · 평점 4.2·상품평 38 · 무료배송 CJ택배 · 해외직구(관세·부가세 별도)",
+      "keywords": [
+        "AULA",
+        "독거미",
+        "F108pro",
+        "F108 PRO",
+        "세이야축",
+        "기계식키보드",
+        "키보드",
+        "풀배열",
+        "8000mAh",
+        "3모드",
+        "블루투스",
+        "지마켓",
+        "핫딜"
+      ],
+      "slug": "aula-f108pro-seiyah-mechanical-keyboard",
+      "category": "가전·디지털",
+      "hotdealCategoryId": "appliance",
+      "hotdealCategory": "가전·디지털",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "PC·게이밍 기계식 키보드",
+      "mood": "역대 최저가급",
+      "catId": "appliance"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 16,
+    "hotdealCards": 17,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
