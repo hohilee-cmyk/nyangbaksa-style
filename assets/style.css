@@ -109,12 +109,11 @@ a{color:var(--accent-ink)}
 .hero--text .hero-line{color:var(--ink);text-shadow:none}
 .hero--text .hero-hook{color:#4a413b;opacity:1;text-shadow:none}
 
-.ai-note{
+.ai-note,.aff-bar{
   margin:0;padding:9px 16px 10px;font-size:10.5px;line-height:1.5;color:var(--muted);
   background:var(--paper);border-bottom:1px solid var(--line);
 }
-/* 히어로 아래 AI 안내에 함께 두는 제휴 수수료 고지(다이렉트 유입 대비) */
-.ai-note-aff{display:block;margin-top:1px}
+/* 히어로 아래 두는 제휴 수수료 고지 줄(.aff-bar — 다이렉트 유입 대비) */
 
 /* ── 로드 오류 ── */
 .load-error{
@@ -542,7 +541,7 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
     font-size:13px;line-height:1.7;color:var(--muted);max-width:440px;
   }
   .hero-sum{display:block;margin:10px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink)}
-  .ai-note{max-width:var(--maxw);margin:0 auto;padding:10px 24px;text-align:left}
+  .ai-note,.aff-bar{max-width:var(--maxw);margin:0 auto;padding:10px 24px;text-align:left}
   .index-chiprow{flex-wrap:wrap;overflow-x:visible}
   .look-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
   .look{display:flex;flex-direction:column;height:100%}
@@ -681,7 +680,7 @@ hr.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
 /* ══ 생활 · 핫딜 탭 (2026-12-20) ══════════════════════════════════════
    상위 4탭(코디 · 뷰티 · 생활 · 핫딜). 생활 = 용도 6칩 + 용품 시트(카드 ↔ 표),
    핫딜 = 상황·감정 4칩 + 냥박사 특가 병행 안내. 카드 클래스는 기존 .look 과 섞이지 않게 .lcard 로 따로 둔다. */
-.hero[hidden],.ai-note[hidden]{display:none}
+.hero[hidden],.ai-note[hidden],.aff-bar[hidden]{display:none}
 .sec-intro{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
 
 /* 보기 방식 토글: 카드 보기 ↔ 용품 시트(표) */

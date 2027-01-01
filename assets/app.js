@@ -2718,13 +2718,13 @@
       var sec = document.getElementById('sec-' + a);
       if (sec) sec.hidden = axis !== a;
     });
-    /* 히어로(모델 컷)와 AI 안내 줄은 코디·뷰티 탭 전용 — 생활·핫딜 탭에서는 통째로 숨긴다 */
+    /* 히어로(모델 컷)와 상단 제휴 고지 줄은 코디·뷰티 탭 전용 — 생활·핫딜 탭에서는 통째로 숨긴다 */
     var isLivingTab = LIVING_AXES.indexOf(axis) !== -1;
     var heroEl = document.getElementById('hero');
     var soloLook = state.focusId ? lookByIdRaw(state.focusId) : null;
     if (heroEl) heroEl.hidden = isLivingTab || !!(soloLook && soloLook.solo);
-    var aiNote = document.querySelector('.ai-note');
-    if (aiNote) aiNote.hidden = isLivingTab;
+    var affNote = document.querySelector('.aff-bar');
+    if (affNote) affNote.hidden = isLivingTab;
     /* 성별 칩은 코디 탭에서만 — 뷰티 세트에는 성별 구분이 없다 */
     var genderChips = document.getElementById('gender-chips');
     if (genderChips) genderChips.hidden = axis !== 'style';
