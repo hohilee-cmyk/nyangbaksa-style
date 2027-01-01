@@ -179,7 +179,7 @@
           "id": "living",
           "label": "생활·주방",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 40개, 트리오 대용량 주방세제 14kg, 피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+냄새제거부스터 N단독기획, 피죤 시그니처 건조기용 드라이시트 240매, 와이 액체세탁세제 2.5L×4개 총 10L, 스너글 오리지널 초고농축 섬유유연제 4L+2.6L+세탁망. 퍼실 딥클린 초미세세탁 라벤더젤 맥스 드럼용 액체세제 본품 2.5L. 포포랑 대용량 핫팩 150g 80매 대형 포켓형.",
+          "desc": "오늘의 진짜 핫딜 — 마이핫 주머니난로 40개, 트리오 대용량 주방세제 14kg, 피지 모락셀라 실내건조 세탁세제 허브향 2.1L+1L+냄새제거부스터 N단독기획, 피죤 시그니처 건조기용 드라이시트 240매, 와이 액체세탁세제 2.5L×4개 총 10L, 스너글 오리지널 초고농축 섬유유연제 4L+2.6L+세탁망. 퍼실 딥클린 초미세세탁 라벤더젤 맥스 드럼용 액체세제 본품 2.5L. 포포랑 대용량 핫팩 150g 80매 대형 포켓형, BLACKDOG 마운틴 2.0 4방향 캠핑 웨건 260L + 테이블 상판 세트.",
           "keywords": [
             "생활",
             "주방"
@@ -192,7 +192,8 @@
             "hotdeal-why-liquid-laundry-detergent-10l",
             "hotdeal-snuggle-original-softener-6-6l",
             "hotdeal-persil-deepclean-lavender-gel-max-drum-2-5l",
-            "hotdeal-poporang-large-hotpack-150g-80p"
+            "hotdeal-poporang-large-hotpack-150g-80p",
+            "hotdeal-blackdog-mountain-2-camping-wagon-260l-table"
           ]
         },
         {
@@ -2606,11 +2607,64 @@
       "situation": "주방 스팀오븐·에어프라이어",
       "mood": "역대 최저가",
       "catId": "appliance"
+    },
+    {
+      "id": "hotdeal-blackdog-mountain-2-camping-wagon-260l-table",
+      "name": "BLACKDOG 마운틴 2.0 4방향 캠핑 웨건 260L + 테이블 상판 세트 (CBD2550JJ048, 블랙)",
+      "short": "BLACKDOG 마운틴 2.0 4방향 캠핑 웨건 260L + 테이블 상판 세트",
+      "price": 33900,
+      "origPrice": 54460,
+      "discount": 38,
+      "priceNote": "와우회원가 33,900원 (골드박스 표시가 54,460원 대비 38%↓ · 로켓배송 · 무료배송 · 평점 4.5 · 리뷰 181 · 260L + 테이블 상판 세트)",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=8971916661",
+      "image": "assets/img/living/blackdog-mountain-2-camping-wagon-260l-table.jpg",
+      "seller": "쿠팡",
+      "affiliate": true,
+      "network": "coupang",
+      "rating": 4.5,
+      "reviewCount": 181,
+      "linkCheckedAt": "2027-01-01",
+      "checkedAt": "2027-01-01",
+      "dealDate": "2027-01-01",
+      "basis": "HD-1223-274 (184차 스캔 09:43) · 2027-01-01 쿠팡 골드박스 87664 — 정가 79,900원 → 31%↓ 일반 54,460원 → 와우 33,900원·골드박스 첫 등장·로켓배송·평점 4.5·리뷰 181 (goldbox.today/products/87664 10:24 KST 직접 확인) + 에펨코리아 10708981569 (1/1 09:05·김친보보·33,900원/배송 0원·댓글 6) + 다사자 6407211 (1/1 09:12·33,900원) + 딜키피디아 1/1 00:06 (33,900원·무료배송) + 세모딜 (쿠팡골드박스) · lowestprice.kr 기록 최저 39,800원 (2026-11-10·12/29 재기록·최근 50일 39,800~39,900·평균 39,820원) 대비 −5,900원 → 역대 최저 · 캠핑웨건테이블 11개 평균 대비 35% 저렴 · 쿠팡 상품 ID 8971916661 (itemId 26259029815·vendorItemId 93237372340) · 골드박스 1/1 세트는 1/2 07:00~07:30 교체 예정 · 쿠팡 직접 조회 차단(홈 차단 30회차)으로 페이지 실측 불가 · 대표 사진 coupangcdn 1000x1000ex 공식 컷",
+      "keywords": [
+        "BLACKDOG",
+        "블랙독",
+        "블랙도그",
+        "마운틴 2.0",
+        "마운틴2.0",
+        "캠핑 웨건",
+        "캠핑웨건",
+        "웨건",
+        "웨건 카트",
+        "폴딩 카트",
+        "260L",
+        "테이블 상판",
+        "접이식 웨건",
+        "CBD2550JJ048",
+        "캠핑",
+        "캠핑용품",
+        "차박",
+        "나들이",
+        "쿠팡",
+        "핫딜"
+      ],
+      "slug": "blackdog-mountain-2-camping-wagon-260l-table",
+      "category": "생활·주방",
+      "hotdealCategoryId": "living",
+      "hotdealCategory": "생활·주방",
+      "axis": "hotdeal",
+      "tabs": [
+        "hotdeal"
+      ],
+      "situation": "캠핑·차박·나들이 아웃도어",
+      "mood": "역대 최저가",
+      "catId": "living"
     }
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 21,
+    "hotdealCards": 22,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
