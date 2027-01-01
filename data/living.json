@@ -200,7 +200,7 @@
           "id": "beauty",
           "label": "뷰티·욕실",
           "kind": "몰 분류",
-          "desc": "오늘의 진짜 핫딜 — 가그린 어드밴스드 제로 750ml 5개+100ml 3개 증정, 홈백신 매직폼 욕실세정제, 세타필 로션 473ml×3+118ml×2+50g크림+샤워글러브, 지아자 산양유 나이트크림 50ml 3개, 다슈 데일리 볼륨픽 기획 (+퀴디치 가죽파우치) 해리포터 에디션. 일리윤 세라마이드 아토 집중크림 230ml.",
+          "desc": "오늘의 진짜 핫딜 — 가그린 어드밴스드 제로 750ml 5개+100ml 3개 증정, 홈백신 매직폼 욕실세정제, 세타필 로션 473ml×3+118ml×2+50g크림+샤워글러브, 다슈 데일리 볼륨픽 기획 (+퀴디치 가죽파우치) 해리포터 에디션. 일리윤 세라마이드 아토 집중크림 230ml.",
           "keywords": [
             "뷰티",
             "욕실",
@@ -212,7 +212,6 @@
             "hotdeal-garglin-advanced-zero-5p",
             "hotdeal-homevaccine-magicfoam-2p",
             "hotdeal-cetaphil-moisturising-lotion-set",
-            "hotdeal-ziaja-goats-milk-night-cream-50ml-3p",
             "hotdeal-dasoo-daily-volumpick-harry-potter-pouch",
             "hotdeal-illiyoon-ceramide-ato-concentrate-cream-230ml"
           ]
@@ -2241,46 +2240,6 @@
       "catId": "appliance"
     },
     {
-      "id": "hotdeal-ziaja-goats-milk-night-cream-50ml-3p",
-      "name": "지아자 산양유 나이트크림 50ml 3개",
-      "short": "지아자 산양유 나이트크림 50ml 3개",
-      "price": 10900,
-      "origPrice": 15900,
-      "discount": 31,
-      "priceNote": "무료배송 · 50ml×3개(개당 약 3,634원) · 역대 최저가 수준",
-      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF9747118&pageKey=7127065235",
-      "image": "assets/img/living/ziaja-goats-milk-night-cream-50ml-3p.jpg",
-      "seller": "쿠팡",
-      "affiliate": true,
-      "network": "coupang",
-      "linkCheckedAt": "2026-12-31",
-      "checkedAt": "2026-12-31",
-      "dealDate": "2026-12-31",
-      "basis": "HD-1223-261 (161차 스캔) · 에펨코리아 10706060847 12/31 10:07 + 어미새 218356229 12/31 10:30 2출처 · 다나와 3개 최저 10,900원(17몰) · 타이밍 역대 최저 10,900원(역대 최고 15,900원·평균 15,377원·리뷰 865) · 에누리 3개 최저 14,230원 대비 −23% · 12/9 10,670원 1회 기록 있음 · 딜바고 최저가 10,900원(다음 14,750원) · 쿠팡 직접 조회 차단(403)으로 페이지 실측 불가",
-      "keywords": [
-        "지아자",
-        "Ziaja",
-        "산양유",
-        "나이트크림",
-        "50ml",
-        "3개",
-        "보습",
-        "쿠팡",
-        "핫딜"
-      ],
-      "slug": "ziaja-goats-milk-night-cream-50ml-3p",
-      "category": "뷰티·욕실",
-      "hotdealCategoryId": "beauty",
-      "hotdealCategory": "뷰티·욕실",
-      "axis": "hotdeal",
-      "tabs": [
-        "hotdeal"
-      ],
-      "situation": "건조한 피부·나이트 보습",
-      "mood": "역대 최저가",
-      "catId": "beauty"
-    },
-    {
       "id": "hotdeal-dasoo-daily-volumpick-harry-potter-pouch",
       "name": "[해리포터 에디션] 다슈 데일리 볼륨픽 기획 (+퀴디치 가죽파우치)",
       "short": "다슈 데일리 볼륨픽 해리포터 에디션 (+퀴디치 가죽파우치)",
@@ -2664,7 +2623,7 @@
   ],
   "counts": {
     "livingCards": 39,
-    "hotdealCards": 22,
+    "hotdealCards": 21,
     "livingCategories": 6,
     "hotdealCategories": 6
   }
