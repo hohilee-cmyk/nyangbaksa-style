@@ -1413,7 +1413,8 @@
       keyMain: item.short || item.name,
       keySub: '한 가지 상품만으로 완성한 스타일',
       hook: item.name,
-      why: item.note || '',
+      /* item.note 는 내부 작업 메모다 — 단품 화면 고객 본문으로 내보내지 않는다 (F-2) */
+      why: '',
       items: [{ id: item.id, key: true }],
       category: item.category || null,
       situation: [], mood: [], seasons: []

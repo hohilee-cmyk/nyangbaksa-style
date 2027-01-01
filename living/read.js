@@ -159,7 +159,11 @@
     var cons = (entry && entry.cons) || [];
     var speaker = speakerInfo(ctx.picksData, ctx.speakerId);
     var other = speakerInfo(ctx.picksData, otherId(ctx.speakerId));
-    var basisLabel = item.basis ? item.basis : '온핏 추천';
+    /* 핫딜 항목의 basis는 내부 조사 근거(실측 불가·403 등)라 고객 화면에 내보내지 않는다 (F-3).
+       생활 39개 항목의 basis는 고객용 "고른 기준" 문구라 그대로 표시한다. */
+    var isHotdeal = item.axis === 'hotdeal' || (Array.isArray(item.tabs) && item.tabs.indexOf('hotdeal') !== -1) || String(item.id || '').indexOf('hotdeal-') === 0;
+    var showBasis = !isHotdeal && !!item.basis;
+    var basisLabel = showBasis ? item.basis : '온핏 추천';
     var readChars = entry ? ((entry.pros || []).join(' ') + ' ' + (entry.cons || []).join(' ') + ' ' + (entry.forWhom || '')).length : 0;
     var minutes = Math.max(1, Math.round(readChars / 260));
     var title = short + ', 좋았던 점과 아쉬운 점';
@@ -249,7 +253,7 @@
     var sum = el('div', 'read-summary');
     sum.appendChild(el('p', 'read-summary-k', '한 줄 정리'));
     sum.appendChild(el('p', 'read-summary-t', short + ' — ' + priceSummary(item) + '. ' +
-      (item.basis ? ('고른 기준: ' + item.basis + '.') : '온핏이 고른 추천 상품이에요.')));
+      (showBasis ? ('고른 기준: ' + item.basis + '.') : '온핏이 고른 추천 상품이에요.')));
     sum.appendChild(el('p', 'read-summary-s', (item.checkedAt ? item.checkedAt + ' 확인 기준 · ' : '') + '결제 전 판매처에서 최종 금액을 확인해 주세요.'));
     wrap.appendChild(sum);
 
