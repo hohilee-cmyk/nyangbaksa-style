@@ -46,6 +46,7 @@ POST_PRIMARY_LOOK = {
 # 다른 작업에서 납품한 표준 OG — 재실행해도 덮어쓰지 않는다 (2026-12-31)
 PRESERVE_OG_JPG = {
     "beauty-10min-four-items.jpg",
+    "beauty-15min-sheet-mask.jpg",
     "beauty-aroma-bath-relax.jpg",
     "beauty-base.jpg",
     "beauty-blackhead-deep-cleansing.jpg",
@@ -66,8 +67,10 @@ PRESERVE_OG_JPG = {
     "beauty-damaged-hair-protein.jpg",
     "beauty-exfoliating-toner-pad.jpg",
     "beauty-eye-fatigue-care.jpg",
+    "beauty-glass-glow-base.jpg",
     "beauty-green-corrector.jpg",
     "beauty-eye-tail-shadow-stick.jpg",
+    "beauty-hair.jpg",
     "beauty-heater-hydration.jpg",
     "beauty-home-root-perm.jpg",
     "beauty-hooded-semi-smoky.jpg",
@@ -75,6 +78,7 @@ PRESERVE_OG_JPG = {
     "beauty-inshower-body-oil.jpg",
     "beauty-lip-sleeping-mask.jpg",
     "beauty-long-lasting-fixer.jpg",
+    "beauty-makeup-fixer.jpg",
     "beauty-melting-cleansing-oil.jpg",
     "beauty-micellar-water.jpg",
     "beauty-milk-cleansing.jpg",
